@@ -1,0 +1,370 @@
+\section{The energy at every scale}
+\label{s.strategy}
+
+We return to the blocked fields of Section~\ref{s.axioms}, for given $n$, $L$ and~$\beta$. The energy $H_m$ of $U_m$ is admissible with the coefficient~$\beta_m$. We fix objects as in Definition~\ref{d.admissible} for it, and write $S_m$ for the function~$S$ and $\tau_m$ for the number~$\tau$.
+
+In the sum for~$W$ we replace each~$a_X$ by $a_X-a_X(1)$ and average over the symmetries of the lattice which fix the origin; this changes~$W$ only by a constant. For $m=0$ we take Wilson's energy for~$S_0$, with the plaquette terms. In this section we compare the derivatives of~$S_m$ with the perturbative flow, to every order in~$\beta_m^{-1}$, and we state what this says about the coarse-grained matrices~\eqref{e.cgm}.
+
+\subsection{The remainder}
+
+Let $U_m$ be defined. Then $\beta_m\le2h_m+2\kappa\log b$. For $m=0$ this is clear, and for $m\ge1$ we have $\beta_m\le\beta_{m-1}\le2h_{m-1}$ by~\eqref{e.rough}, since the sequence does not end with~$U_{m-1}$. Hence the side of the torus of~$U_m$ is exponentially large in~$\beta_m$:
+\begin{equation}
+\label{e.side}
+L/\ell_m\ge b^{n-m}\ge\exp\big((\beta_m/2-\beta_*-\kappa\log b)/\kappa\big)\,.
+\end{equation}
+
+Let $\bar S_m$ be the function obtained from $S_m$ by omitting the terms $E_X$ in part~(iii) of Definition~\ref{d.admissible} with $\mathrm{diam}(X)>(\log\beta_m)^5$, and those whose diameter is larger than one tenth of the side of the torus. The second condition matters only if $\beta_m$ is bounded. The remaining sets $X$ are sets of links of~$\Z^4$. After an average over the translations and the other symmetries of the lattice, we regard $\bar S_m$ as a formal sum over the points of~$\Z^4$, like a local action. Its terms depend on~$m$ and have six continuous derivatives.
+
+The terms of~$E$ with a large diameter contribute little to the second derivatives, by the exponential weight in part~(iii). For a quadratic form~$Q$ on the fields on the torus and links $e,f$, let $|Q(e,f)|$ be the operator norm of the block of~$Q$ at $(e,f)$, a linear map of the Lie algebra, and let $|e-f|$ be the distance on the torus. Let $r\ge0$ and $D\ge1$. Then for every field~$U$ and every link~$e$
+\begin{multline}
+\label{e.omission}
+\sum_{X\ni e,\ \mathrm{diam}(X)\ge r}\ \sum_f\big(1+|e-f|\big)^D\,\big|\Hess E_X(U)(e,f)\big|\\
+\le C(N,D)\,\beta_m^{-c}\,(\log\beta_m)^{2D+8}\exp\Big(-\frac{c\,r}{(\log\beta_m)^2}\Big)\,.
+\end{multline}
+Indeed, the block of $\Hess E_X(U)$ at $(e,f)$ vanishes unless $f\in X$. Then $|e-f|\le\mathrm{diam}(X)$, and the norm of the block is at most $\|D^2E_X\|_\infty$. There are at most $|X|\le4(1+2\,\mathrm{diam}(X))^4$ such links~$f$, and $(1+t)^{D+4}\exp(-ct/(2(\log\beta_m)^2))\le C(N,D)(\log\beta_m)^{2D+8}$ for $t\ge0$. Part~(iii) of Definition~\ref{d.admissible} with $j=2$, and $\tau_m^{-2}\le C\beta_m$, now give~\eqref{e.omission}, with half the constant~$c$ of part~(iii) in the exponential.
+
+The same calculation applies to the derivatives of order $j\le6$, with two changes. The factor $\tau_m^{-2}$ is replaced by $\tau_m^{-j}\le C\beta_m^{j/2}$. The derivative is summed over $j-1$ further links of~$X$, with the weight $(1+\mathrm{diam}\{e,e_2,\ldots,e_j\})^D$, and the number of these links is at most $|X|^{j-1}\le C(1+\mathrm{diam}(X))^{4(j-1)}$, in place of~$|X|$. So the weighted sums of the derivatives of order~$j$ of the terms~$E_X$ with $X\ni e$ and $\mathrm{diam}(X)\ge r$ are at most
+\begin{equation*}
+C(N,D)\,\beta_m^{j/2-1-c}\,(\log\beta_m)^{2D+8(j-1)}\exp\Big(-\frac{c\,r}{(\log\beta_m)^2}\Big)\,.
+\end{equation*}
+For the terms omitted in~$\bar S_m$ we may take for~$r$ the smaller of $(\log\beta_m)^5$ and one tenth of the side $L/\ell_m$. By~\eqref{e.side} these bounds are then at most $C(N,D,u)\,\beta_m^{-u}$ for every $u\ge0$ and every $j\le6$. So the derivatives of the omitted terms are smaller than every power of~$\beta_m^{-1}$, uniformly in the field. They need not be smaller than $\exp(-(\log\beta_m)^D)$ for every~$D$, and therefore Proposition~\ref{p.large} below concerns $S_m$ itself.
+
+Let $q\ge1$. The \emph{remainder of order $q$} at scale $\ell_m$ is the function
+\begin{equation}
+\label{e.remainder}
+\mathcal R_m(A)\coloneqq\bar S_m(U)-\sum_{h=0}^q\beta_m^{1-h}\,W_{m,h}(U)\,,\qquad U=\exp(\beta_m^{-\nf12}A)\,,
+\end{equation}
+of the fields $A$ on~$\Z^4$ with values in the Lie algebra. It is invariant under gauge transformations of~$U$ and under the symmetries of~$\Z^4$, and $\mathcal R_0=0$. Its first derivative at $A=0$ vanishes, since no nonzero element of the Lie algebra is invariant under conjugation. The Maxwell coefficient of its second derivative at $A=0$ is zero. Indeed, by Lemma~\ref{l.torusmoment} below, which uses part~(ii) and the last sentence of part~(iii) of Definition~\ref{d.admissible}, the second derivative of~$\bar S_m$ at the flat field has the Maxwell coefficient~$\beta_m$, and by part~(ii) of Proposition~\ref{p.perturbative} so has the subtracted sum.
+
+Finally, there is a bound at every real field~$A$. For a link~$e$ and $R\ge0$ let $\mathfrak r$ run over the terms of~$\mathcal R_m$ which depend on~$e$ and on a link at distance at least~$R$ from~$e$. Then for $1\le j\le6$
+\begin{equation}
+\label{e.everyfield}
+\sum_{\mathfrak r}\sum_{e_2,\ldots,e_j}\Big|\frac{\partial^j\mathfrak r}{\partial A_e\,\partial A_{e_2}\cdots\partial A_{e_j}}(A)\Big|\le C\beta_m^C\exp\Big(-\frac{c\,R}{1+(\log\beta_m)^2}\Big)\,,
+\end{equation}
+with constants which depend only on $N$ and~$q$. The bound holds for the terms of $\bar S_m(\exp(\beta_m^{-\nf12}A))$, and for those of $\beta_m^{1-h}W(\exp(\beta_m^{-\nf12}A))$ whenever $0\le h\le q$ and $W$ is a local action with the bounds of part~(i) of Definition~\ref{d.admissible}, with constants depending on $N$ and~$q$. Hence it holds for a sum or difference of at most $q+2$ such functions, in particular for~$\mathcal R_m$, since the actions~$W_{m,h}$ have these bounds by part~(iv) of Proposition~\ref{p.perturbative}.
+
+Indeed, let $X$ be the set of links on which a term depends. Its other links $e_2,\ldots,e_j$ can be chosen in at most $|X|^{j-1}$ ways. By Duhamel's formula for the derivatives of the exponential map, each differentiation in the coordinates~$A$ gives a factor of at most $C\beta_m^{-\nf12}$, uniformly in~$A$. So a term $E_X$ of~$\bar S_m$ with $X\ni e$ contributes at most
+\begin{equation*}
+C\beta_m^{-\nf j2}\,|X|^{j-1}\sum_{i=1}^j\|D^iE_X\|_\infty
+\end{equation*}
+to the left side of~\eqref{e.everyfield}, and it contributes only if $\mathrm{diam}(X)\ge R$. Let $c$ be the constant in part~(iii) of Definition~\ref{d.admissible}. Since $|X|\le C(1+\mathrm{diam}(X))^4$ and $\mathrm{diam}(X)\ge R$,
+\begin{equation*}
+|X|^{j-1}\le C(\log\beta_m)^{8j}\exp\Big(-\frac{c\,R}{2(\log\beta_m)^2}\Big)\exp\Big(\frac{c\,\mathrm{diam}(X)}{(\log\beta_m)^2}\Big)\,.
+\end{equation*}
+Moreover $\tau_m^{-i}\le C\beta_m^{\nf i2}$, and $2(\log\beta_m)^2\ge1+(\log\beta_m)^2$ since $\beta_m\ge3$. So part~(iii) gives~\eqref{e.everyfield} for these terms. For a local action, the translates of a set~$X$ which contain~$e$ are at most $|X|$ in number, and each derivative of order~$j$ is at most $C\beta_m^{1-h-\nf j2}\|a_X\|_{C^j}$, where $\|a_X\|_{C^j}$ in part~(i) of Definition~\ref{d.admissible} is the largest of the norms of~$D^ia_X$ with $0\le i\le j$, defined as in part~(iii). Here the fixed exponential weight $\exp(c\,d(X))$ of part~(i) absorbs the powers of $|X|$ and gives the decay, since $d(X)\ge R$ for the terms which count.
+
+For a function $\mathcal R$ of such fields and $D\ge1$ we let $\|\mathcal R\|_D$ be the largest of the three numbers
+\begin{equation}
+\label{e.norm}
+\sup_{|A|\le(\log\beta_m)^D}\;\sup_{e_1}\sum_{e_2,\ldots,e_j}\big(1+\mathrm{diam}\{e_1,\ldots,e_j\}\big)^D\,\Big|\frac{\partial^j\mathcal R}{\partial A_{e_1}\cdots\partial A_{e_j}}(A)\Big|\,,\qquad1\le j\le3\,.
+\end{equation}
+Here $|A|$ is the largest norm of a component of~$A$. The derivatives are with respect to the coordinates of these components in an orthonormal basis of the Lie algebra. For a multilinear form at given links, the largest coefficient in this basis and the norm used in part~(iii) of Definition~\ref{d.admissible} bound each other up to factors which depend only on~$N$ and the degree. The derivatives after the substitution $U=\exp(\beta_m^{-\nf12}A)$ are estimated from the derivatives on the group by the chain rule, as in the proof of~\eqref{e.everyfield}. The diameter is measured in the unit of the lattice on which the fields are defined.
+
+\begin{definition}
+\label{d.order}
+Let $u\ge0$. Functions $\mathcal R_m$, given for all $n$, $L$, $\beta$ and~$m$ for which $U_m$ is defined, are \emph{of order $u$} if for all $D\ge1$ and $\eps>0$ there is a constant $C(N,q,D,\eps)$ such that $\|\mathcal R_m\|_D\le C(N,q,D,\eps)\,\beta_m^{-u+\eps}$ in all these cases. For functions of the fields at scale~$\ell_{m+1}$ we use the same words if this holds whenever $U_{m+1}$ is defined.
+\end{definition}
+
+For the functions at scale $\ell_{m+1}$ the norm is still taken with~$\beta_m$, and distances are measured on the coarse lattice. With $\beta_{m+1}$ in place of $\beta_m$ one obtains an equivalent definition, because $\beta_{m+1}-\beta_m$ is bounded by~\eqref{e.rough}.
+
+In a cube whose side is a power of $\log\beta_m$, the bound~\eqref{e.tail} below and Lemma~\ref{l.cubegauge} give a gauge in which $|A|$ is at most a fixed power of $\log\beta_m$, except with a probability smaller than every power of~$\beta_m^{-1}$. So the norm covers the fields which typically occur near a given point. It says nothing about fields which are far from flat. Such fields may occur somewhere on the torus, but~\eqref{e.norm} concerns derivatives at given links. By~\eqref{e.everyfield}, links far from these influence the derivatives only by less than every power of~$\beta_m^{-1}$. So a field has to be nearly flat only near the given links, and the norm does not depend on the size of the torus.
+
+The remainder is a function of the logarithmic coordinates~$A$, scaled by~$\beta_m^{\nf12}$, and the norm uses three of its derivatives. The Gaussian pullback $B\mapsto J_mB$ preserves the Maxwell coefficient of a quadratic form, so this coefficient does not become smaller under the block average. The function~$\bar S_m$ has the Maxwell coefficient~$\beta_m$, as has~$\beta_mW_{m,0}$, and the subtraction in~\eqref{e.remainder} leaves the second derivative of~$\mathcal R_m$ at the flat field with the Maxwell coefficient zero. The third derivative bounds how the second one changes away from the flat field.
+
+\begin{theorem}[The energy at every scale]
+\label{t.energy}
+For every $q\ge1$ the remainders $\mathcal R_m$ are of order $q+1$. There is a constant $C(N,q)$ such that
+\begin{equation}
+\label{e.betaflow}
+\Big|\beta_{m+1}-\beta_m-\sum_{h=1}^qa_{m,h}\,\beta_m^{1-h}\Big|\le C(N,q)\,\beta_m^{-q}
+\end{equation}
+whenever $U_{m+1}$ is defined.
+\end{theorem}
+
+The constants do not depend on $n$, $L$, $\beta$ and~$m$. The expansion is in powers of~$\beta_m^{-1}$, and not of~$\beta^{-1}$. For every~$m$, $\Hess H_m=\cgm_m$, by~\eqref{e.exactstep} for $m\ge1$ and by definition for $m=0$. So the theorem gives the following bounds for the coarse-grained matrix, where $K_m$ and $D^2W_{m,h}(1)$ act on a torus as periodic kernels. The first concerns nearly flat fields; the second gives the matrix at the flat field to every order, with weights in the distance of the links.
+
+\begin{corollary}[The coarse-grained matrix]
+\label{c.matrix}
+Let $q\ge0$ be an integer, and let $D\ge1$ and $\eps>0$ be real numbers. There is~$C$, depending only on these numbers and~$N$, with the following property. Let $U_m$ be defined, and let $\Lambda_m$ be its torus.
+\begin{enumerate}[label=(\roman*)]
+\item Let $\beta_m\ge C$, let $A$ be a field on~$\Lambda_m$ with $|A|\le(\log\beta_m)^D$, and let $V=\exp(\beta_m^{-\nf12}A)$. Then for every field~$B$ on~$\Lambda_m$
+\begin{equation*}
+\big|\Hess H_m(V)(B,B)-\beta_m\ip B{K_mB}\big|\le C\beta_m^{\nf12+\eps}\|B\|^2\,.
+\end{equation*}
+\item With the notation of~\eqref{e.omission}, for every link~$e$ of~$\Lambda_m$
+\begin{equation*}
+\sum_f\big(1+|e-f|\big)^D\,\Big|\Big(\Hess H_m(1)-\sum_{h=0}^q\beta_m^{1-h}D^2W_{m,h}(1)\Big)(e,f)\Big|\le C\beta_m^{-q}\,.
+\end{equation*}
+For $q=0$ the sum is $\beta_mK_m$, by Proposition~\ref{p.perturbative}(ii).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $\beta=\beta_m$. For a symmetric form~$Q$ on the fields on~$\Lambda_m$ let $|||Q|||$ be the largest sum over~$f$ of $|Q(e,f)|$, so that $|Q(B,B)|\le|||Q|||\,\|B\|^2$ by Schur's test.
+
+If $\beta$ is large, then $|V(p)|\le4\beta^{-\nf12}(\log\beta)^D<\tau_m$ for every plaquette, so $H_m-S_m$ is constant near~$V$. Near $V=1$ this holds for every~$\beta$. By~\eqref{e.omission} for the omitted terms, the sums in~(ii) for the Hessian of $S_m-\bar S_m$, at every field, are at most $C\beta^{-q-1}$ if $\beta$ is large.
+
+Near~$V$, finally, $\bar S_m(U)=\sum_{h\le q'}\beta^{1-h}W_{m,h}(U)+\mathcal R_m(\beta^{\nf12}\log U)$ by~\eqref{e.remainder}, where $\mathcal R_m$ is the remainder of order~$q'$. We take $q'=1$ for~(i) and $q'=q+1$ for~(ii).
+
+By part~(i) of Definition~\ref{d.admissible} and Proposition~\ref{p.perturbative}(iv), $|||\Hess W_{m,h}(V)-D^2W_{m,h}(1)|||\le C\beta^{-\nf12}(\log\beta)^D$, and $D^2W_{m,0}(1)=K_m$. With the factors $\beta^{1-h}\le\beta$, the change from the Hessians at the flat field is at most $C\beta^{\nf12}(\log\beta)^D$ in~$|||\cdot|||$. The term $D^2W_{m,1}(1)$ is at most~$C$ in~$|||\cdot|||$, by Proposition~\ref{p.perturbative}(iv). Together with the bound for the remainder below, this gives~(i).
+
+Let $\Omega(C')$ be the field with the links $\beta^{\nf12}\log(e^{\beta^{-\nf12}C'_e}V_e)$, so that $e^{tB}V=\exp(\beta^{-\nf12}\Omega(\beta^{\nf12}tB))$. Linkwise, $\Omega'(0)$ is the identity up to $C\beta^{-\nf12}|A|$, and $\Omega''(0)$ is at most $C\beta^{-\nf12}$. So the Hessian at~$V$ of $\mathcal R_m(\beta^{\nf12}\log U)$ is $\beta\big(D^2\mathcal R_m(A)[\Omega'B,\Omega'B]+D\mathcal R_m(A)[\Omega''(B,B)]\big)$. By Theorem~\ref{t.energy} the remainder of order~$q'$ is of order $q'+1$. So by~\eqref{e.norm} this Hessian is at most $C\beta^{-q'+\eps}\|B\|^2$, since on the torus the derivatives are sums over the links of~$\Z^4$ above a link.
+
+For~(ii) we take $V=1$, where $\Omega'(0)$ is the identity and $\Omega''(0)=0$. The Hessian at~$1$ of the remainder term is then $\beta D^2\mathcal R_m(0)$. Its block at $(e,f)$ is the sum of the blocks of $D^2\mathcal R_m(0)$ at a lift of~$e$ and at all lifts of~$f$, and the distance of two links on the torus is at most that of their lifts. So by~\eqref{e.norm} with $j=2$ and Theorem~\ref{t.energy} with $\eps=\nf12$, its weighted row sums are at most $\beta\|\mathcal R_m\|_D\le C\beta^{-q-\nf12}$.
+
+The forms $D^2W_{m,h}(1)$ with $h\le q$ in~(ii) do not depend on the number for which Proposition~\ref{p.perturbative} is applied. For $h=0$ the form is~$K_m$, by its part~(ii). For $1\le h\le q$ the forms enter its part~(iii) at the order~$\beta^{-h}$, so by its last sentence they are the same for $q+1$ as for~$q$. So we may use the proposition with $q+1$ in place of~$q$, also for $q=0$.
+
+The remaining term $\beta^{-q}D^2W_{m,q+1}(1)$ has weighted row sums at most $C\beta^{-q}$. Indeed, part~(i) of Definition~\ref{d.admissible} holds for~$W_{m,q+1}$ by Proposition~\ref{p.perturbative}(iv); a term $a_X(\theta_x\,\cdot\,)$ which depends on~$e$ has at most $|X|\le C(1+d(X))^4$ positions~$x$ and as many links~$f$, and $|e-f|\le2d(X)$. This proves~(ii) if $\beta$ is larger than the largest of the thresholds used above, which is a number $C(N,q,D)$.
+
+Finally let $\beta\le C(N,q,D)$. Near the flat field $H_m-S_m$ is constant, so $\Hess H_m(1)=\beta\Hess W(1)+\Hess E(1)$. By the count above, the weighted row sums of $\beta\Hess W(1)$ and of the forms $\beta^{1-h}D^2W_{m,h}(1)$ are at most $C(N,q,D)\,\beta\le C(N,q,D)$; here we use part~(i) of Definition~\ref{d.admissible}, which holds for the actions~$W_{m,h}$ by Proposition~\ref{p.perturbative}(iv). The weighted row sums of $\Hess E(1)$ are at most $C(N,D)$, by~\eqref{e.omission} with $r=0$. Since $\beta^{-q}$ is bounded below by a positive number which depends only on $N$, $q$ and~$D$, the bound~(ii) holds also in this case, with a larger constant.
+\end{proof}
+
+By Schur's test, (ii) bounds the difference of the quadratic forms by $C\beta_m^{-q}\|B\|^2$. For $q=0$, since $D^2W_{m,0}(1)=K_m$, it gives $\|\Hess H_m(1)-\beta_mK_m\|\le C$ in the operator norm on the fields on~$\Lambda_m$.
+
+At arbitrary fields the upper bound $\cgm_m(V)(B,B)\le\beta_{m-1}\|B\|^2$ of Section~\ref{s.hs} still holds for $m\ge1$. Where there are large plaquettes, the bound~\eqref{e.smoothenergy} below for the derivatives of $H_m-S_m$ holds only in $L^D(\mu_m)$. At every field, Lemma~\ref{l.pointwise} of Section~\ref{s.large} bounds each derivative of~$H_m$ of order~$k$ with respect to given links by $C(N,k)\beta_m^k$, so each entry of the Hessian is at most $C\beta_m^2$. These bounds give no lower bound for the Hessian as a quadratic form which is uniform in the volume, and we prove none.
+
+\subsection{The steps of the proof}
+
+The theorem follows from a lemma and three propositions. Proposition~\ref{p.large} is proved in Section~\ref{s.large}, Lemma~\ref{l.start} and Proposition~\ref{p.onestep} in Section~\ref{s.onestep}, and Proposition~\ref{p.contraction} in Section~\ref{s.contraction}. They follow the coarse-grained matrix through the exact step~\eqref{e.exactstep}. Its leading order is the Gaussian step of Section~\ref{s.perturbative}, with the link~$J_m$. The next orders come from a residual. The explicit gradient vector fields which solve the Helffer--Sj\"ostrand equation of the Gaussian law satisfy the divergence form of the equation for the true conditional law, tested against local functions and with the function centred at its Gaussian mean, only up to this residual and an error of high order. Over many steps the remainder is damped by the links $J_m,J_{m+1},\ldots$. Proposition~\ref{p.large} gives the tail bound for the plaquettes and the bounds for the derivatives of $H_m-S_m$, which are used to pass from~$H_m$ to~$S_m$. It is the only place where fields with large plaquettes are treated.
+
+\begin{proposition}[Large plaquettes]
+\label{p.large}
+For every $m$ for which $U_m$ is defined and every $t>0$,
+\begin{equation}
+\label{e.tail}
+\P_m\big[|U_m(p)|>t\big]\le\beta_m^{C}\exp\big(-c\,\beta_m\min\{t^2,\tau_mt\}\big)\,.
+\end{equation}
+Moreover, for every $D\ge1$ there is a constant $C(N,D)$ such that every derivative of $H_m-S_m$ of order $1\le j\le5$ with respect to given links satisfies
+\begin{equation}
+\label{e.smoothenergy}
+\big\|\partial_{e_1}\cdots\partial_{e_j}(H_m-S_m)\big\|_{L^D(\mu_m)}\le C(N,D)\exp\big(-(\log\beta_m)^D\big)\,,
+\end{equation}
+where $\mu_m$ is the law of~$U_m$.
+\end{proposition}
+
+\emph{Why it holds.} The lower bound~\eqref{e.largetwo} for the energy gives the exponential moment
+\begin{equation*}
+\log\E_m\bigg[\exp\Big(c\,\beta_m\sum_p\min\big\{|U_m(p)|^2,\tau_m|U_m(p)|\big\}\Big)\bigg]\le C|\Lambda|\log\beta_m\,,
+\end{equation*}
+where $\Lambda$ is the torus of~$U_m$. The factor $\log\beta_m$ comes from the entropy: it is the logarithm of the inverse Haar volume of the nearly flat fields, per lattice point. To obtain a bound for a single plaquette we divide by the volume, by means of a chessboard estimate. Wilson's law is reflection positive, so it satisfies the chessboard estimate of Fr\"ohlich, Israel, Lieb and Simon~\cite{fils}; see also~\cite[Theorem~5.8]{biskup2009}. The law of $U_m$ is not known to be reflection positive. But $U_m$ is obtained from~$U_0$ by block averages of finite range with independent variables.
+
+We divide the torus of~$U_0$ into blocks of a fixed large side, in the unit of~$U_m$, and place a plaquette of~$U_m$ deep inside each block, such that these plaquettes are images of one another under reflections. Their exponential factors depend on disjoint sets of the variables of the block averages, so they are conditionally independent given~$U_0$. The conditional expectation of each factor is a function of the links of~$U_0$ in its block. The chessboard estimate for Wilson's law bounds the expectation of one factor by the expectation of their product, to the power one over the number of blocks, and the exponential moment above bounds this product. Markov's inequality then gives~\eqref{e.tail}.
+
+By part~(iv) of Definition~\ref{d.admissible} the function $S_m-H_m$ is constant on the fields without large plaquettes, and we subtract this constant. By~\eqref{e.largeone} the difference is then at most $C\beta_m^2$ times the number of plaquettes with $|U_m(p)|>\tau_m$. So by~\eqref{e.tail} the expectation of its positive part, per lattice point, is at most $C(N,D)\exp(-(\log\beta_m)^D)$ for every~$D$. A lower bound of the same size for its expectation comes from the entropy. The expectation of the difference is the expectation of $S_m$, plus the entropy of the law of~$U_m$ relative to Haar measure, plus the logarithm of the normalising integral of $\exp(-H_m)$, up to constants.
+
+We cut the torus into cubes with side of order $\beta_m^2\exp((\log\beta_m)^{D+3})$, and we integrate $\exp(-S_m)$ over the fields in one cube whose plaquettes are small. The entropy inequality and~\eqref{e.tail} bound the sum of the first two terms from below by minus the number of cubes times the logarithm of this cube integral. Fields on the cubes, glued together by reflections, bound the normalising integral from below by the cube integral to the power of the number of cubes. The links between the cubes contribute the errors. Hence the expectation of $|S_m-H_m|$, per lattice point, has an upper bound of this form as well.
+
+For $m\ge1$ the coarse-grained matrix is at most $\beta_{m-1}\|B\|^2$ at every field, by~\eqref{e.cgmupper}. So the Hessian of $S_m-H_m$ is at least $-C\beta_m\|B\|^2$. We move all links simultaneously along the gradient of $S_m-H_m$, for a time of order $\tau_m/\beta_m$. By the lower bound for the Hessian, the difference increases by at least a fixed multiple of this time and of the squared norm of the gradient.
+
+The gradient is at most $C\beta_m$ at every field, so each link moves by at most~$\tau_m/8$. A plaquette which is large after the move was therefore larger than~$\tau_m/2$ before it, and by~\eqref{e.largeone} the difference after the move is at most $C\beta_m^2$ times the number of these plaquettes. We take expectations, use the bound of the previous paragraph for the mean of the difference and~\eqref{e.tail} for the number of plaquettes larger than~$\tau_m/2$, and use that all links are equivalent under the symmetries of the torus. This bounds the first derivatives in mean square. The bounds for the higher derivatives follow by integration by parts.
+
+\begin{lemma}[The first bound]
+\label{l.start}
+For every $q\ge1$ the remainders $\mathcal R_m$ are of order~$\nf12$.
+\end{lemma}
+
+\emph{Why it holds.} By Definition~\ref{d.admissible} the third derivative of $\mathcal R_m$ is $O(\beta_m^{-\nf12+\eps})$, so it is enough to consider the second derivative at the flat field. There we have to compare $K_m$ with the form~$K$ which belongs to the function~$W$ for~$S_m$. Proposition~\ref{p.comparison} below, applied to the data~$W$ with Taylor order zero, compares the second derivative of~$\bar S_{m+1}$ at the flat field, in the scaled coordinates, with the form~$K'$ of~\eqref{e.linearstep}. The error is $O(\beta_m^{-\nf12+\eps})$. So one step takes $K$ to~$K'$, as the Gaussian step of Section~\ref{s.perturbative} does.
+
+The covariances which belong to $K$ and to $K_m$ agree to leading order for small momenta. By the formula which leads to~\eqref{e.gausscov}, their difference is multiplied by at most $Cb^{-2j}$ in $j$ steps. So the errors of the single steps form a geometric series.
+
+\begin{proposition}[One step]
+\label{p.onestep}
+Suppose that the remainders are of order $u$ for some $\nf12\le u\le q+\nf12$, and let
+\begin{equation}
+\label{e.lambdam}
+\lambda_m\coloneqq\frac1{\beta_m}\Big(\beta_{m+1}-\beta_m-\sum_{h=1}^qa_{m,h}\,\beta_m^{1-h}\Big)\,.
+\end{equation}
+Then the functions
+\begin{equation}
+\label{e.onestep}
+B\mapsto\mathcal R_{m+1}\Big(\big(\beta_{m+1}/\beta_m\big)^{\nf12}B\Big)-\E\big[\mathcal R_m(J_mB+Z_m)\big]+\frac{\lambda_m}2\ip B{K_{m+1}B}
+\end{equation}
+of the fields at scale $\ell_{m+1}$ are of order $u+\nf12$.
+\end{proposition}
+
+In~\eqref{e.onestep} the argument of $\mathcal R_{m+1}$ is rescaled so that the new remainder is evaluated at the field $U_{m+1}=\exp(\beta_m^{-\nf12}B)$, in the coordinates of the step from~$U_m$. The old remainder is averaged over the fine fields $J_mB+Z_m$. As for local actions, only the derivatives of order at least one are used, and the expectation is taken of these derivatives.
+
+\emph{Why it holds.} Let $U_{m+1}=\exp(\beta_m^{-\nf12}B)$ be given and let $U_m=\exp(\beta_m^{-\nf12}A)$, with $A=0$ on~$\mathcal T$. For small~$A$ the energy of the conditional law of~$A$ has, up to a constant, the formal expansion
+\begin{equation*}
+\frac12\ip A{K_mA}+\frac12\,\|B-\bar TA\|^2+\sum_{j\ge1}\beta_m^{-\nf j2}\,Y_j(A,B)+\mathcal R_m(A)\,.
+\end{equation*}
+The polynomials $Y_j$ come from the Taylor expansions of the actions~$W_{m,h}$, of the functions~$Q_e$ and~$\rho$, and of the density of Haar measure. In the proof the sum is truncated at a fixed order, and the Taylor remainder and the terms~$E_X$ omitted in~$\bar S_m$ are estimated. Without the last two terms, $A$ is the Gaussian field $J_mB+Z_m$. The derivatives of the energy of~$U_{m+1}$ in~$B$ are those of minus the logarithm of the integral over~$A$. By the chain rule they determine the coarse-grained matrix of Proposition~\ref{p.exactstep}; at $B=0$ the second derivative in~$B$ is $\beta_m^{-1}$ times the coarse-grained matrix, and elsewhere the directions are transformed and a term with the first derivative is added (Section~\ref{s.givenfield}).
+
+To first order the remainder contributes the expectation of $\mathcal R_m(J_mB+Z_m)$. The terms with a derivative of~$\mathcal R_m$ and one of a term $\beta_m^{-\nf j2}Y_j$ with $j\ge1$ gain the factor~$\beta_m^{-\nf12+\eps}$, and those with two derivatives of~$\mathcal R_m$ are of order $2u\ge u+\nf12$.
+
+Let $\beta'$ be the coefficient in part~(iii) of Proposition~\ref{p.perturbative}. By that proposition the other terms give the sum of the actions~$W_{m+1,h}$ with the coefficients~$(\beta')^{1-h}$, up to an error of order~$q+1$. So the difference between~$\bar S_{m+1}$ and this sum of actions is of order~$u$, the order of the averaged old remainder. Both are gauge invariant. In the coordinates of the step, their second derivatives at the flat field have the Maxwell coefficients $\beta_{m+1}/\beta_m$ and~$\beta'/\beta_m$, by Lemma~\ref{l.torusmoment} and part~(ii) of Proposition~\ref{p.perturbative}. By~\eqref{e.lambdam} the second derivative of the difference has the Maxwell coefficient~$\lambda_m$, and Lemma~\ref{l.quadratic} bounds it by the norm~\eqref{e.norm} with $D=4$. Hence $|\lambda_m|\le C(N,q,\eps)\,\beta_m^{-u+\eps}$.
+
+The true coefficient is $\beta_{m+1}=\beta'+\beta_m\lambda_m$, and this is the reason for the last term in~\eqref{e.onestep}. If $\beta'$ is replaced by~$\beta_{m+1}$ in the sum of actions, the terms which arise contain the factor~$\lambda_m$. The term with the leading action is $-\lambda_m\beta_mW_{m+1,0}$. Its quadratic part cancels the last term of~\eqref{e.onestep}, and the rest is $\lambda_m$ times a function of order~$\nf12$. So the terms with the factor~$\lambda_m$ are of order $u+\nf12$.
+
+The volume is far too large for a direct expansion of the integral over~$A$. Instead we expand the conditional cumulants of local functions which occur in the derivatives of the energy. For the Gaussian law and a local function~$f$, the Helffer--Sj\"ostrand equation is solved by an explicit gradient vector field, given in Section~\ref{s.byparts}.
+
+Lemma~\ref{l.hsequation} states what this vector field satisfies for the true conditional law. Tested against a function~$G$ and with a cutoff, it satisfies the divergence form of the equation with $f$ centred at its Gaussian mean, up to a residual term and an error of high order. The residual is the derivative of $\sum_{j\ge1}\beta_m^{-\nf j2}Y_j+\mathcal R_m$ in the direction of the vector field. We obtain the identity by integrating by parts in one link at a time. For $G=1$ it expresses the conditional mean of~$f$ by its Gaussian mean minus the conditional means of residual terms, up to an error of high order. Each residual term is smaller by a factor~$\beta_m^{-\nf12+\eps}$, because it contains a factor~$\beta_m^{-\nf j2}$ with $j\ge1$ or a derivative of~$\mathcal R_m$, and the identity is applied to it again.
+
+The integrations by parts produce derivatives of~$H_m$. We replace them by those of~$S_m$ with~\eqref{e.smoothenergy}, and then by those of~$\bar S_m$, with an error which is uniform in the field.
+
+The bound~\eqref{e.smoothenergy} holds only on average, and we need the result for every field~$B$ with $|B|\le(\log\beta_m)^D$, although the law of~$U_{m+1}$ says nothing about a single field. So we condition on the event that, in some gauge, the logarithms of~$U_{m+1}$ in a cube with side a power of $\log\beta_m$ differ from those of the given field by at most~$\beta_m^{-P}$, where $P$ is a fixed number.
+
+By Lemma~\ref{l.smallball} the probability of this event is at least $\exp(-(\log\beta_m)^{D'})$, where $D'$ depends only on $N$, $D$, $P$ and the size of the cube. Since \eqref{e.smoothenergy} holds for every exponent, we use it with an exponent larger than~$D'$ before we divide by this probability. This is the reason for the strong form of~\eqref{e.smoothenergy}.
+
+The comparison is then known on average over the event. The function which is compared contains~$\bar S_{m+1}$ in place of~$H_{m+1}$, and by locality only the fields in the cube matter. Its derivatives up to order four are at most a fixed power of~$\beta_m$ near the given field, by~\eqref{e.everyfield} and the decay of the Gaussian coefficients. If $P$ is chosen after this power, the comparison holds at the given field as well.
+
+Bounds which hold only for typical fields would not determine the coefficient~$\beta_m$ to the accuracy that we need. It is fixed by the energy near the flat field, and even in a cube of moderate size the field is unlikely to be very close to a flat one.
+
+\begin{proposition}[Contraction]
+\label{p.contraction}
+Suppose that the remainders are of order $u$ for some $\nf12\le u\le q+\nf12$, and that the functions~\eqref{e.onestep} are of order $u+\nf12$. Then the remainders are of order $u+\nf12$, and for every $\eps>0$ one has $|\lambda_m|\le C(N,q,\eps)\,\beta_m^{-u-\nf12+\eps}$ whenever $U_{m+1}$ is defined.
+\end{proposition}
+
+This proposition is deterministic. Besides the two hypotheses, its proof uses only the properties of the remainders which are listed after~\eqref{e.remainder}. The bound~\eqref{e.everyfield} is among them because the Gaussian field~$Z_m$ is not bounded. In Section~\ref{s.contraction} the proposition is stated and proved for arbitrary functions with these properties. The damping comes from the explicit Gaussian links~$J_m$. It requires neither homogenisation nor a lower bound for the Helffer--Sj\"ostrand operator which is uniform in the volume.
+
+\emph{Why it holds.} By~\eqref{e.onestep} the remainder is carried to the next scale by the link~$J_m$ and averaged over~$Z_m$, up to an error of order $u+\nf12$ and the term with~$\lambda_m$. Averaging over~$Z_m$ can produce quadratic terms from terms of higher degree, so we begin with the third derivative. The last term of~\eqref{e.onestep} does not contribute to it. Hence after $j$ steps the third derivative is the expectation of the old one, with the three arguments replaced by their images under $J_mJ_{m+1}\cdots J_{m+j-1}$, up to an error of order $u+\nf12$.
+
+By gauge invariance the third derivative is of order $u+\nf12$ if one of its arguments is a gradient. Up to gradients, the image of a field which is localised at one point and of size one is a field of size~$\ell_j^{-1}$ whose values at neighbouring links differ by at most~$C\ell_j^{-2}$. Near the link of the first argument we subtract constants from the two other arguments, since a constant field is the gradient of an affine function. The first argument has about $\ell_j^4$ relevant links. This gives the factor
+\begin{equation*}
+\ell_j^4\cdot\ell_j^{-1}\cdot\big(\ell_j^{-2}\big)^2=\ell_j^{-1}\,.
+\end{equation*}
+
+The argument loses a fixed power of $\log\beta_m$, because by~\eqref{e.everyfield} the terms of~$\mathcal R_m$ decay only at distances of order~$(\log\beta_m)^2$. We therefore use blocks of $j$ steps, with $j$ so large that $C\ell_j^{-1}$ times this power is at most~$\nf12$. Then $\ell_j$ is a power of~$\log\beta_m$.
+
+The field at which the third derivative is evaluated must also stay in the range of~\eqref{e.norm}. Before the pullback we replace the given field by its restriction to a cube of side a power of $\log\beta_m$ around the tested links, which by~\eqref{e.everyfield} changes the third derivative only by less than every power of~$\beta_m^{-1}$. The sum of the norms of the components of the restricted field is at most a fixed power of $\log\beta_m$. Up to a gradient, its image under the links of the $j$ steps is at most $C\ell_j^{-1}$ times this sum, and we take $\ell_j$ larger than this power as well. In the gauge at the lower level in which this image is small, the accumulated Gaussian fluctuations of the $j$ steps have bounded variance at each link. So in the cube the field at the lower level, the image plus these fluctuations, satisfies the bound $(\log\beta_m)^D$ of~\eqref{e.norm}, except on an event of small Gaussian probability. By the Gaussian tail bound and~\eqref{e.everyfield}, the exceptional fields and the terms which reach outside the cube contribute less than every power of~$\beta_m^{-1}$. Hence each block at least halves the bound for the third derivative, up to an error of order $u+\nf12$. Since $\mathcal R_0=0$, the errors form a geometric series.
+
+Integrating the third derivative, we find that the second derivative at a field with $|A|\le(\log\beta_m)^D$ equals the one at the flat field, up to an error of order $u+\nf12$. Together with~\eqref{e.everyfield} this shows that at $B=0$ the second derivative of $\E[\mathcal R_m(J_mB+Z_m)]$ is the flat quadratic pullback $\ip{J_mB}{D^2\mathcal R_m(0)J_mB}$, up to an error of order $u+\nf12$.
+
+By the second hypothesis, the second derivative of~\eqref{e.onestep} at $B=0$ is of order $u+\nf12$. We replace the averaged old remainder in it by the flat quadratic pullback. With $F_m\coloneqq D^2\mathcal R_m(0)$ this gives the recursion~\eqref{e.hess} of Section~\ref{s.contraction},
+\begin{equation*}
+\frac{\beta_{m+1}}{\beta_m}\,F_{m+1}=J_m^*F_m-\lambda_mK_{m+1}+F'_{m+1}\,,
+\end{equation*}
+where $J_m^*F_m$ is the form $B\mapsto F_m(J_mB,J_mB)$ and $F'_{m+1}$ is of order $u+\nf12$. All these forms vanish on gradients. The Maxwell coefficients of $F_m$ and~$F_{m+1}$ are zero, the pullback preserves Maxwell coefficients, and $K_{m+1}$ has the Maxwell coefficient one. So $\lambda_m$ is the Maxwell coefficient of~$F'_{m+1}$, and its bound follows.
+
+The recursion then shows that $F_{m+1}-J_m^*F_m$ is of order $u+\nf12$ and has no Maxwell coefficient. Since $F_0=0$, the form~$F_m$ is the sum of the pullbacks of these differences. The symbol of a form~$F$ without Maxwell coefficient is at most $C|k|^4\|F\|_{(4)}$, and after $j$ steps that of its pullback is at most $Cb^{-2j}|k|^4\|F\|_{(4)}$ (Lemma~\ref{l.scaling}(ii)), with the norm of Lemma~\ref{l.quadratic}. So the sum is bounded by a geometric series. The first derivative at the flat field vanishes.
+
+\begin{proof}[Proof of Theorem~\ref{t.energy}]
+By Lemma~\ref{l.start} the remainders are of order~$\nf12$. If they are of order $u$ for some $\nf12\le u\le q+\nf12$, then they are of order $u+\nf12$ by Propositions~\ref{p.onestep} and~\ref{p.contraction}. We apply this $2q+1$ times, with $u=\nf12,1,\ldots,q+\nf12$, and find that the remainders are of order~$q+1$. The last application, with $u=q+\nf12$ and $\eps=\nf12$, also shows that $\beta_m|\lambda_m|\le C(N,q)\,\beta_m^{-q+\nf12}$.
+
+This is~\eqref{e.betaflow} with $\beta_m^{-q+\nf12}$ in place of $\beta_m^{-q}$. The same argument with $q+1$ in place of $q$ gives
+\begin{equation*}
+\Big|\beta_{m+1}-\beta_m-\sum_{h=1}^{q+1}a_{m,h}\,\beta_m^{1-h}\Big|\le C(N,q)\,\beta_m^{-q-\nf12}\,,
+\end{equation*}
+since the numbers $a_{m,h}$ do not depend on~$q$. The term with $h=q+1$ is at most $C(N,q)\beta_m^{-q}$, because $a_{m,q+1}$ is bounded in~$m$ by part~(iv) of Proposition~\ref{p.perturbative}. This proves~\eqref{e.betaflow}.
+\end{proof}
+
+\subsection{The coefficients down to the exit radius}
+
+With the sequences of Proposition~\ref{p.coefficients} we define
+\begin{equation}
+\label{e.ym}
+y_m\coloneqq\beta_m+s_m+\frac{s'_m}{\beta_m}\,.
+\end{equation}
+There is a constant $C$ which depends only on~$N$ such that, if $U_{m+1}$ is defined and $\beta_m\ge C$, then $\beta_m/2\le y_m\le2\beta_m$ and
+\begin{equation}
+\label{e.yflow}
+\bigg|y_{m+1}-y_m+\kappa\log b+\frac{51}{121}\,\frac{\kappa^2\log b}{y_m}\bigg|\le\frac C{y_m^2}\,.
+\end{equation}
+Indeed, by~\eqref{e.ym}, \eqref{e.betaflow} with $q=2$, together with~\eqref{e.oneloop} and~\eqref{e.twoloop}, gives
+\begin{equation*}
+y_{m+1}-y_m=-\kappa\log b-\frac{51}{121}\,\frac{\kappa^2\log b}{\beta_m}+s'_{m+1}\Big(\frac1{\beta_{m+1}}-\frac1{\beta_m}\Big)+O(\beta_m^{-2})\,.
+\end{equation*}
+By~\eqref{e.rough} the third term on the right is $O(\beta_m^{-2})$. Since $|y_m-\beta_m|\le C$, we may replace $\beta_m$ by $y_m$ in the second.
+
+\begin{corollary}[The coefficients down to the exit radius]
+\label{c.exit}
+There is~$C$, depending only on~$N$, such that for every~$\beta_{**}$ there are positive constants $\delta$, $L_1$ and~$\bar\beta$, depending only on $N$ and~$\beta_{**}$, with the following property for $\beta\ge\bar\beta$.
+
+Let $R_e$ be defined by~\eqref{e.Re} with this~$\delta$, let $M$ be the largest integer with $\ell_M\le R_e$, and let $L$ be a multiple of~$L_1\ell_M$. Then $n$ can be chosen, depending only on~$\beta$ and~$N$, such that $\beta_M\ge\beta_{**}$ and, for all $m\le M+\beta_M/C$, the field $U_m$ is defined and
+\begin{equation}
+\label{e.clock}
+\bigg|y_m-\frac{51}{121}\,\kappa\log y_m-\Big(\beta-\frac{51}{121}\,\kappa\log\beta-m\kappa\log b\Big)\bigg|\le\frac C{y_m}\,.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $\Phi(x)\coloneqq x-\nf{51}{121}\,\kappa\log x$. On $[\kappa,\infty)$ the function $\Phi$ is increasing, with derivative at least~$\nf12$. The bound~\eqref{e.clock} says that $|\Phi(y_m)-\Phi(\beta)+m\kappa\log b|\le C/y_m$. In this proof the constants~$C$ depend only on~$N$.
+
+\emph{Step 1.} We show~\eqref{e.clock} whenever $U_m$ is defined and $\beta_m$ is larger than a constant which depends only on~$N$. By~\eqref{e.rough},
+\begin{equation}
+\label{e.decrease}
+\beta_i\ge\beta_m+\frac34\,(m-i)\kappa\log b\,,\qquad0\le i\le m\,.
+\end{equation}
+So~\eqref{e.yflow} holds with $i$ in place of $m$ for every $i<m$. It implies that
+\begin{equation*}
+\log\frac{y_{i+1}}{y_i}=-\frac{\kappa\log b}{y_i}+O(y_i^{-2})\,.
+\end{equation*}
+In $\Phi(y_{i+1})-\Phi(y_i)$ the terms of order $y_i^{-1}$ therefore cancel, and
+\begin{equation*}
+\big|\Phi(y_{i+1})-\Phi(y_i)+\kappa\log b\big|\le C\beta_i^{-2}\,.
+\end{equation*}
+We sum over $i<m$. By~\eqref{e.decrease} the sum of the errors is at most
+\begin{equation*}
+C\sum_{j\ge1}\Big(\beta_m+\frac34\,j\kappa\log b\Big)^{-2}\le\frac{C}{\beta_m}\le\frac C{y_m}\,.
+\end{equation*}
+Finally $y_0=\beta$, since $s_0=s'_0=0$.
+
+\emph{Step 2.} We choose $n$ as the smallest integer with $h_0\ge\Phi(\beta)$. Then
+\begin{equation}
+\label{e.hzero}
+\Phi(\beta)\le h_0<\Phi(\beta)+\kappa\log b\,,
+\end{equation}
+and $h_0/2\le\beta\le2h_0$ if $\beta$ is large. We show that there is a number $h_*>\beta_*$, depending only on~$N$, with the following property. If $\beta$ is larger than a constant which depends only on~$N$, then for every $m$ with $h_m\ge h_*$ the field $U_m$ is defined, $h_m/2\le\beta_m\le2h_m$, and~\eqref{e.clock} holds.
+
+We use induction on~$m$. For $m=0$ all three claims hold by~\eqref{e.hzero} and Step~1. Suppose that they hold for~$m$, and that $h_{m+1}\ge h_*$. Then $m<n$ and $h_m/2\le\beta_m\le2h_m$, so $U_{m+1}$ is defined. By~\eqref{e.rough}, $\beta_{m+1}$ is at least $h_*/2-\nf54\,\kappa\log b$. If $h_*$ is large, Step~1 applies to $m+1$ and gives~\eqref{e.clock}. Since $h_{m+1}=h_0-(m+1)\kappa\log b$, it follows with~\eqref{e.hzero} that
+\begin{equation*}
+|\Phi(y_{m+1})-h_{m+1}|\le C\,,\qquad\text{and hence}\qquad|\beta_{m+1}-h_{m+1}|\le C\big(1+\log h_{m+1}\big)\,.
+\end{equation*}
+If $h_*$ is large, the right side is at most $h_{m+1}/2$. This completes the induction.
+
+\emph{Step 3.} The constant $C$ of the corollary is the larger of $4\kappa\log b$ and the constant in~\eqref{e.clock} given by Step~1; it depends only on~$N$. Let $\beta_{**}$ be given. We choose $\delta$ so small that $\kappa\log(1/\delta)\ge2\max\{h_*,\beta_{**}\}$. Then let $j$ be the smallest integer with $j\ge2+\log(1/\delta)/\log b$, and let $L_1\coloneqq L_0b^j$. Finally let $\bar\beta$ be so large that for $\beta\ge\bar\beta$ we have $R_e\ge1$ and the claims of Step~2 hold.
+
+Let $\beta\ge\bar\beta$. By~\eqref{e.Re} we have $\kappa\log R_e=\Phi(\beta)-\kappa\log(1/\delta)$. The definition of $M$ says that $\log\ell_M\le\log R_e<\log\ell_M+\log b$, and $h_M=h_0-\kappa\log\ell_M$. With~\eqref{e.hzero} we obtain
+\begin{equation}
+\label{e.hM}
+\kappa\log(1/\delta)\le h_M<\kappa\log(1/\delta)+2\kappa\log b\,.
+\end{equation}
+Here $M\ge0$ because $R_e\ge1$, and $M<n$ because $h_M>\beta_*=h_n$. If $m\le M+h_M/(2\kappa\log b)$, then $h_m\ge h_M/2\ge h_*$, so the claims of Step~2 hold for~$m$. Since $\beta_M\le2h_M$ and $C\ge4\kappa\log b$, this covers all $m\le M+\beta_M/C$. Moreover $\beta_M\ge h_M/2\ge\nf12\,\kappa\log(1/\delta)\ge\beta_{**}$.
+
+Since $h_n=\beta_*$, the bound~\eqref{e.hM} implies that $n-M<2+\log(1/\delta)/\log b\le j$. Every multiple of $L_1\ell_M=L_0b^{M+j}$ is therefore a multiple of $L_0b^n$, as required in Section~\ref{s.axioms}. The side $L/\ell_m$ of the torus of $U_m$ is then a multiple of $L_0b^{n-m}$, and it is even, because $4$ divides~$L_0$.
+
+The constant $C$ was fixed before $\beta_{**}$, the number $\delta$ depends on $\beta_{**}$, and $L_1$ and $\bar\beta$ depend on~$\delta$. \end{proof}
+
+\subsection{Local functions}
+
+\begin{proposition}[Local functions]
+\label{p.local}
+Let $F$ be a smooth gauge invariant function of finitely many links, and let $q\ge0$. There are numbers $f_{m,0},\ldots,f_{m,q}$, which do not depend on $\beta$ and~$L$ and converge as $m\to\infty$, and a constant $C(N,q,F)$ such that
+\begin{equation}
+\label{e.localexp}
+\Big|\E_m[F]-\sum_{j=0}^qf_{m,j}\,\beta_m^{-j}\Big|\le C(N,q,F)\,\beta_m^{-q-1}
+\end{equation}
+for all $m\le M$, in the setting of Corollary~\ref{c.exit}. The constant does not depend on the choice of $\beta_{**}$ and~$\delta$ in the corollary. Here $f_{m,0}=F(1)$, and if $A$ is a Gaussian field with energy $\nf12\ip A{K_mA}$,
+\begin{equation}
+\label{e.localleading}
+f_{m,1}=\frac12\,\E\big[D^2F(1)[A,A]\big]\,,\qquad f_{m,2}=\frac1{24}\,\E\big[D^4F(1)[A,A,A,A]\big]\,,
+\end{equation}
+the first for $q\ge1$, the second for $q\ge2$ and if the first three derivatives of $F$ vanish at the flat field.
+\end{proposition}
+
+Here $D^jF(1)$ is the $j$-th derivative of $A\mapsto F(\exp(A))$ at $A=0$. The first derivative of every gauge invariant function vanishes at the flat field, since no nonzero element of the Lie algebra is invariant under conjugation. If the derivatives of $F$ of orders below $k$ vanish there, then $D^kF(1)$ vanishes whenever one of its arguments is a gradient. So the right sides of~\eqref{e.localleading} make sense although $A$ is defined only up to a gradient. The proposition is proved in Section~\ref{s.local}.
+
+\emph{Why it holds.} We cannot expand $\E_m[F]$ directly, for the same reason as in Proposition~\ref{p.onestep}. Instead we condition on the fields at larger scales. The fields $U_0,U_1,\ldots$ form a Markov chain. For the step from~$U_i$ to~$U_{i+1}$ we write $\cJ^{(i)}_V$ for the link of Proposition~\ref{p.exactstep} at $U_{i+1}=V$. It maps a direction on the torus of~$U_{i+1}$ to a vector field of~$U_i$. Let $m<k$ and let $U_k$ be defined. Then for every function $F\in H^1$ of the field, in particular for the function of the proposition, for every field~$V$ of~$U_k$ and every direction~$B$
+\begin{equation}
+\label{e.manylinks}
+\partial_B\E\big[F(U_m)\,\big|\,U_k=V\big]=\E\Big[\Big\langle\partial F(U_m),\prod_{i=m}^{k-1}\cJ^{(i)}_{u_{i+1}}(u_i)\,B\Big\rangle\,\Big|\,U_k=V\Big]\,,
+\end{equation}
+where $u_i=U_i$ for $i<k$ and $u_k=V$. Here $\cJ^{(i)}_{u_{i+1}}(u_i)$ is the value at the fine field~$u_i$ of the link at the coarse field~$u_{i+1}$, a linear map from the directions on the torus of~$U_{i+1}$ to those on the torus of~$U_i$. The factors run in increasing order of~$i$ from left to right. So the last factor acts first on~$B$, and for $k=m+1$ the product is the single factor $\cJ^{(m)}_V(U_m)$.
+
+This follows from~\eqref{e.link} by induction on $k-m$. By the Markov property, the left side is the derivative of $\E[G(U_{k-1})\,|\,U_k=V]$, where $G$ is the conditional expectation of~$F(U_m)$ given~$U_{k-1}$. At finite volume the transition densities of one step are smooth in the coarse field, uniformly in the fine one. So $G$ is smooth, and~\eqref{e.link} for the step from~$U_{k-1}$ applies to it. By induction the derivative of~$G$ is given by the shorter product.
+
+To insert the random direction $\cJ^{(k-1)}_VB$ into this formula, we use that the link is the gradient of the solution of the variational equation in the proof of Lemma~\ref{l.hs}. Centred, this solution depends continuously on the coarse field in~$H^1$. Indeed, the densities and the scores depend continuously on the coarse field in~$L^\infty$, and the lower bound for the energy at fixed volume carries this over to the solutions.
+
+So the links have jointly measurable versions, and at fixed volume the second moment of the operator norm of $\cJ^{(i)}_V(U_i)$ given $U_{i+1}=V$ is bounded uniformly in~$V$. Given $U_{i+1},\ldots,U_k$, the law of~$U_i$ depends only on~$U_{i+1}$, by the Markov property, and the factors with indices larger than~$i$ are fixed. So the product applied to~$B$ has, given $U_k=V$, a second moment at most $C^{k-m}\|B\|^2$, with $C$ depending on the volume, and the Cauchy--Schwarz inequality with~$\partial F(U_m)$ shows that the right side of~\eqref{e.manylinks} is integrable.
+
+Section~\ref{s.local} expands instead the conditional expectations themselves. The conditional expectation of~$F(U_m)$ given~$U_{m+1}$ is computed as in the proof of Proposition~\ref{p.onestep}, with the remainder of high order by Theorem~\ref{t.energy}. Up to an error which is small in every $L^p$ norm, it is a polynomial in the scaled logarithms of the links of~$U_{m+1}$ in a tree gauge on a cube around the links of~$F$. The coefficients are polynomials in~$\beta_m^{-\nf12}$ and decay exponentially with the distance from the links of~$F$. The exact conditional expectation need not depend on finitely many links only. For a Taylor polynomial $f(A)$ of $F(\exp(\beta_m^{-\nf12}A))$, the Gaussian average gives the function $B\mapsto\E[f(J_mB+Z_m)]$. Its iterated derivatives contain the product of the Gaussian links~$J_i$ in place of the product in~\eqref{e.manylinks}.
+
+Apart from its constant term, a polynomial of this type becomes smaller over many steps. Here $F$ depends on links near one point and is not summed over translations. The factor $b^4$ in the discussion of Proposition~\ref{p.perturbative} is therefore absent, and over $j$ steps each argument gives a factor of order~$b^{-j}$. After $j$ steps the part which is not constant is at most~$Ce^{-cj}$, by Lemma~\ref{l.localcoeff}(ii). The constant terms which are separated in each step add up to the expansion~\eqref{e.localexp}. Only the Gaussian part of the law enters the coefficients~\eqref{e.localleading}: the first correction to it is of relative order $\beta_m^{-\nf12}$ and odd in the field, and its contributions to these two coefficients vanish.
+
+After a large multiple of $\log\beta_m$ steps the rest is smaller than $\beta_m^{-q-1}$. If $\beta_m$ is large, depending on $N$, $q$ and~$F$, so many steps are available for every $m\le M$. Indeed, either $M-m$ is at least this number, or $\beta_M\ge\beta_m/2$ by~\eqref{e.rough}, and then the fields are defined for $\beta_M/C$ steps after the level~$M$, by Corollary~\ref{c.exit}. For large~$\beta_m$ this is more than any fixed multiple of $\log\beta_m$.
+
+For the other~$\beta_m$ the bound~\eqref{e.localexp} holds if its constant is large. Neither argument uses the size of~$\delta$, and this is why the constant does not depend on it.
+
+\paragraph{Order of the constants.} The constants in the main theorems depend only on~$N$, except for the one in Theorem~\ref{t.expansion}, which also depends on $q$, $F$ and~$F'$, and the one in Theorem~\ref{t.typical}, which also depends on~$D$. Each is chosen after those on which it depends: first the constants of Axiom~\ref{a.average} and Definition~\ref{d.admissible}, then those of Axiom~\ref{a.step}, then those in Propositions~\ref{p.perturbative} and~\ref{p.coefficients} and in Theorem~\ref{t.energy} for $q=2$, and then $h_*$ and~$C$ in the proof of Corollary~\ref{c.exit}.
+
+Next come the distance $R$ of two plaquettes in the proof of Theorem~\ref{t.xi} and the exponent~$\theta$ of Theorem~\ref{t.cubeenergy}, which is fixed in Section~\ref{s.cube}. The number $\beta_{**}$ is large depending on $R$, on~$\theta$, on the thresholds of Section~\ref{s.cube}, and on the constants, independent of~$\delta$, in Proposition~\ref{p.local} for the functions of one or two plaquettes which occur in Sections~\ref{s.mainproofs} and~\ref{s.cube}. Then $\delta$ is chosen small, depending on~$\beta_{**}$, then~$L_1$, and finally~$\bar\beta$. The constants for other functions and for expansions of higher order appear only in error terms, and none of these choices depends on them.

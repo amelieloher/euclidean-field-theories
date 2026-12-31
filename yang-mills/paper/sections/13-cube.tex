@@ -1,0 +1,468 @@
+\section{The matrix at a typical field and the energy in a cube}
+\label{s.cube}
+
+We prove Theorems~\ref{t.typical} and~\ref{t.cubeenergy}. The first uses Corollary~\ref{c.matrix}, Lemma~\ref{l.torusmoment} and Proposition~\ref{p.large}: outside an event of the probability in the theorem, the plaquettes near a given cube are small, so in a suitable gauge the field is nearly flat, and there the matrix is close to the flat one transported along paths. The second uses Lemma~\ref{l.hs}, Proposition~\ref{p.local}, the linear model of Section~\ref{s.linear} and the tree gauge of Section~\ref{s.treepoly}. Let $f$ be the centred plaquette function multiplied by~$\beta_m$. We approximate the solution $\cH_m^{-1}\partial f$ by the gradient of a quadratic function of the Lie algebra projections of the links in the tree gauge of~$Y_R$. To leading order $f$ is quadratic in the field, so in the linear model its Fourier transform depends on two momenta. The coefficients come from a filter, a polynomial of degree proportional to~$R$ in the operator $\mathfrak q\mapsto K_m\mathfrak q+\mathfrak qK_m$ on the matrices of quadratic forms, which approximately inverts this operator. The part of the source which the filter misses has a Fourier transform which decays fast as soon as one of the two momenta exceeds a constant times~$1/R$. The region where both are smaller has a volume of order~$R^{-8}$ in the eight momentum coordinates, and the variance of this part is at most~$CR^{-8}$. A test function in a disjoint cube gives a lower bound of the same order.
+
+In this section $\alpha\coloneqq\beta_m$, and the constants $c$ and~$C$ depend only on~$N$ unless a further dependence is written. For a quadratic form~$Q$ and links $e,f$ we use the norm $|Q(e,f)|$ of its block and the distance $|e-f|$ on the torus, as in~\eqref{e.omission}. By Proposition~\ref{p.composed} for $m\ge1$, and by definition for $m=0$, the coarse-grained matrix is the Hessian of the energy: $\cgm_m(U)=\Hess H_m(U)$. The \emph{internal links} of a cube are the links with both endpoints in it.
+
+\subsection{The matrix near a given point}
+\label{s.cubematrix}
+
+\begin{lemma}[The local terms]
+\label{l.localmatrix}
+Let $U_m$ be defined, let $S_m=\alpha W+E$ be the decomposition of Definition~\ref{d.admissible} for~$H_m$, and let $K_m[U]$ be the transported periodic kernel of Section~\ref{s.results}. For every field~$U$ on the torus of~$U_m$ and every link~$e$ with initial point~$x$,
+\begin{equation}
+\label{e.farterms}
+\sum_f\big|\big(\Hess S_m(U)-\alpha K_m[U]\big)(e,f)\big|\le C+C\alpha\sum_pe^{-c\,\mathrm{dist}(x,p)}\,|U(p)|\,,
+\end{equation}
+where $\mathrm{dist}(x,p)$ is the distance from~$x$ to the nearest vertex of~$p$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{e.omission} with $r=0$, the sums over~$f$ of the block norms of $\Hess E(U)$ are at most~$C$. Since $H_m-S_m$ is constant near the flat field, by part~(iv) of Definition~\ref{d.admissible}, $\Hess S_m(1)=\Hess H_m(1)$. So part~(ii) of Corollary~\ref{c.matrix} with $q=0$, which holds at every level where $U_m$ is defined, and the bound for~$E$ give the same bound for $\alpha(\Hess W(1)-K_m)$, where $K_m$ acts on the torus as a periodic kernel.
+
+If $\alpha$ is bounded by a constant, then the left side of~\eqref{e.farterms} is bounded by a constant, by the bound for~$E$, part~(i) of Definition~\ref{d.admissible} for~$W$, and Lemma~\ref{l.km}(ii), since $|K_m[U](e,f)|=|K_m^{\Lambda_m}(e,f)|$. So we may assume that $\alpha$ is large. Then $b^{n-m}>1$ by~\eqref{e.side}, so $n>m$. Since $L$ is a multiple of $L_0b^n$, as required in Section~\ref{s.axioms}, the side $L/\ell_m$ of the torus is a multiple of~$b$.
+
+Let $w$ run over the terms $a_X(\theta_z\,\cdot\,)$ of~$W$. As in the proof of Lemma~\ref{l.torusmoment}, each block of $\Hess w(1)$ is a real multiple of the identity, and we denote this number also by $\Hess w(1)(e,f)$. For links $e$ and~$f$ starting at $x$ and~$y$,
+\begin{align*}
+\alpha\Hess W(U)(e,f)-\alpha K_m[U](e,f)&=\sum_w\alpha\big(\Hess w(U)(e,f)-\Hess w(1)(e,f)\,\mathrm{Ad}_{U[x,y]}\big)\\
+&\qquad+\alpha\big(\Hess W(1)-K_m\big)(e,f)\,\mathrm{Ad}_{U[x,y]}\,.
+\end{align*}
+The adjoint action preserves the block norms, so the last term contributes at most~$C$ to the sum over~$f$. Each difference in the sum over~$w$ may be computed in a gauge of our choice. Indeed, since $w$ is gauge invariant and $(gU)[x,y]=g(x)U[x,y]g(y)^{-1}$, both terms of the difference transform in the same way:
+\begin{equation*}
+\Hess w(gU)(e,f)=\mathrm{Ad}_{g(x)}\Hess w(U)(e,f)\,\mathrm{Ad}_{g(y)}^{-1}\,,\qquad\mathrm{Ad}_{(gU)[x,y]}=\mathrm{Ad}_{g(x)}\mathrm{Ad}_{U[x,y]}\mathrm{Ad}_{g(y)}^{-1}\,.
+\end{equation*}
+
+Let $w$ depend on~$e$. Its links, and the path of~$K_m[U]$ from~$x$ to the initial point of each of its links, lie in the cube~$Q$ of radius $2d(X)+2$ around~$x$. Let $t_Q=\max_{p\subset Q}|U(p)|$, the maximum over the plaquettes with vertices in~$Q$.
+
+Suppose first that the side of~$Q$ is less than half that of the torus. Then Lemma~\ref{l.cubegauge}(i) gives a gauge transformation~$g$ such that each link of $V=gU$ internal to~$Q$ is within $C(1+d(X))\,t_Q$ of one. In the invariant frames the Hessian of~$w$ has derivatives bounded by $C\|a_X\|_{C^3}$, and the geodesic distance of~$V_{e'}$ from one is at most $C|V_{e'}|$. So
+\begin{equation*}
+\big|\Hess w(V)(e,f)-\Hess w(1)(e,f)\big|\le C|X|\big(1+d(X)\big)\,t_Q\,\|a_X\|_{C^3}\,.
+\end{equation*}
+The path from~$x$ to~$y$ has at most $C(1+d(X))$ links, so $|\mathrm{Ad}_{V[x,y]}-1|\le C|V[x,y]|\le C(1+d(X))^2t_Q$, since $|V'V''|\le|V'|+|V''|$, while $|\Hess w(1)(e,f)|\le C\|a_X\|_{C^2}$. There are at most $|X|\le C(1+d(X))^4$ positions~$z$ for which $w$ depends on~$e$, and as many links~$f$. So the terms~$w$ which belong to~$X$ contribute at most
+\begin{equation*}
+C\alpha\,|X|^3\big(1+d(X)\big)^2\,\|a_X\|_{C^3}\sum_{p\subset Q}|U(p)|\,.
+\end{equation*}
+
+A plaquette $p\subset Q$ has $\mathrm{dist}(x,p)\le2d(X)+2$. Let $c_0$ be the constant in part~(i) of Definition~\ref{d.admissible}. Since $|X|^3(1+d(X))^2\le Ce^{c_0d(X)/2}$, that part gives, for every plaquette~$p$,
+\begin{equation*}
+\sum_{X:\,2d(X)+2\ge\mathrm{dist}(x,p)}|X|^3\big(1+d(X)\big)^2\,\|a_X\|_{C^3}\le Ce^{-c_0\,\mathrm{dist}(x,p)/4}\,.
+\end{equation*}
+We sum the contributions over~$X$, first for a given plaquette, and obtain the second term of~\eqref{e.farterms} with $c=c_0/4$.
+
+If the side of~$Q$ is at least half that of the torus, then $d(X)\ge cL/\ell_m$, and we bound the blocks of $\Hess w(U)$ and $\Hess w(1)$ directly by $C\|a_X\|_{C^2}$. By part~(i) of Definition~\ref{d.admissible} these terms contribute at most $C\alpha e^{-cL/\ell_m}$, which is at most~$C$ by~\eqref{e.side}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.typical}]
+We apply Lemma~\ref{l.localmatrix} outside an event on which a plaquette near~$Y$ or a second derivative of $H_m-S_m$ on~$Y$ is large, and bound the norm by Schur's test.
+
+Let $U=U_m$. In the setting of Theorem~\ref{t.maxwellflow}, Lemma~\ref{l.torusmoment} gives $|\bar a_m-\alpha|\le1$, so $\alpha/2\le\bar a_m\le2\alpha$. Since $\bar a_m\ge3$, the numbers $\log\alpha$ and~$\log\bar a_m$ are comparable. It therefore suffices to find $\alpha_0(N,D)$ such that for $\alpha\ge\alpha_0(N,D)$, outside an event of probability at most $C(N,D)\exp(-c(\log\alpha)^2)$,
+\begin{equation}
+\label{e.typicalnorm}
+\big\|\big[\cgm_m(U)-\bar a_mK_m[U]\big]_Y\big\|\le C(N,D)\sqrt\alpha\,\log\alpha\,.
+\end{equation}
+For $\alpha<\alpha_0(N,D)$ we have $\bar a_m<2\alpha_0(N,D)$, and the theorem holds if $C(N,D)$ is so large that its probability bound is at least one.
+
+Let $r$ be the smallest positive integer with $\alpha e^{-cr}\le1$, with the constant~$c$ of~\eqref{e.farterms}; then $r\le C\log\alpha$. The cube~$Y$ has side at most $(2\alpha)^D$, so it has at most $C(N,D)\alpha^{4D}$ internal links.
+
+Let $\mathcal A_1$ be the event that $|U(p)|>t$, with $t=\alpha^{-\nf12}\log\alpha$, for a plaquette~$p$ with a vertex within distance~$4r$ of~$Y$. If $\alpha$ is large, then $t\le\tau_m$ by the bounds for~$\tau_m$ in Definition~\ref{d.admissible}, so the minimum in~\eqref{e.tail} is~$t^2$, and the probability for one plaquette is at most $\alpha^C\exp(-c(\log\alpha)^2)$. There are at most $C(N,D)\alpha^{4D}(\log\alpha)^4$ such plaquettes.
+
+Let $\mathcal A_2$ be the event that $|\Hess(H_m-S_m)(U)(e,f)|>\alpha^{-4D-2}$ for some internal links $e,f$ of~$Y$. The Levi-Civita connection of the bi-invariant metric is half the commutator on invariant vector fields, so the block is the symmetrised second derivative $\nf12(\partial_e\partial_f+\partial_f\partial_e)$ in unit directions at the two links. By~\eqref{e.smoothenergy} with~$4$ in place of~$D$, applied to the elements of an orthonormal basis, and Markov's inequality, the probability for one pair is at most $C\alpha^{16D+8}\exp(-4(\log\alpha)^4)$. There are at most $C(N,D)\alpha^{8D}$ pairs. So the probability of $\mathcal A_1\cup\mathcal A_2$ is at most $C(N,D)\exp(-c(\log\alpha)^2)$.
+
+Outside $\mathcal A_1\cup\mathcal A_2$ we bound the sums over the internal links~$f$ of~$Y$ of the block norms in~\eqref{e.typicalnorm}, for an internal link~$e$ of~$Y$ with initial point~$x$. Both matrices are symmetric; for $K_m[U]$ this holds since the reverse path is used for $(f,e)$ and the adjoint action is orthogonal. We write $\cgm_m(U)=\Hess S_m(U)+\Hess(H_m-S_m)(U)$. The last term contributes at most $C(N,D)\alpha^{4D}\alpha^{-4D-2}\le1$. The difference $(\bar a_m-\alpha)K_m[U]$ contributes at most~$C$, since $|K_m[U](e,f)|=|K_m^{\Lambda_m}(e,f)|$.
+
+The remaining part $\Hess S_m(U)-\alpha K_m[U]$ is bounded by Lemma~\ref{l.localmatrix}. In~\eqref{e.farterms} the plaquettes with $\mathrm{dist}(x,p)\le4r$ have a vertex within distance~$4r$ of~$Y$. Outside~$\mathcal A_1$ they contribute at most $C\alpha t=C\sqrt\alpha\log\alpha$, since the weights $e^{-c\,\mathrm{dist}(x,p)}$ have a bounded sum. The other plaquettes have $|U(p)|\le2$, and they contribute at most $C\alpha r^3e^{-4cr}\le C\alpha e^{-cr}\le C$. So every sum over the internal links~$f$ of~$Y$ of the blocks in~\eqref{e.typicalnorm} is at most $C(N,D)\sqrt\alpha\log\alpha$, and so is every sum over~$e$, by symmetry. Schur's test gives~\eqref{e.typicalnorm}.
+\end{proof}
+
+The theorem concerns a fixed cube, and it would be false for the whole torus. We show this at $m=0$, where $\bar a_0=\beta$ by Lemma~\ref{l.torusmoment} and $\cgm_0=\Hess H_0$ is the Hessian of Wilson's energy. Let $z\coloneqq\exp(2\pi\mathrm i\lfloor N/2\rfloor/N)$. Then $z$ times the identity matrix, which we also denote by~$z$, is a central element of~$\SU$, and $\re z\le-\nf12$, since $2\pi\lfloor N/2\rfloor/N$ lies in $[2\pi/3,\pi]$. We write $\|M\|$ for the operator norm of a complex $N\times N$ matrix~$M$.
+
+\begin{lemma}[The matrix on the whole torus]
+\label{l.wholetorus}
+Let $\beta\ge3$, and let the side~$L$ of the torus be a multiple of four. There is $p_\beta>0$, depending only on $N$ and~$\beta$, such that the following holds with probability at least $1-(1-p_\beta)^{(L/4)^4}$ under Wilson's law. There is a link~$e$ such that for every element~$B$ of the Lie algebra
+\begin{equation*}
+\big(\beta^{-1}\cgm_0(U_0)-K_0[U_0]\big)(B_e,B_e)\le-8\,|B|^2\,,
+\end{equation*}
+where $B_e$ is the field which is~$B$ at~$e$ and zero at the other links. In particular, the operator norm of $\beta^{-1}\cgm_0(U_0)-K_0[U_0]$ on the fields on the whole torus is at least~$8$.
+\end{lemma}
+
+\begin{proof}
+Let $U=U_0$, let $e$ be a link, and let $\mathcal L_e$ be the set of the $19$ links of the six plaquettes which contain~$e$. For each of these plaquettes~$p$ let $V_p$ be its holonomy which starts at the initial point of~$e$ and traverses~$e$ first, in its direction. It is conjugate to $U(p)$ or to $U(p)^{-1}$, so $\rho(V_p)=\rho(U(p))$.
+
+We write $V_p=U_eW_p$, where $W_p$ is the product of the three other links of~$p$ or their inverses.
+
+The curve $t\mapsto e^{tB}U_e$ is a geodesic of the bi-invariant metric, so the second derivative of $\rho(e^{tB}V_p)=1-N^{-1}\re\tr(e^{tB}V_p)$ at $t=0$ is the contribution of~$p$ to $\beta^{-1}\cgm_0(U)(B_e,B_e)$. Since $B$ is anti-Hermitian, $-B^2=B^*B$ is positive semidefinite, and $N^{-1}\tr(B^*B)=|B|^2$. Hence
+\begin{equation*}
+\beta^{-1}\cgm_0(U)(B_e,B_e)=\sum_{p\ni e}\frac1N\re\tr\big(B^*B\,V_p\big)\le\sum_{p\ni e}\big(\re z+\|V_p-z\|\big)\,|B|^2\,,
+\end{equation*}
+because $|\tr(B^*BM)|\le\tr(B^*B)\,\|M\|$ for every matrix~$M$. The block of $K_0[U]$ at $(e,e)$ is $K_0(e,e)=6$ times the identity, since the path from a point to itself is empty and every link lies in six plaquettes.
+
+Let $\mathcal B_e$ be the event that $\|U_e-z\|\le\nf1{24}$ and $\|U_f-1\|\le\nf1{24}$ for the other links~$f$ of~$\mathcal L_e$. On this event $\|V_p-z\|\le\nf16$ for every plaquette $p\ni e$, since the four factors of~$V_p$ are unitary and differ from $z,1,1,1$ by at most~$\nf1{24}$; note that $\|U_f^{-1}-1\|=\|U_f-1\|$. As $\re z\le-\nf12$, the display gives $\beta^{-1}\cgm_0(U)(B_e,B_e)\le-2|B|^2$, and subtracting $\ip{B_e}{K_0[U]B_e}=6|B|^2$ gives the bound of the lemma.
+
+Given the links outside~$\mathcal L_e$, the law of the links in~$\mathcal L_e$ has a density with respect to the Haar measure which is proportional to $e^{-\beta S}$, where $S$ is the sum of $\rho(U(p))$ over the at most $114$ plaquettes which contain a link of~$\mathcal L_e$. Since $0\le S\le228$ and the Haar measure is a probability measure, the normalising integral is at most one, and the density is at least $e^{-228\beta}$.
+
+Let $\mathcal U$ be the set of the $V\in\SU$ with $\|V-1\|\le\nf1{24}$, and let $|\mathcal U|>0$ be its Haar measure. The set $z\,\mathcal U$ of the~$V$ with $\|V-z\|\le\nf1{24}$ has the same measure, since $z$ is central. So the conditional probability of~$\mathcal B_e$ is at least
+\begin{equation*}
+p_\beta\coloneqq e^{-228\beta}\,|\mathcal U|^{19}\,,
+\end{equation*}
+for every choice of the links outside~$\mathcal L_e$ and every~$L$.
+
+Let $e_1,\ldots,e_k$ be the translates of one link by the points of $4\Z^4$ in the torus, so that $k=(L/4)^4$. The set~$\mathcal L_{e_i}$ lies in a cube of side two, so these sets are disjoint. The events $\mathcal B_{e_1},\ldots,\mathcal B_{e_{k-1}}$ depend only on links outside~$\mathcal L_{e_k}$. Conditioning on these links, we find that the probability that none of $\mathcal B_{e_1},\ldots,\mathcal B_{e_k}$ occurs is at most $1-p_\beta$ times the probability that none of the first $k-1$ occurs. By induction it is at most $(1-p_\beta)^k$.
+\end{proof}
+
+In Theorem~\ref{t.typical} the order of the limits matters. Let $\beta\ge\bar\beta$ be fixed and so large that the bound $C\log\bar a_0/\sqrt{\bar a_0}=C\log\beta/\sqrt\beta$ of the theorem is less than~$8$, and that its probability bound $C\exp(-c(\log\beta)^2)$ is less than one. As $L\to\infty$ along the allowed sides, which are multiples of four, Lemma~\ref{l.wholetorus} shows that the norm of the matrix on the whole torus exceeds this bound with a probability which tends to one. So the cube in the theorem cannot be replaced by the whole torus.
+
+\subsection{The least energies in a cube}
+\label{s.cubeproblem}
+
+Let $p$ be the plaquette at the origin in the plane of $e_1$ and~$e_2$, let $F(V)=\rho(V(p))$, and let $\cgm_{*,m}$ be the least energy of Section~\ref{s.results}. Let $R\ge2$ be an integer with $2R+1<L/\ell_m$. Let $\fd_R$ be the set of vector fields $\mathsf X\in\fd(\mu_m)$ which vanish outside the internal links of $Y_R=[-R,R]^4$ and are functions of these links. Then $\cgm^{\rm D}_{m,R}$ is the least energy of the $\mathsf X\in\fd_R$ with $\E_m\ip{\partial F}{\mathsf X}=1$.
+
+We write $\ip{\mathsf X}{\mathsf X'}_{\cH_m}\coloneqq\ip{\mathsf X}{\cH_m\mathsf X'}$ for the energy inner product and $\|\mathsf X\|_{\cH_m}\coloneqq\ip{\mathsf X}{\mathsf X}_{\cH_m}^{\nf12}$. The energy is a closed form, and on~$\fd(\mu_m)$ it is at least $c'\,\E_m\|\mathsf X\|^2$ for a number $c'>0$, by Section~\ref{s.hs}. So $\fd(\mu_m)$ with the norm $\|\cdot\|_{\cH_m}$ is a Hilbert space, and convergence in it implies convergence in~$L^2(\mu_m)$. The two conditions which define~$\fd_R$ are closed in~$L^2$, so $\fd_R$ is a closed subspace.
+
+The functional $\mathsf X\mapsto\E_m\ip{\partial F}{\mathsf X}=\E_m[(F-\E_mF)\,\partial^*\mathsf X]$ is bounded in this norm. By the proof of Lemma~\ref{l.hs}, it is represented by the solution $\mathsf X_F=\cH_m^{-1}\partial F$. Let $\mathsf X_{F,R}$ be the orthogonal projection of~$\mathsf X_F$ onto~$\fd_R$, which represents the functional on~$\fd_R$.
+
+The gradient~$\partial F$ lies in~$\fd_R$, since $F$ depends only on the four links of~$p$, which are internal to~$Y_R$. Its inner product with~$\mathsf X_{F,R}$ is $\E_m\|\partial F\|^2>0$, so $\mathsf X_{F,R}\ne0$. If $\E_m\ip{\partial F}{\mathsf X}=1$, then $1=\ip{\mathsf X_F}{\mathsf X}_{\cH_m}\le\|\mathsf X_F\|_{\cH_m}\|\mathsf X\|_{\cH_m}$ by the Cauchy--Schwarz inequality, with equality exactly for $\mathsf X=\mathsf X_F/\|\mathsf X_F\|_{\cH_m}^2$. For $\mathsf X\in\fd_R$ the same holds with $\mathsf X_{F,R}$ in place of~$\mathsf X_F$. Hence
+\begin{equation*}
+\cgm_{*,m}=\|\mathsf X_F\|_{\cH_m}^{-2}\,,\qquad\cgm^{\rm D}_{m,R}=\|\mathsf X_{F,R}\|_{\cH_m}^{-2}\,,
+\end{equation*}
+and both minimisers are unique.
+
+The law~$\mu_m$ is invariant under gauge transformations: Wilson's law is, and part~(ii) of Axiom~\ref{a.average} carries this to every step. The function~$F$ is gauge invariant. A gauge transformation~$g$ maps a vector field~$\mathsf X$ to $(g^*\mathsf X)(U)\coloneqq\mathrm{Ad}_g^{-1}\mathsf X(gU)$, where $\mathrm{Ad}_g$ acts on the component at the link $(x,i)$ by $\mathrm{Ad}_{g(x)}$. Since $U\mapsto gU$ preserves $\mu_m$ and the metric, $g^*$ preserves the energy, the functional and~$\fd_R$. By uniqueness both minimisers are invariant under~$g^*$. So both minima are unchanged if we require the one-forms to be gauge invariant.
+
+For real $u$ and~$v$ let $\nu_{m,R}$, $\nu^*_m$ and $\mathbf J_{m,R}$ be as in Section~\ref{s.results}. By~\eqref{e.varmax} for the function~$vF$, and since $\E_m[F\,\partial^*\mathsf X]=\E_m\ip{\partial F}{\mathsf X}$, the maximum of $v\,\E_m\ip{\partial F}{\mathsf X}-\nf12\|\mathsf X\|_{\cH_m}^2$ over $\mathsf X\in\fd(\mu_m)$ is $\nf12v^2\var_m[F]=\nu^*_m(v)$. Since $\fd_R$ is a subspace, $\cgm^{\rm D}_{m,R}\ge\cgm_{*,m}$. Completing the square gives
+\begin{equation}
+\label{e.dualdifference}
+2\mathbf J_{m,R}(u,v)=\big(\cgm^{\rm D}_{m,R}-\cgm_{*,m}\big)u^2+\cgm_{*,m}^{-1}\big(v-\cgm_{*,m}u\big)^2\,.
+\end{equation}
+So $\mathbf J_{m,R}\ge0$, and twice its minimum over~$v$ for $u=1$ is $\cgm^{\rm D}_{m,R}-\cgm_{*,m}$, attained at $v=\cgm_{*,m}$.
+
+We use the solution for the scaled function $f\coloneqq\alpha(F-\E_mF)$. For $m\le M$ its variance $\alpha^2\var_m[F]$ is $\sigma_m^2+O(\alpha^{-1})$, by~\eqref{e.fvariance}. Let $\mathsf X_f=\alpha\mathsf X_F$ and $\mathsf X_{f,R}=\alpha\mathsf X_{F,R}$. By Pythagoras' theorem, $\|\mathsf X_f\|_{\cH_m}^2=\|\mathsf X_{f,R}\|_{\cH_m}^2+\|\mathsf X_f-\mathsf X_{f,R}\|_{\cH_m}^2$. The projection minimises $\|\mathsf X_f-\mathsf X\|_{\cH_m}$ over $\mathsf X\in\fd_R$, and by the identity in the proof of Lemma~\ref{l.hs} the square of this norm is $\E_m[|\partial^*\mathsf X-f|^2+|\mathrm d\mathsf X|^2]$. Hence
+\begin{equation}
+\label{e.projection}
+\frac{\cgm^{\rm D}_{m,R}}{\cgm_{*,m}}-1=\frac{\|\mathsf X_f-\mathsf X_{f,R}\|_{\cH_m}^2}{\|\mathsf X_{f,R}\|_{\cH_m}^2}\,,\qquad\|\mathsf X_f-\mathsf X_{f,R}\|_{\cH_m}^2=\min_{\mathsf X\in\fd_R}\E_m\big[|\partial^*\mathsf X-f|^2+|\mathrm d\mathsf X|^2\big]\,.
+\end{equation}
+So the excess measures how well the solution can be approximated in the energy norm by vector fields in the cube. For the upper bound in Theorem~\ref{t.cubeenergy} we construct a gradient in~$\fd_R$ whose divergence is close to~$f$. For the lower bound we test $\partial^*\mathsf X-f$ against a function of the links of a disjoint cube.
+
+\subsection{Local solutions}
+\label{s.cubelocal}
+
+In this subsection and the next, $m\le M$ in the setting of Corollary~\ref{c.exit}. All thresholds for~$\alpha$ depend only on~$N$, and so do the constants of Proposition~\ref{p.local} for the fixed functions used below; none of them depends on $\delta$ or~$\beta_{**}$.
+
+We use the notation of Section~\ref{s.linear}: $C_m$ is the transverse inverse of~$K_m$ on~$\Z^4$, $\Pi$ the transverse projection and $h(k)$ the symbol of the gradient. We fix an orthonormal basis of the Lie algebra. Let $A$ be the centred Gaussian field on~$\Z^4$ with values in the Lie algebra whose components in this basis are independent with covariance~$C_m$, and let $\E_{\rm G}$ be its expectation. For a plaquette~$p$ and an element~$\xi$ of the basis we use the test fields
+\begin{equation*}
+f_p\coloneqq\curl^*1_p\,,\qquad f_{p,\xi}\coloneqq f_p\,\xi\,.
+\end{equation*}
+So $\ip{f_{p,\xi}}A$ is the component of $(\curl A)(p)$ along~$\xi$, and $\hat f_p(k)$ is orthogonal to~$h(k)$.
+
+\emph{Exponents.} We fix $\theta_0\coloneqq\nf1{36}$. In Lemma~\ref{l.movingmoments} the second and fourth moments of the plaquettes in a cube of radius~$\alpha^{\theta_0}$ are those of the linear model up to $C\alpha^{-\theta_0}$. Lemma~\ref{l.quadtransfer} contains an exponent $\varsigma\ge1$ which depends only on~$N$, and we let
+\begin{equation*}
+\theta\coloneqq\frac{\theta_0}{2\varsigma+24}\,.
+\end{equation*}
+This is the exponent of Theorem~\ref{t.cubeenergy}. Its proof uses only $(\varsigma+8)\theta\le\nf12\theta_0$ and $12\theta\le\nf12\theta_0$.
+
+\emph{Filters.} Let $\lambda_*$ be twice the supremum over~$m$ of the operator norm of~$K_m$ on the square summable fields on~$\Z^4$, which is finite by Lemma~\ref{l.km}(ii). For an integer $j\ge2$ and $0\le\lambda\le\lambda_*$ let $t\in[0,\pi]$ be given by $\lambda=\lambda_*\sin^2(t/2)$, and let
+\begin{equation}
+\label{e.filter}
+\chi_j(\lambda)\coloneqq\Big(\frac{\sin(jt/2)}{j\sin(t/2)}\Big)^6\,,\qquad\psi_j(\lambda)\coloneqq\frac{1-\chi_j(\lambda)}\lambda\,,
+\end{equation}
+with $\chi_j(0)=1$. The square of the quotient is $j^{-2}\sum_{|n|<j}(j-|n|)\cos(nt)$. By the recurrence of Chebyshev's polynomials, $\cos(nt)$ is a polynomial of degree~$|n|$ in $\cos t$ whose coefficients have absolute sum at most~$3^{|n|}$, and $\cos t=1-2\lambda/\lambda_*$. So $\chi_j$ and~$\psi_j$ are polynomials in~$\lambda$ of degree at most~$3j$, and the absolute values of their coefficients add up to at most~$C^j$. Moreover
+\begin{equation}
+\label{e.filterdecay}
+0\le\chi_j(\lambda)\le C(1+j^2\lambda)^{-3}\,,\qquad0\le\psi_j(\lambda)\le Cj^2\,.
+\end{equation}
+The first holds since the quotient has absolute value at most $\min\{1,(j\sin(t/2))^{-1}\}$ and $j^2\sin^2(t/2)=j^2\lambda/\lambda_*$. For the second, $1-\cos(nt)\le j^2t^2/2$ for $|n|<j$, so one minus the square of the quotient is at most $j^2t^2/2$. Hence $1-\chi_j(\lambda)\le\nf32\,j^2t^2\le\nf32\,\pi^2j^2\lambda/\lambda_*$.
+
+We insert into these polynomials the operator~$K_m$, and the operator $\mathcal K\mathfrak q\coloneqq K_m\mathfrak q+\mathfrak qK_m$ on the square summable matrices~$\mathfrak q$ indexed by pairs of links and elements of the basis, where $K_m$ acts on the link indices. The operator~$\mathcal K$ is symmetric for the Hilbert--Schmidt inner product, and $0\le\mathcal K\le\lambda_*$. Then $K_m\psi_j(K_m)=1-\chi_j(K_m)$, and the same holds for~$\mathcal K$.
+
+Let a field, or such a matrix, have entries bounded by~$C$ which vanish outside the links within distance~$C$ of a point~$z$. Its image under $\psi_j(K_m)$ or~$\psi_j(\mathcal K)$ has $\ell^2$ norm at most $Cj^2$, by~\eqref{e.filterdecay}. Let $\nu'=\nu/2$, with the rate~$\nu$ of Lemma~\ref{l.km}(ii). The sum of the absolute entries of the image, weighted by $\exp(\nu'\max_i|x_i-z|)$, where the~$x_i$ are the initial points of the one or two links, is at most~$C^j$. Indeed, multiplication by~$K_m$, in either index, has norm at most~$C$ for this weighted sum, by Lemma~\ref{l.km}(ii).
+
+We fix an integer $j_0\ge1$, depending only on~$N$, so large that $C^{r/j_0}\le e^{\nu'r/8}$ for $r\ge1$. For $j=\lfloor r/j_0\rfloor$, the sum of the absolute entries at links with $\max_i|x_i-z|\ge r/2$, even with the weight $(1+\max_i|x_i-z|)^{12}$, is then at most $Ce^{-cr}$. In the rest of this section $j\coloneqq\lfloor r/j_0\rfloor$ for the radius~$r$ in question, and $r$ is so large that $j\ge2$; then $j\ge r/(2j_0)$.
+
+\emph{The filtered linear solution.} Let $r\ge2j_0$, let $p$ be a plaquette with vertices in $Y_{\lfloor r/2\rfloor}$, and let $\xi$ be in the basis. Let $\tilde f_{p,\xi}$ be the restriction of $\psi_j(K_m)f_{p,\xi}$ to the internal links of~$Y_r$. Then for every plaquette~$p'$ and every~$\xi'$ in the basis
+\begin{align}
+\label{e.linearresidual}
+\ip{f_{p,\xi}}{C_mf_{p,\xi}}-2\ip{f_{p,\xi}}{\tilde f_{p,\xi}}+\ip{\tilde f_{p,\xi}}{K_m\tilde f_{p,\xi}}&\le Cr^{-4}\,,\\
+\label{e.lineartransfer}
+\big|\ip{f_{p',\xi'}}{\tilde f_{p,\xi}-C_mf_{p,\xi}}\big|&\le Cr^{-4}\,.
+\end{align}
+We first take $\psi_j(K_m)f_{p,\xi}$ in place of~$\tilde f_{p,\xi}$. The field $f_{p,\xi}-K_m\psi_j(K_m)f_{p,\xi}=\chi_j(K_m)f_{p,\xi}$ is transverse, and $C_mK_m=K_mC_m=\Pi$. So the left sides of~\eqref{e.linearresidual} and~\eqref{e.lineartransfer} become
+\begin{equation*}
+\ip{\chi_j(K_m)f_{p,\xi}}{C_m\chi_j(K_m)f_{p,\xi}}\qquad\text{and}\qquad\big|\ip{f_{p',\xi'}}{C_m\chi_j(K_m)f_{p,\xi}}\big|\,.
+\end{equation*}
+On the complement of~$h(k)$ the eigenvalues of~$\hat K_m(k)$ lie between $c|k|^2$ and $C|k|^2$, by Lemma~\ref{l.km}, and $C_m(k)$ is the inverse there. Since $|\hat f_p(k)|\le C|k|$, the bound~\eqref{e.filterdecay} shows that both numbers are at most $C\int(1+cj^2|k|^2)^{-3}\dd k\le Cj^{-4}$.
+
+The links outside~$Y_r$ have distance at least $r/2$ from~$p$, so the restriction changes the field by at most $Ce^{-cr}$ in~$\ell^1$. With the bound $Cj^2$ for its $\ell^2$ norm and $\|K_m\|\le C$, this changes the left sides by at most $Ce^{-cr}$. Since $j\ge r/(2j_0)$, both bounds follow.
+
+\emph{The tree gauge on a cube.} Let $r\ge1$ be an integer with $L/\ell_m>4r$. For the cube~$Y_r$ in the torus of~$U_m$ we use the gauge transformation~$g_U$ of Section~\ref{s.treepoly}, with $g_U(x)=U[0,x]$; this is the tree gauge of that section with $R=r$, and $L/\ell_m>4r$ is its condition on the side of the torus. For a cube with another centre we use the centre as the root. The field $U^\natural\coloneqq g_UU$ is one on the tree. If $U$ is replaced by~$gU$, then $U^\natural$ is conjugated by~$g(0)$ on the links of~$Y_r$.
+
+Here, as in Section~\ref{s.treepoly}, $U[0,x]$ is the product of~$U$ along the path from~$0$ to~$x$ which changes the coordinates one after the other, in their order. It need not be the shortest path from~$0$ to~$x$ which is fixed in Section~\ref{s.results} for the definition of~$K_m[U]$ and which was used in Section~\ref{s.cubematrix}. In this subsection and the next only the ordered paths of the tree occur, except in the proof of~\eqref{e.rootmatrix}, where $K_m[U^\natural]$ is compared with~$K_m$.
+
+We use the projection~$\mathrm{pr}$ of Section~\ref{s.linear} onto the Lie algebra for the real inner product $N^{-1}\re\tr(V^*V')$, which extends the inner product of the Lie algebra. It commutes with conjugation by unitary matrices, $\mathrm{pr}(1)=0$, and $|\mathrm{pr}(V)|\le|V|$ and $\mathrm{pr}(V^{-1})=-\mathrm{pr}(V)$ for $V\in\SU$. For the internal links~$e$ and the plaquettes~$p$ of~$Y_r$ let
+\begin{equation}
+\label{e.rooted}
+Z_e\coloneqq\alpha^{\nf12}\,\mathrm{pr}\big(U^\natural_e\big)\,,\qquad Z_p\coloneqq\alpha^{\nf12}\,\mathrm{pr}\big(U^\natural(p)\big)\,,
+\end{equation}
+where $U^\natural(p)$ is the holonomy of~$U^\natural$ around~$p$, starting at its lower corner. These are smooth functions of the internal links of~$Y_r$. A gauge transformation~$g$ conjugates all of them by~$g(0)$, and they do not depend on~$r$ as long as $Y_r$ contains the link or the plaquette. They should not be confused with the Gaussian field~$Z_m$. Since $U^\natural(p)$ is conjugate to~$U(p)$, we have $|Z_p|\le\alpha^{\nf12}|U(p)|$.
+
+As in the proof of~\eqref{e.treegauge}, an internal link $e=(x,i)$ outside the tree can be moved by one step towards the origin in the last direction $i'>i$ with $x_{i'}\ne0$. The two other links of the plaquette spanned by these two steps belong to the tree. So in~$U^\natural$ the step multiplies $U^\natural_e$ by the holonomy around this plaquette, starting at its lower corner, or by its inverse. After at most $3r$ steps a link of the tree is reached, and
+\begin{equation*}
+U^\natural_e=\prod_{s=1}^{n_e}U^\natural(p_s)^{\eps_s}\,,\qquad n_e\le3r\,,\ \eps_s\in\{1,-1\}\,,
+\end{equation*}
+with plaquettes $p_s$ of~$Y_r$. At $U=\exp(tA)$ the holonomy around a plaquette is $\exp(t(\curl A)(p)+O(t^2))$, so differentiating at $t=0$ gives $(\mathcal W_0A)_e=\sum_s\eps_s(\curl A)(p_s)$ for the map~$\mathcal W_0$ of Section~\ref{s.treepoly}.
+
+The function $\rho(U(p))^3$ vanishes at the flat field with its derivatives of order at most five. By Proposition~\ref{p.local} with $q=2$ and~\eqref{e.localleading}, its expectation is at most $C\alpha^{-3}$. Since $|V|^2=2\rho(V)$ and $\mu_m$ is invariant under the symmetries of the torus,
+\begin{equation}
+\label{e.sixth}
+\big\||U_m(p)|\big\|_{L^6(\mu_m)}\le C\alpha^{-\nf12}\qquad\text{for every plaquette~$p$.}
+\end{equation}
+By the product formula, $|V'V''|\le|V'|+|V''|$ and $|V^{-1}|=|V|$, we have $|U^\natural_e|\le\sum_s|U(p_s)|$. Hence $\||U^\natural_e|\|_6\le Cr\alpha^{-\nf12}$, $\||Z_e|\|_6\le Cr$ and $\||Z_p|\|_6\le C$.
+
+\emph{Three comparisons.} Let in addition $L/\ell_m>20r$. For a plaquette~$p$ and~$\xi$ in the basis let $F_{p,\xi}(U)\coloneqq\mathrm{pr}(U^\natural(p))\cdot\xi=\alpha^{-\nf12}Z_p\cdot\xi$. For internal links $e,e'$ of~$Y_r$, plaquettes~$p$ of~$Y_r$ and $\xi$ in the basis,
+\begin{align}
+\label{e.rootcurl}
+\Big\|Z_e-\sum_{s=1}^{n_e}\eps_sZ_{p_s}\Big\|_3&\le Cr^2\alpha^{-\nf12}\,,\\
+\label{e.rootderivative}
+\big\|\partial_{e'}F_{p,\xi}(U^\natural)-f_{p,\xi}(e')\big\|_3&\le C(1+r)\,\alpha^{-\nf12}\,,\\
+\label{e.rootmatrix}
+\big\|\,\big|\alpha^{-1}\cgm_m(U^\natural)(e,e')-K_m(e,e')\big|\,\big\|_2&\le C(1+r)\,\alpha^{-\nf12}\,.
+\end{align}
+In~\eqref{e.rootderivative} we differentiate the whole function~$F_{p,\xi}$, including the dependence of the gauge on~$U$, and evaluate the derivative at~$U^\natural$. In~\eqref{e.rootmatrix} the links of~$Y_r$ are regarded as links of~$\Z^4$, and $K_m$ is the kernel on~$\Z^4$.
+
+For~\eqref{e.rootcurl}, let $V_1,\ldots,V_n\in\SU$. Telescoping and $\mathrm{pr}(1)=0$ give $|\mathrm{pr}(V_1\cdots V_n)-\sum_s\mathrm{pr}(V_s)|\le\sqrt N\sum_{s<s'}|V_s|\,|V_{s'}|$. We use this for $V_s=U^\natural(p_s)^{\eps_s}$, with H\"older's inequality and~\eqref{e.sixth}.
+
+For~\eqref{e.rootderivative}, let $x$ be the lower corner of~$p$, so that $F_{p,\xi}(U)=\mathrm{pr}(U[0,x]\,U(p)\,U[0,x]^{-1})\cdot\xi$, with $U(p)$ starting at~$x$. This function depends on at most $4r+4$ links, and its derivatives of orders one and two are bounded in the invariant frames. Its linear part at the flat field is $\ip{f_{p,\xi}}A$, so $\partial_{e'}F_{p,\xi}(1)=f_{p,\xi}(e')$. At~$U^\natural$ the links of the path are one, and the links~$e''$ of~$p$ have geodesic distance at most $C|U^\natural_{e''}|$ from one. So $|\partial_{e'}F_{p,\xi}(U^\natural)-f_{p,\xi}(e')|\le C\sum_{e''\in p}|U^\natural_{e''}|$, and the link bounds above give~\eqref{e.rootderivative}.
+
+For~\eqref{e.rootmatrix} let $x$ and~$y$ be the initial points of $e$ and~$e'$. We apply Lemma~\ref{l.localmatrix} at the field $U^\natural=g_UU$ and the link~$e$. Its plaquettes have the norms $|U^\natural(p)|=|U(p)|$, since $U^\natural(p)$ is conjugate to~$U(p)$. So by~\eqref{e.sixth}, and since the weights $e^{-c\,\mathrm{dist}(x,p)}$ have a bounded sum, the right side of~\eqref{e.farterms} has $L^2$ norm at most $C+C\alpha^{\nf12}$.
+
+The functions $H_m$ and~$S_m$ are gauge invariant, so the blocks of their Hessians at~$U^\natural$ have the same norms as at~$U$, although $g_U$ depends on~$U$. Thus~\eqref{e.smoothenergy} bounds the $L^2$ norm of the block of $\Hess(H_m-S_m)(U^\natural)$ by~$C$. Since $\cgm_m=\Hess H_m$, the block of $\alpha^{-1}\cgm_m(U^\natural)-K_m[U^\natural]$ at $(e,e')$ has $L^2$ norm at most $C\alpha^{-\nf12}$.
+
+It remains to replace $K_m[U^\natural](e,e')=K_m^{\Lambda_m}(e,e')\,\mathrm{Ad}_{U^\natural[x,y]}$, where $K_m^{\Lambda_m}$ is the kernel summed over the periodic images, by the kernel~$K_m(e,e')$ on~$\Z^4$. Since $L/\ell_m>20r$, the shortest path from~$x$ to~$y$ which defines $U^\natural[x,y]$ stays in~$Y_r$. It has at most $C(1+|e-e'|)$ links, and by the link bound after~\eqref{e.sixth} each of them has $\||U^\natural_{e''}|\|_6\le Cr\alpha^{-\nf12}$. Hence the $L^2$ norm of $|\mathrm{Ad}_{U^\natural[x,y]}-1|\le C|U^\natural[x,y]|$ is at most $C(1+|e-e'|)\,r\,\alpha^{-\nf12}$.
+
+The scalar kernel on~$\Z^4$ is at most $Ce^{-c|e-e'|}$, by Lemma~\ref{l.km}(ii), so removing the transport changes the block in~$L^2$ by at most $Cr\alpha^{-\nf12}$. The other periodic images, that is $K_m^{\Lambda_m}-K_m$, contribute at most $Ce^{-cL/\ell_m}\le C\alpha^{-1}$, by the same lemma and~\eqref{e.side}. This proves~\eqref{e.rootmatrix}.
+
+\begin{lemma}[Moments in a common gauge]
+\label{l.movingmoments}
+Let $\alpha\ge C$, and use the tree gauge rooted at a point~$z$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $l\in\{2,4\}$, let $p_1,\ldots,p_l$ be plaquettes with vertices within distance~$\alpha^{\theta_0}$ of~$z$, and let $\xi_1,\ldots,\xi_l$ be in the basis. Then
+\begin{equation*}
+\bigg|\E_m\Big[\prod_{i=1}^lZ_{p_i}\cdot\xi_i\Big]-\E_{\rm G}\Big[\prod_{i=1}^l\ip{f_{p_i,\xi_i}}A\Big]\bigg|\le C\alpha^{-\theta_0}\,.
+\end{equation*}
+\item Let $1\le R\le\alpha^{\theta_0}$, let $e,e'$ be internal links of the cube of radius~$R$ around~$z$, and let $\xi,\xi'$ be in the basis. Then $\E_m[(Z_e\cdot\xi)(Z_{e'}\cdot\xi')]$ differs from $\E_{\rm G}[((\mathcal W_0A)_e\cdot\xi)((\mathcal W_0A)_{e'}\cdot\xi')]$ by at most $C(1+R)^3\alpha^{-\theta_0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each component $Z_p\cdot\xi$ we construct an approximate solution of the Helffer--Sj\"ostrand equation: the filtered linear solution, transported to the field by the tree gauge. Its residual is small in~$L^2$. Integration by parts against the product of the other components then gives the recursion which characterises the Gaussian moments. By the translation invariance of~$\mu_m$ we may take $z=0$.
+
+\emph{Step 1.} A constant gauge transformation conjugates every~$Z_p$, and it preserves~$\mu_m$. So $Z_p$ has mean zero and its covariance is a multiple of the identity, by the irreducibility of the adjoint representation. Its norm $\alpha^{\nf12}|\mathrm{pr}(U(p))|$ is gauge invariant. Proposition~\ref{p.local} with $q=1$ for the function $|\mathrm{pr}(U(p))|^2$, whose quadratic part is $|(\curl A)(p)|^2$, and~\eqref{e.localleading} give
+\begin{equation*}
+\E_m\big[(Z_p\cdot\xi)^2\big]=\frac{\alpha\,\E_m|\mathrm{pr}(U_m(p))|^2}{N^2-1}=\ip{f_{p,\xi}}{C_mf_{p,\xi}}+O(\alpha^{-1})\,.
+\end{equation*}
+
+\emph{Step 2.} Let $r\coloneqq4\lfloor\alpha^{\theta_0}\rfloor$. If $\alpha$ is large, then $L/\ell_m>20r$ by~\eqref{e.side}, and $r\ge2j_0$. The plaquettes of~(i) have vertices in~$Y_{\lfloor r/2\rfloor}$. For such a plaquette~$p$ and $\xi$ in the basis we define the smooth vector field
+\begin{equation*}
+\mathsf V(U)_e\coloneqq\alpha^{-\nf12}\,\mathrm{Ad}_{U[0,x]}^{-1}(\tilde f_{p,\xi})_e
+\end{equation*}
+on the internal links~$e$ of~$Y_r$, where $x$ is the initial point of~$e$, and $\mathsf V(U)_e=0$ on the other links.
+
+If $U$ is replaced by~$gU$ with $g(0)=1$, then $\mathsf V$ is transported by~$\mathrm{Ad}_g$, and $Z_{p'}\cdot\xi'$ does not change. So $\ip{\partial(Z_{p'}\cdot\xi')}{\mathsf V}$ and $\cgm_m(U)(\mathsf V,\mathsf V)$ take the same values at~$U$ and at~$U^\natural$, where $\mathsf V(U^\natural)=\alpha^{-\nf12}\tilde f_{p,\xi}$.
+
+We bound the energy of~$\mathsf V$ by Bochner's formula of Section~\ref{s.hs}. The field $\tilde f_{p,\xi}$ has $\ell^2$ norm at most $Cj^2\le C(1+r)^2$ and is supported by $C(1+r)^4$ links, so its $\ell^1$ norm is at most $C(1+r)^4$. Hence $\|\mathsf V\|^2\le C(1+r)^4\alpha^{-1}$.
+
+The component $\mathsf V_e$ depends on the at most~$4r$ links of the path from~$0$ to~$x$, with derivatives bounded by $C\alpha^{-\nf12}|(\tilde f_{p,\xi})_e|$, and the connection adds at most the same. So $|\nabla\mathsf V|^2\le C(1+r)^5\alpha^{-1}$. By~\eqref{e.rootmatrix} and the bound for the $\ell^1$ norm,
+\begin{equation*}
+\big|\ip{\mathsf V}{\cH_m\mathsf V}-\ip{\tilde f_{p,\xi}}{K_m\tilde f_{p,\xi}}\big|\le C(1+r)^9\alpha^{-\nf12}\,.
+\end{equation*}
+For $p'$ with vertices in $Y_{\lfloor r/2\rfloor}$ and $\xi'$ in the basis, \eqref{e.rootderivative} gives in the same way
+\begin{equation*}
+\big\|\ip{\partial(Z_{p'}\cdot\xi')}{\mathsf V}-\ip{f_{p',\xi'}}{\tilde f_{p,\xi}}\big\|_2\le C(1+r)^5\alpha^{-\nf12}\,.
+\end{equation*}
+
+\emph{Step 3.} By the identity in the proof of Lemma~\ref{l.hs} for the function $Z_p\cdot\xi$, which has mean zero, $\|\partial^*\mathsf V-Z_p\cdot\xi\|_2^2+\|\mathrm d\mathsf V\|_2^2$ equals
+\begin{equation*}
+\E_m\big[(Z_p\cdot\xi)^2\big]-2\,\E_m\ip{\partial(Z_p\cdot\xi)}{\mathsf V}+\ip{\mathsf V}{\cH_m\mathsf V}\,.
+\end{equation*}
+By Steps~1 and~2 this is the left side of~\eqref{e.linearresidual} up to $C(1+r)^9\alpha^{-\nf12}$. Since $(1+r)^9\le C\alpha^{9\theta_0}=C\alpha^{\nf14}$, $r^{-4}\le C\alpha^{-4\theta_0}$ and $\theta_0\le\nf18$, we obtain
+\begin{equation}
+\label{e.rootresidual}
+\|\partial^*\mathsf V-Z_p\cdot\xi\|_2\le C\alpha^{-\theta_0}\,.
+\end{equation}
+
+Let $Z^{(i)}=Z_{p_i}\cdot\xi_i$, and let $\mathsf V$ be the field for $p_1$ and~$\xi_1$. The product $\prod_{i\ge2}Z^{(i)}$ is bounded in~$L^2$, by H\"older's inequality and $\||Z_p|\|_6\le C$. We replace $Z^{(1)}$ by $\partial^*\mathsf V$, with the error~\eqref{e.rootresidual}, and integrate by parts. The product rule, Step~2 and~\eqref{e.lineartransfer} give
+\begin{equation*}
+\bigg|\E_m\Big[\prod_{i=1}^lZ^{(i)}\Big]-\sum_{i=2}^l\ip{f_{p_i,\xi_i}}{C_mf_{p_1,\xi_1}}\,\E_m\Big[\prod_{i'\ne1,i}Z^{(i')}\Big]\bigg|\le C\alpha^{-\theta_0}\,.
+\end{equation*}
+For $l=2$ this is~(i), since $\ip{f_{p_2,\xi_2}}{C_mf_{p_1,\xi_1}}$ is the Gaussian covariance. For $l=4$ we insert~(i) for the pairs and use that these covariances are bounded, by Lemma~\ref{l.km}(i). The result is Wick's formula for the Gaussian moments, up to $C\alpha^{-\theta_0}$.
+
+For~(ii) we use~\eqref{e.rootcurl} with~$R$ in place of~$r$. This is allowed also for $R=1$, since the tree gauge and the comparisons above require only $r\ge1$ and $L/\ell_m>20r$, and $L/\ell_m>20\alpha^{\theta_0}$ by~\eqref{e.side} if $\alpha$ is large. The variables~$Z_e$ for the links of~$Y_R$ are the same in the tree gauge of every larger cube with the same centre. We also use~(i) for the at most $9R^2$ pairs of plaquettes in the two sums. With $\||Z_e|\|_6\le CR$ the first changes the moment by at most $CR^3\alpha^{-\nf12}$. The signed sums of the curls are $(\mathcal W_0A)_e$ and $(\mathcal W_0A)_{e'}$.
+\end{proof}
+
+\subsection{The restriction to a cube}
+\label{s.cuberestrict}
+
+Let $\mathfrak q$ be a real symmetric matrix with absolutely summable entries, indexed by pairs of links and elements of the basis, which vanishes on gradients. The centred quadratic function of the Gaussian field is
+\begin{equation*}
+\mathfrak q^\circ(A)\coloneqq\frac12\big(\ip A{\mathfrak qA}-\tr(\mathfrak qC_m)\big)\,.
+\end{equation*}
+The series converges in~$L^2$, since the components of~$A$ have bounded fourth moments. By the Gaussian fourth moment formula, the covariance of $\mathfrak q^\circ$ and $\mathfrak q'^\circ$ is $\nf12\tr(\mathfrak qC_m\mathfrak q'C_m)$. Let $\mathfrak f\coloneqq D^2F(1)=\sum_\xi f_{p,\xi}\otimes f_{p,\xi}$ be the flat Hessian of the plaquette function. Then $\mathfrak f^\circ$ is $\nf12|(\curl A)(p)|^2$ minus its mean, and $\E_{\rm G}[(\mathfrak f^\circ)^2]=\sigma_m^2$ by~\eqref{e.covleading} and~\eqref{e.normalising}. For every finite real symmetric matrix~$\mathfrak q$ which vanishes on gradients,
+\begin{equation}
+\label{e.gaussianenergy}
+\E_{\rm G}\big[(\mathfrak f^\circ-(\mathcal K\mathfrak q)^\circ)^2\big]=\sigma_m^2-2\,\E_{\rm G}\ip{\mathfrak fA}{\mathfrak qA}+\|\mathfrak q\|_{\rm HS}^2+\E_{\rm G}\ip{\mathfrak qA}{K_m\mathfrak qA}\,.
+\end{equation}
+Indeed, we insert $\mathcal K\mathfrak q=K_m\mathfrak q+\mathfrak qK_m$ into the covariance formula and use $K_mC_m=C_mK_m=\Pi$ and $\Pi\mathfrak q=\mathfrak q\Pi=\mathfrak q$, and the same for~$\mathfrak f$. This is the Gaussian analogue of the identity in the proof of Lemma~\ref{l.hs}, for the gradient of $\nf12\ip A{\mathfrak qA}$.
+
+\begin{lemma}[A quadratic approximation]
+\label{l.quadapprox}
+For every integer $R\ge2$ there is a real symmetric matrix~$\mathfrak m_R$, indexed by pairs of internal links of~$Y_R$ and elements of the basis, which commutes with constant conjugation and satisfies $\|\mathfrak m_R\|_{\rm HS}\le CR^2$, such that $\mathfrak q\coloneqq\mathcal W_0^*\mathfrak m_R\mathcal W_0$ satisfies
+\begin{equation}
+\label{e.eight}
+\E_{\rm G}\big[(\mathfrak f^\circ-(\mathcal K\mathfrak q)^\circ)^2\big]\le CR^{-8}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\lfloor R/j_0\rfloor<2$ we take $\mathfrak m_R=0$ and use that $R$ is bounded. Otherwise let $j=\lfloor R/j_0\rfloor$, and let $\tilde{\mathfrak q}\coloneqq\psi_j(\mathcal K)\mathfrak f$ with the polynomial of~\eqref{e.filter}. The residual is $\mathfrak f-\mathcal K\tilde{\mathfrak q}=\chi_j(\mathcal K)\mathfrak f$.
+
+In Fourier variables $k$ and~$k'$ for the two slots, $\mathcal K$ acts by $\hat K_m(k)$ in the first slot and by $\hat K_m(k')$ in the second. The transform of~$\mathfrak f$ is transverse in both slots and has norm at most $C|k|\,|k'|$. On such matrices $\mathcal K$ has eigenvalues at least $c(|k|^2+|k'|^2)$, by Lemma~\ref{l.km}. By~\eqref{e.filterdecay} the transform of the residual has norm at most
+\begin{equation*}
+C|k|\,|k'|\,\big(1+j^2(|k|^2+|k'|^2)\big)^{-3}\,.
+\end{equation*}
+The variance of $(\chi_j(\mathcal K)\mathfrak f)^\circ$ is half the squared Hilbert--Schmidt norm of the residual after $C_m^{\nf12}$ is applied in both slots, and these two factors contribute at most $C|k|^{-1}|k'|^{-1}$. The remaining integral over the eight variables is at most $C\int_{\R^8}(1+j^2|\omega|^2)^{-6}\dd\omega=Cj^{-8}$.
+
+Let $\mathfrak m_R$ be the restriction of~$\tilde{\mathfrak q}$ to the internal links of~$Y_R$ in both slots. Its Hilbert--Schmidt norm is at most $Cj^2$ by~\eqref{e.filterdecay}, and it commutes with conjugation since $K_m$ and~$\mathfrak f$ do. The matrix $\tilde{\mathfrak q}$ vanishes on gradients in both slots and its entries decay exponentially. The potential~$\phi_A$ in $\mathcal W_0A=A-\nabla\phi_A$ is bounded for finitely supported~$A$, so $\mathcal W_0^*\tilde{\mathfrak q}\mathcal W_0=\tilde{\mathfrak q}$ by~\eqref{e.gradinv}.
+
+The row of~$\mathcal W_0$ at a link~$e$ has absolute sum at most $C(1+|e|)$. So the tail bound gives the absolute sum $Ce^{-cR}$ for the entries of $\mathfrak q-\tilde{\mathfrak q}=\mathcal W_0^*(\mathfrak m_R-\tilde{\mathfrak q})\mathcal W_0$, and multiplication by~$\mathcal K$ preserves this bound up to a constant. By the bounded fourth moments of the components of~$A$, the centred quadratic function changes by at most $Ce^{-cR}$ in~$L^2$.
+\end{proof}
+
+\begin{lemma}[The quadratic function on the cube]
+\label{l.quadtransfer}
+There is $\varsigma\ge1$, depending only on~$N$, with the following property. Let $\alpha\ge C$ and let $2\le R\le\alpha^{\theta_0}$ be an integer. There is a smooth gauge invariant function~$\Phi_R$ of the internal links of~$Y_R$ such that
+\begin{equation}
+\label{e.dualresidual}
+\big\|\partial^*\partial\Phi_R-\alpha(F-\E_mF)\big\|_{L^2(\mu_m)}^2\le CR^{-8}+C(1+R)^\varsigma\alpha^{-\theta_0}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We take the matrix~$\mathfrak m_R$ of Lemma~\ref{l.quadapprox} and transfer the Gaussian identity~\eqref{e.gaussianenergy} to the law~$\mu_m$, by the moments of Lemma~\ref{l.movingmoments} in the tree gauge of~$Y_R$. In this proof $\varsigma$ denotes a number which depends only on~$N$, and it may increase finitely many times. Let
+\begin{equation*}
+\Phi_R(U)\coloneqq\frac1{2\alpha}\ip Z{\mathfrak m_RZ}=\frac12\ip{\mathrm{pr}(U^\natural)}{\mathfrak m_R\,\mathrm{pr}(U^\natural)}\,,
+\end{equation*}
+where $Z$ is the vector of the link variables~\eqref{e.rooted} for the internal links of~$Y_R$. It is gauge invariant, since all~$Z_e$ are conjugated by the same element and $\mathfrak m_R$ commutes with conjugation. The linear part of $\mathrm{pr}(U^\natural)$ at the flat field is~$\mathcal W_0A$, so the first derivative of~$\Phi_R$ vanishes at the flat field and $D^2\Phi_R(1)$ is the matrix~$\mathfrak q$ of Lemma~\ref{l.quadapprox}. Each $\mathrm{pr}(U^\natural_e)$ is a function of at most $8R+1$ links, so by $\|\mathfrak m_R\|_{\rm HS}\le CR^2$ every partial derivative of~$\Phi_R$ of order at most three in the invariant frames is bounded by $C(1+R)^\varsigma$.
+
+For $G=\Phi_R$ and for $G=F$ we claim that, in the Euclidean norm of vectors and the Hilbert--Schmidt norm of matrices,
+\begin{equation}
+\label{e.dercompare}
+\big\|\alpha^{\nf12}\partial G(U^\natural)-D^2G(1)Z\big\|_3+\big\|\Hess G(U^\natural)-D^2G(1)\big\|_6\le C(1+R)^\varsigma\alpha^{-\nf12}\,.
+\end{equation}
+Let $B_e$ be a logarithm of~$U^\natural_e$ of least norm. Then $|B_e|\le C|U^\natural_e|$ and $|B_e-\mathrm{pr}(U^\natural_e)|\le C|U^\natural_e|^2$, by Taylor's formula near~$1$ and by compactness elsewhere.
+
+Along the curve $t\mapsto\exp(tB)$ the derivative of $\partial_\zeta G$ is $\partial_B\partial_\zeta G$, which at $t=0$ is $D^2G(1)(B,\zeta)$ because $\partial G(1)=0$. So the gradient at~$U^\natural$ is $D^2G(1)B$ up to $C(1+R)^\varsigma(\sum_e|U^\natural_e|)^2$, and the Hessian is $D^2G(1)$ up to $C(1+R)^\varsigma\sum_e|U^\natural_e|$. The link bounds after~\eqref{e.sixth} give~\eqref{e.dercompare}.
+
+By Lemma~\ref{l.movingmoments}(ii), the expectation of a quadratic function of~$Z$ whose coefficients have absolute sum at most $C(1+R)^\varsigma$ differs from the Gaussian expectation of the same function of~$\mathcal W_0A$ by at most $C(1+R)^\varsigma\alpha^{-\theta_0}$. Since $\mathfrak q$ and~$\mathfrak f$ vanish on gradients, $\mathfrak q\mathcal W_0A=\mathfrak qA$ and $\mathfrak f\mathcal W_0A=\mathfrak fA$. The function $\ip{\partial F}{\partial\Phi_R}$ is gauge invariant, so we may evaluate it at~$U^\natural$. By~\eqref{e.dercompare} and $\||Z_e|\|_6\le C(1+R)$,
+\begin{equation*}
+\big|\alpha\,\E_m\ip{\partial F}{\partial\Phi_R}-\E_{\rm G}\ip{\mathfrak fA}{\mathfrak qA}\big|\le C(1+R)^\varsigma\alpha^{-\theta_0}\,.
+\end{equation*}
+By Bochner's formula of Section~\ref{s.hs}, $\|\partial\Phi_R\|_{\cH_m}^2$ is the mean of $|\Hess\Phi_R|^2+\cgm_m(\partial\Phi_R,\partial\Phi_R)+\nf{N^2}2|\partial\Phi_R|^2$. The first term is $\|\mathfrak q\|_{\rm HS}^2$ up to $C(1+R)^\varsigma\alpha^{-\nf12}$ by~\eqref{e.dercompare}, and the third is at most $C(1+R)^\varsigma\alpha^{-1}$. In the second, evaluated at~$U^\natural$, we replace $\alpha^{-1}\cgm_m(U^\natural)$ by~$K_m$ with~\eqref{e.rootmatrix}, since $\alpha^{\nf12}\partial\Phi_R(U^\natural)$ is bounded in~$L^6$ by $C(1+R)^\varsigma$. Then~\eqref{e.dercompare} and the moments give
+\begin{equation*}
+\Big|\|\partial\Phi_R\|_{\cH_m}^2-\|\mathfrak q\|_{\rm HS}^2-\E_{\rm G}\ip{\mathfrak qA}{K_m\mathfrak qA}\Big|\le C(1+R)^\varsigma\alpha^{-\theta_0}\,.
+\end{equation*}
+
+Since $\mathrm d\partial\Phi_R=0$ and $\E_m[(F-\E_mF)\,\partial^*\partial\Phi_R]=\E_m\ip{\partial F}{\partial\Phi_R}$, the identity in the proof of Lemma~\ref{l.hs} shows that the left side of~\eqref{e.dualresidual} is
+\begin{equation*}
+\|\partial\Phi_R\|_{\cH_m}^2-2\alpha\,\E_m\ip{\partial F}{\partial\Phi_R}+\alpha^2\var_m[F]\,.
+\end{equation*}
+By the two estimates above and~\eqref{e.fvariance}, it is the right side of~\eqref{e.gaussianenergy} up to $C(1+R)^\varsigma\alpha^{-\theta_0}$, and~\eqref{e.eight} completes the proof.
+\end{proof}
+
+\begin{lemma}[A test function in a disjoint cube]
+\label{l.separatedtest}
+Let $\alpha\ge C$, and let $R\ge2$ be an integer with $CR^8\le\alpha^{\theta_0}$. There is a smooth gauge invariant function~$\tilde F$ of the links of a cube disjoint from~$Y_R$, with $\var_m[\tilde F]\le C$ and
+\begin{equation}
+\label{e.exteriorcov}
+\cov_m[\alpha F,\tilde F]\ge cR^{-4}-CR^8\alpha^{-\theta_0}-C\alpha^{-\nf12}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a cube whose radius and distance from the origin are both of order~$R$, we sum the plaquette variables in a common tree gauge, divide by the square root of their number and take half the squared norm. In the linear model its covariance with the plaquette at the origin is of order~$R^{-4}$, by the decay of the Maxwell covariance, and Lemma~\ref{l.movingmoments} transfers this to~$\mu_m$.
+
+\emph{Step 1.} For a point~$x$ let $p+x$ be the translate of~$p$. The number $\ip{f_p}{C_mf_{p+x}}$ is the covariance of one component of the curls at $p$ and~$p+x$. Each component of~$A$ has the covariance~$C_m$, so its curls have the covariances of the field of Lemma~\ref{l.maxwell}. So by that lemma, with its constants $\eps_*\le\nf18$ and~$R_*$,
+\begin{equation*}
+\ip{f_p}{C_mf_{p+x}}\ge(4\pi^2R'^4)^{-1}\qquad\text{if }R'\ge R_*\,,\ |x_i|\le\eps_*R'\text{ for }i\le3\text{ and }|x_4-R'|\le\eps_*R'\,.
+\end{equation*}
+Let $\bar R\coloneqq\lceil R/\eps_*\rceil+\lceil R_*\rceil$. Then $\bar R\ge8R$, $\eps_*\bar R\ge R$ and $\bar R\le CR$. In~$\Z^4$ the cube of radius $\lceil\eps_*\bar R\rceil+2$ around~$\bar Re_4$ is disjoint from~$Y_R$, since the fourth coordinates of its points are at least $\bar R-\eps_*\bar R-3\ge7R-3>R$.
+
+\emph{Step 2.} Let $\mathcal P$ be the set of the plaquettes $p+x$ with $|x_i|\le\eps_*\bar R$ for $i\le3$ and $|x_4-\bar R|\le\eps_*\bar R$, so that $cR^4\le|\mathcal P|\le CR^4$. The plaquette~$p$ and the plaquettes of~$\mathcal P$ have their vertices within distance $\bar R+1$ of~$\bar Re_4$, and $\bar R+1\le CR\le\alpha^{\theta_0}$ if the constant in the hypothesis is large. By~\eqref{e.side}, $L/\ell_m>20\,\alpha^{\theta_0}$ if $\alpha$ is large.
+
+So the cube of radius $\bar R+1$ around~$\bar Re_4$ is embedded in the torus, the two cubes of Step~1 are disjoint also on the torus, and we may use the tree gauge rooted at~$\bar Re_4$ for all these plaquettes, including~$p$. Lemma~\ref{l.movingmoments}(i), with $z=\bar Re_4$, applies to their variables~$Z_{p'}$.
+
+The paths of the tree from~$\bar Re_4$ to the plaquettes of~$\mathcal P$ stay in the cube of radius $\lceil\eps_*\bar R\rceil+2$ around~$\bar Re_4$. Let
+\begin{equation*}
+S\coloneqq|\mathcal P|^{-\nf12}\sum_{p'\in\mathcal P}Z_{p'}\,,\qquad\tilde F\coloneqq\frac12\,|S|^2\,.
+\end{equation*}
+So $\tilde F$ is a smooth function of the links of this cube. It is gauge invariant, since a gauge transformation conjugates all~$Z_{p'}$ by the same element and the norm is invariant under conjugation. In the same way let $S_{\rm G}\coloneqq|\mathcal P|^{-\nf12}\sum_{p'\in\mathcal P}(\curl A)(p')$ and $\tilde F_{\rm G}\coloneqq\nf12|S_{\rm G}|^2$, for the Gaussian field~$A$.
+
+\emph{The Gaussian quantities.} The components $S_{\rm G}\cdot\xi$, for $\xi$ in the basis, are independent centred Gaussian variables with the same variance. This variance is at most the norm of the operator $\curl C_m\curl^*$, which is bounded by Lemma~\ref{l.km}(i). For centred Gaussian variables~$X$ and~$Y$ the covariance of $X^2$ and~$Y^2$ is $2\,\E[XY]^2$. Hence $\var[\tilde F_{\rm G}]\le C$ and $\E_{\rm G}[\tilde F_{\rm G}]\le C$, and the covariance of~$\tilde F_{\rm G}$ and $\nf12|(\curl A)(p)|^2$ is
+\begin{equation*}
+\frac{N^2-1}{2\,|\mathcal P|}\Big(\sum_{p+x\in\mathcal P}\ip{f_p}{C_mf_{p+x}}\Big)^2\ge cR^{-4}\,.
+\end{equation*}
+The inequality holds since every term of the sum is at least $(4\pi^2\bar R^4)^{-1}$ by Step~1, $|\mathcal P|\ge cR^4$ and $\bar R\le CR$.
+
+\emph{The transfer of the moments.} We compare three kinds of moments under~$\mu_m$ with the same moments of the Gaussian variables, in which $(\curl A)(p')$ replaces~$Z_{p'}$. Let $\xi_1,\ldots,\xi_4$ be in the basis.
+\begin{enumerate}[label=(\alph*)]
+\item The second moment $\E_m[(S\cdot\xi_1)(S\cdot\xi_2)]$ is a sum of $|\mathcal P|^2$ moments of order two of the variables $Z_{p'}\cdot\xi$, each with the coefficient $|\mathcal P|^{-1}$. The sum of the absolute values of the coefficients is~$|\mathcal P|$.
+
+\item The fourth moment $\E_m[\prod_{i=1}^4(S\cdot\xi_i)]$ is a sum of $|\mathcal P|^4$ moments of order four, each with the coefficient $|\mathcal P|^{-2}$. The sum of the absolute values of the coefficients is~$|\mathcal P|^2$.
+\item The mixed moment $\E_m[(Z_p\cdot\xi_1)(Z_p\cdot\xi_2)(S\cdot\xi_3)(S\cdot\xi_4)]$ is a sum of $|\mathcal P|^2$ moments of order four, each with the coefficient $|\mathcal P|^{-1}$. The sum of the absolute values of the coefficients is~$|\mathcal P|$.
+\end{enumerate}
+
+By Lemma~\ref{l.movingmoments}(i), each moment of order two or four of the variables $Z_{p'}\cdot\xi$, for $p'\in\mathcal P\cup\{p\}$, differs from the Gaussian one by at most $C\alpha^{-\theta_0}$. Since $|\mathcal P|\le CR^4$, the moments~(a) and~(c) therefore differ from the Gaussian ones by at most $CR^4\alpha^{-\theta_0}$, and the moments~(b) by at most $CR^8\alpha^{-\theta_0}$. By the hypothesis $CR^8\le\alpha^{\theta_0}$ all these errors are at most a constant.
+
+We now insert these bounds. The expectation $\E_m[\tilde F]=\nf12\sum_\xi\E_m[(S\cdot\xi)^2]$ is a sum of moments~(a), so it differs from $\E_{\rm G}[\tilde F_{\rm G}]$ by at most $CR^4\alpha^{-\theta_0}$, and it is bounded.
+
+The second moment $\E_m[\tilde F^2]=\nf14\sum_{\xi,\xi'}\E_m[(S\cdot\xi)^2(S\cdot\xi')^2]$ is a sum of moments~(b), so it differs from $\E_{\rm G}[\tilde F_{\rm G}^2]$ by at most $CR^8\alpha^{-\theta_0}$. Both expectations are bounded, so
+\begin{equation*}
+\big|\var_m[\tilde F]-\var[\tilde F_{\rm G}]\big|\le CR^8\alpha^{-\theta_0}+CR^4\alpha^{-\theta_0}\le CR^8\alpha^{-\theta_0}\le C\,,
+\end{equation*}
+and in particular $\var_m[\tilde F]\le C$. In the same way $\E_m[\nf12|Z_p|^2\tilde F]$ is a sum of moments~(c), and $\E_m[\nf12|Z_p|^2]=\nf12\sum_\xi\E_m[(Z_p\cdot\xi)^2]$ differs from its Gaussian counterpart by at most $C\alpha^{-\theta_0}$. Both expectations in the product $\E_m[\nf12|Z_p|^2]\,\E_m[\tilde F]$ are bounded. Hence the covariance of $\nf12|Z_p|^2$ and~$\tilde F$ differs from the Gaussian covariance above by at most $CR^4\alpha^{-\theta_0}$, and
+\begin{equation*}
+\cov_m\big[\nf12|Z_p|^2,\tilde F\big]\ge cR^{-4}-CR^8\alpha^{-\theta_0}\,.
+\end{equation*}
+
+Finally $|Z_p|=\alpha^{\nf12}|\mathrm{pr}(U(p))|$ does not depend on the gauge, and $\rho(V)-\nf12|\mathrm{pr}(V)|^2=O(|V|^3)$ on~$\SU$. So $\|\alpha F-\nf12|Z_p|^2\|_2\le C\alpha\||U_m(p)|\|_6^3\le C\alpha^{-\nf12}$ by~\eqref{e.sixth}. With $\var_m[\tilde F]\le C$ and the Cauchy--Schwarz inequality this gives~\eqref{e.exteriorcov}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.cubeenergy}]
+Let $\varsigma$ be the exponent of Lemma~\ref{l.quadtransfer}, and let $\theta=\theta_0/(2\varsigma+24)$ be as fixed in Section~\ref{s.cubelocal}. We choose $\beta_{**}$, depending only on~$N$, so large that for $m\le M$ the number $\alpha=\beta_m\ge\beta_{**}$ exceeds the thresholds of Lemmas~\ref{l.movingmoments}, \ref{l.quadtransfer} and~\ref{l.separatedtest}, and the further thresholds below. We also require that $\alpha/2\le\bar a_m\le2\alpha$, by Lemma~\ref{l.torusmoment}, that $(\beta_{**}/2)^\theta\ge2$, and that $(2\alpha)^\theta<\nf12(L/\ell_m-1)$, by~\eqref{e.side}.
+
+Then $2\le\bar a_m^\theta<\nf12(L/\ell_m-1)$ for $m\le M$. Let $R$ be an integer with $2\le R\le\bar a_m^\theta$; then $2R+1<L/\ell_m$ and $R\le(2\alpha)^\theta$.
+
+By~\eqref{e.fvariance} and since $\sigma_m$ is bounded above and below, the variance $\|\mathsf X_f\|_{\cH_m}^2=\alpha^2\var_m[F]$ of $f=\alpha(F-\E_mF)$ lies between two positive constants. By~\eqref{e.projection} it therefore suffices to show that
+\begin{equation*}
+\|\mathsf X_{f,R}\|_{\cH_m}^2\ge c\qquad\text{and}\qquad cR^{-8}\le\min_{\mathsf X\in\fd_R}\E_m\big[|\partial^*\mathsf X-f|^2+|\mathrm d\mathsf X|^2\big]\le CR^{-8}\,,
+\end{equation*}
+since $\|\mathsf X_{f,R}\|_{\cH_m}\le\|\mathsf X_f\|_{\cH_m}$.
+
+\emph{The projected solution.} The field $\mathsf X_{f,R}$ represents the functional $\mathsf X\mapsto\alpha\,\E_m\ip{\partial F}{\mathsf X}$ on~$\fd_R$, so its norm is at least the value at~$\partial F$ divided by $\|\partial F\|_{\cH_m}$. The function $\|\partial F\|^2$ is smooth and gauge invariant, it vanishes at the flat field with its first derivatives, and its quadratic part is $\|\mathfrak fA\|^2=4|(\curl A)(p)|^2$, since the vectors $f_{p,\xi}$ are orthogonal with $\|f_{p,\xi}\|^2=4$. By Proposition~\ref{p.local} with $q=1$ and~\eqref{e.sigma},
+\begin{equation*}
+\alpha\,\E_m\|\partial F\|^2=4(N^2-1)\,\E\big[(\curl A)(p)^2\big]+O(\alpha^{-1})\ge c\,,
+\end{equation*}
+where $A$ is real valued in the expectation. By Bochner's formula, $\|\partial F\|_{\cH_m}^2$ is the mean of $|\Hess F|^2+\cgm_m(\partial F,\partial F)+\nf{N^2}2\|\partial F\|^2$. The derivatives of~$F$ are bounded, $\cgm_m\le\beta_{m-1}\le2\alpha$ by~\eqref{e.cgmupper} and~\eqref{e.rough} for $m\ge1$, and $\cgm_0\le C\beta$ for Wilson's energy. Since $\|\partial F\|^2\le C|U(p)|^2$ and $\E_m|U_m(p)|^2\le C\alpha^{-1}$ by~\eqref{e.sixth}, we obtain $\|\partial F\|_{\cH_m}^2\le C$. This gives the first bound.
+
+\emph{The upper bound.} The gradient $\partial\Phi_R$ of Lemma~\ref{l.quadtransfer} lies in~$\fd_R$, since $\Phi_R$ is a smooth function of the internal links of~$Y_R$, and $\mathrm d\partial\Phi_R=0$. Since $R\le(2\alpha)^\theta$ and $(\varsigma+8)\theta\le\nf12\theta_0$, we have $(1+R)^{\varsigma+8}\alpha^{-\theta_0}\le C$, so the right side of~\eqref{e.dualresidual} is at most $CR^{-8}$.
+
+\emph{The lower bound.} Since $8\theta<12\theta\le\nf12\theta_0$, the hypothesis of Lemma~\ref{l.separatedtest} holds if $\alpha$ is large. Let $\tilde F$ be its function. For $\mathsf X\in\fd_R$ the vector fields $\partial\tilde F$ and~$\mathsf X$ have disjoint supports, so $\E_m[\tilde F\,\partial^*\mathsf X]=\E_m\ip{\partial\tilde F}{\mathsf X}=0$. Since also $\E_m[\partial^*\mathsf X]=0$,
+\begin{equation*}
+\cov_m[\alpha F,\tilde F]=\E_m\big[(\tilde F-\E_m\tilde F)(f-\partial^*\mathsf X)\big]\le C\,\|f-\partial^*\mathsf X\|_2\,.
+\end{equation*}
+Since $12\theta\le\nf12\theta_0$ and $4\theta<\nf12$, the terms $CR^8\alpha^{-\theta_0}$ and $C\alpha^{-\nf12}$ in~\eqref{e.exteriorcov} are at most half of~$cR^{-4}$ if $\alpha$ is large. So $\|f-\partial^*\mathsf X\|_2^2\ge cR^{-8}$ for every $\mathsf X\in\fd_R$. All requirements on~$\beta_{**}$ in this proof depend only on~$N$, and they precede the choice of~$\delta$.
+\end{proof}
+
+The lower bound uses only that $\mathsf X$ vanishes outside the internal links of~$Y_R$, so it holds also for vector fields which depend on links outside the cube. The upper bound uses only gradients of gauge invariant functions of the internal links. The minimum~$\cgm^{\rm D}_{m,R}$ decreases as $R$ increases, so for the cubes with $\bar a_m^\theta<R$ and $2R+1<L/\ell_m$ the relative excess is at most $C\bar a_m^{-8\theta}$.
+
+Taking square roots in Theorem~\ref{t.cubeenergy} and in~\eqref{e.responsevalue}, we obtain for $2\le R\le\bar a_m^\theta$
+\begin{equation*}
+\Big|\frac{\sigma_m\,(\cgm^{\rm D}_{m,R})^{\nf12}}{\bar a_m}-1\Big|+\Big|\frac{\sigma_m\,\cgm_{*,m}^{\nf12}}{\bar a_m}-1\Big|\le C\big(R^{-8}+\bar a_m^{-1}\big)\,.
+\end{equation*}
+For $v=\bar a_m^2/\sigma_m^2$, \eqref{e.responsevalue} gives $|v-\cgm_{*,m}|\le C\bar a_m$, and~\eqref{e.dualdifference} then gives $cR^{-8}\le\bar a_m^{-2}\,\mathbf J_{m,R}(1,v)\le C(R^{-8}+\bar a_m^{-2})$.

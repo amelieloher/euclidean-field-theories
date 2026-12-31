@@ -1,0 +1,480 @@
+\section{The first two coefficients}
+\label{s.coefficients}
+
+In this section we prove Proposition~\ref{p.coefficients}, which identifies the two coefficients $-\kappa\log b$ and $-\nf{51}{121}\kappa^2\log b$ of the flow of the coarse-grained coefficient in Theorem~\ref{t.maxwellflow} as the limits of $a_{m,1}$ and~$a_{m,2}$. By part~(iv) of Proposition~\ref{p.perturbative} these numbers converge exponentially fast, and their limits are the Maxwell coefficients of the terms of order $\beta^0$ and~$\beta^{-1}$ in the block average of the limiting energy $\sum_h\beta^{1-h}W_{\infty,h}$ of Lemma~\ref{l.flowseries}.
+
+Lemma~\ref{l.fieldmaxwell} reads a Maxwell coefficient from an energy per lattice point at one uniform magnetic field~$U^{(t)}$, as two times its coefficient of~$t^2$. For~$a_{\infty,1}$ this energy is, up to a term which does not contribute, $-\nf12\operatorname{Tr}\log\mathcal C$, where $\mathcal C$ is the inverse of the second derivative in the fine field at the critical point of one step, equal to~$\Gamma$ at $t=0$, and we find $a_{\infty,1}=-\kappa\log b$. The number~$a_{\infty,2}$ is read in the same way from the term of order~$\beta^{-1}$, in Appendix~\ref{s.twoloop}.
+
+We use Axiom~\ref{a.average}, Section~\ref{s.perturbative}, Lemmas \ref{l.km}, \ref{l.fluctuation} and~\ref{l.flowseries}, and Laplace's method in finitely many variables. Throughout, $q=2$ in Proposition~\ref{p.perturbative} and Lemma~\ref{l.flowseries}, and the constants $c$, $C$ and~$\nu$ depend only on~$N$.
+
+\subsection{The uniform magnetic field}
+\label{s.magnetic}
+
+Let $X$ be an element of the Lie algebra with $|X|=1$, fixed in the rest of this section. For real~$t$ the field~$U^{(t)}$ on~$\Z^4$ is
+\begin{equation*}
+U^{(t)}_{(x,2)}\coloneqq\exp(tx_1X)\,,\qquad U^{(t)}_{(x,i)}=1\quad(i\ne2)\,.
+\end{equation*}
+Link by link $U^{(t)}=\exp(tA^{(1)})$, where $A^{(1)}_{(x,2)}=x_1X$ and the other components of~$A^{(1)}$ vanish. The plaquettes in the plane of $e_1$ and~$e_2$ are $\exp(\pm tX)$, according to the orientation, and the others are one. For a formal power series~$f$ in~$t$ we write $[t^n]f$ for the coefficient of~$t^n$.
+
+A gauge transformation~$g$ acts by $(gU)_{(x,i)}=g(x)U_{(x,i)}g(x+e_i)^{-1}$, the translation by a vector~$u$ by $(\theta_uU)_{(x,i)}=U_{(x+u,i)}$, and the inversion by $(\iota U)_{(x,i)}=U_{(-x-e_i,i)}^{-1}$. Let $g_u(x)=\exp(-tu_1x_2X)$. Then
+\begin{equation}
+\label{e.magtrans}
+\theta_uU^{(t)}=g_uU^{(t)}\,,\qquad\iota U^{(t)}=U^{(t)}\,,
+\end{equation}
+and $gU^{(t)}=U^{(t)}$ for every constant gauge transformation~$g$ with values in $\exp(\R X)$. For the first identity, $g_u(x)\exp(tx_1X)g_u(x+e_2)^{-1}=\exp(t(x_1+u_1)X)$, and $g_u(x)g_u(x+e_i)^{-1}=1$ for $i\ne2$. The others follow from the definitions.
+
+Part~(ii) of Axiom~\ref{a.average} is stated on tori. Let $|t|\le\delta_0/2$ and let $e$ be a coarse link. On a torus whose side is a multiple of~$b$ and at least $10R_0b$, consider the field obtained from~$U^{(t)}$ by replacing the coordinate~$x_1$ with a periodic function which agrees with it within distance $2R_0b$ of~$e$ and changes by at most one between neighbours. Its plaquettes are at most~$\delta_0$, and by parts (i) and~(iii) of the axiom the value of~$Q_e$ at this field is~$Q_e(U^{(t)})$. Part~(ii) therefore gives, for every gauge transformation~$g$ on~$\Z^4$,
+\begin{equation*}
+Q_{(y,i)}(gU^{(t)})=g(by)\,Q_{(y,i)}(U^{(t)})\,g(by+be_i)^{-1}\,,
+\end{equation*}
+and the corresponding identities for the inversion, which is a product of reflections. By part~(iii), translations by vectors of~$b\Z^4$ commute with~$Q$.
+
+In this section the tree in the definition of~$\mathcal T$ is chosen such that its links join points of the cell $\{0,\ldots,b-1\}^4$; by part~(i) of Lemma~\ref{l.output} and the uniqueness in Proposition~\ref{p.perturbative}, the numbers~$a_{m,h}$ do not depend on this choice. For real~$t$ there is exactly one gauge transformation~$g_\circ$ which is one on~$b\Z^4$ and for which the field
+\begin{equation*}
+\tilde U^{(t)}\coloneqq g_\circ U^{(t/b^2)}
+\end{equation*}
+is one on~$\mathcal T$, because the links of~$\mathcal T$ in a cell form a tree which contains all its points. All links of~$U^{(t/b^2)}$, and hence all values of~$g_\circ$, lie in $\exp(\R X)$. So $\tilde U^{(t)}=\exp(t\tilde A^{(1)})$ link by link, where $\tilde A^{(1)}$ does not depend on~$t$, vanishes on~$\mathcal T$ and satisfies $|\tilde A^{(1)}_e|\le C(1+|e|)$.
+
+By~\eqref{e.magtrans} with the parameter $t/b^2$, the translate of~$U^{(t/b^2)}$ by~$bu$ is its gauge transform by $x\mapsto\exp(-tu_1x_2X/b)$, which equals $\exp(-tu_1y_2X)$ at the point~$by$. Let~$\gamma_u$ be the gauge transformation equal to $\exp(-tu_1y_2X)$ on the cell $by+\{0,\ldots,b-1\}^4$, for every~$y$. Then $\theta_{bu}\tilde U^{(t)}$ and $\gamma_u\tilde U^{(t)}$ are gauge transforms of each other by a transformation which is one on~$b\Z^4$. Both fields are one on~$\mathcal T$, so this transformation is constant on cells, hence one:
+\begin{equation}
+\label{e.treetrans}
+\theta_{bu}\tilde U^{(t)}=\gamma_u\tilde U^{(t)}\,.
+\end{equation}
+Since $g_\circ=1$ on~$b\Z^4$, the gauge covariance of~$Q$ gives $Q(\tilde U^{(t)})=Q(U^{(t/b^2)})$.
+
+A \emph{density} is a sequence of symmetric forms~$\mathfrak f_l$ of degree $l\ge1$ such that for every~$l$ and some $c'>0$
+\begin{equation}
+\label{e.densitydecay}
+\sum_{e_1,\ldots,e_l}\exp\big(c'\,\mathrm{diam}\{0,e_1,\ldots,e_l\}\big)\,|\mathfrak f_l(e_1,\ldots,e_l)|<\infty\,,
+\end{equation}
+where the position of a link is its initial point. Then $\mathfrak f_l(A_1,\ldots,A_l)$ converges absolutely for fields of polynomial growth. The value of the density at~$U^{(t)}$ is the formal power series
+\begin{equation*}
+\mathfrak f(U^{(t)})=\sum_{l\ge1}\frac{t^l}{l!}\,\mathfrak f_l\big(A^{(1)},\ldots,A^{(1)}\big)\,,
+\end{equation*}
+and its quadratic form is $K_{\mathfrak f}(A,A)=\sum_x\mathfrak f_2(\theta_xA,\theta_xA)$. 
+
+For a local action~$W$ let $W^\circ\coloneqq\sum_Xa_X$ be the sum of the functions in part~(i) of Definition~\ref{d.admissible}, so that $W$ is the sum of the translates of~$W^\circ$. The derivatives of~$W^\circ$ at the flat field form a density, by the argument for~\eqref{e.derivnorm}, and $K_{W^\circ}=D^2W(1)$.
+
+Let the forms~$\mathfrak f_l$ be the derivatives at the flat field of a function~$f$ which is invariant under the gauge transformations with finite support. If $\mathfrak f_1=0$, then $\mathfrak f_2(\nabla\phi,A)=0$. Indeed, the transform of $\exp(\eps'A)$ by the gauge transformation $\exp(\eps\phi)$ is $\exp(-\eps\nabla\phi+\eps'A+O(|\eps|^2+|\eps'|^2))$. The value of~$f$ there does not depend on~$\eps$, and its coefficient of~$\eps\eps'$ is $-\mathfrak f_2(\nabla\phi,A)$.
+
+\begin{lemma}[Maxwell coefficients in the field]
+\label{l.fieldmaxwell}
+Let $\mathfrak f$ be a density with $\mathfrak f_2(\nabla\phi,A)=0$ for all fields~$A$ and functions~$\phi$ with finite support. Suppose that there are numbers $\pi$ and~$C'$ with $|\hat K_{\mathfrak f}(k)-\pi\hat K_0(k)|\le C'|k|^3$. Then $2[t^2]\,\mathfrak f(U^{(t)})=\pi$. If $\mathfrak f_1=0$, then also $[t]\,\mathfrak f(U^{(t)})=0$.
+\end{lemma}
+
+\begin{proof}
+The last claim follows from the definition, and $2[t^2]\,\mathfrak f(U^{(t)})=\mathfrak f_2(A^{(1)},A^{(1)})$. We extend~$\mathfrak f_2$ to complex fields, antilinearly in the first argument. By~\eqref{e.densitydecay}, the identity $\mathfrak f_2(\nabla\phi,A)=0$ extends to functions and fields of polynomial growth. For real~$k_1$ let $A^{k_1}$ be the field with the components $A^{k_1}_{(x,2)}=e^{ik_1x_1}X$, the others being zero. Grouping the terms by $z=x'-x$ we find
+\begin{equation*}
+\mathfrak f_2(A^{k_1},A^{k_1})=\sum_ze^{ik_1z_1}\sum_x\mathfrak f_2\big((x,2),(x+z,2)\big)[X,X]=\big\langle X,\hat K_{\mathfrak f}(k_1e_1)_{22}X\big\rangle\,.
+\end{equation*}
+
+The field~$A^0$ is the gradient of $x\mapsto x_2X$. So for $k_1\ne0$ we have $\mathfrak f_2(A^{k_1},A^{k_1})=k_1^2\,\mathfrak f_2(A',A')$, where $A'=(A^{k_1}-A^0)(ik_1)^{-1}$. Since $|e^{ik_1x_1}-1-ik_1x_1|\le k_1^2x_1^2/2$, the components of $A'-A^{(1)}$ have norm at most $|k_1|x_1^2/2$, and~\eqref{e.densitydecay} gives $\mathfrak f_2(A',A')=\mathfrak f_2(A^{(1)},A^{(1)})+O(|k_1|)$.
+
+The entry $(2,2)$ of $\hat K_0(k_1e_1)$ is $4\sin^2(k_1/2)$ on each component, so that $\langle X,\hat K_{\mathfrak f}(k_1e_1)_{22}X\rangle=\pi k_1^2+O(|k_1|^3)$. Dividing by~$k_1^2$ and letting $k_1\to0$ we obtain $\mathfrak f_2(A^{(1)},A^{(1)})=\pi$.
+\end{proof}
+
+\begin{lemma}[The image of the field]
+\label{l.image}
+There is $t_0>0$, depending only on~$N$, such that the following holds for $|t|\le t_0$.
+\begin{enumerate}[label=(\roman*)]
+\item $Q_e(U^{(t/b^2)})=U^{(t)}_e$ for every link~$e$ of the coarse lattice.
+\item Let $W$ be a local action, $e$ a link and $Y$ an element of the Lie algebra. Then $W(\exp(\varepsilon Y\mathbf 1_e)U^{(t)})$ is stationary at $\varepsilon=0$, where $\mathbf 1_e$ is the indicator of~$e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i) let $t_0\le\delta_0/2$ and let $V$ be the coarse field $Q(U^{(t/b^2)})$. The constant gauge transformations with values in $\exp(\R X)$ fix~$U^{(t/b^2)}$, hence~$V$. So every link of~$V$ commutes with~$X$, and so does $V'_e=V_e(U^{(t)}_e)^{-1}$.
+
+By~\eqref{e.magtrans} with the parameter $t/b^2$, the translate of~$U^{(t/b^2)}$ by~$bu$ is its gauge transform by a function which equals~$g_u$ on~$b\Z^4$. By the covariance of~$Q$ this gives $\theta_uV=g_uV$, and also $\theta_uU^{(t)}=g_uU^{(t)}$. Since all links involved commute with~$X$, it follows that $V'_{(y+u,i)}=V'_{(y,i)}$, so that $V'_{(y,i)}$ is a constant~$V'_i$.
+
+The inversion of the fine lattice maps $b\Z^4$ to itself and induces the inversion of the coarse lattice. It fixes~$U^{(t/b^2)}$, hence~$V$, and with $\iota U^{(t)}=U^{(t)}$ this gives $V'_i=(V'_i)^{-1}$. By part~(iii) of the axiom $V'_i$ depends continuously on~$t$, and it is one at $t=0$ by part~(iv). The identity is an isolated point of the set of elements of~$\SU$ whose square is one, so $V'_i=1$.
+
+For~(ii) let $G_e(U)$ be the element of the Lie algebra whose inner product with~$Y$ is the derivative of $W(\exp(\varepsilon Y\mathbf 1_e)U)$ at $\varepsilon=0$; only the terms of~$W$ which depend on~$e$ are differentiated. The constant gauge transformations with values in $\exp(\R X)$ fix~$U^{(t)}$ and~$W$, so $G_e(U^{(t)})$ commutes with~$X$.
+
+For a gauge transformation~$g$, the field $\exp(\varepsilon Y\mathbf 1_e)gU$ is the gauge transform by~$g$ of $\exp(\varepsilon\operatorname{Ad}(g(x))^{-1}Y\mathbf 1_e)U$, where $x$ is the initial point of~$e$. So $G_e(gU)=\operatorname{Ad}(g(x))G_e(U)$.
+
+With~\eqref{e.magtrans} and the invariance of~$W$ under translations this gives $G_{e+u}(U^{(t)})=G_e(U^{(t)})$, so that $G_{(x,i)}(U^{(t)})$ is a constant~$G_i$. Finally, $\iota$ maps $\exp(\varepsilon Y\mathbf 1_e)U$ to $\exp(-\varepsilon\operatorname{Ad}(U_e)^{-1}Y\mathbf 1_{e'})\,\iota U$, where $e'=(-x-e_i,i)$ for $e=(x,i)$. Since $W\circ\iota=W$ and $\iota U^{(t)}=U^{(t)}$, we obtain $G_i=-G_i$.
+\end{proof}
+
+\subsection{Operators in the field}
+\label{s.covariant}
+
+Second derivatives at~$U^{(t)}$ are not invariant under translations, but under translations followed by the gauge transformations~\eqref{e.magtrans}. In this subsection we describe the algebra of such operators modulo terms of order~$t^3$.
+
+Let $E$ and~$E'$ be finite dimensional real inner product spaces on which $\operatorname{ad}_X$ acts by an antisymmetric map; below they are spaces of fields or functions on one cell, with values in the Lie algebra. A \emph{kernel} from $E'$ to~$E$ is a family of linear maps $\mathcal O(y,y')$ from $E'$ to~$E$, for $y,y'\in\Z^4$, with $|\mathcal O(y,y')|\le C(1+|y|+|y'|)^C\exp(-c|y-y'|)$ for some $c,C>0$. Kernels act on functions~$f$ of polynomial growth by $(\mathcal Of)(y)=\sum_{y'}\mathcal O(y,y')f(y')$ and are composed accordingly.
+
+A \emph{$t$-kernel} is a polynomial $\mathcal O^{[0]}+t\mathcal O^{[1]}+t^2\mathcal O^{[2]}$ whose coefficients are kernels, and products of $t$-kernels are taken modulo~$t^3$. They form an associative algebra, by the absolute convergence of the sums. A $t$-kernel~$\mathcal O$ is \emph{covariant} if there are linear maps $\mathcal O_{z,n}$, for $z\in\Z^4$ and $n\le2$, which commute with~$\operatorname{ad}_X$ and satisfy $|\mathcal O_{z,n}|\le C\exp(-c|z|)$, such that $\mathcal O(y,y+z)$ is the Taylor polynomial of degree two in~$t$ of
+\begin{equation*}
+\exp\Big(t\Big(y_1+\frac{z_1}2\Big)z_2\operatorname{ad}_X\Big)\big(\mathcal O_{z,0}+t\mathcal O_{z,1}+t^2\mathcal O_{z,2}\big)\,.
+\end{equation*}
+Its \emph{symbol} is $\hat{\mathcal O}=\hat{\mathcal O}_0+t\hat{\mathcal O}_1+t^2\hat{\mathcal O}_2$, where $\hat{\mathcal O}_n(k)=\sum_z\mathcal O_{z,n}e^{ik\cdot z}$ is analytic in a strip around the real torus. For example, the gradient~$\nabla^{(t)}$ at~$U^{(t)}$, given by $(\nabla^{(t)}\phi)_{(x,i)}=\operatorname{Ad}(U^{(t)}_{(x,i)})\phi(x+e_i)-\phi(x)$, is covariant with coefficients which do not depend on~$t$. Its symbol is the column $h(k)$ with the entries $e^{ik_i}-1$.
+
+Let $(\Theta_uf)(y)=\exp(-tu_1y_2\operatorname{ad}_X)f(y-u)$. A kernel which commutes with all~$\Theta_u$ and with~$\operatorname{ad}_X$ satisfies $\mathcal O(y,y+z)=\exp(ty_1z_2\operatorname{ad}_X)\,\mathcal O(0,z)$, as one sees by taking $u=y$. Suppose that such kernels are given for $|t|\le t_0$, and that their entries are twice differentiable in~$t$, with derivatives at most $C(1+|y|)^C\exp(-c|y-y'|)$. Then their Taylor polynomials of degree two form a covariant $t$-kernel, with $\mathcal O_{z,n}$ the Taylor coefficients of $\exp(-tz_1z_2\operatorname{ad}_X/2)\,\mathcal O(0,z)$. The products of such families correspond to the products of the $t$-kernels.
+
+\begin{lemma}[Covariant operators]
+\label{l.covariant}
+Let $\mathcal O$ be a covariant $t$-kernel from $E'$ to~$E$, and $\mathcal O'$ one from $E''$ to~$E'$.
+\begin{enumerate}[label=(\roman*)]
+\item The product $\mathcal O\mathcal O'$ and the adjoint~$\mathcal O^*$ are covariant. The symbol of~$\mathcal O^*$ is the pointwise adjoint of~$\hat{\mathcal O}$, and the symbol of $\mathcal O\mathcal O'$ is, modulo~$t^3$,
+\begin{equation}
+\label{e.moyal}
+\hat{\mathcal O}\hat{\mathcal O}'+t\{\hat{\mathcal O},\hat{\mathcal O}'\}_1+t^2\{\hat{\mathcal O},\hat{\mathcal O}'\}_2\,,
+\end{equation}
+where
+\begin{align*}
+\{f,g\}_1&\coloneqq-\frac12\operatorname{ad}_X\big(\partial_1f\,\partial_2g-\partial_2f\,\partial_1g\big)\,,\\
+\{f,g\}_2&\coloneqq\frac18\operatorname{ad}_X^2\big(\partial_1^2f\,\partial_2^2g+\partial_2^2f\,\partial_1^2g-2\,\partial_1\partial_2f\,\partial_1\partial_2g\big)\,.
+\end{align*}
+\item If $E'=E$, the trace $\tr\mathcal O(y,y)$ does not depend on~$y$; we denote it by $\operatorname{Tr}\mathcal O$. It is real, and if $E''=E$, then
+\begin{equation*}
+\operatorname{Tr}\mathcal O=\int\tr\hat{\mathcal O}(k)\,\frac{\dd k}{(2\pi)^4}\,,\qquad\operatorname{Tr}(\mathcal O\mathcal O')=\int\tr\big(\hat{\mathcal O}(k)\hat{\mathcal O}'(k)\big)\frac{\dd k}{(2\pi)^4}=\operatorname{Tr}(\mathcal O'\mathcal O)\,,
+\end{equation*}
+with integrals over $[-\pi,\pi]^4$.
+\item If $\hat{\mathcal O}_0(k)$ is invertible for every~$k$, then $\mathcal O$ has a covariant inverse. Let $\mathcal O$ be self-adjoint, with $\hat{\mathcal O}_0(k)$ positive definite for every~$k$. For a function~$f$ which is holomorphic in the right half plane, the $t$-kernel
+\begin{equation*}
+f(\mathcal O)=\frac1{2\pi i}\oint f(\lambda)\,(\lambda-\mathcal O)^{-1}\,\dd\lambda\,,
+\end{equation*}
+over a contour in the right half plane around the eigenvalues of all~$\hat{\mathcal O}_0(k)$, is covariant, and $f\mapsto f(\mathcal O)$ is multiplicative. For a differentiable family~$\mathcal O_\vartheta$ of such $t$-kernels, $\partial_\vartheta\operatorname{Tr}\log\mathcal O_\vartheta=\operatorname{Tr}(\mathcal O_\vartheta^{-1}\partial_\vartheta\mathcal O_\vartheta)$.
+\item For a covariant $t$-kernel~$\mathcal A$ from $E'$ to~$E$ with a covariant inverse let
+\begin{equation*}
+\mathfrak j(\mathcal A)\coloneqq\frac12\operatorname{Tr}\log(\mathcal A\mathcal A^*)\,.
+\end{equation*}
+Then $\mathfrak j(\mathcal A\mathcal A')=\mathfrak j(\mathcal A)+\mathfrak j(\mathcal A')$, and $\partial_\vartheta\mathfrak j(\mathcal A_\vartheta)=\operatorname{Tr}(\mathcal A_\vartheta^{-1}\partial_\vartheta\mathcal A_\vartheta)$ for a differentiable family. If $E=E_1\oplus E_2$ and $\mathcal A=1+\mathfrak n$, where $\mathfrak n$ maps $E_1$ to~$E_2$ and vanishes on~$E_2$, then $\mathfrak j(\mathcal A)=0$. If $\mathcal A_{z,n}=0$ unless $z=0$ and $n=0$, then $[t]\mathfrak j(\mathcal A)=[t^2]\mathfrak j(\mathcal A)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Write $\mathcal O_z=\sum_nt^n\mathcal O_{z,n}$. The kernel of $\mathcal O\mathcal O'$ at $(y,y+z'')$ is the sum over $z+z'=z''$ of
+\begin{equation*}
+\exp\Big(t\Big(y_1+\frac{z_1}2\Big)z_2\operatorname{ad}_X\Big)\mathcal O_z\exp\Big(t\Big(y_1+z_1+\frac{z'_1}2\Big)z'_2\operatorname{ad}_X\Big)\mathcal O'_{z'}\,.
+\end{equation*}
+Since $\mathcal O_z$ commutes with~$\operatorname{ad}_X$, the exponents add. Their sum exceeds the exponent of the covariant form at $(y,y+z'')$ by $t(z_1z'_2-z_2z'_1)\operatorname{ad}_X/2$. So $\mathcal O\mathcal O'$ is covariant, with the coefficients $\sum_{z+z'=z''}\exp(t(z_1z'_2-z_2z'_1)\operatorname{ad}_X/2)\mathcal O_z\mathcal O'_{z'}$. Expanding the exponential to second order and using $z_je^{ik\cdot z}=-i\partial_je^{ik\cdot z}$ we obtain~\eqref{e.moyal}. Since $\operatorname{ad}_X^*=-\operatorname{ad}_X$, the kernel $\mathcal O^*(y,y+z)=\mathcal O(y+z,y)^*$ has the covariant form with the coefficients $(\mathcal O_{-z,n})^*$.
+
+(ii) At $z=0$ the exponential is one, so $\mathcal O(y,y)=\sum_nt^n\mathcal O_{0,n}$, whose trace is the integral of $\tr\hat{\mathcal O}$. By~(i), $\operatorname{Tr}(\mathcal O\mathcal O')$ is the integral of the trace of~\eqref{e.moyal}. The brackets integrate to zero. Indeed, integrating by parts on the torus, $\int\tr(\operatorname{ad}_X\partial_1f\,\partial_2g)$ and $\int\tr(\operatorname{ad}_X\partial_2f\,\partial_1g)$ both equal $-\int\tr(\operatorname{ad}_Xf\,\partial_1\partial_2g)$. In the same way the three terms of $\{f,g\}_2$ give $1+1-2=0$ times $\int\tr(\operatorname{ad}_X^2f\,\partial_1^2\partial_2^2g)$. The trace of a product of matrices is cyclic.
+
+(iii) The kernel~$\mathcal O^{[0]}$ is invariant under translations and has the symbol~$\hat{\mathcal O}_0$, whose inverse is analytic in a strip. So $\mathcal O^{[0]}$ has an inverse with an exponentially decaying kernel, and the inverse of~$\mathcal O$ is the Neumann series in $t\mathcal O^{[1]}+t^2\mathcal O^{[2]}$, truncated at~$t^2$. Solving~\eqref{e.moyal} order by order gives a covariant $t$-kernel which is a left inverse of~$\mathcal O$; inverses in an associative algebra are unique, so the inverse is covariant. In particular the resolvent $(\lambda-\mathcal O)^{-1}$ is covariant, and its coefficients are analytic in~$\lambda$ off the eigenvalues of the matrices~$\hat{\mathcal O}_0(k)$. So $f(\mathcal O)$ is covariant. The rules of the holomorphic functional calculus follow from the resolvent identity and Cauchy's theorem, as for matrices. Cyclicity in~(ii) gives the stated trace derivative for $f=\log$.
+
+(iv) By~(iii) and~(ii), the derivative in~$\vartheta$ of $\nf12\operatorname{Tr}\log(\mathcal A(\mathcal A'\mathcal A'^*)^\vartheta\mathcal A^*)$ is $\nf12\operatorname{Tr}\log(\mathcal A'\mathcal A'^*)=\mathfrak j(\mathcal A')$, for $0\le\vartheta\le1$; this gives the first claim. The second follows from~(iii), since the traces of $\mathcal A^{-1}\partial\mathcal A$ and of its adjoint agree.
+
+If $\mathcal A=1+\mathfrak n$ as stated, then $\mathfrak n\mathfrak n=0$ and $\tr\hat{\mathfrak n}_n(k)=0$, so that $\mathfrak j(\mathcal A)=\int_0^1\operatorname{Tr}((1-\vartheta\mathfrak n)\mathfrak n)\,\dd\vartheta=0$. If $\mathcal A_{z,n}=0$ for $(z,n)\ne(0,0)$, the brackets in~\eqref{e.moyal} vanish for $\mathcal A$ and~$\mathcal A^*$, so that $\mathcal A\mathcal A^*$ and its logarithm do not depend on~$t$.
+\end{proof}
+
+\subsection{The one-loop term at a fixed coarse field}
+\label{s.fixedfield}
+
+Let $\Phi(U,V)=W_{\infty,0}(U)+\sum_e\rho(V_eQ_e(U)^{-1})$ for fine fields~$U$ and coarse fields~$V$. As in Section~\ref{s.formal}, where part~(iii) of Axiom~\ref{a.average} applies, $Q_e$ does not depend on~$\omega$, and $\beta$ times the sum over~$e$ is the transition energy~$\tre$ of Section~\ref{s.hs}, with $\beta$ in place of~$\beta_m$.
+
+The integrand~\eqref{e.laplace} for the actions $W_{\infty,h}$ is $\exp(-\beta\Phi-W_{\infty,1}-\beta^{-1}W_{\infty,2})$. We call the links outside~$\mathcal T$ free. Let $I$ be the injection of the fields on the free links into all fields, extending them by zero, and $I^*$ the restriction.
+
+For $|t|\le t_0$ we write fine fields as $\exp(A)\tilde U^{(t)}$ and coarse fields as $\exp(B)U^{(t)}$. In these coordinates, let $\tilde{\mathcal K}$ and~$\mathcal K$ be the second derivatives of~$W_{\infty,0}$ at the two fields, and $Q'$ the derivative of~$Q$, so that $Q(\exp(A)\tilde U^{(t)})=\exp(Q'A+O(|A|^2))U^{(t)}$ by Lemma~\ref{l.image}. Let $\tilde\nabla$ be the gradient at~$\tilde U^{(t)}$, defined as~$\nabla^{(t)}$ was defined at~$U^{(t)}$.
+
+We regard fine fields and functions as functions on the coarse lattice, whose value at~$y$ is their restriction to the cell $by+\{0,\ldots,b-1\}^4$. By~\eqref{e.magtrans} and~\eqref{e.treetrans}, by the symmetries of~$W_{\infty,0}$ and~$Q$, and by the bounds in part~(i) of Definition~\ref{d.admissible} and part~(iii) of Axiom~\ref{a.average}, these operators are covariant $t$-kernels on the coarse lattice. So are $I$, $I^*$, the extension $\phi\mapsto\bar\phi$ of coarse functions by $\bar\phi(by+z)=\phi(y)$ for $z\in\{0,\ldots,b-1\}^4$, and the restriction $\psi\mapsto\psi(b\,\cdot)$; their symbols are constant.
+
+At $t=0$, the operator $I^*(\tilde{\mathcal K}+Q'^*Q')I$ is the inverse of the covariance~$\Gamma$ of Lemma~\ref{l.fluctuation} for $K=K_\infty$, by part~(iv) of Axiom~\ref{a.average}. Since $\Gamma\le C$, its symbol at $t=0$ is at least~$c$, and by Lemma~\ref{l.covariant} it has a covariant inverse~$\mathcal C$. Let $\mathcal J\coloneqq I\mathcal CI^*Q'^*$. At $t=0$ this is the link $J=\Gamma\bar T^*$ of the Gaussian step.
+
+\begin{lemma}[The critical field]
+\label{l.criticalfield}
+Let the number~$c$ in the region of integration of~\eqref{e.laplace} be small, depending only on~$N$. There is $c'>0$, depending only on~$N$, such that (i) and~(ii) hold on every torus~$\Lambda$ whose side~$L$ is a multiple of~$b$, and on~$\Z^4$, for coarse fields~$V$ with $|V_e|\le c'$. Part~(iii) holds on~$\Z^4$.
+
+\begin{enumerate}[label=(\roman*)]
+\item Among the fine fields in this region, $\Phi(\cdot,V)$ has exactly one critical point~$U_*(V)$, and it depends smoothly on~$V$.
+
+The second derivative of $\Phi(\cdot,V)$ in the free links, in the coordinates $\exp(Ia)$ and in the coordinates $\exp(Ia)U$ at every point~$U$ of the region, is at least~$c'$. In the second coordinates at $U=U_*(V)$ it has an inverse~$\mathcal C(V)$ with an exponentially decaying kernel.
+
+\item The derivatives at $V=1$ of $\log U_*(V)$, $\mathcal C(V)^{-1}$, $\mathcal C(V)$ and $\log\mathcal C(V)$ are multilinear maps with exponentially decaying coefficients, uniformly in~$\Lambda$. The coefficients on~$\Lambda$ and on~$\Z^4$, at links in a cube of side at most $L/(2b)$, differ by at most $Ce^{-L/C}$, with $C$ depending only on $N$ and the order. Fields of polynomial growth can be inserted in the Taylor series at $V=1$, order by order, and this commutes with derivatives, products and inverses.
+
+\item For $|t|\le t_0$ the field~$\tilde U^{(t)}$ is a critical point of $\Phi(\cdot,U^{(t)})$. If $tA^{(1)}$ is inserted for~$B$ in the Taylor series at $B=0$ of $\log U_*(\exp(B))$, of $\mathcal C(\exp(B))^{-1}$ and of $\log\mathcal C(\exp(B))$, the results are $t\tilde A^{(1)}$, $\mathcal C^{-1}$ and $\log\mathcal C$, the last two modulo~$t^3$.
+\end{enumerate}
+We do not claim that these series converge.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We consider fine fields which are one on~$\mathcal T$, first on~$\Lambda$. We write them as $\exp(Ia)$ and coarse fields as $V=\exp(B)$, and let $\Phi'(a,B)$ and $\Phi''(a,B)$ be the gradient and the second derivative of $a\mapsto\Phi(\exp(Ia),\exp(B))$. Then $\Phi'(0,0)=0$ and $\Phi''(0,0)=\Gamma^{-1}$.
+
+For $\nu'>0$ let $\|\mathcal O\|_{\nu'}$ be the larger one of the suprema over~$e$ of $\sum_{e'}e^{\nu'\mathrm{dist}(e,e')}|\mathcal O(e,e')|$ and of the same sum with $\mathcal O(e',e)$. This is a norm on kernels, and the norm of a product is at most the product of the norms. By parts (i) and~(vi) of Lemma~\ref{l.fluctuation}, $\Gamma$ is bounded above and below by positive numbers which depend only on~$N$, and $\|\Gamma\|_{\nu'}\le C$ on~$\Lambda$ and on~$\Z^4$ if $\nu'$ is small enough, depending only on~$N$.
+
+Let $|a|$ and~$|B|$ be the largest norms of a component, and let $0<\eps<1$ with $4\eps<\delta_0$. If $|a|\le\eps$, then part~(iii) of Axiom~\ref{a.average} applies to $\exp(Ia)$, because the plaquettes are at most~$4|a|$. So for $|a|,|B|\le\eps$ the derivatives of~$\Phi$ have exponentially decaying coefficients, and for a smaller~$\nu'$
+\begin{equation*}
+\big\|\Phi''(a,B)-\Gamma^{-1}\big\|_{\nu'}\le C\big(|a|+|B|\big)\,,\qquad|\Phi'(0,B)|\le C|B|\,.
+\end{equation*}
+None of these constants depends on~$\Lambda$.
+
+In the region of integration we have $|a|\le2c$. If $c\le\eps/2$ and then $0<c'\le\eps/2$ are small enough, depending only on~$N$, then for $|a|\le2c$ and $|B|\le2c'$
+\begin{equation*}
+\Phi''(a,B)\ge\frac12\,\Gamma^{-1}\,,\qquad\big\|\Gamma\Phi''(a,B)-1\big\|_{\nu'}\le\frac12\,,\qquad\big|\Gamma\Phi'(0,B)\big|\le\frac c4\,.
+\end{equation*}
+So the map $a\mapsto a-\Gamma\Phi'(a,B)$ is a contraction of the ball $\{|a|\le c/2\}$ into itself. Its fixed point is a critical point of $\Phi(\cdot,V)$ in the interior of the region of integration. By the lower bound for~$\Phi''$ on the convex set $\{|a|\le2c\}$ there is no other one in this region. We denote it by~$U_*(V)$; it is defined for $|V_e|\le c'$ and depends smoothly on~$V$.
+
+The first derivative of~$\Phi$ in one link is at most $C(c+c')$ in this region. The second derivative in the coordinates $\exp(Ia)U$ at $a=0$ is obtained from~$\Phi''$ by a congruence with the derivative of the change of coordinates and by the addition of a term which comes from the first derivative. Both act in each link separately; the first differs from the identity by at most~$Cc$, and the second is at most $C(c+c')$. So, for smaller $c$ and~$c'$, this second derivative is bounded below by a positive constant at every point~$U$ of the region.
+
+Let $\mathcal C(V)$ be the inverse of the second derivative of $a\mapsto\Phi(\exp(Ia)U_*(V),V)$ at $a=0$. Let $a_*(B)$ be the fixed point for $V=\exp(B)$, so that $\log U_*(V)=Ia_*(B)$ and $\Phi'(a_*(B),B)=0$. By the second bound of the last display, the series $\sum_{n\ge0}(1-\Gamma\Phi''(a,B))^n\,\Gamma$ converges in the norm $\|\cdot\|_{\nu'}$ to the inverse of $\Phi''(a,B)$, and the norm of this inverse is at most~$C$.
+
+Differentiating the equation for~$a_*(B)$ we obtain
+\begin{equation*}
+\partial_Ba_*(B)=-\Phi''\big(a_*(B),B\big)^{-1}\,\partial_B\Phi'\big(a_*(B),B\big)\,.
+\end{equation*}
+By induction on~$n$, the derivative of order~$n$ of~$a_*$ at $B=0$ is a finite sum of compositions of~$\Gamma$, of derivatives of~$\Phi$ at $(0,0)$ of order at most $n+1$, and of derivatives of~$a_*$ of lower order. A composition of multilinear maps with exponentially decaying coefficients has such coefficients again, with a smaller rate. So the derivatives of $V\mapsto\log U_*(V)$ at $V=1$ are multilinear maps with exponentially decaying coefficients, with bounds which do not depend on~$\Lambda$.
+
+At a critical point, the second derivatives in the coordinates $\exp(Ia)$ and $\exp(Ia)U_*(V)$ differ by a congruence with the derivative of the change of coordinates, which acts in each link separately and is a smooth function of~$a_*(B)$ at that link, equal to one where $a_*(B)$ vanishes. So $\mathcal C(V)^{-1}$ is the product of $\Phi''(a_*(B),B)$ with two such factors, the claim holds for its derivatives, and $\|\mathcal C(V)^{-1}-\Gamma^{-1}\|_{\nu'}\le C(c+c')$.
+
+For $\mathcal C(V)$ and $\log\mathcal C(V)$ we use the holomorphic functional calculus,
+\begin{equation*}
+f\big(\mathcal C(V)^{-1}\big)=\frac1{2\pi i}\oint f(\lambda)\big(\lambda-\mathcal C(V)^{-1}\big)^{-1}\dd\lambda\,,
+\end{equation*}
+with the functions $f(\lambda)=\lambda^{-1}$ and $f(\lambda)=-\log\lambda$, which are holomorphic in the right half plane. By the bounds for~$\Gamma$ above, the spectrum of~$\Gamma^{-1}$ lies in a compact interval of $(0,\infty)$ which depends only on~$N$. We fix a contour in the right half plane around this interval, at a positive distance from it which depends only on~$N$.
+
+The symbol of~$\Gamma^{-1}$ is analytic in a strip around the real momenta. In a narrower strip, and for $\lambda$ on the contour, $\lambda$ minus the symbol has a bounded inverse, so that the kernel of $(\lambda-\Gamma^{-1})^{-1}$ decays exponentially, uniformly on the contour. For a smaller~$\nu'$ its norm $\|\cdot\|_{\nu'}$ is at most~$C$ there, on~$\Z^4$ and, for the periodic sums of these kernels, on~$\Lambda$.
+
+We decrease $c$ and then~$c'$ so that $\|\mathcal C(V)^{-1}-\Gamma^{-1}\|_{\nu'}$ is less than $(2C)^{-1}$ and less than half the distance of the contour from the spectrum of~$\Gamma^{-1}$. Then the Neumann series in $(\mathcal C(V)^{-1}-\Gamma^{-1})(\lambda-\Gamma^{-1})^{-1}$ gives $(\lambda-\mathcal C(V)^{-1})^{-1}$ on the contour, with norm at most~$2C$. Since $\mathcal C(V)^{-1}$ and~$\Gamma^{-1}$ are symmetric and the operator norm of their difference is at most its norm $\|\cdot\|_{\nu'}$, which is less than half this distance, the spectrum of~$\mathcal C(V)^{-1}$ also lies inside the contour, and the formula applies to it. In a direction~$\dot B$,
+\begin{equation*}
+\partial_{\dot B}\big(\lambda-\mathcal C(V)^{-1}\big)^{-1}=\big(\lambda-\mathcal C(V)^{-1}\big)^{-1}\,\big(\partial_{\dot B}\mathcal C(V)^{-1}\big)\,\big(\lambda-\mathcal C(V)^{-1}\big)^{-1}\,.
+\end{equation*}
+So every derivative at $V=1$ of the integrand is a finite sum of products of derivatives of~$\mathcal C(V)^{-1}$ and of resolvents $(\lambda-\Gamma^{-1})^{-1}$, with bounds which are uniform on the contour. The contour has finite length, and the claim follows for $\mathcal C(V)$ and~$\log\mathcal C(V)$.
+
+On~$\Z^4$ the construction is the same, with bounded fields. The coefficients on~$\Lambda$ are the same sums of products as on~$\Z^4$, formed with periodic kernels: the derivatives of~$\Phi$ at the flat fields on~$\Lambda$ are the periodic sums of those on~$\Z^4$, as in Subsection~\ref{s.torus}, and so is~$\Gamma$. If we sum a product of two kernels with exponentially decaying coefficients along the chain from its first argument, as in Step~3 of the proof of Lemma~\ref{l.graphs}, we see that the periodic sum of the product is the product of the periodic sums. In particular the periodic sum of $(\lambda-\Gamma^{-1})^{-1}$ is the resolvent of~$\Gamma^{-1}$ on~$\Lambda$.
+
+A derivative at $V=1$ of the maps in~(ii) is a sum of compositions of multilinear maps, and in each composition the factors form a tree without cycles. We sum it along this tree from the first argument. Then the sums over the links of~$\Lambda$ and over their lifts combine to sums over the links of~$\Z^4$, and every other argument receives a lift. So the coefficient on~$\Lambda$ at given links is the sum of the coefficients on~$\Z^4$ at a fixed lift of the first link and at all lifts of the others. For links in a cube of side at most $L/(2b)$, the lifts in the corresponding cube of~$\Z^4$ give the coefficient on~$\Z^4$. Every other lift of an argument, an external alias, has a distance at least $L/(2b)$ from the lift of the first argument, in units of the coarse lattice, since the torus has the side $L/b$ in these units. By the exponential decay of the coefficients on~$\Z^4$, the aliases add up to at most $Ce^{-L/C}$.
+
+For $\mathcal C(V)$ and $\log\mathcal C(V)$ these bounds hold uniformly for~$\lambda$ on the contour, which has finite length, so the error is at most $Ce^{-L/C}$ also after the integration over~$\lambda$. This proves~(i) and the first two claims of~(ii).
+
+\emph{Step 2.} The chain rule, the equation for the critical point, and the rules for inverses and for the functional calculus hold for the Taylor coefficients at the flat field. Each of these rules is an identity between multilinear maps with exponentially decaying coefficients. At fields of polynomial growth both sides converge absolutely, and they are the limits of their values at fields which are cut off at large distances. So the rules continue to hold, order by order, when such fields are inserted. This proves the last claim of~(ii).
+
+We prove~(iii). Let $\mathfrak a(t)$ be the formal power series obtained by inserting $tA^{(1)}$ into the Taylor series of $B\mapsto\log U_*(\exp(B))$. Its coefficients are fields of polynomial growth which vanish on~$\mathcal T$, and they solve the equation for a critical point of $\Phi(\cdot,U^{(t)})$, expanded at the flat field, order by order in~$t$.
+
+The series~$t\tilde A^{(1)}$ solves the same equations. Indeed, for $|t|\le t_0$ the field~$\tilde U^{(t)}$ is a critical point of $\Phi(\cdot,U^{(t)})$: the action~$W_{\infty,0}$ is stationary at~$U^{(t/b^2)}$ by part~(ii) of Lemma~\ref{l.image}, hence at its gauge transform~$\tilde U^{(t)}$, and the second term of~$\Phi$ is minimal there because $Q(\tilde U^{(t)})=U^{(t)}$ by part~(i) of that lemma. The Taylor coefficients in~$t$ of the derivative of~$\Phi$ at this pair of fields are obtained by the same insertions, since each term of~$\Phi$ depends on finitely many links.
+
+At the order~$t^n$ the equations say that $\Gamma^{-1}$ applied to the coefficient of~$t^n$ is a polynomial in the coefficients of lower order. If $\Gamma^{-1}a=0$ for a field~$a$ of polynomial growth on the free links, then $a=\Gamma\Gamma^{-1}a=0$, since $\Gamma$ has an exponentially decaying kernel. By induction $\mathfrak a(t)=t\tilde A^{(1)}$.
+
+Consequently, inserting $tA^{(1)}$ into the Taylor series of $\mathcal C(V)^{-1}$ gives the second derivative of~$\Phi$ at $(\tilde U^{(t)},U^{(t)})$ in the free links. Since $\rho(\exp Y)=\nf12|Y|^2+O(|Y|^4)$, this is $I^*(\tilde{\mathcal K}+Q'^*Q')I=\mathcal C^{-1}$. The result for $\log\mathcal C(V)$ follows by the rules above.
+\end{proof}
+
+\begin{lemma}[The one-loop term]
+\label{l.fixedfield}
+The following identities hold.
+\begin{enumerate}[label=(\roman*)]
+\item $a_{\infty,1}=-[t^2]\operatorname{Tr}\log\mathcal C$.
+\item $1-Q'\mathcal J=\mathcal K$, as covariant $t$-kernels on the coarse lattice.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We compare the expansion of Section~\ref{s.perturbative} with Laplace's method at a fixed coarse field, and evaluate the result at the field~$U^{(t)}$.
+
+\emph{Step 1.} Let $\Lambda$ be a torus whose side is a multiple of~$b$. In the coordinates $\exp(Ia)U_*(V)$ Haar measure has a density which is a product over the free links of one function of~$a_e$, and this function does not depend on~$U_*(V)$, by the invariance of Haar measure under right multiplication. On the fixed torus~$\Lambda$ we apply Laplace's method with parameters~\cite[Section~7.7]{hormander1983}. Minus the logarithm of the integral of~\eqref{e.laplace} over the region of integration is
+\begin{equation*}
+\beta F_0(V)+F_1(V)+\beta^{-1}F_2(V)+O(\beta^{-2})\,,
+\end{equation*}
+up to a number which does not depend on~$V$, uniformly for $|V_e|\le c'$; the constant in the error may depend on~$\Lambda$. Here $F_0(V)=\Phi(U_*(V),V)$, $F_1(V)=W_{\infty,1}(U_*(V))-\nf12\log\det\mathcal C(V)$, and $F_2$ is smooth.
+
+Let $V=\exp(\beta^{-\nf12}B)$. Taylor's formula for $F_0$ and~$F_1$ in the coordinates $\exp(B)$ gives an expansion of this quantity up to $O(\beta^{-\nf32})$ and a term which does not depend on~$B$. Asymptotic expansions are unique. Comparing with~\eqref{e.series} on~$\Lambda$, we find that the part of degree~$l$ of the coefficient of $\beta^{-(l-2)/2}$ is $D^lF_0(1)[B,\ldots,B]/l!$ for $2\le l\le4$, and that the part of degree two of the coefficient of~$\beta^{-1}$ is $\nf12D^2F_1(1)[B,B]$.
+
+\emph{Step 2.} On~$\Z^4$ let
+\begin{equation*}
+\mathfrak d(V)=\sum_xW_{\infty,1}^\circ(\theta_xU_*(V))-\frac12\sum_e\tr\big[\log\mathcal C(V)\big](e,e)\,,
+\end{equation*}
+where $x$ runs over the points and $e$ over the free links of the cell $\{0,\ldots,b-1\}^4$. It is smooth, and by part~(ii) of Lemma~\ref{l.criticalfield} its derivatives~$\mathfrak d_l$ at the flat field form a density.
+
+A coarse gauge transformation~$\gamma$ near one extends to the fine gauge transformation~$\bar\gamma$, which is constant on cells and preserves the condition $U=1$ on~$\mathcal T$. Then $\Phi(\bar\gamma U,\gamma V)=\Phi(U,V)$, so $U_*(\gamma V)=\bar\gamma U_*(V)$, and $\mathcal C(\gamma V)$ is the conjugate of~$\mathcal C(V)$ by~$\operatorname{Ad}(\bar\gamma)$. Hence $\mathfrak d$ is gauge invariant. Its first derivative vanishes, as the Lie algebra has no nonzero invariant element, and $\mathfrak d_2(\nabla\phi,A)=0$ as in Subsection~\ref{s.magnetic}.
+
+On~$\Lambda$, $F_1$ is the sum of the translates of the corresponding function~$\mathfrak d^\Lambda$ by the coarse vectors, so $D^2F_1(1)=K_{\mathfrak d^\Lambda}$. The coefficients of $\mathfrak d^\Lambda_2$ converge to those of~$\mathfrak d_2$ as the side of~$\Lambda$ tends to infinity, by part~(ii) of Lemma~\ref{l.criticalfield}, and those of~\eqref{e.series} converge by part~(iv) of Lemma~\ref{l.graphs}. With Step~1 and part~(iv) of Lemma~\ref{l.flowseries} we obtain $K_{\mathfrak d}=a_{\infty,1}K_\infty+D^2W_{\infty,1}(1)$, whose Maxwell coefficient is~$a_{\infty,1}$ by the same lemma. By Lemma~\ref{l.fieldmaxwell}, $a_{\infty,1}=2[t^2]\,\mathfrak d(U^{(t)})$.
+
+\emph{Step 3.} We evaluate~$\mathfrak d$ at~$U^{(t)}$ with part~(iii) of Lemma~\ref{l.criticalfield}. The second sum becomes $-\nf12\operatorname{Tr}\log\mathcal C$, modulo~$t^3$. The first sum becomes $\sum_xW_{\infty,1}^\circ(\theta_x\tilde U^{(t)})=b^4\,W_{\infty,1}^\circ(U^{(t/b^2)})$, by gauge invariance and~\eqref{e.magtrans}. By Lemma~\ref{l.fieldmaxwell} and part~(iv) of Lemma~\ref{l.flowseries}, two times its coefficient of~$t^2$ is $b^4\cdot b^{-4}\,\pi(W_{\infty,1})=0$. With Step~2 this proves~(i).
+
+\emph{Step 4.} By Step~1 on tori, its limit on~$\Z^4$ and part~(iv) of Lemma~\ref{l.flowseries}, the derivatives of~$F_0$ at the flat field of the orders two to four are those of~$W_{\infty,0}$. The second derivative of a function at~$U^{(t)}$, modulo~$t^3$, depends only on its derivatives at the flat field of order at most four. So the second derivative of~$F_0$ at~$U^{(t)}$ is~$\mathcal K$.
+
+On the other hand $F_0(V)=\Phi(U_*(V),V)$, and $U_*(V)$ is a critical point. So the second derivative of~$F_0$ is the Schur complement, with respect to the free links, of the second derivative of~$\Phi$. At $(\tilde U^{(t)},U^{(t)})$ the latter is the form $(a,B)\mapsto\ip{Ia}{\tilde{\mathcal K}Ia}+\|B-Q'Ia\|^2$, whose Schur complement is $1-Q'I\mathcal CI^*Q'^*=1-Q'\mathcal J$. By Lemma~\ref{l.criticalfield} these identities hold for the Taylor polynomials in~$t$.
+\end{proof}
+
+\subsection{The first coefficient}
+\label{s.oneloop}
+
+For a fine function~$\psi$, the gauge transformation $\exp(-\varepsilon\psi)$ maps $\tilde U^{(t)}$ to $\exp(\varepsilon\tilde\nabla\psi+O(\varepsilon^2))\tilde U^{(t)}$. By the gauge covariance of~$Q$ it maps the image~$U^{(t)}$ to $\exp(\varepsilon\nabla^{(t)}(\psi(b\,\cdot))+O(\varepsilon^2))U^{(t)}$. Differentiating in~$\varepsilon$, and differentiating the gauge invariance of~$W_{\infty,0}$ in~$\varepsilon$ and in~$A$ at the stationary points $\tilde U^{(t)}$ and~$U^{(t)}$, we obtain
+\begin{equation}
+\label{e.threeids}
+Q'\tilde\nabla\psi=\nabla^{(t)}\big(\psi(b\,\cdot)\big)\,,\qquad\tilde{\mathcal K}\tilde\nabla=0\,,\qquad\mathcal K\nabla^{(t)}=0\,.
+\end{equation}
+
+The symbol of $\mathcal K+\nabla^{(t)}\nabla^{(t)*}$ at $t=0$ is $\hat K_\infty+hh^*\ge c(\hat K_0+hh^*)=c|h|^2$, by Lemma~\ref{l.km}, and that of $\nabla^{(t)*}\nabla^{(t)}$ is~$|h|^2$. More generally, let $\mathcal K_\sharp$ be a self-adjoint covariant $t$-kernel on fields and $\nabla_\sharp$ a covariant $t$-kernel from functions to fields, with $\mathcal K_\sharp\nabla_\sharp=0$, such that the symbols at $t=0$ of $\mathcal K_\sharp+\nabla_\sharp\nabla_\sharp^*$ and of $\nabla_\sharp^*\nabla_\sharp$ are positive semidefinite. For $\eta>0$ their \emph{regulated energy} is
+\begin{equation*}
+\mathfrak E(\mathcal K_\sharp,\nabla_\sharp;\eta)\coloneqq\frac12\operatorname{Tr}\log\big(\mathcal K_\sharp+\nabla_\sharp\nabla_\sharp^*+\eta^2\big)-\operatorname{Tr}\log\big(\nabla_\sharp^*\nabla_\sharp+\eta^2\big)\,,
+\end{equation*}
+defined by Lemma~\ref{l.covariant}. Let $\mathfrak E_2(\eta)\coloneqq2[t^2]\,\mathfrak E(\mathcal K,\nabla^{(t)};\eta)$. The mass~$\eta$ plays the role of the inverse of the distance~$R$ in the sketch in Section~\ref{s.perturbative}.
+
+\begin{proposition}[The first coefficient]
+\label{p.oneloop}
+$a_{\infty,1}=-\kappa\log b$.
+\end{proposition}
+
+For the proof we change variables in the fine fields. We call a fine function \emph{internal} if it vanishes on~$b\Z^4$. For a coarse field~$B$ let $\chi_B$ be the internal function with $\chi_B(by+z)=b^{-1}\sum_iz_iB_{(y,i)}$ for $z\in\{0,\ldots,b-1\}^4$. We define a map~$\mathcal A$ from triples $(a,\chi,B)$ of a free field, an internal function and a coarse field to pairs of a fine field and a coarse field, and a map~$\mathcal B$ from pairs $(\chi,\phi)$ of an internal and a coarse function to fine functions, by
+\begin{gather*}
+\mathcal A(a,\chi,B)=\big(A,\,b^{-1}B-Q'A\big)\,,\qquad A=Ia+b^{-1}\mathcal JB+\tilde\nabla\big(\chi+b^{-1}\chi_B\big)\,,\\
+\mathcal B(\chi,\phi)=\chi+b^{-2}\big(\bar\phi+\chi_{\nabla^{(t)}\phi}\big)\,.
+\end{gather*}
+
+\begin{lemma}[The change of variables]
+\label{l.changevariables}
+The maps $\mathcal A$ and~$\mathcal B$ are covariant $t$-kernels with covariant inverses, $[t^2]\,\mathfrak j(\mathcal A)=[t^2]\,\mathfrak j(\mathcal B)=0$, and
+\begin{equation}
+\label{e.blockform}
+\mathcal A^*(\tilde{\mathcal K}\oplus1)\mathcal A=\mathcal C^{-1}\oplus0\oplus b^{-2}\mathcal K\,,\qquad\mathcal A^{-1}(\tilde\nabla\oplus0)\mathcal B(\chi,\phi)=\big(0,\chi,b^{-1}\nabla^{(t)}\phi\big)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The map~$\mathcal A$ is the composition of the five maps
+\begin{gather*}
+(a,\chi,B)\mapsto(a,\chi+b^{-1}\chi_B,B)\,,\qquad(a,\chi,B)\mapsto(Ia+\tilde\nabla\chi,B)\,,\qquad(A,B)\mapsto(A+b^{-1}\mathcal JB,B)\,,\\
+(A,B)\mapsto(A,b^{-1}B)\,,\qquad(A,v)\mapsto(A,v-Q'A)\,.
+\end{gather*}
+They are covariant $t$-kernels by Subsection~\ref{s.fixedfield}, since $B\mapsto\chi_B$ has constant coefficients. The first, third and fifth have the form $1+\mathfrak n$ of part~(iv) of Lemma~\ref{l.covariant}, with the inverse $1-\mathfrak n$, and the fourth has constant coefficients. On the links of~$\mathcal T$, where $\tilde U^{(t)}$ is one, the second map is $(a,\chi)\mapsto\nabla\chi$. This is a map~$M_{\mathcal T}$ with constant coefficients. It is invertible, because the links of~$\mathcal T$ in a cell form a tree which contains all its points, and internal functions vanish at the corner~$by$. So the second map is the composition of $(a,\chi)\mapsto(a,M_{\mathcal T}\chi)$ with a map of the form $1+\mathfrak n$.
+
+The map~$\mathcal B$ is the composition of $(\chi,\phi)\mapsto(\chi+b^{-2}\chi_{\nabla^{(t)}\phi},\phi)$ with the map $(\chi,\phi)\mapsto\chi+b^{-2}\bar\phi$. The latter has constant coefficients, and it is invertible, as a fine function~$\psi$ is the image of a pair with $\phi(y)=b^2\psi(by)$. So $\mathcal A$ and~$\mathcal B$ have covariant inverses, and by part~(iv) of Lemma~\ref{l.covariant} their Jacobians vanish at the order~$t^2$.
+
+Internal functions vanish on~$b\Z^4$, so $Q'\tilde\nabla(\chi+b^{-1}\chi_B)=0$ by~\eqref{e.threeids}, and $\tilde{\mathcal K}$ annihilates gradients. With $v=b^{-1}B$, the form $\ip A{\tilde{\mathcal K}A}+\|v-Q'A\|^2$ is therefore $\ip{A'}{\tilde{\mathcal K}A'}+\|v-Q'A'\|^2$ with $A'=Ia+\mathcal Jv$. Completing the square with $\mathcal J=I\mathcal CI^*Q'^*$ and using part~(ii) of Lemma~\ref{l.fixedfield}, it is $\ip a{\mathcal C^{-1}a}+\ip v{(1-Q'\mathcal J)v}=\ip a{\mathcal C^{-1}a}+b^{-2}\ip B{\mathcal KB}$. This is the first identity in~\eqref{e.blockform}.
+
+For a coarse function~$\phi$ the field $\tilde\nabla\bar\phi$ vanishes on~$\mathcal T$, where $\tilde U^{(t)}$ is one. By~\eqref{e.threeids}, $(\tilde{\mathcal K}+Q'^*Q')\tilde\nabla\bar\phi=Q'^*\nabla^{(t)}\phi$, so $\mathcal C^{-1}I^*\tilde\nabla\bar\phi=I^*Q'^*\nabla^{(t)}\phi$ and $\tilde\nabla\bar\phi=\mathcal J\nabla^{(t)}\phi$. Hence $\mathcal A(0,\chi,b^{-1}\nabla^{(t)}\phi)$ has the fine component $\tilde\nabla\mathcal B(\chi,\phi)$. Its coarse component is $b^{-2}\nabla^{(t)}\phi-\nabla^{(t)}(b^{-2}\phi)=0$, by~\eqref{e.threeids}. This is the second identity.
+\end{proof}
+
+\begin{lemma}[The fluctuation determinant]
+\label{l.determinant}
+As $\eta\to0$, $[t^2]\operatorname{Tr}\log(\mathcal C^{-1}+\eta^2)=\mathfrak E_2(\eta)-\mathfrak E_2(b\eta)+o(1)$.
+\end{lemma}
+
+\begin{proof}
+We join the regulated energy of the fine pair to that of the pair in the new variables by a path. Along it the energy changes by a Jacobian, which vanishes at the order~$t^2$, and by a term with the factor~$\eta^2$, which tends to zero.
+
+\emph{Step 1.} Let $\mathfrak E_{\mathrm f}(\eta)=\mathfrak E(\tilde{\mathcal K}\oplus1,\tilde\nabla\oplus0;\eta)$ and $\mathfrak E_{\mathrm n}(\eta)=\mathfrak E(\mathcal A^*(\tilde{\mathcal K}\oplus1)\mathcal A,\mathcal A^{-1}(\tilde\nabla\oplus0)\mathcal B;\eta)$; the two pairs satisfy the conditions of the definition by~\eqref{e.threeids} and Lemma~\ref{l.km}. The second block of~$\mathfrak E_{\mathrm f}$ contributes a term which does not depend on~$t$. The rest of~$\mathfrak E_{\mathrm f}$ is the regulated energy of $\tilde{\mathcal K}$ and~$\tilde\nabla$. These are the conjugates by the pointwise map $\operatorname{Ad}(g_\circ)$ of the second derivative of~$W_{\infty,0}$ and of the gradient at~$U^{(t/b^2)}$, which are covariant on the fine lattice with $t/b^2$ in place of~$t$. Conjugation does not change diagonal traces. So the trace over a cell is $b^4$ times the trace at one fine point, and $2[t^2]\mathfrak E_{\mathrm f}(\eta)=b^4\cdot b^{-4}\,\mathfrak E_2(\eta)$.
+
+By~\eqref{e.blockform}, the two operators in the definition of~$\mathfrak E_{\mathrm n}(\eta)$ are $(\mathcal C^{-1}+\eta^2)\oplus(1+\eta^2)\oplus b^{-2}(\mathcal K+\nabla^{(t)}\nabla^{(t)*}+b^2\eta^2)$ and $(1+\eta^2)\oplus b^{-2}(\nabla^{(t)*}\nabla^{(t)}+b^2\eta^2)$. The factors $b^{-2}$ and the blocks $1+\eta^2$ contribute terms which do not depend on~$t$, so that $2[t^2]\mathfrak E_{\mathrm n}(\eta)=[t^2]\operatorname{Tr}\log(\mathcal C^{-1}+\eta^2)+\mathfrak E_2(b\eta)$. It remains to show that $[t^2](\mathfrak E_{\mathrm n}(\eta)-\mathfrak E_{\mathrm f}(\eta))$ tends to zero as $\eta\to0$.
+
+\emph{Step 2.} For $0\le\vartheta\le1$ let
+\begin{equation*}
+\mathcal A_\vartheta=\big((1-\vartheta)+\vartheta(\mathcal A\mathcal A^*)^{-1}\big)^{-\nf12}\,,\qquad\mathcal B_\vartheta=\big((1-\vartheta)+\vartheta(\mathcal B\mathcal B^*)^{-1}\big)^{-\nf12}\,,
+\end{equation*}
+defined by part~(iii) of Lemma~\ref{l.covariant}. Then $\mathcal U=\mathcal A_1^{-1}\mathcal A$ and $\mathcal U'=\mathcal B_1^{-1}\mathcal B$ are unitary. Let $\mathcal K_\vartheta=\mathcal A_\vartheta^*(\tilde{\mathcal K}\oplus1)\mathcal A_\vartheta$ and $\nabla_\vartheta=\mathcal A_\vartheta^{-1}(\tilde\nabla\oplus0)\mathcal B_\vartheta$, and let $\mathfrak E_\vartheta$ be their regulated energy. At $\vartheta=0$ it is~$\mathfrak E_{\mathrm f}$. At $\vartheta=1$ the pair is conjugate by $\mathcal U$ and~$\mathcal U'$ to the pair of~$\mathfrak E_{\mathrm n}$, and by Lemma~\ref{l.covariant} the traces do not change; so $\mathfrak E_1=\mathfrak E_{\mathrm n}$.
+
+Since $\mathcal K_\vartheta\nabla_\vartheta=0$, the operator $\square=\mathcal K_\vartheta+\nabla_\vartheta\nabla_\vartheta^*$ commutes with~$\mathcal K_\vartheta$ and with $\nabla_\vartheta\nabla_\vartheta^*$, and $\square\nabla_\vartheta=\nabla_\vartheta\nabla_\vartheta^*\nabla_\vartheta$. So the resolvents $\mathcal O=(\square+\eta^2)^{-1}$ and $\mathcal O'=(\nabla_\vartheta^*\nabla_\vartheta+\eta^2)^{-1}$ satisfy $\mathcal O\nabla_\vartheta=\nabla_\vartheta\mathcal O'$. Here and below we omit the index~$\vartheta$ on $\square$, $\mathcal O$, $\mathcal O'$ and on the generators $\mathcal X=\mathcal A_\vartheta^{-1}\partial_\vartheta\mathcal A_\vartheta$ and $\mathcal Z=\mathcal B_\vartheta^{-1}\partial_\vartheta\mathcal B_\vartheta$.
+
+Then $\partial_\vartheta\mathcal K_\vartheta=\mathcal X^*\mathcal K_\vartheta+\mathcal K_\vartheta\mathcal X$ and $\partial_\vartheta\nabla_\vartheta=-\mathcal X\nabla_\vartheta+\nabla_\vartheta\mathcal Z$. By part~(iii) of Lemma~\ref{l.covariant}, cyclicity, and the relations above, with $\nabla=\nabla_\vartheta$,
+\begin{align*}
+\frac12\partial_\vartheta\operatorname{Tr}\log(\square+\eta^2)&=\frac12\operatorname{Tr}\big(\mathcal O(\mathcal K_\vartheta-\nabla\nabla^*)(\mathcal X+\mathcal X^*)\big)+\frac12\operatorname{Tr}\big(\mathcal O'\nabla^*\nabla(\mathcal Z+\mathcal Z^*)\big)\,,\\
+\partial_\vartheta\operatorname{Tr}\log(\nabla^*\nabla+\eta^2)&=-\operatorname{Tr}\big(\mathcal O\nabla\nabla^*(\mathcal X+\mathcal X^*)\big)+\operatorname{Tr}\big(\mathcal O'\nabla^*\nabla(\mathcal Z+\mathcal Z^*)\big)\,.
+\end{align*}
+Since $\mathcal O\square=1-\eta^2\mathcal O$, $\mathcal O'\nabla^*\nabla=1-\eta^2\mathcal O'$, and the traces of a $t$-kernel and of its adjoint agree,
+\begin{equation}
+\label{e.variation}
+\partial_\vartheta\mathfrak E_\vartheta=\operatorname{Tr}(\mathcal X-\mathcal Z)-\eta^2\operatorname{Tr}\big(\mathcal O\mathcal X-\mathcal O'\mathcal Z\big)\,.
+\end{equation}
+By part~(iv) of Lemma~\ref{l.covariant}, $\operatorname{Tr}\mathcal X=\partial_\vartheta\mathfrak j(\mathcal A_\vartheta)$, and $\mathfrak j(\mathcal A_1)=\mathfrak j(\mathcal A)$ since $\mathfrak j(\mathcal U)=0$. With Lemma~\ref{l.changevariables}, the first term of~\eqref{e.variation} integrates to zero at the order~$t^2$. It remains to show that $|[t^2]\operatorname{Tr}(\mathcal O\mathcal X)|\le C\eta^{-1}$, and the same for $\mathcal O'\mathcal Z$, uniformly in~$\vartheta$.
+
+\emph{Step 3.} At $t=0$ and $k=0$ the symbols act on fields and functions which are periodic under~$b\Z^4$. There the kernel of the symbol of $\tilde{\mathcal K}\oplus1$ is the orthogonal sum of the range of $\tilde\nabla\oplus0$ and of the space~$\mathfrak v$ of the pairs of a constant fine field and zero, since $K_\infty$ and~$K_0$ have the same kernel by Lemma~\ref{l.km}. The kernel of the symbol of $\tilde\nabla^*\tilde\nabla$ is the space~$\mathfrak w$ of constant fine functions.
+
+For a constant~$B$ the linear function $\phi(y)=b\sum_iy_iB_i$ satisfies $b^{-1}\nabla\phi=B$ at $t=0$, and $\mathcal B(0,\phi)(x)=b^{-2}\sum_ix_iB_i$. Kernels act on functions of polynomial growth, so by~\eqref{e.blockform} $\mathcal A(0,0,B)=(\tilde\nabla\mathcal B(0,\phi),0)$, the pair of the constant fine field $b^{-2}B$ and zero.
+
+A cell contains $b^4$ points, so $\mathcal A^{-1}$ maps~$\mathfrak v$ isometrically onto the constant triples $(0,0,B)$. Likewise $\mathcal B(0,\phi)=b^{-2}\bar\phi$ for constant~$\phi$, so $\mathcal B^{-1}$ maps~$\mathfrak w$ isometrically onto the constant pairs $(0,\phi)$. By~\eqref{e.blockform}, and since $h(0)=0$, $\mathcal A^{-1}$ maps the range of $\tilde\nabla\oplus0$ to the triples $(0,\chi,0)$, which are orthogonal to the constant triples.
+
+Let $P$ be the orthogonal projection onto the kernel of~$\hat\square_0(0)$. For $v\in\mathfrak v$ we have $|\mathcal A_\vartheta^{-1}v|^2=(1-\vartheta)|v|^2+\vartheta|\mathcal A^{-1}v|^2=|v|^2$, and in the same way $\mathcal A_\vartheta^{-1}$ keeps~$\mathfrak v$ orthogonal to the range of $\tilde\nabla\oplus0$ at $k=0$. The kernel of~$\hat\square_0(0)$ is the intersection of the kernel of~$\mathcal K_\vartheta$ with the orthogonal complement of the range of~$\nabla_\vartheta$, so it is $\mathcal A_\vartheta^{-1}\mathfrak v$.
+
+Differentiating $|\mathcal A_\vartheta^{-1}v|^2=|v|^2$ in~$\vartheta$ shows that the Hermitian part~$\mathcal X^h$ of~$\hat{\mathcal X}_0$ satisfies $P\mathcal X^h(0)P=0$, hence $P\mathcal X^h(k)P=O(|k|)$. We claim that, with $\langle k\rangle=(|k|^2+\eta^2)^{\nf12}$ and $\varpi=\langle k\rangle P+1-P$,
+\begin{equation}
+\label{e.weighted}
+c\varpi^2\le\hat\square_0(k)+\eta^2\le C\varpi^2
+\end{equation}
+for $|k|\le k_0$, uniformly in $\vartheta$ and in $\eta\le1$, for some $k_0>0$.
+
+First, $\hat\square_0(k)\ge c|k|^2$. For $k\ne0$ the kernel of the symbol of $\tilde{\mathcal K}\oplus1$ is the range of $\tilde\nabla\oplus0$, because the fine momenta in a cell are the points $(k+2\pi l)/b$ with $l\in\{0,\ldots,b-1\}^4$, which are not zero. So the kernel of~$\mathcal K_\vartheta$ is the range of~$\nabla_\vartheta$, and $\hat\square_0$ is the orthogonal sum of the two parts. The nonzero eigenvalues of the symbol of $\tilde{\mathcal K}\oplus1$ are at least $c|k|^2$, and the symbol of $\tilde\nabla^*\tilde\nabla$ is at least $c|k|^2$.
+
+At fixed~$k$ and $t=0$, with $\tilde{\mathcal K}\oplus1$ standing for its symbol, the nonzero eigenvalues of the symbol of~$\mathcal K_\vartheta$ are those of $(\tilde{\mathcal K}\oplus1)^{\nf12}\mathcal A_\vartheta\mathcal A_\vartheta^*(\tilde{\mathcal K}\oplus1)^{\nf12}\ge\|\mathcal A_\vartheta^{-1}\|^{-2}(\tilde{\mathcal K}\oplus1)$. By the min-max principle they are at least $\|\mathcal A_\vartheta^{-1}\|^{-2}c|k|^2$. The symbol of $\nabla_\vartheta^*\nabla_\vartheta$ is at least $\|\mathcal A_\vartheta\|^{-2}\|\mathcal B_\vartheta^{-1}\|^{-2}c|k|^2$. These norms are bounded, so $\hat\square_0(k)\ge c|k|^2$. The rank of~$\hat\square_0(0)$ does not depend on~$\vartheta$, so its nonzero eigenvalues are at least~$c$, by continuity and compactness.
+
+Since $\hat\square_0\ge0$ and $P\hat\square_0(0)P=0$, we have $P\hat\square_0(k)P=O(|k|^2)$ and $P\partial_j\hat\square_0(k)P=O(|k|)$, and by the Cauchy--Schwarz inequality $|P\hat\square_0(k)(1-P)|\le C|k|$. The upper bound in~\eqref{e.weighted} follows from $\hat\square_0\le2P\hat\square_0P+2(1-P)\hat\square_0(1-P)$. For the lower bound, the same inequality for the off-diagonal blocks gives $\hat\square_0(k)\ge c(1-P)-C|k|^2P$ for small~$|k|$. A convex combination with $\hat\square_0(k)\ge c|k|^2$, with a small weight on the first bound, gives $\hat\square_0(k)\ge c(|k|^2P+1-P)$, and adding~$\eta^2$ proves~\eqref{e.weighted}.
+
+\emph{Step 4.} Since $P\partial_j\hat\square_0P=O(|k|)$ and $\|\varpi^{-1}\|\le C\langle k\rangle^{-1}$, we have $\|\varpi^{-1}\partial^\alpha\hat\square_n\varpi^{-1}\|\le C\langle k\rangle^{-|\alpha|-2n}$ for $n\le2$ and $|\alpha|\le2$. We show
+\begin{equation*}
+\|\varpi\,\partial^\alpha\hat{\mathcal O}_n\varpi\|\le C\langle k\rangle^{-|\alpha|-2n}\qquad(n+|\alpha|\le2)\,.
+\end{equation*}
+For $n=0$, $\hat{\mathcal O}_0=(\hat\square_0+\eta^2)^{-1}$, and the bound follows from~\eqref{e.weighted} and the formulas for the derivatives of an inverse, with $\varpi\varpi^{-1}$ inserted between adjacent factors. By~\eqref{e.moyal},
+\begin{equation}
+\label{e.recursion}
+\begin{gathered}
+\hat{\mathcal O}_1=-\hat{\mathcal O}_0\big(\hat\square_1\hat{\mathcal O}_0+\{\hat\square_0,\hat{\mathcal O}_0\}_1\big)\,,\\
+\hat{\mathcal O}_2=-\hat{\mathcal O}_0\big(\hat\square_2\hat{\mathcal O}_0+\hat\square_1\hat{\mathcal O}_1+\{\hat\square_0,\hat{\mathcal O}_1\}_1+\{\hat\square_1,\hat{\mathcal O}_0\}_1+\{\hat\square_0,\hat{\mathcal O}_0\}_2\big)\,.
+\end{gathered}
+\end{equation}
+Each term is a product of derivatives of the $\hat{\mathcal O}_n$ and the~$\hat\square_n$, alternately, and of $\operatorname{ad}_X$ or~$\operatorname{ad}_X^2$, which commute with~$\varpi$. A bracket $\{\cdot,\cdot\}_{n'}$ puts $n'$ derivatives on each factor. Inserting $\varpi\varpi^{-1}$ between adjacent factors, the exponents add up to $-|\alpha|-2n$.
+
+By part~(ii) of Lemma~\ref{l.covariant}, $[t^2]\operatorname{Tr}(\mathcal O\mathcal X)$ is the integral of $\sum_{n\le2}\tr(\hat{\mathcal O}_n\hat{\mathcal X}_{2-n})$, and it is real. For $n\le1$ the integrand is at most $C\|\varpi\hat{\mathcal O}_n\varpi\|\,\|\varpi^{-1}\hat{\mathcal X}_{2-n}\varpi^{-1}\|\le C\langle k\rangle^{-4}$. The matrix~$\hat{\mathcal O}_2$ is Hermitian, so the real part of $\tr(\hat{\mathcal O}_2\hat{\mathcal X}_0)$ is $\tr(\hat{\mathcal O}_2\mathcal X^h)$. Since $P\mathcal X^hP=O(|k|)$, we have $\|\varpi^{-1}\mathcal X^h\varpi^{-1}\|\le C\langle k\rangle^{-1}$, and this term is at most $C\langle k\rangle^{-5}$.
+
+For $|k|\ge k_0$ all symbols are bounded, uniformly in $\eta\le1$. As $\int_{|k|\le1}\langle k\rangle^{-5}\dd k\le\nf{4\pi^2}3\,\eta^{-1}$, this proves the bound. The terms with $\mathcal O'\mathcal Z$ are treated in the same way, with $\mathcal B_\vartheta$, $\mathfrak w$ and $\nabla_\vartheta^*\nabla_\vartheta$ in place of $\mathcal A_\vartheta$, $\mathfrak v$ and~$\square$.
+\end{proof}
+
+\begin{lemma}[The slope]
+\label{l.slope}
+$\eta\,\partial_\eta\mathfrak E_2(\eta)=\kappa+O(\eta)$ for $0<\eta\le1$.
+\end{lemma}
+
+\begin{proof}
+We compare the symbols of two resolvents with model symbols, whose integrals give~$\kappa$.
+
+\emph{Step 1.} Here all operators act on the coarse lattice, with fibres $\R^4$ and~$\R$ tensored with the Lie algebra. Let $\square=\mathcal K+\nabla^{(t)}\nabla^{(t)*}$, $\mathcal O=(\square+\eta^2)^{-1}$ and $\mathcal O'=(\nabla^{(t)*}\nabla^{(t)}+\eta^2)^{-1}$. By part~(iii) of Lemma~\ref{l.covariant}, $\eta\partial_\eta\mathfrak E=2\eta^2(\nf12\operatorname{Tr}\mathcal O-\operatorname{Tr}\mathcal O')$, so that
+\begin{equation*}
+\eta\,\partial_\eta\mathfrak E_2(\eta)=4\eta^2\int\Big(\frac12\tr\hat{\mathcal O}_2(k)-\tr\hat{\mathcal O}'_2(k)\Big)\frac{\dd k}{(2\pi)^4}\,.
+\end{equation*}
+
+The symbol~$h$ of~$\nabla^{(t)}$ does not depend on~$t$. In~\eqref{e.moyal} for $h^*$ and~$h$, every term of the brackets contains a product of derivatives of the same entry in two different directions, which vanishes. So $\nabla^{(t)*}\nabla^{(t)}$ has the symbol~$|h|^2$. Since $\hat K_0+hh^*=|h|^2$, we have $\hat\square_0=|h|^2+\hat K_\infty-\hat K_0$. By~\eqref{e.threeids} and~\eqref{e.moyal}, at the order~$t$,
+\begin{equation*}
+\hat{\mathcal K}_1h=-\{\hat K_\infty,h\}_1=\frac i2\operatorname{ad}_X\big(\partial_1\hat K_\infty\,e_2-\partial_2\hat K_\infty\,e_1\big)+O(|k|^2)\,.
+\end{equation*}
+With $\hat K_\infty=|k|^2-kk^{\mathsf T}+O(|k|^3)$ the right side is $\nf{3i}2\operatorname{ad}_X(k_1e_2-k_2e_1)+O(|k|^2)$, and $h(k)=ik+O(|k|^2)$. Let $\Omega=e_1e_2^{\mathsf T}-e_2e_1^{\mathsf T}$, so that $\Omega k=k_2e_1-k_1e_2$. Then $\hat{\mathcal K}_1(0)=-\nf32\,\Omega\otimes\operatorname{ad}_X$. Moreover, the coefficient of~$t$ in the symbol of $\nabla^{(t)}\nabla^{(t)*}$ is $\{h,h^*\}_1$, which is $-\nf12\,\Omega\otimes\operatorname{ad}_X$ at $k=0$. Hence $\hat\square_1(0)=-2\,\Omega\otimes\operatorname{ad}_X$.
+
+\emph{Step 2.} We compare with the model symbols $\square^\circ_0=|k|^2$, $\square^\circ_1=-2\,\Omega\otimes\operatorname{ad}_X$ and $\square^\circ_2=0$. The recursion~\eqref{e.recursion} for these symbols, with $\mathcal O^\circ_0=\langle k\rangle^{-2}$, gives $\{\square^\circ_0,\mathcal O^\circ_0\}_1=\{\square^\circ_0,\mathcal O^\circ_1\}_1=0$, as the functions involved depend only on~$|k|^2$, and
+\begin{equation*}
+\mathcal O^\circ_1=2\langle k\rangle^{-4}\,\Omega\otimes\operatorname{ad}_X\,,\qquad\mathcal O^\circ_2=4\langle k\rangle^{-6}\,\Omega^2\otimes\operatorname{ad}_X^2+\big(\langle k\rangle^{-6}-2k_{12}^2\langle k\rangle^{-8}\big)\operatorname{ad}_X^2\,,
+\end{equation*}
+where $k_{12}^2=k_1^2+k_2^2$. The last term is $-\langle k\rangle^{-2}\{\square^\circ_0,\mathcal O^\circ_0\}_2$, since $\partial_j^2\langle k\rangle^{-2}=-2\langle k\rangle^{-4}+8k_j^2\langle k\rangle^{-6}$. For the ghost, $\hat{\mathcal O}'_1=0$ exactly, because $|h|^2+\eta^2$ and its inverse are functions of each other, and the model gives $\mathcal O'^\circ_2=(\langle k\rangle^{-6}-2k_{12}^2\langle k\rangle^{-8})\operatorname{ad}_X^2$.
+
+Say that a symbol~$f$ on $\{|k|\le k_0\}$ has order~$p$ if $|\partial^\alpha f|\le C_\alpha\langle k\rangle^{p-|\alpha|}$ for all~$\alpha$, uniformly in $\eta\le1$. Orders add under products, a bracket $\{\cdot,\cdot\}_n$ lowers the sum by~$2n$, and order~$p$ implies order $p-1$.
+
+Now $\hat\square_0+\eta^2\ge c\langle k\rangle^2$ has order two, and $\hat\square_0-\square^\circ_0$ has order three, since $\hat K_\infty-\hat K_0$ vanishes to third order at $k=0$. Further $\hat\square_1$ has order zero, $\hat\square_1-\square^\circ_1$ order one, and $\hat\square_2$ order zero.
+
+So $\hat{\mathcal O}_0$ has order $-2$, and $\hat{\mathcal O}_0-\mathcal O^\circ_0=\hat{\mathcal O}_0(\square^\circ_0-\hat\square_0)\mathcal O^\circ_0$ has order~$-1$.
+
+In~\eqref{e.recursion} for~$\hat{\mathcal O}_2$ the term with~$\hat\square_2$ has order~$-4$, hence order~$-5$. By~\eqref{e.recursion} at the first order, $\hat{\mathcal O}_1$ has order~$-4$ and $\hat{\mathcal O}_1-\mathcal O^\circ_1$ has order~$-3$. So every other term has order $-6$, and replacing one factor by its model changes it by a term of order~$-5$. So $\hat{\mathcal O}_2-\mathcal O^\circ_2$ and $\hat{\mathcal O}'_2-\mathcal O'^\circ_2$ have order~$-5$.
+
+\emph{Step 3.} The traces are $\tr\Omega^2=-2$ and $\tr\operatorname{ad}_X^2=-2N^2$, so $\tr(\Omega^2\otimes\operatorname{ad}_X^2)=4N^2$ and $\tr(1\otimes\operatorname{ad}_X^2)=-8N^2$. Hence
+\begin{equation*}
+\frac12\tr\mathcal O^\circ_2-\tr\mathcal O'^\circ_2=8N^2\langle k\rangle^{-6}-2N^2\big(\langle k\rangle^{-6}-2k_{12}^2\langle k\rangle^{-8}\big)\,.
+\end{equation*}
+The first term comes from the magnetic moment of the components of the field which do not commute with~$X$, and the second from their orbital motion. By symmetry $k_{12}^2$ may be replaced by $|k|^2/2$. Radial integration over~$\R^4$ gives
+\begin{equation*}
+\int\langle k\rangle^{-6}\frac{\dd k}{(2\pi)^4}=\frac1{32\pi^2\eta^2}\,,\qquad\int k_{12}^2\langle k\rangle^{-8}\frac{\dd k}{(2\pi)^4}=\frac1{96\pi^2\eta^2}\,,
+\end{equation*}
+and the model contributes $4\eta^2(8N^2-\nf23N^2)(32\pi^2\eta^2)^{-1}=N^2(4-\nf13)(4\pi^2)^{-1}=\kappa$. The difference between the integrals of the model over~$\R^4$ and over $\{|k|\le k_0\}$, the terms of order~$-5$, and the region $|k|\ge k_0$ of the torus, where all symbols are bounded, contribute $O(\eta)$, as in Step~4 of the proof of Lemma~\ref{l.determinant}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.oneloop}]
+By Lemmas \ref{l.determinant} and~\ref{l.slope}, as $\eta\to0$,
+\begin{equation*}
+[t^2]\operatorname{Tr}\log(\mathcal C^{-1}+\eta^2)=-\int_\eta^{b\eta}\big(\kappa+O(\eta')\big)\frac{\dd\eta'}{\eta'}+o(1)=-\kappa\log b+o(1)\,.
+\end{equation*}
+Since the symbol of~$\mathcal C^{-1}$ at $t=0$ is at least~$c$, the left side converges to $-[t^2]\operatorname{Tr}\log\mathcal C$, which is~$a_{\infty,1}$ by part~(i) of Lemma~\ref{l.fixedfield}.
+\end{proof}
+
+\subsection{The second coefficient and the deduction}
+\label{s.deduction}
+
+The number~$a_{\infty,2}$ is computed in Appendix~\ref{s.twoloop}, where the following proposition is proved. It concerns the pair $(W_{\infty,0},W_{\infty,1})$ of Lemma~\ref{l.flowseries}.
+
+\begin{proposition}[The second coefficient]
+\label{p.twoloop}
+There is a function $R\mapsto\mathcal E_R$, defined for $R\ge2$ by the pair $(W_{\infty,0},W_{\infty,1})$, with
+\begin{equation*}
+\mathcal E_{bR}=a_{\infty,2}+\mathcal E_R+o(1)\,,\qquad R\,\frac{\dd\mathcal E_R}{\dd R}=-\frac{51}{121}\,\kappa^2+O\big(R^{-\nf12}\big)
+\end{equation*}
+as $R\to\infty$. Consequently $a_{\infty,2}=-\nf{51}{121}\,\kappa^2\log b$.
+\end{proposition}
+
+The last statement follows from the first two: $\mathcal E_{bR}-\mathcal E_R$ is the integral of $-\nf{51}{121}\kappa^2R'^{-1}+O(R'^{-\nf32})$ over $R\le R'\le bR$, which is $-\nf{51}{121}\kappa^2\log b+O(R^{-\nf12})$.
+
+\begin{proof}[Proof of Proposition~\ref{p.coefficients}]
+By Propositions \ref{p.oneloop} and~\ref{p.twoloop} and part~(iv) of Proposition~\ref{p.perturbative}, the numbers $a_{m,1}$ and~$a_{m,2}$ converge to $-\kappa\log b$ and $-\nf{51}{121}\,\kappa^2\log b$.
+\end{proof}

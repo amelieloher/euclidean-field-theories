@@ -1,0 +1,8 @@
+{
+  "challenge_module": "KPZChallenges.SHFFluct.Challenge",
+  "solution_module": "KPZChallenges.SHFFluct.Solution",
+  "theorem_names": ["KPZChallenges.SHFFluct.theoremC", "KPZChallenges.SHFFluct.tsai_sizeFunction", "KPZChallenges.SHFFluct.theoremD", "KPZChallenges.SHFFluct.theoremD_partExchange", "KPZChallenges.SHFFluct.tsai_exchange", "KPZChallenges.SHFFluct.tsai_mollifierIndependence"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,548 @@
+\section{Uniqueness of the stationary height}\label{s.uniqueness}
+
+Throughout this section $(\cL,h)$ is a strong limit (Theorem~\ref{t.limit}). The function $\cL_{s,t}(y,x)$, for $s<t$ and $y,x\in\R^2$, is the limit of the rescaled height that grows from the point~$y$ at the time~$s$ and is observed above~$x$ at the time~$t$, and
+\begin{equation*}
+\cG_{s,t}(y,x)=\cL_{s,t}(y,x)+\frac{|x-y|^2}{2(t-s)}
+\end{equation*}
+is its gain, the part of $\cL$ that is due to the noise. Without noise $\cG=0$. In the limit the equation is the maximisation~\eqref{e.max}, and the solution that starts at the time~$-T$ from a continuous height~$f$ of at most linear growth is
+\begin{equation*}
+h^{f,T}_t(x)=\max_{y\in\R^2}\bigl\{f(y)+\cL_{-T,t}(y,x)\bigr\}\qquad(t>-T)\,,
+\end{equation*}
+as in~\eqref{e.hf}. The function $h$ is the stationary height, normalised by $h_0(0)=0$. By the second identity of~\eqref{e.max} it is itself a solution of this kind: $h=h^{h_{-T},T}$ at all times after~$-T$.
+
+We prove Theorem~\ref{t.C}. Its main assertion is that for every continuous~$f$ with $f(x)=o(|x|)$, and every compact set~$E$ of space-time,
+\begin{equation*}
+h^{f,T}_t(x)-h^{f,T}_0(0)=h_t(x)\qquad\text{for all $(t,x)\in E$, once $T$ is large.}
+\end{equation*}
+This is~\eqref{e.attraction}. The proof has three steps, which Section~\ref{s.strategy.uniqueness} describes.
+\begin{enumerate}[label=(\arabic*)]
+\item At a good scale~$r$ of Lemma~\ref{l.good.scales}, the difference $\cL_{s,t_1}(y,x_1)-\cL_{s,t_2}(y,x_2)$ of the heights at two ends near the origin does not depend on the start $(s,y)$, as long as $s\leq-8r$ and the speed $|y|/|s|$ is at most about $\sqrt{q(r)/r}$, with $q(r)=\lim_TA(rT)/A(T)$ (Lemma~\ref{l.exchange}, Section~\ref{s.uniqueness.exchange}).
+\item If $f$ grows slowly, the maximisers~$y$ in~\eqref{e.hf} satisfy $|y|=o(T)$, so that their speed $|y|/T$ is below $\sqrt{q(r)/r}$ for a suitable good scale~$r$ (Lemma~\ref{l.confinement}, Section~\ref{s.uniqueness.confinement}).
+\item Good scales are frequent, by Lemma~\ref{l.good.scales}. This gives~\eqref{e.attraction} on events whose probability we bound (Lemma~\ref{l.families}, Section~\ref{s.uniqueness.rate}), and Theorem~\ref{t.C} (Section~\ref{s.uniqueness.proof}).
+\end{enumerate}
+Section~\ref{s.uniqueness.slopes} transfers the theorem to heights of any mean slope (Corollary~\ref{c.slopes}). Section~\ref{s.uniqueness.derivative} returns to the equation before the limit: the derivative of the smoothed height with respect to an earlier height concentrates, exponentially in~$A(T)$ and in law, at the points where the maximum in~\eqref{e.max} is attained (Proposition~\ref{p.derivative}).
+
+Sections~\ref{s.uniqueness.exchange}--\ref{s.uniqueness.slopes} use only properties of strong limits from Sections~\ref{s.limits} and~\ref{s.meetings}. Only Section~\ref{s.uniqueness.derivative} returns to the equation. There the condition~\eqref{e.window}, which holds in our units, gives its weaker half~\eqref{e.window.one}, the hypothesis of Lemma~\ref{l.removal}; this is the only place where either condition enters. Apart from the results that we cite, nothing about the strength~$v$ is used.
+
+The constants $C,c$ of this section depend only on the parameters named. They never depend on the strong limit, because those of Sections~\ref{s.limits} and~\ref{s.meetings} do not.
+
+\subsection{The exchange of two paths}\label{s.uniqueness.exchange}
+
+We write a point of space-time as $P=(s,y)$ or $Q=(t,x)$, and, if $s<t$,
+\begin{equation*}
+\cL(P,Q)=\cL_{s,t}(y,x)\,.
+\end{equation*}
+This is the height at~$Q$ that grows from the point~$P$. This subsection proves that the difference $\cL(P,Q_1)-\cL(P,Q_2)$ does not depend on~$P$, for the starts~$P$ and the ends $Q_1,Q_2$ of a good scale.
+
+\paragraph{A good scale near a compact set.} Fix an integer $k\geq1$ and let
+\begin{equation*}
+E_k=[-k,k]\times\bar B_k\,,\qquad \bar B_k=\{x\in\R^2:|x|\leq k\}\,.
+\end{equation*}
+Every compact subset of $\R\times\R^2$ lies in some~$E_k$. We shall compare $h^{f,T}$ and~$h$ on~$E_k$. All times of~$E_k$ are at most~$k$, and so we place the good scales of Lemma~\ref{l.good.scales} at the time~$k$ instead of~$0$. By Theorem~\ref{t.limit}(iii), with the translation by $k$ in time, the pair
+\begin{equation*}
+\bigl(\cL_{s+k,t+k}(y,x)\,,\;h_{t+k}(x)-h_k(0)\bigr)
+\end{equation*}
+has the law of $(\cL,h)$. So it is a strong limit, along the same sequence, with the same function $q(r)=\lim_TA(rT)/A(T)$ of Proposition~\ref{p.limit.units}, and its optimal paths are those of~$\cL$ translated by~$-k$ in time. Since $q(1)=1$, the bounds~\eqref{e.q} with $r'=1$ give
+\begin{equation}\label{e.uniqueness.q}
+c\,r^\delta\leq q(r)\leq C\,r^{\nf12-\delta}\qquad(r\geq1)\,.
+\end{equation}
+For $i\geq0$ let
+\begin{equation*}
+r_i=8^ir_0\,,\qquad r_0=Ck^2\,,
+\end{equation*}
+with a constant~$C$ fixed below. We call $P=(s,y)$ a \emph{start} and $Q=(t,x)$ an \emph{end at the scale~$i$} if
+\begin{equation}\label{e.uniqueness.ends}
+s\leq k-8r_i\,,\quad |y|\leq(k-s)\sqrt{\frac{q(r_i)}{r_i}}\qquad\text{and}\qquad k-\frac{r_i}4\leq t\leq k\,,\quad |x|\leq\sqrt{r_iq(r_i)}\,.
+\end{equation}
+In units of time~$r_i$ and length $\sqrt{r_iq(r_i)}$ the starts form a cone of slope one with the apex $(k,0)$; placing the apex at the time~$k$ lets the ends include the positive times of~$E_k$ below. The scale~$i$ is \emph{good} if any two optimal paths, each from a start to an end at the scale~$i$, meet at some time in $[k-2r_i,k-r_i]$. This is the definition of Lemma~\ref{l.good.scales} for the translated strong limit, and that lemma gives
+\begin{equation}\label{e.uniqueness.good}
+\P\bigl[\text{no $i$ with $i_0\leq i<i_0+m$ is good}\bigr]\leq Ce^{-cm}\qquad(i_0\geq0,\ m\geq1)\,,
+\end{equation}
+with the constants of Lemma~\ref{l.good.scales}.
+
+We fix the constant in~$r_0$ so that every point of~$E_k$ is an end at every scale. Let $(t,x)\in E_k$. If $r_0\geq8k$, then $\nf{r_i}4\geq2k$, and $t\in[-k,k]$ lies in $[k-\nf{r_i}4,k]$. By~\eqref{e.uniqueness.q}, $r_iq(r_i)\geq c\,r_i^{1+\delta}\geq c\,r_0$, and this is at least $k^2\geq|x|^2$ if $r_0\geq k^2/c$. So $r_0=Ck^2$ with $C=\max\{8,\nf1c\}$ will do.
+
+\paragraph{Without noise.} Let $\cL_{s,t}(y,x)=-|x-y|^2/(2(t-s))$, the value for $\cG=0$. Optimal paths are straight lines, and two of them meet only by accident. Take a start $P=(s,|s|e)$ far in the past, at the slope $e\in\R^2$ seen from the origin, and two ends $Q_j=(t_j,x_j)$. Expanding the squares in powers of $\nf1{|s|}$,
+\begin{equation*}
+\cL(P,Q_1)-\cL(P,Q_2)=e\cdot(x_1-x_2)+\frac12|e|^2(t_1-t_2)+O\Bigl(\frac1{|s|}\Bigr)\qquad(s\to-\infty)\,.
+\end{equation*}
+Even as $s\to-\infty$ the difference remembers the slope~$e$ of the start. (These are the increments of $e\cdot x+\nf12|e|^2t$, the stationary height of slope~$e$ without noise; compare Corollary~\ref{c.slopes}.) In a strong limit, at a good scale, it does not depend on the start at all, even at finite times.
+
+\begin{lemma}[Exchange at a good scale]\label{l.exchange}
+Let $k\geq1$ and let the scale~$i$ be good. If $P_1,P_2$ are starts and $Q_1,Q_2$ are ends at the scale~$i$, then
+\begin{equation}\label{e.uniqueness.exchange}
+\cL(P_1,Q_1)-\cL(P_1,Q_2)=\cL(P_2,Q_1)-\cL(P_2,Q_2)\,.
+\end{equation}
+Consequently, let $f$ be continuous, $T>0$, and let $Q_1=(t_1,x_1)$ and $Q_2=(t_2,x_2)$ be ends at the scale~$i$. If the maxima in~\eqref{e.hf} that define $h^{f,T}_{t_1}(x_1)$ and $h^{f,T}_{t_2}(x_2)$ are attained at points~$y$ such that $(-T,y)$ is a start at the scale~$i$, then
+\begin{equation*}
+h^{f,T}_{t_1}(x_1)-h^{f,T}_{t_2}(x_2)=\cL(P,Q_1)-\cL(P,Q_2)\qquad\text{for every start~$P$ at the scale~$i$.}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The idea is to exchange two optimal paths after a point where they meet. Let $P_j=(s_j,y_j)$ and $Q_j=(t_j,x_j)$. By Lemma~\ref{l.optimal} there is an optimal path from~$P_1$ to~$Q_1$ and one from~$P_2$ to~$Q_2$. Since the scale is good, they meet at a point $M=(u,z)$ with $k-2r_i\leq u\leq k-r_i$. By~\eqref{e.uniqueness.ends}, $s_j\leq k-8r_i<u<k-\nf{r_i}4\leq t_j$. We claim that
+\begin{equation*}
+\cL(P_1,Q_1)+\cL(P_2,Q_2)=\cL(P_1,M)+\cL(M,Q_1)+\cL(P_2,M)+\cL(M,Q_2)\leq\cL(P_1,Q_2)+\cL(P_2,Q_1)\,.
+\end{equation*}
+The equality is Definition~\ref{d.optimal} for each of the two paths, with the times $s_j<u<t_j$: along an optimal path the heights of the pieces before and after~$M$ add up to the total height. The inequality follows from the first identity of~\eqref{e.max}, $\cL_{s,t}(y,x)\geq\cL_{s,u}(y,z)+\cL_{u,t}(z,x)$, applied to the crossed pairs $\cL(P_1,M)+\cL(M,Q_2)$ and $\cL(P_2,M)+\cL(M,Q_1)$.
+
+The conditions~\eqref{e.uniqueness.ends} on starts and on ends are separate, so $(P_1,Q_2)$ and $(P_2,Q_1)$ are also pairs of a start and an end. Their optimal paths meet as well, and the same argument gives $\cL(P_1,Q_2)+\cL(P_2,Q_1)\leq\cL(P_1,Q_1)+\cL(P_2,Q_2)$. Hence equality holds, and this is~\eqref{e.uniqueness.exchange}.
+
+For the consequence, the points~$y$ for which $(-T,y)$ is a start form the disk $|y|\leq(k+T)\sqrt{\nf{q(r_i)}{r_i}}$. It is not empty, since it contains a maximiser. By~\eqref{e.uniqueness.exchange} with $P_1=P$ and $P_2=(-T,y)$,
+\begin{equation*}
+\cL_{-T,t_1}(y,x_1)=\cL_{-T,t_2}(y,x_2)+\cL(P,Q_1)-\cL(P,Q_2)
+\end{equation*}
+for all~$y$ in this disk. Both maxima in~\eqref{e.hf} are attained in the disk, and so they may be taken over the disk only. Adding~$f(y)$ to both sides and maximising over the disk gives the consequence.
+\end{proof}
+
+\subsection{Where the maximisers start}\label{s.uniqueness.confinement}
+
+Let $f$ be a continuous height of at most linear growth at the time~$-T$. The solution $h^{f,T}_t(x)$ of~\eqref{e.hf} is the maximum over~$y$ of
+\begin{equation}\label{e.uniqueness.split}
+f(y)+\cL_{-T,t}(y,x)=f(y)+\cG_{-T,t}(y,x)-\frac{|x-y|^2}{2(t+T)}\,.
+\end{equation}
+To apply Lemma~\ref{l.exchange}, the maximisers~$y$ must lie in the cone of~\eqref{e.uniqueness.ends}, that is, $|y|$ must be smaller than a small multiple of~$T$. This subsection proves $|y|=o(T)$ when $f$ grows slowly.
+
+\paragraph{The deterministic reason.} Leave out the gain, and take $x=0$ and $t=0$. Suppose that, for a number $0<a\leq1$,
+\begin{equation*}
+|f(y)-f(0)|\leq a\,(T+|y|)\qquad\text{for all }y\in\R^2\,.
+\end{equation*}
+So $|f(y)-f(0)|\leq2a\max\{T,|y|\}$. A maximiser~$y$ of $f(y)-|y|^2/(2T)$ gives at least the value at the origin, so
+\begin{equation*}
+\frac{|y|^2}{2T}\leq f(y)-f(0)\leq a\,(T+|y|)\,.
+\end{equation*}
+If $|y|\leq T$, this gives $|y|^2\leq4aT^2$. If $|y|>T$, it gives $|y|\leq4aT$. In both cases, since $a\leq1$,
+\begin{equation*}
+|y|\leq4\sqrt a\,T\,.
+\end{equation*}
+The starting point of the solution moves away from the origin with a speed of at most $4\sqrt a$, which tends to zero with~$a$. This is sharp up to the constant: if $f$ is zero except for a narrow bump of height~$aT$ at a point~$y_0$ with $|y_0|=\sqrt a\,T$, then the maximiser is near~$y_0$, since $aT-|y_0|^2/(2T)=aT/2>0$.
+
+\paragraph{The gain is one more term of this kind.} At the distance~$T$ the parabola in~\eqref{e.uniqueness.split} is of order~$T$, while the gain has the size $q(T)\leq CT^{\nf12-\delta}$, by~\eqref{e.uniqueness.q}, and grows in~$y$ only like a small power of~$|y|$ (Lemma~\ref{l.window}). So, for all~$y$, all $T\in[n,2n]$ and all $(t,x)\in E_k$ at once, the gain satisfies a bound of this kind, $|\cG_{-T,t}(y,x)|\leq n^{-\nf2{25}}(n+|y|)$, except on events of probability~$Cn^{-2}$. The centred stationary height satisfies $|h_{-n}(y)-h_{-n}(0)|\leq n^{\nf1{50}}(1+|y|)^{\nf9{10}}$ outside an event of probability $Cn^{-2}$, and so the condition with $a=n^{\nf1{50}-\nf1{10}}=n^{-\nf2{25}}$. This is the exponent of the next lemma.
+
+\begin{lemma}[Confinement of the maximisers]\label{l.confinement}
+Let $k\geq1$. There is a constant~$C$, depending only on~$k$, and there are events~$B_n$ for $n\geq C$, with $\P[B_n]\leq Cn^{-2}$, such that the following holds off~$B_n$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The stationary height at the time~$-n$ satisfies
+\begin{equation*}
+|h_{-n}(y)-h_{-n}(0)|\leq n^{-\nf2{25}}(n+|y|)\qquad\text{for all }y\in\R^2\,.
+\end{equation*}
+\item Let $n\leq T\leq2n$, $(t,x)\in E_k$ and $0\leq a\leq1$, and let $f$ be continuous with
+\begin{equation*}
+|f(y)-f(0)|\leq a\,(T+|y|)\qquad\text{for all }y\in\R^2\,.
+\end{equation*}
+Then the maximum in~\eqref{e.hf} that defines $h^{f,T}_t(x)$ is attained, and every maximiser~$y$ satisfies $|y|\leq CT(\sqrt a+T^{-\nf1{25}})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Off the event~$B_n$, the gain and the stationary height grow at most like $n^{-\nf2{25}}(n+|y|)$, and then the computation above applies to~\eqref{e.uniqueness.split}, with $a$ replaced by $a+4T^{-\nf2{25}}$.
+
+\emph{Step 1.} We define~$B_n$, with $\P[B_n]\leq Cn^{-2}$, such that off~$B_n$
+\begin{equation}\label{e.uniqueness.growth}
+|\cG_{-T,t}(y,x)|\leq n^{-\nf2{25}}(n+|y|)\quad\text{and}\quad|h_{-n}(y)-h_{-n}(0)|\leq n^{-\nf2{25}}(n+|y|)
+\end{equation}
+for all $n\leq T\leq2n$, $(t,x)\in E_k$ and $y\in\R^2$. The second bound is~(i).
+
+For the gain we read the strong limit at the scale~$n$. By Proposition~\ref{p.limit.units}, the field
+\begin{equation*}
+(s,t,y,x)\longmapsto\frac1{q(n)}\,\cL_{ns,nt}\bigl(\sqrt{nq(n)}\,y,\sqrt{nq(n)}\,x\bigr)
+\end{equation*}
+is again a strong limit. Its gain is the same expression with~$\cG$ in place of~$\cL$, because the parabola $|x-y|^2/(2(t-s))$ does not change when squared lengths are multiplied by~$nq(n)$, times by~$n$ and heights by~$\nf1{q(n)}$. Lemma~\ref{l.window} for this strong limit, with the exponent $\alpha=\nf\delta3$ and the time interval $[-2,1]$, gives a random variable $U\geq1$ with $\P[U>z]\leq C\exp(-z^c)$ for $z\geq1$ such that, back in the original units,
+\begin{equation*}
+|\cG_{s,t}(y,x)|\leq2U\,q(n)\Bigl(1+\frac{|x|+|y|}{\sqrt{nq(n)}}\Bigr)^{\nf\delta3}\qquad(-2n\leq s<t\leq n,\ x,y\in\R^2)\,.
+\end{equation*}
+The factor~$2$ bounds $((t-s)/n)^{\nf\delta2}\leq3^{\nf\delta2}$. Let $n\geq C$, so that $nq(n)\geq1$ and $n\geq2k$. If $n\leq T\leq2n$ and $(t,x)\in E_k$, then $-2n\leq-T<t\leq n$ and $|x|\leq k$. With $q(n)\leq Cn^{\nf12-\delta}$ from~\eqref{e.uniqueness.q}, and with
+\begin{equation*}
+(1+|y|)^{\nf\delta3}\leq(n+|y|)^{\nf\delta3}=(n+|y|)\,(n+|y|)^{\nf\delta3-1}\leq n^{\nf\delta3-1}(n+|y|)\,,
+\end{equation*}
+we obtain on the event $U\leq n^{\nf1{50}}$
+\begin{equation*}
+|\cG_{-T,t}(y,x)|\leq C(1+k)\,n^{\nf1{50}+\nf12-\delta+\nf\delta3-1}(n+|y|)\leq Ck\,n^{-\nf{12}{25}}(n+|y|)\,.
+\end{equation*}
+For $n\geq C$ this is at most $n^{-\nf2{25}}(n+|y|)$. The probability of $U>n^{\nf1{50}}$ is at most $C\exp(-n^{\nf c{50}})\leq Cn^{-2}$.
+
+For the stationary height, Theorem~\ref{t.limit}(iii), with the translation by~$-n$ in time, shows that $h_{-n}-h_{-n}(0)$ has the law of~$h_0$. Proposition~\ref{p.limit.units} gives $\E[\sup_y|h_0(y)|^p(1+|y|)^{-\nf{9p}{10}}]\leq C(p)$, and with $p=100$ and Markov's inequality
+\begin{equation*}
+\P\Bigl[\sup_{y\in\R^2}\frac{|h_{-n}(y)-h_{-n}(0)|}{(1+|y|)^{\nf9{10}}}>n^{\nf1{50}}\Bigr]\leq\frac{C}{n^2}\,.
+\end{equation*}
+Off this event, since $(1+|y|)^{\nf9{10}}\leq(n+|y|)^{\nf9{10}}\leq n^{-\nf1{10}}(n+|y|)$, we have $|h_{-n}(y)-h_{-n}(0)|\leq n^{\nf1{50}-\nf1{10}}(n+|y|)=n^{-\nf2{25}}(n+|y|)$. Let~$B_n$ be the union of the two exceptional events. This proves~\eqref{e.uniqueness.growth}.
+
+\emph{Step 2.} We prove~(ii). Since $T\geq n$, we may take $T\geq C$. Let~$y$ be a point at which~\eqref{e.uniqueness.split} is at least its value at $y=0$; every maximiser is such a point. Then
+\begin{equation*}
+\frac{|x-y|^2-|x|^2}{2(t+T)}\leq\bigl(f(y)-f(0)\bigr)+\bigl(\cG_{-T,t}(y,x)-\cG_{-T,t}(0,x)\bigr)\,.
+\end{equation*}
+The first bracket is at most $a(T+|y|)$. By~\eqref{e.uniqueness.growth}, and since $n^{-\nf2{25}}\leq2T^{-\nf2{25}}$ and $n\leq T$, the second is at most $4T^{-\nf2{25}}(T+|y|)$. On the left, $|x-y|^2-|x|^2\geq|y|^2-2k|y|$, and $0<t+T\leq2T$ since $|t|\leq k\leq\nf T2$. With $u=|y|/T$, and since $2k/T\leq T^{-\nf2{25}}$ for $T\geq C$,
+\begin{equation*}
+u^2\leq\frac{2k}Tu+4\bigl(a+4T^{-\nf2{25}}\bigr)(1+u)\leq b\,(1+u)\,,\qquad b=4a+17T^{-\nf2{25}}\leq21\,.
+\end{equation*}
+As in the deterministic computation, $u\leq\sqrt{2b}$ if $u\leq1$, and $u\leq2b\leq10\sqrt b$ if $u>1$. Hence $|y|\leq10\sqrt b\,T\leq CT(\sqrt a+T^{-\nf1{25}})$. So~\eqref{e.uniqueness.split} is smaller than its value at the origin outside a closed disk, and its supremum is the maximum of a continuous function on this disk. It is attained, and every maximiser satisfies the bound.
+\end{proof}
+
+\subsection{Attraction with a rate}\label{s.uniqueness.rate}
+
+We combine the good scales of Section~\ref{s.uniqueness.exchange}, which are placed at the time~$k$ near the set $E_k=[-k,k]\times\bar B_k$, with the events~$B_n$ of Lemma~\ref{l.confinement}. The second identity of~\eqref{e.max} writes the stationary height as a solution that started at the time~$-n$:
+\begin{equation}\label{e.uniqueness.past}
+h_t(x)=\max_{y\in\R^2}\bigl\{h_{-n}(y)+\cL_{-n,t}(y,x)\bigr\}=h^{h_{-n},n}_t(x)\qquad(t>-n)\,.
+\end{equation}
+So $h$ and $h^{f,T}$ are both maxima of the form~\eqref{e.hf}, and Lemma~\ref{l.exchange} can compare them. For $n\leq T<2n$ with a power of two~$n$ we start the stationary height at the time~$-n$, so that the events~$B_n$ are needed for these~$n$ only. The next lemma allows the initial height to depend on~$T$, because the heights of other slopes lead to such families (Section~\ref{s.uniqueness.slopes}).
+
+\begin{lemma}[Attraction on a large event]\label{l.families}
+Let $k\geq1$. There are $C,c>0$, depending only on~$k$, and events $(\Omega_S)_{S>0}$, increasing in~$S$, with $\P[\Omega_S^c]\leq CS^{-c}$, such that the following holds on~$\Omega_S$. For every $T\geq S$ and every continuous~$f$ with
+\begin{equation}\label{e.uniqueness.slow}
+|f(y)-f(0)|\leq S^{-\nf2{25}}(T+|y|)\qquad\text{for all }y\in\R^2\,,
+\end{equation}
+we have $h^{f,T}_t(x)-h^{f,T}_0(0)=h_t(x)$ for all $(t,x)\in E_k$.
+\end{lemma}
+
+\begin{proof}
+On~$\Omega_S$ there is a good scale~$i$ with $8^i\leq S^{\nf1{16}}$. Its cone of starts has a slope of at least $cS^{-\nf1{32}}$, and by Lemma~\ref{l.confinement} the maximisers that define $h^{f,T}$ and~$h$ move with speeds of at most $CS^{-\nf1{25}}$, which is smaller. So Lemma~\ref{l.exchange} applies to both.
+
+\emph{Step 1.} We define~$\Omega_S$ and show that $\P[\Omega_S^c]\leq CS^{-c}$. For $S\geq C$ let $\Omega_S$ be the event that some scale~$i$ with $8^i\leq S^{\nf1{16}}$ is good, and that none of the events~$B_n$ of Lemma~\ref{l.confinement} occurs for $n=2^j\geq\nf S2$. For $S<C$ let $\Omega_S$ be empty. These events increase with~$S$.
+
+The $m=1+\lfloor\log S/(16\log8)\rfloor$ integers $0\leq i<m$ satisfy $8^i\leq S^{\nf1{16}}$, so by~\eqref{e.uniqueness.good} with $i_0=0$ and Lemma~\ref{l.confinement}
+\begin{equation*}
+\P[\Omega_S^c]\leq Ce^{-cm}+\sum_{j:\,2^j\geq\nf S2}C\,2^{-2j}\leq CS^{-\nf c{16\log8}}+CS^{-2}\qquad(S\geq C)\,.
+\end{equation*}
+For $S<C$ the bound $\P[\Omega_S^c]\leq CS^{-c}$ holds once $C$ is large.
+
+\emph{Step 2.} On~$\Omega_S$, let $i$ be a good scale with $8^i\leq S^{\nf1{16}}$, let $T\geq S$, let $f$ satisfy~\eqref{e.uniqueness.slow}, and let $n=2^j$ with $n\leq T<2n$, so that $n\geq\nf S2$ and $B_n$ does not occur. We show that every maximiser~$y$ in~\eqref{e.hf} for $h^{f,T}_t(x)$, and every maximiser in~\eqref{e.uniqueness.past}, with $(t,x)\in E_k$, satisfies
+\begin{equation}\label{e.uniqueness.speed}
+|y|\leq CS^{-\nf1{25}}\,T\qquad\text{or}\qquad|y|\leq CS^{-\nf1{25}}\,n\,,
+\end{equation}
+respectively. The first bound is Lemma~\ref{l.confinement}(ii) with $a=S^{-\nf2{25}}$, since $\sqrt a+T^{-\nf1{25}}\leq2S^{-\nf1{25}}$. For the second, Lemma~\ref{l.confinement}(i) says that $f=h_{-n}$ satisfies the condition of~(ii) with $T=n$ and $a=n^{-\nf2{25}}$, and~(ii) gives $|y|\leq2Cn^{\nf{24}{25}}\leq CS^{-\nf1{25}}n$.
+
+\emph{Step 3.} The points $(-T,y)$ and $(-n,y)$ of Step~2 are starts at the scale~$i$. Indeed $r_i=8^ir_0\leq r_0S^{\nf1{16}}$, so that $k-8r_i\geq-8r_0S^{\nf1{16}}\geq-\nf S2\geq-n\geq-T$ for $S\geq C$. For the slope, $r_i\geq r_0\geq1$ and $q(r_i)\geq c$ by~\eqref{e.uniqueness.q}, so
+\begin{equation*}
+\sqrt{\frac{q(r_i)}{r_i}}\geq\frac c{\sqrt{r_i}}\geq c\,r_0^{-\nf12}S^{-\nf1{32}}\geq CS^{-\nf1{25}}\qquad(S\geq C)\,,
+\end{equation*}
+because $\nf1{25}>\nf1{32}$. With~\eqref{e.uniqueness.speed}, $|y|\leq(k+T)\sqrt{\nf{q(r_i)}{r_i}}$ at the time~$-T$, and the same with~$n$. The points $(t,x)$ and $(0,0)$ of~$E_k$ are ends at every scale.
+
+Let $P=(-T,0)$, which is a start at the scale~$i$. Lemma~\ref{l.exchange}, applied to~$f$ at the time~$-T$ and to~$h_{-n}$ at the time~$-n$, with~\eqref{e.uniqueness.past}, gives
+\begin{equation*}
+h^{f,T}_t(x)-h^{f,T}_0(0)=\cL_{-T,t}(0,x)-\cL_{-T,0}(0,0)=h_t(x)-h_0(0)=h_t(x)\,,
+\end{equation*}
+since $h_0(0)=0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.C}}\label{s.uniqueness.proof}
+
+Theorem~\ref{t.C} makes three assertions about the solutions $h^{f,T}$ of~\eqref{e.hf} in a strong limit $(\cL,h)$: the identity~\eqref{e.attraction} on every compact set for large~$T$, almost surely and for all continuous~$f$ with $f(x)=o(|x|)$; a bound on the probability that it fails for some $T\geq S$ and some~$f$ with $|f(y)-f(0)|\leq T^{\nf1{50}}(1+|y|)^{\nf9{10}}$; and the uniqueness of the invariant law, with the law of~$\cL$ determining that of $(\cL,h)$.
+
+Lemma~\ref{l.families} applies once $|f(y)-f(0)|\leq S^{-\nf2{25}}(T+|y|)$: for large~$T$ if $f(x)=o(|x|)$, and for all $T\geq S$ under the condition of the rate. For the uniqueness we start from an invariant law at the time~$-T$; the centred solution keeps this law for every integer~$T$, and it agrees with~$h_0$ on every disk once $T$ is large.
+
+\paragraph{Part 1: attraction.} Let $E$ be compact, and $k$ an integer with $E\subset E_k$. Let $f$ be continuous with $f(x)=o(|x|)$. For every $\epsilon>0$ there is~$C_\epsilon$ with $|f(y)-f(0)|\leq C_\epsilon+\epsilon|y|$ for all~$y$, so that
+\begin{equation*}
+\sup_{y\in\R^2}\frac{|f(y)-f(0)|}{T+|y|}\leq\frac{C_\epsilon}T+\epsilon\,.
+\end{equation*}
+So the left side tends to zero as $T\to\infty$, and for every~$S$ the function~$f$ satisfies~\eqref{e.uniqueness.slow} for all~$T$ larger than some~$T_1$, which depends on~$f$ and~$S$. On the event~$\Omega_S$ of Lemma~\ref{l.families} for this~$k$, the identity~\eqref{e.attraction} therefore holds on~$E$ for all $T\geq\max\{S,T_1\}$.
+
+The events~$\Omega_S$ increase with~$S$, and $\P[\Omega_S^c]\leq CS^{-c}$, so for each~$k$ their union has probability one, and it serves every~$f$ and every compact $E\subset E_k$ at once. The intersection of these unions over all integers $k\geq1$ has probability one, and on it~\eqref{e.attraction} holds for every compact~$E$ and every~$f$, for large~$T$.
+
+\paragraph{Part 2: the rate.} Let $E\subset E_k$ be compact, and let $C,c$ be the constants of Lemma~\ref{l.families} for this~$k$. Let $S\geq C$, so that $S>k$ and $h^{f,T}$ is defined on~$E$ for $T\geq S$. If $T\geq S$ and $|f(y)-f(0)|\leq T^{\nf1{50}}(1+|y|)^{\nf9{10}}$, then, since $(1+|y|)^{\nf9{10}}\leq T^{-\nf1{10}}(T+|y|)$,
+\begin{equation*}
+|f(y)-f(0)|\leq T^{\nf1{50}-\nf1{10}}(T+|y|)=T^{-\nf2{25}}(T+|y|)\leq S^{-\nf2{25}}(T+|y|)\,.
+\end{equation*}
+This is~\eqref{e.uniqueness.slow}. So on~$\Omega_S$, which has probability at least $1-CS^{-c}$, the identity~\eqref{e.attraction} holds on~$E$ for all $T\geq S$ and all such~$f$. The constants depend only on~$k$, and not on the strong limit.
+
+\paragraph{Part 3: the law of the stationary height.} We first show that $h$ is a function of~$\cL$. Taking $f=0$ in~\eqref{e.hf} gives the solution from a flat height, $h^{0,T}_t(x)=\max_y\cL_{-T,t}(y,x)$.
+
+\begin{lemma}[The stationary height from a flat start]\label{l.flat}
+Almost surely, for all $(t,x)\in\R\times\R^2$,
+\begin{equation}\label{e.uniqueness.flat}
+h_t(x)=\lim_{T\to\infty}\Bigl(\max_{y\in\R^2}\cL_{-T,t}(y,x)-\max_{y\in\R^2}\cL_{-T,0}(y,0)\Bigr)\,,
+\end{equation}
+and the expression in the limit is equal to~$h_t(x)$ for all large~$T$. There is a measurable map $K\mapsto h[K]$, from the continuous functions $K_{s,t}(y,x)$ of $s<t$ and $y,x\in\R^2$ to the continuous functions of $(t,x)\in\R\times\R^2$, both with the topology of locally uniform convergence, which is the same for all strong limits and satisfies $h[\cL]=h$ almost surely.
+\end{lemma}
+
+\begin{proof}
+The identity is Part~1 for the flat start $f=0$, and the map evaluates the same expression at rational points. Part~1 with $f=0$ gives~\eqref{e.uniqueness.flat}, with equality for all large~$T$, on every compact set.
+
+For a continuous~$K$ and $(t,x)\in\mathbb Q\times\mathbb Q^2$ let
+\begin{equation*}
+h_\circ[K](t,x)=\limsup_{T\to\infty,\ T\in\N,\ T>|t|}\Bigl(\sup_{y\in\mathbb Q^2}K_{-T,t}(y,x)-\sup_{y\in\mathbb Q^2}K_{-T,0}(y,0)\Bigr)\,,
+\end{equation*}
+where a difference is read as~$0$ if one of the suprema is infinite. If $h_\circ[K]$ is finite and uniformly continuous on the rational points of each~$E_k$, let $h[K]$ be its continuous extension; otherwise let $h[K]=0$. The evaluations $K\mapsto K_{s,t}(y,x)$ are continuous, and countable suprema and upper limits of measurable functions are measurable, so each value $h_\circ[K](P)$ is a measurable function of~$K$. Uniform continuity on the rational points of~$E_k$ is the countable condition
+\begin{equation*}
+\forall m\ \exists n\ \forall P,Q\in E_k\cap(\mathbb Q\times\mathbb Q^2):\quad|P-Q|<\nf1n\ \Rightarrow\ |h_\circ[K](P)-h_\circ[K](Q)|\leq\nf1m\,,
+\end{equation*}
+and finiteness is one as well. The Borel $\sigma$-field on the continuous functions of $(t,x)$ is generated by the evaluations at the points of $\mathbb Q\times\mathbb Q^2$, and so $K\mapsto h[K]$ is measurable.
+
+Almost surely the following holds. The function $\cL_{-T,t}(\cdot,x)$ is continuous, so its maximum is its supremum over~$\mathbb Q^2$. By~\eqref{e.uniqueness.flat}, the difference in the definition of $h_\circ[\cL](t,x)$ equals $h_t(x)$ for all large integers~$T$. So $h_\circ[\cL]=h$ at rational points. Since $h$ is continuous, $h[\cL]=h$.
+\end{proof}
+
+Now we turn to the invariant law. The update of a continuous function~$g$ by a field~$K$ is the function $\max_y\{g(y)+K(y,\cdot)\}$. It commutes with the addition of constants. If $g$ grows at most linearly and $K$ has the law of~$\cL_{0,1}$, the maximum is attained, since the gain~$\cG_{0,1}$ grows at most like a small power of $|x|+|y|$ (Lemma~\ref{l.window}), while the parabola is quadratic.
+
+\emph{The law of $h_0$ is invariant.} The function~$h_0$ is continuous, and $h_0(0)=0$. By Proposition~\ref{p.limit.units}, $\sup_x|h_0(x)|(1+|x|)^{-\nf9{10}}$ is finite almost surely, so $h_0(x)=o(|x|)$. By Theorem~\ref{t.limit}(ii), $\cL_{0,1}$ is independent of $h_0=h_0-h_0(0)$. By the second identity of~\eqref{e.max}, the update of~$h_0$ by~$\cL_{0,1}$ is~$h_1$. By Theorem~\ref{t.limit}(iii), with the translation by~$1$ in time, $h_1-h_1(0)$ has the law of~$h_0$.
+
+\emph{Iterated updates.} Let $f$ be a random continuous function with $f(0)=0$ and $f(x)=o(|x|)$, independent of~$\cL$, whose law is invariant modulo constants under the update by a field with the law of~$\cL_{0,1}$ that is independent of~$f$. Let $T\geq1$ be an integer and $h^{f,T}_{-T}=f$. By~\eqref{e.hf}, $h^{f,T}_{-T+1}$ is the update of~$f$ by $\cL_{-T,-T+1}$. For $s>-T$ the first identity of~\eqref{e.max} gives $\cL_{-T,s+1}(y,z)=\max_{z'}\{\cL_{-T,s}(y,z')+\cL_{s,s+1}(z',z)\}$, and exchanging two maxima,
+\begin{equation*}
+h^{f,T}_{s+1}(z)=\max_{z'\in\R^2}\Bigl\{\max_{y\in\R^2}\bigl\{f(y)+\cL_{-T,s}(y,z')\bigr\}+\cL_{s,s+1}(z',z)\Bigr\}=\max_{z'\in\R^2}\bigl\{h^{f,T}_s(z')+\cL_{s,s+1}(z',z)\bigr\}\,.
+\end{equation*}
+So $h^{f,T}_0$ is obtained from~$f$ by the~$T$ successive updates with the fields $\cL_{-T+j-1,-T+j}$, $j=1,\dots,T$. By Theorem~\ref{t.limit}(ii) and~(iii) these fields are independent, independent of~$f$, and each has the law of~$\cL_{0,1}$.
+
+Suppose that $h^{f,T}_{-T+j-1}-h^{f,T}_{-T+j-1}(0)$ has the law of~$f$, as it does for $j=1$. It is a function of~$f$ and of the earlier fields, hence independent of $\cL_{-T+j-1,-T+j}$. Since the update commutes with constants and preserves the law of~$f$ modulo constants, $h^{f,T}_{-T+j}-h^{f,T}_{-T+j}(0)$ has the law of~$f$. By induction,
+\begin{equation}\label{e.uniqueness.iterate}
+h^{f,T}_0-h^{f,T}_0(0)\ \text{has the law of $f$ for every integer }T\geq1\,.
+\end{equation}
+
+\emph{Uniqueness.} Let $f$ be as in the last paragraph, and realise it independently of $(\cL,h)$ on a product space. The event of Part~1 depends on $(\cL,h)$ only, and on it~\eqref{e.attraction} holds for all~$f$ at once. So, almost surely, $h^{f,T}_0-h^{f,T}_0(0)=h_0$ on every disk~$\bar B_k$ for all large~$T$. Hence $h^{f,T}_0-h^{f,T}_0(0)\to h_0$ locally uniformly, almost surely. By~\eqref{e.uniqueness.iterate} the law of the left side is that of~$f$ for every integer~$T$, so $f$ has the law of~$h_0$.
+
+\emph{The law of $\cL$ determines that of $(\cL,h)$.} By Lemma~\ref{l.flat}, $(\cL,h)=(\cL,h[\cL])$ almost surely, with a map $K\mapsto h[K]$ that is the same for all strong limits. So the law of $(\cL,h)$ is the image of the law of~$\cL$ under $K\mapsto(K,h[K])$. This completes the proof of Theorem~\ref{t.C}.\qed
+
+\subsection{Every slope}\label{s.uniqueness.slopes}
+
+Let $e\in\R^2$. In a strong limit $(\cL,h)$ the stationary height~$h$ has slope zero: $h_0(x)=o(|x|)$. Heights of slope~$e$ come from the invariance of the law of~$\cG$ under shears, Theorem~\ref{t.limit}(iii), which is the limit of the invariance of the kernels under tilts (Section~\ref{s.setting}). Let
+\begin{equation*}
+\cL^e_{s,t}(y,x)=\cL_{s,t}(y-se,x-te)-e\cdot(x-y)+\frac12|e|^2(t-s)\,.
+\end{equation*}
+This is $\cL$ seen in coordinates that move with the velocity~$-e$, with the tilt $e\cdot(x-y)$ removed. To see its law, write $\cL=\cG-|x-y|^2/(2(t-s))$ and expand the square:
+\begin{equation*}
+\frac{|x-y-(t-s)e|^2}{2(t-s)}=\frac{|x-y|^2}{2(t-s)}-e\cdot(x-y)+\frac12|e|^2(t-s)\,.
+\end{equation*}
+Since $(x-te)-(y-se)=x-y-(t-s)e$, this gives $\cL^e_{s,t}(y,x)=\cG_{s,t}(y-se,x-te)-|x-y|^2/(2(t-s))$.
+The tilt exactly compensates the shear in the parabola. Without noise, $\cL^e=\cL$. In general $\cL^e$ has the law of~$\cL$, because $\cG_{s,t}(y-se,x-te)$ has the law of~$\cG$ by Theorem~\ref{t.limit}(iii) with~$-e$. Read backwards, the definition says
+\begin{equation}\label{e.uniqueness.shear}
+\cL^e_{s,t}(y+se,x+te)=\cL_{s,t}(y,x)-e\cdot(x-y)-\frac12|e|^2(t-s)\,.
+\end{equation}
+
+\begin{corollary}[Every slope]\label{c.slopes}
+Let $(\cL,h)$ be a strong limit, $e\in\R^2$, and let $\cL^e$ be as above. Then $\cL^e$ has the law of~$\cL$. Almost surely the limit
+\begin{equation*}
+h^{(e)}_t(x)=\lim_{T\to\infty}\Bigl(\max_{y\in\R^2}\cL^e_{-T,t}(y,x)-\max_{y\in\R^2}\cL^e_{-T,0}(y,0)\Bigr)
+\end{equation*}
+exists for all $(t,x)$, and $h^e_t(x)=h^{(e)}_t(x+te)+e\cdot x+\nf12|e|^2t$ satisfies the second identity of~\eqref{e.max}. Theorem~\ref{t.C} holds with~$h^e$ in place of~$h$ and with $f(x)-e\cdot x$ in place of~$f(x)$ in the conditions on~$f$, the constants of the probability bound depending also on~$e$.
+\end{corollary}
+
+The limit $h^{(e)}$ is the stationary height for the field~$\cL^e$, of slope zero in the moving coordinates. So $h^e$ is the stationary height of slope~$e$: $h^e_0(x)-e\cdot x=o(|x|)$, and the solution that starts long ago from any height of slope~$e$ has, near the origin, exactly the increments of~$h^e$.
+
+\begin{proof}
+The idea is that the substitution $y=z+Te$ turns a solution of slope~$e$ for~$\cL$ into a solution of slope zero for~$\cL^e$, whose initial height has moved by~$Te$. Lemma~\ref{l.families} allows initial heights that depend on~$T$.
+
+\emph{A strong limit with the field~$\cL^e$.} Let $h^{(e)}=h[\cL^e]$, with the map of Lemma~\ref{l.flat}. Since $\cL^e$ has the law of~$\cL$ and $h[\cL]=h$ almost surely, $(\cL^e,h^{(e)})$ has the law of $(\cL,h)$. So it is a strong limit, along the same sequence. Lemma~\ref{l.flat} for this strong limit shows that the limit in the corollary exists for all $(t,x)$, almost surely, and is equal to~$h^{(e)}_t(x)$.
+
+\emph{The equation for~$h^e$.} The second identity of~\eqref{e.max} for $(\cL^e,h^{(e)})$, at the points $y+se$ and $x+te$, and~\eqref{e.uniqueness.shear} give
+\begin{equation*}
+h^{(e)}_t(x+te)=\max_{y\in\R^2}\Bigl\{h^{(e)}_s(y+se)+\cL_{s,t}(y,x)-e\cdot(x-y)-\frac12|e|^2(t-s)\Bigr\}\,.
+\end{equation*}
+Adding $e\cdot x+\nf12|e|^2t$ to both sides gives $h^e_t(x)=\max_y\{h^e_s(y)+\cL_{s,t}(y,x)\}$.
+
+\emph{Attraction.} Let $f$ be continuous with $g(x)=f(x)-e\cdot x=o(|x|)$. By~\eqref{e.uniqueness.shear} with $s=-T$, and the substitution $y=z+Te$,
+\begin{equation*}
+f(y)+\cL_{-T,t}(y,x)=g(z+Te)+\cL^e_{-T,t}(z,x+te)+e\cdot x+\frac12|e|^2(t+T)\,.
+\end{equation*}
+Maximising over~$z$, and subtracting the same identity at $(t,x)=(0,0)$,
+\begin{equation*}
+h^{f,T}_t(x)-h^{f,T}_0(0)=\Bigl[\max_z\bigl\{g(z+Te)+\cL^e_{-T,t}(z,x+te)\bigr\}-\max_z\bigl\{g(z+Te)+\cL^e_{-T,0}(z,0)\bigr\}\Bigr]+e\cdot x+\frac12|e|^2t\,.
+\end{equation*}
+The bracket is the same difference for the strong limit $(\cL^e,h^{(e)})$, at the point $(t,x+te)$, with the initial height $z\mapsto g(z+Te)$. This height depends on~$T$, and it satisfies~\eqref{e.uniqueness.slow} for every~$S$ once $T$ is large: with $|g(w)|\leq C_\epsilon+\epsilon|w|$,
+\begin{equation*}
+\sup_{z\in\R^2}\frac{|g(z+Te)-g(Te)|}{T+|z|}\leq\sup_{z\in\R^2}\frac{2C_\epsilon+\epsilon(|z|+2|e|T)}{T+|z|}\leq\frac{2C_\epsilon}T+\epsilon\,(1+2|e|)\,.
+\end{equation*}
+Let $E$ be compact, and $k$ such that $(t,x+te)\in E_k$ for all $(t,x)\in E$. On the union over~$S$ of the events~$\Omega_S$ of Lemma~\ref{l.families}, for the strong limit $(\cL^e,h^{(e)})$ and this~$k$, the bracket equals $h^{(e)}_t(x+te)$ for large~$T$. Then $h^{f,T}_t(x)-h^{f,T}_0(0)=h^e_t(x)$. The intersection of these unions over $k\geq1$ has probability one and depends neither on~$f$ nor on~$E$.
+
+\emph{The rate.} Let $E$ and~$k$ be as above, let $T\geq S\geq1$, and let $|g(z)-g(0)|\leq T^{\nf1{50}}(1+|z|)^{\nf9{10}}$ for all~$z$. Since $1+|z|+|e|T\leq(1+|e|)(T+|z|)$ and $(T+|z|)^{\nf9{10}}\leq T^{-\nf1{10}}(T+|z|)$,
+\begin{equation*}
+|g(z+Te)-g(Te)|\leq2T^{\nf1{50}}(1+|z|+|e|T)^{\nf9{10}}\leq2(1+|e|)\,T^{-\nf2{25}}(T+|z|)\leq S'^{-\nf2{25}}(T+|z|)\,,
+\end{equation*}
+with $S'=S(2+2|e|)^{-\nf{25}2}\leq S$. So on the event~$\Omega_{S'}$ of Lemma~\ref{l.families}, for $(\cL^e,h^{(e)})$ and this~$k$, the bracket equals $h^{(e)}_t(x+te)$ for all $T\geq S$, and $h^{f,T}_t(x)-h^{f,T}_0(0)=h^e_t(x)$ on~$E$; and $\P[\Omega_{S'}]\geq1-CS'^{-c}=1-C(2+2|e|)^{\nf{25c}2}S^{-c}$.
+
+\emph{The invariant law.} We use Proposition~\ref{p.limit.units} and Theorem~\ref{t.limit} for the strong limit $(\cL^e,h^{(e)})$. The function $h^e_0(x)-e\cdot x=h^{(e)}_0(x)$ is continuous, vanishes at the origin, and is $o(|x|)$. By~\eqref{e.uniqueness.shear}, $\cL_{0,1}(y,x)=\cL^e_{0,1}(y,x+e)+e\cdot(x-y)+\nf12|e|^2$ is a function of~$\cL^e_{0,1}$, hence independent of~$h^{(e)}_0$ and of~$h^e_0$. By the equation for~$h^e$, the update of~$h^e_0$ by~$\cL_{0,1}$ is~$h^e_1$, and
+\begin{equation*}
+h^e_1(x)-h^e_1(0)=h^{(e)}_1(x+e)-h^{(e)}_1(e)+e\cdot x\,,
+\end{equation*}
+which has the law of $h^{(e)}_0(x)+e\cdot x=h^e_0(x)$ by Theorem~\ref{t.limit}(iii), with the translation by $(1,e)$. So the law of~$h^e_0$ is invariant. Conversely, let $f$ with $f(0)=0$ and $f(x)-e\cdot x=o(|x|)$ have an invariant law, realised independently of $(\cL,h)$. The iteration~\eqref{e.uniqueness.iterate} uses only~\eqref{e.max} and Theorem~\ref{t.limit} for~$\cL$, so $h^{f,T}_0-h^{f,T}_0(0)$ has the law of~$f$ for every integer~$T$. By the attraction just proved, it converges to~$h^e_0$ locally uniformly. So $f$ has the law of~$h^e_0$.
+
+\emph{The law of~$\cL$ determines that of $(\cL,h^e)$.} The field~$\cL^e$ is a continuous function of~$\cL$, $h^{(e)}=h[\cL^e]$ with the map of Lemma~\ref{l.flat}, and $h^e$ is a continuous function of~$h^{(e)}$. So $(\cL,h^e)$ is a fixed measurable function of~$\cL$.
+\end{proof}
+
+\subsection{The derivative in a strong limit}\label{s.uniqueness.derivative}
+
+We return to the equation~\eqref{e.KPZ} on the torus~$\T_L$, along a sequence $T\to\infty$ with $L/\rr(T)\to\infty$ along which $(\cL^T,h^T)$ of~\eqref{e.rescaled} converges in law to a strong limit $(\cL,h)$. In this subsection the start is called~$x$ and the end~$y$. Let $s<t$ and $y\in\R^2$. By~\eqref{e.derivative} and~\eqref{e.HC}, with the time origin moved to~$Ts$, the derivative of the smoothed height $F_1(H_{Tt},\rr(T)y)$ with respect to the height~$H_{Ts}$ at the earlier time~$Ts$ is the probability density on the torus
+\begin{equation*}
+m^T(x)=\dd{F_1(H_{Tt},\rr(T)y)}{H_{Ts}(x)}=e^{H_{Ts}(x)-F_1(H_{Tt},\rr(T)y)}\sum_{\ell\in L\Z^2}K^{[Ts,Tt]}_{Ts,Tt+1}(x+\ell,\rr(T)y)\,.
+\end{equation*}
+It says how much the smoothed height at the time~$Tt$ above~$\rr(T)y$ feels the height at the time~$Ts$ at~$x$. It is the density of the starting point of the path of $F_1(H_{Tt},\rr(T)y)$ (Section~\ref{s.setting}), folded onto the torus. Without noise and for a constant height, the derivative on the plane is the heat kernel $p_{T(t-s)+1}(\rr(T)y-\cdot)$, which spreads over the distance $\sqrt{T(t-s)}$. At the scale $\rr(T)=\sqrt{TA(T)}$ of the equation with noise, where $A(T)\to\infty$, it gives for an open disk~$U$
+\begin{equation*}
+-\frac1{A(T)}\log\int_{\rr(T)U}p_{T(t-s)+1}(\rr(T)y-x)\,dx\longrightarrow\min_{x\in\overline U}\frac{|x-y|^2}{2(t-s)}\,.
+\end{equation*}
+In the companion paper the derivative is averaged over the noise after the earlier time; for smooth functions of finitely many Fourier coefficients the average solves the Helffer--Sj\"ostrand equation, and for~$F_1$ it gives the conditional variance by an energy identity~\cite[Proposition~5.1]{ALweak}. Here we keep the noise fixed, and the Gaussian exponent is replaced by
+\begin{equation*}
+h_t(y)-h_s(x)-\cL_{s,t}(x,y)\geq0\,.
+\end{equation*}
+For $\cG=0$ and constant~$h$ this is the Gaussian exponent above. By the second identity of~\eqref{e.max} it is nonnegative, and it vanishes exactly at the points~$x$ where the maximum of $h_s(x)+\cL_{s,t}(x,y)$ is attained.
+
+Since $A(T)\to\infty$, the next proposition says that the density~$m^T$ concentrates, exponentially in~$A(T)$ and in law, at $\rr(T)$ times these points. For a fixed disk~$U$, the logarithm of the mass of $\rr(T)U$, divided by $-A(T)$, converges in law to the smallest value of this exponent on~$\overline U$, which is positive exactly when $\overline U$ contains none of these points.
+
+\begin{proposition}[The derivative in a strong limit]\label{p.derivative}
+Let $(\cL^T,h^T)\to(\cL,h)$ in law along a sequence as above, let $s<t$ and $y\in\R^2$, and let $m^T$ be the derivative of $F_1(H_{Tt},\rr(T)y)$ with respect to~$H_{Ts}$ for the given noise, a probability density on the torus. For every open disk $U\subset\R^2$
+\begin{equation*}
+-\frac1{A(T)}\log\int_{\rr(T)U}m^T(x)\,dx\longrightarrow\min_{x\in\overline U}\bigl\{h_t(y)-h_s(x)-\cL_{s,t}(x,y)\bigr\}
+\end{equation*}
+in law, jointly with $(\cL^T,h^T)\to(\cL,h)$ and for finitely many $s,t,y,U$. The right side is nonnegative, and $h_t(y)-h_s(x)-\cL_{s,t}(x,y)$ vanishes exactly at the points~$x$ where the maximum in~\eqref{e.max} is attained.
+\end{proposition}
+
+\begin{proof}
+We compare the mass of~$\rr(T)U$ with Laplace integrals of the rescaled quantities. The kernel in~$m^T$ has the noise from the time~$Ts$ on, while $\cL^T_{s,t}$ has it from one unit later; and $m^T$ contains the rough height~$H_{Ts}$, while $h^T_s$ is smoothed over one unit of time. So we restrict the path at the time $Ts+1$ instead of~$Ts$, with an error exponentially small in $\rr(T)^2=TA(T)$, and we remove the noise during the first two units, which changes the masses by factors $e^{o(A(T))}$. The unnormalised mass of the paths that are in a set~$B$ at the time $Ts+1$ becomes
+\begin{equation*}
+\int_B\exp\bigl(F_1(H_{Ts},z)+H_{Ts+1,Tt+1}(z,\rr(T)y)\bigr)\,dz\,,
+\end{equation*}
+a Laplace integral of the smoothed height and of the height over the time interval shifted by one unit.
+
+\emph{Reductions and conventions.} We write $A=A(T)$, $\rr=\rr(T)$ and
+\begin{equation*}
+J_T(x)=h^T_t(y)-h^T_s(x)-\cL^T_{s,t}(x,y)\,.
+\end{equation*}
+It suffices to prove that
+\begin{equation}\label{e.uniqueness.claim}
+-\frac1A\log\int_{\rr U}m^T(x)\,dx-\min_{x\in\overline U}J_T(x)\longrightarrow0\quad\text{in probability.}
+\end{equation}
+Indeed, $\min_{\overline U}J_T$ is a continuous function of $(\cL^T_{s,t},h^T_s,h^T_t)$ for locally uniform convergence, so it converges in law, jointly with $(\cL^T,h^T)$, to the minimum in the proposition; and finitely many terms that tend to zero in probability do not change limits in law. The left side of~\eqref{e.uniqueness.claim} is a function of~$H_{Ts}$ modulo constants and of the noise after the time~$Ts$. The height~$H_{Ts}$ modulo constants is independent of this noise and has the law of~$H_0$ modulo constants, and the law of the noise is invariant under translations in time. So the law of the left side depends on $s$ and~$t$ only through $t-s$, and we may take $s=0<t$.
+
+Limits are taken as $T\to\infty$ along the sequence. A family~$X_T$ is $O_P(1)$ if it is tight, $\lim_{M\to\infty}\limsup_T\P[|X_T|>M]=0$. By Theorem~\ref{t.A}, $A\geq cT^\delta$, so $\log T\leq\epsilon A$ for every $\epsilon>0$ and large~$T$, and $\rr^2=TA$ is much larger than both~$A$ and~$T$.
+
+By Theorem~\ref{t.A} also $\rr\leq C\rr(Tt)$ and $A(Tt)\leq CA$, with $C$ depending on~$t$. Since $L/\rr\to\infty$, the conditions $L\geq C\rr(\cdot)$ of Lemma~\ref{l.box} and Proposition~\ref{p.stationary} hold at the times $T$ and~$Tt$ for large~$T$. In units of~$R_*$ the condition~\eqref{e.window} holds (Section~\ref{s.setting}), hence its weaker half~\eqref{e.window.one}, and so Lemma~\ref{l.removal} applies.
+
+By~\eqref{e.rescaled} we have, for $x\in\R^2$,
+\begin{equation}\label{e.uniqueness.norm}
+\begin{aligned}
+F_1(H_0,\rr x)&=F_1(H_0,0)+Ah^T_0(x)\,,\qquad F_1(H_{Tt},\rr y)=F_1(H_0,0)+\gamma Tt+Ah^T_t(y)\,,\\
+H_{0,Tt}(\rr x,\rr y)&=\gamma Tt+A\cL^T_{0,t}(x,y)\,.
+\end{aligned}
+\end{equation}
+We collect the bounds that we use in one tight variable. Let $\Theta_T$ be the largest of the three numbers
+\begin{equation*}
+\sup_{x\in\R^2}\frac{|h^T_0(x)|}{(1+|x|)^{\nf9{10}}}\,,\qquad\max_{u\in\{0,1\}}\sup_{x,z\in\R^2}\frac{|G_{u,u+Tt}(\rr x,\rr z)-\gamma Tt|}{A\,(1+|x|+|z|)^{\nf12}}\,,\qquad|h^T_t(y)|\,,
+\end{equation*}
+with the gains~$G$ of the torus. It is $O_P(1)$: the first number by~\eqref{e.annuli} at the time~$T$; the second by Lemma~\ref{l.box} at the time~$Tt$ with $\alpha=\nf12$, with $\rr\leq C\rr(Tt)$ and $A(Tt)\leq CA$, and for $u=1$ by the invariance of the noise under translations in time; the third because $h^T_t(y)$ converges in law. We also use the rescaled height over the time interval shifted by one unit,
+\begin{equation*}
+\tilde\cL_T(x,z)=\frac{H_{1,Tt+1}(\rr x,\rr z)-\gamma Tt}A\,,
+\end{equation*}
+which has the law of $\cL^T_{0,t}$.
+
+Let $M\geq2$ be so large that $|y|\leq M-1$ and that the disk with the centre of~$U$ and a radius larger by~$1$ lies in~$\bar B_{M-1}$. Let $\omega_T(\kappa)$ be a common modulus of continuity at the scale~$\kappa$ of $h^T_0$, $\cL^T_{0,t}$ and~$\tilde\cL_T$ on~$\bar B_M$:
+\begin{equation*}
+\omega_T(\kappa)=\sup\Bigl\{|h^T_0(x)-h^T_0(x')|+|\cL^T_{0,t}(x,z)-\cL^T_{0,t}(x',z')|+|\tilde\cL_T(x,z)-\tilde\cL_T(x',z')|\Bigr\}\,,
+\end{equation*}
+over $x,x',z,z'\in\bar B_M$ with $|x-x'|+|z-z'|\leq\kappa$. Each of the three families is tight in the continuous functions on~$\bar B_M$ or $\bar B_M\times\bar B_M$, since the first two converge in law and $\tilde\cL_T$ has the law of~$\cL^T_{0,t}$. By the Arzel\`a--Ascoli theorem
+\begin{equation}\label{e.uniqueness.modulus}
+\lim_{\kappa\downarrow0}\limsup_{T\to\infty}\P\bigl[\omega_T(\kappa)>\epsilon\bigr]=0\qquad\text{for every }\epsilon>0\,.
+\end{equation}
+
+\emph{The path.} For a function $g\geq0$ on $\R^2\times\R^2$ let
+\begin{equation*}
+Z[g]=\iint e^{H_0(x)}\,K^{[0,1]}_{0,1}(x,z)\,g(x,z)\,K^{[1,Tt]}_{1,Tt+1}(z,\rr y)\,dx\,dz\,.
+\end{equation*}
+By the composition of kernels and~\eqref{e.HC}, $Z[1]=\int e^{H_0(x)}K^{[0,Tt]}_{0,Tt+1}(x,\rr y)\,dx=e^{F_1(H_{Tt},\rr y)}$. Let $Y$ be the path of $F_1(H_{Tt},\rr y)$ of Section~\ref{s.setting}. Its starting point~$Y_0$ has the density $e^{H_0(x)}K^{[0,Tt]}_{0,Tt+1}(x,\rr y)/Z[1]$ on the plane, and given $Y_0=x$ the density of~$Y_1$ at~$z$ is $K^{[0,1]}_{0,1}(x,z)K^{[1,Tt]}_{1,Tt+1}(z,\rr y)/K^{[0,Tt]}_{0,Tt+1}(x,\rr y)$. So $Z[g]/Z[1]=\E_*[g(Y_0,Y_1)\,|\,W,H_0]$. The density~$m^T$ on the torus is the sum over the periods of the density of~$Y_0$, and so, once the disk~$\rr U$ is smaller than the torus,
+\begin{equation}\label{e.uniqueness.mass}
+\int_{\rr U}m^T(x)\,dx=\frac{Z[\indc_{\rr U+L\Z^2}(x)]}{Z[1]}\,.
+\end{equation}
+
+\emph{Step 1.} We show that for every $\kappa>0$, with probability tending to one,
+\begin{equation}\label{e.uniqueness.step}
+\P_*\bigl[|Y_1-Y_0|>\kappa\rr\,\big|\,W,H_0\bigr]=\frac{Z[\indc_{|z-x|>\kappa\rr}]}{Z[1]}\leq e^{-\kappa^2\rr^2/16}\,.
+\end{equation}
+Averaged over the noise after the time~$0$, the unnormalised mass of these paths contains the tail of~$p_1$ beyond~$\kappa\rr$, of order $e^{-\kappa^2\rr^2/2}$, while the normalisation changes the exponent by $O(A)+O(T)$ only, and $\rr^2=TA$.
+
+Given~$H_0$, the kernels $K^{[0,1]}_{0,1}$ and $K^{[1,Tt]}_{1,Tt+1}$ depend on the noise in disjoint intervals of time after the time~$0$. So they are independent, also of~$H_0$, with the means $p_1(z-x)$ and $p_{Tt}(\rr y-z)$. Since $p_1(w)\leq2e^{-\kappa^2\rr^2/4}p_2(w)$ for $|w|>\kappa\rr$,
+\begin{equation*}
+\E\bigl[Z[\indc_{|z-x|>\kappa\rr}]\,\big|\,H_0\bigr]=\iint_{|z-x|>\kappa\rr}e^{H_0(x)}p_1(z-x)\,p_{Tt}(\rr y-z)\,dx\,dz\leq2e^{-\kappa^2\rr^2/4}e^{F_{Tt+2}(H_0,\rr y)}\,.
+\end{equation*}
+By Markov's inequality given~$H_0$, $Z[\indc_{|z-x|>\kappa\rr}]\leq e^{-\kappa^2\rr^2/8}e^{F_{Tt+2}(H_0,\rr y)}$ with probability at least $1-2e^{-\kappa^2\rr^2/8}$.
+
+It remains to show that $F_{Tt+2}(H_0,\rr y)-\log Z[1]\leq\nf{\kappa^2\rr^2}{16}$ with probability tending to one. Since $\log Z[1]=F_1(H_{Tt},\rr y)$,
+\begin{equation*}
+F_{Tt+2}(H_0,\rr y)-\log Z[1]=\bigl\{F_{Tt+2}(H_0,\rr y)-F_1(H_0,\rr y)\bigr\}-\bigl\{F_1(H_{Tt},\rr y)-F_1(H_0,\rr y)-\gamma Tt\bigr\}-\gamma Tt\,.
+\end{equation*}
+The laws of~$H_0$ and of the noise are invariant under translations in space (Section~\ref{s.setting}). So the second bound of Proposition~\ref{p.stationary} holds at the point~$\rr y$. With $(t,b)=(0,Tt+2)$ and $(Tt,1)$ there, and with $A(Tt+2)\leq CA$ and $\rr(Tt+2)\leq C\rr$ by Theorem~\ref{t.A}, the two braces are $O_P(A)$. Since $-C\leq\gamma\leq0$ (Lemma~\ref{l.deficit}), the difference is at most $O_P(A)+CTt$, which is at most $\kappa^2\rr^2/16=\kappa^2TA/16$ with probability tending to one, since $A,T\to\infty$.
+
+\emph{Step 2.} We bound the mass of~$\rr U$ from above and from below by masses without the noise during $[0,2]$, in~\eqref{e.uniqueness.sandwich} below. For a function $g\geq0$ on~$\R^2$ let
+\begin{equation*}
+\bar Z[g]=\int g(z)\,e^{F_1(H_0,z)+H_{1,Tt+1}(z,\rr y)}\,dz\,.
+\end{equation*}
+This is the mass $Z[g(z)]$ without the noise during $[0,2]$. Indeed, let $\mathcal F$ be the $\sigma$-field generated by~$H_0$ and the noise after the time~$2$. Given~$\mathcal F$, the kernels $K^{[0,1]}_{0,1}(x,z)$ and $K^{[1,2]}_{1,2}(z,z')$ are independent with the means $p_1(z-x)$ and $p_1(z'-z)$, and $K^{[1,Tt]}_{1,Tt+1}(z,\rr y)=\int K^{[1,2]}_{1,2}(z,z')K^{[2,Tt]}_{2,Tt+1}(z',\rr y)\,dz'$. Hence
+\begin{equation*}
+\E\bigl[Z[g(z)]\,\big|\,\mathcal F\bigr]=\iint e^{H_0(x)}p_1(z-x)\,g(z)\,K^{[2,Tt]}_{1,Tt+1}(z,\rr y)\,dx\,dz=\bar Z[g]\,,
+\end{equation*}
+because $\int e^{H_0(x)}p_1(z-x)\,dx=e^{F_1(H_0,z)}$ and $K^{[2,Tt]}_{1,Tt+1}=K_{1,Tt+1}=e^{H_{1,Tt+1}}$.
+
+Let $0<\epsilon\leq1$, and let $0<\kappa\leq1$ be smaller than half the radius of~$U$.
+
+The two bounds are not symmetric. From above, Markov's inequality given~$\mathcal F$ compares a mass with its mean, for a disk enlarged by the move of Step~1. From below we need a negative moment of the ratio of the removal, and Lemma~\ref{l.removal} gives it when the path is weighted by a Gaussian bump; we place finitely many bumps inside~$U$. So we use three objects: the closed disk~$U_+$ with the centre of~$U$ and a radius larger by~$\kappa$; the Gaussian bump $\varphi_q(z)=e^{-|z-q|^2/2}$ with the centre $q\in\R^2$; and a finite set~$N$ of points~$x_0$, each with its disk of radius~$2\kappa$ inside~$U$, such that every point of~$\overline U$ lies within~$4\kappa$ of~$N$.
+
+We show that with probability tending to one
+\begin{equation}\label{e.uniqueness.sandwich}
+e^{-\epsilon A}\max_{x_0\in N}\frac{\bar Z[\varphi_{\rr x_0}]}{Z[1]}-2e^{-\kappa^2\rr^2/16}\leq\int_{\rr U}m^T(x)\,dx\leq e^{\epsilon A}\,\frac{\bar Z[\indc_{\rr U_++L\Z^2}]}{Z[1]}+e^{-\kappa^2\rr^2/16}\,.
+\end{equation}
+For the upper bound, if $x\in\rr U+L\Z^2$ and $|z-x|\leq\kappa\rr$, then $z\in\rr U_++L\Z^2$. So~\eqref{e.uniqueness.mass} and~\eqref{e.uniqueness.step} give $\int_{\rr U}m^T\leq Z[\indc_{\rr U_++L\Z^2}(z)]/Z[1]+e^{-\kappa^2\rr^2/16}$, and Markov's inequality given~$\mathcal F$ gives $Z[\indc_{\rr U_++L\Z^2}(z)]\leq e^{\epsilon A}\bar Z[\indc_{\rr U_++L\Z^2}]$ with probability at least $1-e^{-\epsilon A}$.
+
+For the lower bound let $x_0\in N$. If $|z-\rr x_0|<\kappa\rr$ and $|z-x|\leq\kappa\rr$, then $|x-\rr x_0|<2\kappa\rr$, so that $x\in\rr U$. Since $\indc_{|z-\rr x_0|<\kappa\rr}\geq\varphi_{\rr x_0}(z)-e^{-\kappa^2\rr^2/2}$, \eqref{e.uniqueness.mass} and~\eqref{e.uniqueness.step} give
+\begin{equation*}
+\int_{\rr U}m^T(x)\,dx\geq\frac{Z[\varphi_{\rr x_0}(z)]}{Z[1]}-2e^{-\kappa^2\rr^2/16}\,.
+\end{equation*}
+The ratio $Z[\varphi_q(z)]/\bar Z[\varphi_q]$ is the ratio of the removal of the noise during $[0,2]$ from the height of the equation, in Lemma~\ref{l.removal} with $t_0=2$ and $b=1$, with the factor $\varphi_q(X_1)$ inserted at the time~$1$, which is the midpoint of $J=[-1,3]$. By that lemma the inverse of the ratio has a mean bounded uniformly in~$q$, and Markov's inequality gives $\P[Z[\varphi_q(z)]<e^{-\epsilon A}\bar Z[\varphi_q]]\leq Ce^{-\epsilon A}$. A union bound over the finite set~$N$ proves the lower bound in~\eqref{e.uniqueness.sandwich}.
+
+\emph{Step 3.} We show that shifting the time interval by one unit changes the height by $o(A)$:
+\begin{equation}\label{e.uniqueness.shift}
+\sup_{|x|\leq M-1}\bigl|\tilde\cL_T(x,y)-\cL^T_{0,t}(x,y)\bigr|\longrightarrow0\quad\text{in probability.}
+\end{equation}
+The heights $H_{0,Tt}$ and $H_{1,Tt+1}$ have the noise during $[1,Tt-1]$ and $[2,Tt]$. We extend each to the time interval $[0,Tt+1]$ by a unit of time without noise at its missing end, and then remove from each the noise that the other lacks; both become $K^{[2,Tt-1]}_{0,Tt+1}$. Fix $x$ with $|x|\leq M-1$ and $0<\kappa\leq1$. By the composition of kernels,
+\begin{equation*}
+\int e^{H_{0,Tt}(\rr x,z)}p_1(\rr y-z)\,dz=K^{[1,Tt-1]}_{0,Tt+1}(\rr x,\rr y)\,,\qquad\int p_1(z-\rr x)\,e^{H_{1,Tt+1}(z,\rr y)}\,dz=K^{[2,Tt]}_{0,Tt+1}(\rr x,\rr y)\,.
+\end{equation*}
+First, with probability tending to one,
+\begin{equation*}
+\bigl|\log K^{[1,Tt-1]}_{0,Tt+1}(\rr x,\rr y)-H_{0,Tt}(\rr x,\rr y)\bigr|\leq A\,\omega_T(\kappa)+\log2\,,
+\end{equation*}
+and the same holds for $K^{[2,Tt]}_{0,Tt+1}(\rr x,\rr y)$ and $H_{1,Tt+1}(\rr x,\rr y)$.
+
+In the first integral we split the domain at $|z-\rr y|=\kappa\rr$. Inside, $\nf z\rr\in\bar B_M$, and by~\eqref{e.uniqueness.norm} $|H_{0,Tt}(\rr x,z)-H_{0,Tt}(\rr x,\rr y)|=A|\cL^T_{0,t}(x,\nf z\rr)-\cL^T_{0,t}(x,y)|\leq A\omega_T(\kappa)$, and the $p_1$-mass inside is at least one half. So the inner part lies between $e^{H_{0,Tt}(\rr x,\rr y)-A\omega_T(\kappa)}/2$ and $e^{H_{0,Tt}(\rr x,\rr y)+A\omega_T(\kappa)}$.
+
+The outer part is at most $e^{-\kappa^2\rr^2/2}\sup_ze^{H_{0,Tt}(\rr x,z)}$. By the definition of~$\Theta_T$, and since $\log p_{Tt}(w)\leq-|w|^2/(2Tt)$ and $\rr^2=TA$,
+\begin{equation*}
+H_{0,Tt}(\rr x,\rr z)-\gamma Tt\leq A\Theta_T(1+|x|+|z|)^{\nf12}-A\,\frac{|z-x|^2}{2t}\leq CA(1+\Theta_T)^2\,,
+\end{equation*}
+with $C$ depending on $M$ and~$t$. In the same way, since $\log(2\pi Tt)\leq A$ for large~$T$, $H_{0,Tt}(\rr x,\rr y)-\gamma Tt\geq-CA(1+\Theta_T)$. So the outer part is at most $e^{H_{0,Tt}(\rr x,\rr y)}\exp(CA(1+\Theta_T)^2-\nf{\kappa^2TA}2)$, which is at most $e^{H_{0,Tt}(\rr x,\rr y)}$ with probability tending to one. This proves the bound for the first integral. The second is the same, with $\tilde\cL_T$ in place of~$\cL^T_{0,t}$ and the first variable in place of the second.
+
+Second, removing the noise during $[1,2]$, the middle half of $[\nf12,\nf52]$, from $K^{[1,Tt-1]}_{0,Tt+1}(\rr x,\rr y)$, and the noise during $[Tt-1,Tt]$, the middle half of $[Tt-\nf32,Tt+\nf12]$, from $K^{[2,Tt]}_{0,Tt+1}(\rr x,\rr y)$, leaves the same kernel $K^{[2,Tt-1]}_{0,Tt+1}(\rr x,\rr y)$. By Lemma~\ref{l.removal} with the fixed ends $\rr x$ and~$\rr y$, the logarithms of the two ratios are $O_P(1)$. With~\eqref{e.uniqueness.norm} we obtain
+\begin{equation*}
+A\,\bigl|\tilde\cL_T(x,y)-\cL^T_{0,t}(x,y)\bigr|=\bigl|H_{1,Tt+1}(\rr x,\rr y)-H_{0,Tt}(\rr x,\rr y)\bigr|\leq2A\,\omega_T(\kappa)+O_P(1)\,.
+\end{equation*}
+Two points at distance at most~$\kappa$ change the left side, divided by~$A$, by at most $\omega_T(\kappa)$. With a finite $\kappa$-net of~$\bar B_{M-1}$, the left side divided by~$A$ is at most $3\omega_T(\kappa)+\kappa$ on all of~$\bar B_{M-1}$, with probability tending to one. Letting $T\to\infty$ and then $\kappa\downarrow0$, \eqref{e.uniqueness.modulus} gives~\eqref{e.uniqueness.shift}.
+
+\emph{Step 4.} We prove~\eqref{e.uniqueness.claim}, by evaluating the two sides of~\eqref{e.uniqueness.sandwich} with Laplace's method. The substitution $z=\rr x$ in the definition of~$\bar Z$, with~\eqref{e.uniqueness.norm} and the definition of~$\tilde\cL_T$, gives
+\begin{equation}\label{e.uniqueness.laplace}
+\frac{\bar Z[g]}{Z[1]}=\rr^2\int g(\rr x)\exp\Bigl(A\bigl\{\tilde\cL_T(x,y)-\cL^T_{0,t}(x,y)-J_T(x)\bigr\}\Bigr)\,dx\,.
+\end{equation}
+The exponent divided by~$A$ is $\tilde\cL_T(x,y)+h^T_0(x)-h^T_t(y)$. By the definition of~$\Theta_T$ it is at most $\Theta_T(1+|x|+|y|)^{\nf12}-|x-y|^2/(2t)+\Theta_T(1+|x|)^{\nf9{10}}+\Theta_T$, so
+\begin{equation*}
+\tilde\cL_T(x,y)-\cL^T_{0,t}(x,y)-J_T(x)\leq C(1+\Theta_T)^2-\frac{|x|^2}{8t}\qquad(x\in\R^2)\,,
+\end{equation*}
+with $C$ depending on $t$ and~$y$. We use this global bound for the copies of~$U_+$ on the torus.
+
+For the upper bound in~\eqref{e.uniqueness.sandwich}: once $L/\rr\geq4M$, the disks $U_++(L/\rr)j$, $j\in\Z^2\setminus\{0\}$, lie outside the disk of radius $L/(2\rr)$ about the origin, and so
+\begin{equation*}
+\frac{\bar Z[\indc_{\rr U_++L\Z^2}]}{Z[1]}\leq\rr^2|U_+|\,e^{A\{\sup_{U_+}|\tilde\cL_T-\cL^T_{0,t}|-\min_{U_+}J_T\}}+\frac{8\pi t\rr^2}A\exp\Bigl(A\Bigl\{C(1+\Theta_T)^2-\frac{L^2}{32\,t\,\rr^2}\Bigr\}\Bigr)\,.
+\end{equation*}
+Here $\sup_{U_+}|\tilde\cL_T-\cL^T_{0,t}|\leq\epsilon$ with probability tending to one, by~\eqref{e.uniqueness.shift}; $\rr^2|U_+|=TA|U_+|\leq e^{\epsilon A}$ for large~$T$; and $\min_{U_+}J_T$ is $O_P(1)$, being a continuous function of quantities that converge in law. So the first term is at most $e^{-A(\min_{U_+}J_T-2\epsilon)}$. Since $L/\rr\to\infty$, the last term multiplied by~$e^{\epsilon A}$ is at most $e^{-A(\min_{U_+}J_T+1)}$ with probability tending to one, and so is $e^{-\kappa^2\rr^2/16}=e^{-\kappa^2TA/16}$. So~\eqref{e.uniqueness.sandwich} gives
+\begin{equation*}
+\int_{\rr U}m^T(x)\,dx\leq3\exp\Bigl(-A\bigl\{\min_{U_+}J_T-3\epsilon\bigr\}\Bigr)\,.
+\end{equation*}
+For the lower bound let $x_0\in N$. Since $\varphi_{\rr x_0}(\rr x)\geq e^{-\nf12}$ for $|x-x_0|\leq\nf1\rr$, \eqref{e.uniqueness.laplace} gives
+\begin{equation*}
+\frac{\bar Z[\varphi_{\rr x_0}]}{Z[1]}\geq\pi e^{-\nf12}\exp\Bigl(-A\Bigl\{J_T(x_0)+\sup_{|x-x_0|\leq\nf1\rr}\bigl(|\tilde\cL_T(x,y)-\cL^T_{0,t}(x,y)|+|J_T(x)-J_T(x_0)|\bigr)\Bigr\}\Bigr)\,.
+\end{equation*}
+The supremum tends to zero in probability, by~\eqref{e.uniqueness.shift}, by $|J_T(x)-J_T(x_0)|\leq\omega_T(\nf1\rr)$ and by~\eqref{e.uniqueness.modulus}. Since $\min_NJ_T$ is $O_P(1)$, the lower bound in~\eqref{e.uniqueness.sandwich} gives $\int_{\rr U}m^T\geq\exp(-A\{\min_NJ_T+3\epsilon\})$ with probability tending to one.
+
+So, with probability tending to one,
+\begin{equation*}
+\min_{U_+}J_T-4\epsilon\leq-\frac1A\log\int_{\rr U}m^T(x)\,dx\leq\min_NJ_T+3\epsilon\,.
+\end{equation*}
+Every point of~$U_+$ lies within~$\kappa$ of~$\overline U$, every point of~$\overline U$ within~$4\kappa$ of $N\subset\overline U$, and $|J_T(x)-J_T(x')|\leq\omega_T(4\kappa)$ for $x,x'\in\bar B_M$ with $|x-x'|\leq4\kappa$. Hence
+\begin{equation*}
+\Bigl|-\frac1A\log\int_{\rr U}m^T(x)\,dx-\min_{\overline U}J_T\Bigr|\leq\omega_T(4\kappa)+4\epsilon
+\end{equation*}
+with probability tending to one. Letting $T\to\infty$, then $\kappa\downarrow0$ by~\eqref{e.uniqueness.modulus}, and then $\epsilon\downarrow0$, proves~\eqref{e.uniqueness.claim}.
+
+Finally, the second identity of~\eqref{e.max} says that $h_t(y)\geq h_s(x)+\cL_{s,t}(x,y)$ for every~$x$, with equality exactly at the points where the maximum is attained.
+\end{proof}
+

@@ -1,0 +1,90 @@
+\section{Random kernels and the random path}\label{s.setting}
+
+\subsection{The equation and its parameters}
+
+Throughout the paper $V>0$ is fixed, and $0<v\leq V$. We take the length~$R_*$ of~\eqref{e.Rstar} as the unit of length, so that $\eps=e^{-2\pi/v}<1$ by~\eqref{e.units}. The equation~\eqref{e.KPZ} is considered on the plane or on the torus~$\T_L$ with $L\geq8$. We regard functions on the torus as periodic functions on~$\R^2$. On the torus, $\eta_\eps$ and $w=v\rho_\eps$ stand for the sums of these functions over the periods $L\Z^2$, without a change of letter. Constants $C,c>0$ depend only on $V$, on~$\rho$, and on the parameters named in each statement. They never depend on $v$ or~$L$.
+
+In some proofs we change the unit of length by a factor between two positive constants. The relation $\eps=e^{-2\pi/v}$ is then lost. What we use is the following condition, with a constant~$V'\geq1$:
+\begin{equation}\label{e.window}
+\eps\leq1\,,\qquad v\leq V'\,,\qquad \Bigl|\frac1v-\frac1{2\pi}\log\frac1\eps\Bigr|\leq V'\,.
+\end{equation}
+The difference in~\eqref{e.window} is $\nf1{2\pi}\log(\eps e^{2\pi/v})$, so the condition says that the length $\eps e^{2\pi/v}$, at which the perturbative coupling becomes infinite, is of order one. In units of~$R_*$ it is equal to one, and~\eqref{e.window} holds with $V'=\max(V,1)$. Some estimates use only the half of the last inequality which says that this length is not small,
+\begin{equation}\label{e.window.one}
+v\leq V'\,,\qquad \frac1v\geq\frac1{2\pi}\log\frac1\eps-V'\,.
+\end{equation}
+This weaker condition allows large~$\eps$, and it is preserved if the unit of length is made smaller.
+
+\paragraph{The stationary height.} If $H$ solves~\eqref{e.KPZ}, then so does $H+c$ for every constant~$c$. On the torus there is exactly one law on continuous heights modulo constants that is preserved by the evolution~\cite[Proposition~5.1]{ALweak}. We call~$\mu$ the law of $H_0-\langle H_0\rangle$ for a height~$H_0$ with this law. By uniqueness, $\mu$ is invariant under translations of the torus. Starting from~$\mu$ at the times $-n$, $n\in\N$, we obtain consistent laws, and so a solution $(H_t)_{t\in\R}$ with $\langle H_0\rangle=0$ such that, for every~$s$, the height $H_s-\langle H_s\rangle$ has the law~$\mu$ and is independent of the noise after the time~$s$. Its increments in space are stationary in time, and all their moments are finite.
+
+\subsection{The kernel with the noise on a set of times}
+
+Let $I$ be a finite union of intervals of time. For $s<t$ and $x\in\R^2$ let
+\begin{equation}\label{e.K}
+K^I_{s,t}(x,y)=Z_t(y)\,,\qquad dZ=\frac12\Delta Z\,dr+\indc_I(r)\,Z\,dW\quad(r\geq s)\,,\qquad Z_s=\delta_x\,.
+\end{equation}
+This is the kernel~\eqref{e.K.intro} with the noise switched on during the times in~$I$ only, and
+\begin{equation*}
+K_{s,t}=K^{[s+1,t-1]}_{s,t}\qquad(t-s\geq2)\,.
+\end{equation*}
+On the torus we use the periodic noise, but $x$ and~$y$ are points of the plane, and $K^I_{s,t}(x,y)$ is not summed over the periods.
+
+The solution can be written as an integral over paths. Let $\P^{x,y}_{s,t}$ be the law of the bridge $(X_r)_{s\leq r\leq t}$ from $(s,x)$ to~$(t,y)$ of the Brownian motion with generator~$\nf12\Delta$, independent of the noise. The Feynman--Kac formula is
+\begin{equation}\label{e.FK}
+K^I_{s,t}(x,y)=p_{t-s}(y-x)\;\E^{x,y}_{s,t}\Bigl[\exp\Bigl(\int_{I\cap[s,t]}dW_r(X_r)-\frac{w(0)}2\,|I\cap[s,t]|\Bigr)\Bigr]\,.
+\end{equation}
+For a fixed path~$X$ the stochastic integral is a Gaussian variable with variance $w(0)\,|I\cap[s,t]|$, so the exponential has mean one. We read off four properties.
+\begin{itemize}
+\item \emph{Mean.} $\E[K^I_{s,t}(x,y)]=p_{t-s}(y-x)$.
+\item \emph{Composition.} $K^I_{s,t}(x,y)=\int_{\R^2}K^I_{s,r}(x,z)\,K^I_{r,t}(z,y)\,dz$ for $s<r<t$, since a bridge that passes through~$z$ at time~$r$ consists of two independent bridges.
+\item \emph{Independence.} $K^I_{s,r}$ and $K^I_{r,t}$ are independent, since they depend on the noise in disjoint time intervals.
+\item \emph{Tilts.} Adding to the path an affine function of time changes neither the law of the noise along the path, nor that of the bridge except for its ends. So the law of the function $K^I_{s,t}(x+a,y+b)/p_{t-s}(y+b-x-a)$ of $(x,y)$ does not depend on $a,b\in\R^2$. On the torus this holds as well.
+\end{itemize}
+The kernels $K_{s,t}$ with the noise switched off near both ends do not compose exactly. For $r-s\geq2$ and $t-r\geq2$, the integral $\int K_{s,r}(x,z)\,K_{r,t}(z,y)\,dz$ is the kernel from $(s,x)$ to~$(t,y)$ without the noise during $[r-1,r+1]$. With $a,b$ the positions of the path at the times $r\mp1$,
+\begin{equation*}
+\frac{K_{s,t}(x,y)}{\int K_{s,r}(x,z)\,K_{r,t}(z,y)\,dz}=\Xi\,,\qquad \Xi=\iint\frac{K^{[r-1,r+1]}_{r-1,r+1}(a,b)}{p_2(b-a)}\,\omega(da,db)\,,
+\end{equation*}
+where $\omega$ is the law of $(a,b)$ for the path without this noise, which depends only on the noise outside $[r-1,r+1]$. In the second moment of~$\Xi$ the two particles of Section~\ref{s.disk} start from two independent draws of~$\omega$, not from one point, and $\E[\Xi^2]+\E[\Xi^{-p}]\leq C(p)$ for all $p<\infty$, also given the noise outside $[r-2,r+2]$ (Lemma~\ref{l.removal}). So the noise during $[r-1,r+1]$ changes $\log K$ by a random variable of order one, which is small in units of the size~$A(T)$.
+
+\paragraph{Random ends.} Let $\omega$ be a probability measure on pairs of points $(x,y)$. We write
+\begin{equation}\label{e.G.omega}
+G^I_{s,t}[\omega]=\log\iint\frac{K^I_{s,t}(x,y)}{p_{t-s}(y-x)}\,\omega(dx,dy)
+\end{equation}
+and call it the gain for the law~$\omega$ of the ends. For $\omega=\delta_{(x,y)}$ and $I=[s+1,t-1]$ it is the gain $G_{s,t}(x,y)$. Without noise it is zero, and $\E[\exp(G^I_{s,t}[\omega])]=1$ if $\omega$ is independent of the noise, so that $\E[G^I_{s,t}[\omega]]\leq0$ by Jensen's inequality. The size~$A(T)$ and the distance~$\rr(T)$ are always those of the plane, also when we work on a torus. On the torus the gain has nearly the same fluctuations as on the plane if $L$ is larger than a multiple of~$\rr(T)$ (Lemmas~\ref{l.compare} and~\ref{l.box}).
+
+\subsection{The height of the equation and its derivative}
+
+The exponential of a solution of~\eqref{e.KPZ} is an integral of the kernels against the exponential of the initial height, whenever this integral is finite. On the torus this is the case for every continuous~$H_0$. For $t,b>0$ and the smoothed height~$F_b$ of~\eqref{e.F},
+\begin{equation}\label{e.HC}
+e^{F_b(H_t,y)}=\int_{\R^2}K^{[0,t]}_{0,t+b}(x,y)\,e^{H_0(x)}\,dx\,.
+\end{equation}
+Indeed $e^{H}$ solves the linear equation during $[0,t]$, and $F_b(H_t,\cdot)$ is the logarithm of its solution after another time~$b$ without noise; Section~\ref{s.products.weight} gives the proof. Differentiating in~$H_0$, as in~\eqref{e.F}, we find the derivative of the smoothed height at time~$t$ with respect to the initial height,
+\begin{equation}\label{e.derivative}
+\dd{F_b(H_t,y)}{H_0(x)}=\frac{K^{[0,t]}_{0,t+b}(x,y)\,e^{H_0(x)}}{\int K^{[0,t]}_{0,t+b}(x',y)\,e^{H_0(x')}\,dx'}\,.
+\end{equation}
+It is a random probability density in $x\in\R^2$. (For a height on the torus, the derivative on the torus is its sum over the periods.) In~\cite{ALweak} it is averaged over the noise after time zero. Here we fix the noise, and view the density~\eqref{e.derivative} as the law of the starting point of a random path.
+
+\subsection{The random path}
+
+Fix the noise, let $s<t$ and $x,y\in\R^2$, and let $I$ be the set of times at which the noise acts in~\eqref{e.K}. The weights in~\eqref{e.FK} define a probability measure on paths from $(s,x)$ to~$(t,y)$. We write $(Y_r)_{s\leq r\leq t}$ for a path with this law. For a function~$f$ of the path,
+\begin{equation}\label{e.Y}
+\E_*[f(Y)\,|\,W]=\frac{\displaystyle \E^{x,y}_{s,t}\Bigl[f(X)\,\exp\Bigl(\int_{I\cap[s,t]}dW_r(X_r)\Bigr)\Bigr]}{\displaystyle \E^{x,y}_{s,t}\Bigl[\exp\Bigl(\int_{I\cap[s,t]}dW_r(X_r)\Bigr)\Bigr]}
+\end{equation}
+Here and below we write $\P_*$ and~$\E_*$ for the joint law of the noise and the path: first the noise is drawn, with the initial height and the ends of the path if they are random, and then~$Y$ with the law~\eqref{e.Y}. For example, given the noise, $Y_r$ has the density $K^I_{s,r}(x,z)\,K^I_{r,t}(z,y)/K^I_{s,t}(x,y)$ at~$z$. Without noise $Y$ is the Brownian bridge. The \emph{path of $H_{s,t}(x,y)$} is the path with $I=[s+1,t-1]$.
+
+The same formula with a random starting point gives the path of the height of the equation: for a given height~$H_0$ and a given noise, let the starting point $Y_0$ have the density~\eqref{e.derivative} and, given $Y_0=x$, let $(Y_r)_{0\leq r\leq t+b}$ be the path from $(0,x)$ to~$(t+b,y)$ with $I=[0,t]$. We call it the \emph{path of $F_b(H_t,y)$}. It ends at~$y$ at time~$t+b$, and it starts where the height at time~$0$ matters for $F_b(H_t,y)$. For $t=0$ and $y=0$ the starting point has the density~$m_b$ of~\eqref{e.F}.
+
+\subsection{Why \texorpdfstring{$R_*$}{R*} is the unit of length}\label{s.disk}
+
+We explain why moments are bounded over times of order~$R_*^2$, uniformly as $v\to0$, and why the bound grows exponentially over longer times. Let $X,X'$ be two independent bridges from $(s,x)$ to~$(t,y)$. For given paths, the sum of the two stochastic integrals in~\eqref{e.FK} is a Gaussian variable. Its variance consists of the two variances, which cancel with the terms $-\nf{w(0)}2$, and of twice the covariance. So
+\begin{equation}\label{e.second.moment}
+\frac{\E\bigl[K^I_{s,t}(x,y)^2\bigr]}{p_{t-s}(y-x)^2}=\E\Bigl[\exp\Bigl(\int_{I\cap[s,t]}w(X_r-X_r')\,dr\Bigr)\Bigr]\,.
+\end{equation}
+Two particles that see the same noise attract each other, with the range~$\eps$ and the strength $\int w=v$ of~$w$. The difference $X-X'$ is a bridge with generator~$\Delta$, and so the second moment is governed by the operator $\Delta+w$. In two dimensions the particles return to each other on every scale between $\eps$ and their distance. To see the result, let $h$ be the radial solution of
+\begin{equation*}
+-\Delta h=w\,h\quad\text{on }\R^2\,,\qquad h(0)=1\,.
+\end{equation*}
+Outside the support of~$w$ it is harmonic, with the flux $\int wh$ through a circle around the support, so $h(x)=h(\eps)-(2\pi)^{-1}(\int wh)\log(|x|/\eps)$ for $|x|\geq\eps$. For small~$v$, $h$ is close to one on the support of~$w$, and $\int wh\approx v$. So $h$ vanishes at a distance~$r_0$ with $\log(r_0/\eps)=2\pi/v+O(1)$, comparable to~$R_*$. (This is the function that defines the running coupling in~\cite{ALweak}.) Since $h>0$ on smaller disks, $\Delta+w$ has no positive Dirichlet eigenvalue there. On the plane the top~$\lambda$ of its spectrum is positive and of order~$R_*^{-2}$. With the noise switched off during the first and the last unit of time, the point mass at the common start and end of the two particles is replaced by the heat kernel~$p_2$ of $X-X'$ after a unit of time, and~\eqref{e.second.moment} becomes
+\begin{equation*}
+\frac{\E\bigl[K_{0,t}(0,0)^2\bigr]}{p_t(0)^2}=\frac{\langle p_2,e^{(t-2)(\Delta+w)}p_2\rangle}{p_{2t}(0)}\leq\frac t2\,e^{(t-2)\lambda}\,.
+\end{equation*}
+In units of~$R_*$ this is bounded for $2\leq t\leq4$, by a constant that depends only on $V$ and~$\rho$ (Lemma~\ref{l.moments}). All estimates of this paper start from bounds like this one, over a bounded time. Over long times the second moment grows like~$e^{\lambda t}$, much faster than the square of the typical value of~$K_{0,t}(0,0)$, and we do not use it.

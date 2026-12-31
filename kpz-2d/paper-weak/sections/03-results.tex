@@ -1,0 +1,92 @@
+\section{The measurements and the second theorem}\label{s.results}
+
+Theorem~\ref{t.A} concerns the effective coupling $g_R=\QQ_R/\NN_R^3$ of~\eqref{e.g} in Definition~\ref{d.measurements}. In this section we first write its ingredients, the effective diffusivity~$\NN_R$, the variance~$\VV_R$ and the effective noise~$\QQ_R$, in the form in which we will compute them. We then define a second coupling~$\tilde g_R$, read from the dynamics of the stationary height, and state Theorem~\ref{t.B}.
+
+\subsection{Formulas for the diffusivity, the variance and the noise}\label{s.formulas}
+
+\paragraph{The effective diffusivity~$\NN_R$.} In Section~\ref{s.introduction} we found $\int(|y|^2/2s)\,m_s(y)\,dy=1+s\,\partial_sF_s(H,0)$, from $\partial_s\log p_s(y)=|y|^2/(2s^2)-1/s$, and $\partial_sF_s=\nf12(\Delta F_s+|\nabla F_s|^2)$. Under the stationary law $\E[\Delta F_s(H_0,0)]=0$, by translation invariance. Integrating over $R^2\leq s\leq2R^2$, the definition~\eqref{e.N} becomes
+\begin{equation}\label{e.spread.id}
+\NN_R=1+\frac1{\log2}\,\E\bigl[F_{2R^2}(H_0,0)-F_{R^2}(H_0,0)\bigr]=1+\frac1{2\log2}\int_{R^2}^{2R^2}\E\bigl[|\nabla F_s(H_0,0)|^2\bigr]\,ds
+\end{equation}
+(see Lemma~\ref{l.spread.id}). So the effective diffusivity exceeds one by the mean square slope of the smoothed height. For a fixed height the spread of~$m_s$ may be smaller than for the heat kernel; it is after averaging over the stationary law that the contribution of the Laplacian vanishes and that of the squared slope is nonnegative, so that the quadratic term can only increase the diffusivity.
+
+\paragraph{The variance~$\VV_R$.} For the linear equation the smoothed height $\int p_{R^2}(y)H_{R^2}(y)\,dy$ has the conditional variance $\int_0^{R^2}(w*p_{2(R^2+r)})(0)\,dr$. In units of length~$R$ this is $v$ times a number, so that
+\begin{equation*}
+\VV_R=\E\bigl[\Var[F_{R^2}(H_{R^2},0)\,|\,H_0]\bigr]\Big/\int_0^1(\rho_{\eps/R}*p_{2(1+r)})(0)\,dr\,.
+\end{equation*}
+The number in the denominator depends on the torus through the periodised kernel~$p$. For $\eps\ll R\ll L$ it is close to $\int_0^1dr/(4\pi(1+r))=\log2/(4\pi)$.
+
+\paragraph{The effective noise~$\QQ_R$.} The variance of a spatial average is the integral of a covariance. By translation invariance, \eqref{e.Q} is
+\begin{equation}\label{e.Q.cov}
+\QQ_R=\frac1{R^2}\int_{\T_L}\E\Bigl[\Cov\bigl[F_{R^2}(H_{R^2},0)\,,\,F_{R^2}(H_{R^2},y)\,\big|\,H_0\bigr]\Bigr]\,dy\,.
+\end{equation}
+The integral is over the whole torus. To bound it we need to know that the covariance decays when $|y|$ is large compared with~$R$ (Lemma~\ref{l.decay}). It does, because the smoothed heights at two distant points depend on the noise in two distant regions.
+
+\paragraph{Both as numbers of close pairs.} For $x\in\T_L$ let $n^x$ be the derivative~$n$ of~\eqref{e.n.intro} for $\Phi=F_{R^2}(\cdot,x)$. At $t=0$ and $x=0$ it is the density~$m_{R^2}$. Since the height is stationary modulo constants, the energy identity~\eqref{e.HS.energy} gives
+\begin{equation*}
+\E\Bigl[\Cov\bigl[F_{R^2}(H_{R^2},x)\,,\,F_{R^2}(H_{R^2},x')\,\big|\,H_0\bigr]\Bigr]=\int_0^{R^2}\E\Bigl[\iint n_r^x(H_0,y)\,w(y-z)\,n_r^{x'}(H_0,z)\,dy\,dz\Bigr]\,dr\,.
+\end{equation*}
+For $x=x'=0$ this is the numerator of~$\VV_R$, and for $x=0$ its integral against $dx'/R^2$ is~$\QQ_R$. Both therefore count the pairs of positions at distance less than~$\eps$, weighted by~$w$, with one position drawn from~$n^x$ and one from~$n^{x'}$. This is how the attraction of Section~\ref{s.attraction} enters the coupling. By~\eqref{e.chi.ratio} we expect more close pairs than for independent particles by the factor $u_R/u_\eps$, and $v\,u_R/u_\eps\approx u_R$.
+
+\paragraph{Both through the densities~$m_s$.} For the proofs we also use the density $\bar m_t=m_{2R^2-t}(H_t,\cdot)$ followed along the evolution, as in~\eqref{e.mbar} with $S=2R^2$. It\^o's formula for $F_{2R^2-t}(H_t,0)=\log\int p_{2R^2-t}e^{H_t}$, with the differential of $\int p_{2R^2-t}e^{H_t}$ from Section~\ref{s.attraction}, gives
+\begin{equation}\label{e.height.change}
+F_{R^2}(H_{R^2},0)=F_{2R^2}(H_0,0)+\int_0^{R^2}\!\!\int\bar m_t(y)\,dW_t(y)\,dy-\frac12\int_0^{R^2}\abs{\bar m_t}_w^2\,dt\,.
+\end{equation}
+The first term on the right is known once $H_0$ is. The conditional variance comes from the other two, which only involve the densities~$\bar m_t$. The stochastic integral has the conditional variance $\E[\int_0^{R^2}\abs{\bar m_t}_w^2\,dt\,|\,H_0]$, which is of order~$u_R$ in every~$L^p$ (Proposition~\ref{p.energy}, sketched in Section~\ref{s.strategy.energy}). The last term is of the same order, so by the Cauchy--Schwarz inequality given~$H_0$ it changes the conditional variance by an amount whose norm in every~$L^p$ over~$H_0$ is $O(u_R^{\nf32})$. The same formula serves for~$\NN_R$. Taking expectations in~\eqref{e.height.change}, and using that $H_{R^2}$ has the law of~$H_0$ modulo constants, the first equality in~\eqref{e.spread.id} becomes
+\begin{equation*}
+(\NN_R-1)\log2=\E\bigl[\langle H_{R^2}\rangle-\langle H_0\rangle\bigr]+\frac12\int_0^{R^2}\E\bigl[\abs{\bar m_t}_w^2\bigr]\,dt\,.
+\end{equation*}
+The first term is $R^2$ times the mean velocity of the height, the second the mean energy along the evolution.
+
+\subsection{The coupling read from the dynamics}\label{s.dynamics}
+
+The coupling~$v=\lambda^2D/(8\nu^3)$ contains three coefficients: the noise strength~$D$, the diffusivity~$\nu$ and the nonlinearity~$\lambda$. In $g_R=\QQ_R/\NN_R^3$ the first two are replaced by effective ones, and $\lambda$ is kept. We now measure all three at radius~$R$, from the evolution of the stationary height over a short time.
+
+By scaling we may take $R$ as the unit of length. At radius~$R$ the noise then has the smoothing length~$\eps/R$, and the torus has the side~$L/R$. So let $R=1$ and $\eps\leq1\leq L$ in this subsection. At radius~$R$, the time~$\tau$ below stands for the time~$\tau R^2$, and the number~$s(\eps,L)$ below is used as~$s(\eps/R,L/R)$.
+
+\paragraph{Two functions of the height.} We need a function of the height that detects how its slope in the direction~$i$ varies near the origin, and one that detects its curvature. Let $f=-\Delta\rho_{\nf14}$, a smooth radial function with integral zero supported near the origin. For $i=1,2$ let
+\begin{equation}\label{e.tests}
+X_i(H)=\int\partial_i(\rho_\eps*f)(y)\,e^{H(y)-F_1(H,0)}\,dy\,,\qquad Y(H)=\int f(y)\,e^{H(y)-F_1(H,0)}\,dy\,.
+\end{equation}
+Here $F_1(H,0)=\log\int p_1e^H$ is the smoothed height at the origin, as in~\eqref{e.F}, so that neither function changes if a constant is added to~$H$. Both are integrals against the density $m_1=p_1e^{H-F_1(H,0)}$ with $p_1(y)=(2\pi)^{-1}e^{-|y|^2/2}$, for instance $Y=\int(f/p_1)\,m_1$. For a small height we may replace the exponential by $1+H-F_1(H,0)$. Since $f$ and $\partial_i(\rho_\eps*f)$ have integral zero, an integration by parts gives to first order
+\begin{equation}\label{e.tests.linear}
+X_i(H)\approx-\int(\rho_\eps*f)\,\partial_iH\,,\qquad Y(H)\approx-\int\rho_{\nf14}\,\Delta H\,.
+\end{equation}
+So $Y$ is an average of the curvature~$-\Delta H$. Since $\int f=0$, the linear approximation of~$X_i$ vanishes for a constant slope, and $X_i$ sees how the slope varies near the origin. Smoothing with~$\rho_\eps$ changes~$X_i$ little when $\eps$ is small. It is there because it makes the term of first order in~$\tau$ of the number~$s$ below a sum of squares (Section~\ref{s.strategy.dynamics}).
+
+\paragraph{Noise and diffusivity.} Fix a short time~$\tau\in(0,1]$. Over this time the function~$X_1$ changes by $X_1(H_\tau)-X_1(H_0)$. For the linear equation with diffusivity~$N$, that is $dH=\nf N2\Delta H\,dt+dW$, we observe the linear function of~\eqref{e.tests.linear} in place of~$X_1$. The mean square of its change is proportional to the strength~$v$ of the noise, and its ratio to the variance,
+\begin{equation*}
+\mathcal R(N)=\frac{\E\bigl[\bigl(\int(\rho_\eps*f)\,\partial_1(H_\tau-H_0)\bigr)^2\bigr]}{\Var\bigl[\int(\rho_\eps*f)\,\partial_1H_0\bigr]}\quad\text{for the linear equation with diffusivity }N\,,
+\end{equation*}
+does not depend on~$v$. In Fourier series it is
+\begin{equation*}
+\mathcal R(N)=2\sum_ka_k\bigl(1-e^{-N|k|^2\tau/2}\bigr)\,,
+\end{equation*}
+where $a_k\geq0$ is the share of the frequency~$k$ in the variance of~$X_1(H_0)$, and $\sum_ka_k=1$. It increases with~$N$: it measures how fast $X_1$ forgets its past. For the KPZ equation we therefore define an effective noise~$\tilde\QQ_R$ and an effective diffusivity~$\tilde\NN_R$ by
+\begin{equation}\label{e.tilde}
+\tilde\QQ_R=v\cdot\frac{\E[(X_1(H_\tau)-X_1(H_0))^2]}{\text{the numerator of }\mathcal R(1)}\,,\qquad
+\mathcal R(\tilde\NN_R)=\frac{\E[(X_1(H_\tau)-X_1(H_0))^2]}{\Var[X_1(H_0)]}\,.
+\end{equation}
+
+\paragraph{Nonlinearity.} The linear equation is reversible: a stationary solution has, modulo constants, the same law when time runs backwards. The KPZ equation is not. Where the height has a large slope it grows faster, by the term~$\nf12|\nabla H|^2$, and this produces a curvature at a \emph{later} time. So the difference between the two orders of time,
+\begin{equation}\label{e.skew}
+\mathcal A=\sum_{i=1}^2\E\Bigl[X_i(H_0)^2\,Y(H_\tau)-X_i(H_\tau)^2\,Y(H_0)\Bigr]\,,
+\end{equation}
+vanishes for the linear equation and measures the nonlinearity. At fixed $\eps$ and~$L$, the height has the expansion $H_t-\langle H_t\rangle=\sqrt v\,H^{(1)}_t+v\,H^{(2)}_t+O(v^{\nf32})$ as $v\to0$, where $H^{(1)}$ is the stationary solution of the linear equation with $v=1$, and $H^{(2)}$ is the response of the heat flow to $\nf12(|\nabla H^{(1)}|^2-\langle|\nabla H^{(1)}|^2\rangle)$ (Lemma~\ref{l.linear}). Each of the three factors in~\eqref{e.skew} is of order~$\sqrt v$. The terms with $H^{(1)}$ alone cancel by reversibility, including those from the quadratic terms of the exponentials in~\eqref{e.tests}, and the terms with one factor~$H^{(2)}$ are of order~$v^2$. So the limit
+\begin{equation*}
+s=s(\eps,L)=\lim_{v\to0}\frac{\mathcal A}{v^2}\qquad\text{with $\eps$, $L$ and~$\tau$ fixed}
+\end{equation*}
+exists. It is positive for a suitable small~$\tau$ (Lemma~\ref{l.skew}). For the equation with a factor~$\Lambda$ in front of $\nf12|\nabla H|^2$ and noise of strength~$\tilde v$ the asymmetry would be about $s\,\Lambda\,\tilde v^2$. We therefore define the \emph{effective nonlinearity}~$\Lambda_R$ with the effective noise in place of~$\tilde v$, and the second effective coupling as the analogue of $\lambda^2D/\nu^3$:
+\begin{equation}\label{e.gtilde}
+\Lambda_R=\frac{\mathcal A}{s\,\tilde\QQ_R^2}\,,\qquad\qquad \tilde g_R=\frac{\Lambda_R^2\,\tilde\QQ_R}{\tilde\NN_R^3}\,.
+\end{equation}
+
+\begin{theoremA}[The flow read from the dynamics]\label{t.B}
+There is a time $\tau\in(0,1]$, depending only on~$\rho$, with the following properties. The number~$s(\eps,L)$ exists and lies between two positive constants, uniformly in $\eps\leq1\leq L$. For all $v>0$ and $0<\eps\leq R\leq L$ with $0<u_R\leq u_\star$, there is exactly one number~$\tilde\NN_R>0$ that satisfies~\eqref{e.tilde}, and
+\begin{equation*}
+\abs{\tilde\QQ_R-u_R}\leq Cu_R^2\,,\qquad \abs{\tilde\NN_R-1}\leq Cu_R\,,\qquad \abs{\Lambda_R-1}\leq Cu_R\,.
+\end{equation*}
+Moreover, the coupling $\tilde g_R$ satisfies~\eqref{e.flow} in place of~$g_R$. Here $u_\star,\theta$ and~$C$ are as in Theorem~\ref{t.A}, possibly with other values, which depend only on~$\rho$.
+\end{theoremA}
+
+The two couplings $g_R$ and~$\tilde g_R$ agree to first order in~$u_R$ and follow the same flow, although they are defined by different properties of the height: $g_R$ by how far the density~$m_s$ spreads and how much the height fluctuates given its past, and $\tilde g_R$ by how fast the height forgets its past and in which direction time runs. The bound on~$\Lambda_R$ confirms that at weak coupling the nonlinearity is not renormalised to leading order. Physicists derive this from the invariance of the equation under tilts~\cite{ForsterNelsonStephen,MHKZ89}. We do not use this invariance: a tilted height is not periodic.

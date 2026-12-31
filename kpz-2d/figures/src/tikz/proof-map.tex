@@ -1,0 +1,36 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=center,text=ink,minimum height=1.35cm,text width=4.6cm,inner xsep=5pt,font=\small,fill=white},
+  op/.style={box,fill=orange!12,draw=orange},thm/.style={box,fill=blue!10,draw=blue},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[font=\bfseries] at (0,1.5) {Weak coupling};
+\node[font=\bfseries] at (7.4,1.5) {Strong coupling};
+\node[font=\bfseries] at (14.8,1.5) {The critical window};
+\node[op] (O) at (0,0) {\textbf{The operator}\\a variance counts\\close pairs of particles};
+\node[op] (M) at (0,-2.3) {\textbf{Two particles}\\a minimization\\gives the number $u_R$};
+\node[op] (S) at (0,-4.6) {\textbf{The step}\\range $\varepsilon$, strength $v$ become\\range $r$, strength $u_r$};
+\node[op] (E) at (0,-6.9) {\textbf{Expansion in $u_R$}\\to second order, so that\\the errors can be summed};
+\node[thm] (A) at (0,-9.2) {\textbf{Theorems A, B}\\the flow of the coupling\\up to order one};
+\node[box] (K) at (7.4,0) {\textbf{Positive kernels}\\independent in disjoint\\intervals of time};
+\node[box] (L) at (7.4,-2.3) {\textbf{Fluctuations grow}\\a path can choose among\\many separate regions};
+\node[box] (U) at (7.4,-4.6) {\textbf{but not too fast}\\a power better than\\independent blocks};
+\node[box] (P) at (7.4,-6.9) {\textbf{Paths meet}\\regions of large gain\\attract all of them};
+\node[thm] (B) at (7.4,-9.2) {\textbf{Theorems A, B, C}\\growth, a bounded coupling,\\a unique stationary height};
+\node[box] (J) at (14.8,-2.3) {\textbf{Junctions}\\noise during a short time\\changes little};
+\node[box] (T) at (14.8,-4.6) {\textbf{Limits}\\the bounds hold uniformly\\as $\varepsilon\to0$};
+\node[thm] (C) at (14.8,-9.2) {\textbf{Theorems A--F}\\a stationary measure of the\\critical flow, at all scales};
+\draw[ar] (O)--(M);\draw[ar] (M)--(S);\draw[ar] (S)--(E);\draw[ar] (E)--(A);
+\draw[ar] (K)--(L);\draw[ar] (L)--(U);\draw[ar] (U)--(P);\draw[ar] (P)--(B);
+\draw[ar] (J)--(T);\draw[ar] (T)--(C);\draw[ar] (B)--(C);\draw[ar] (A)--(B);
+\draw[ar] (A.south) -- ++(0,-.55) -| (C.south);
+\end{tikzpicture}
+\end{document}

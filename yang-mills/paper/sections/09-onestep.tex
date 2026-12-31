@@ -1,0 +1,500 @@
+\section{One step}
+\label{s.onestep}
+
+In this section we prove Lemma~\ref{l.start} and Proposition~\ref{p.onestep}. Both follow from Proposition~\ref{p.comparison}, which approximates the first three derivatives of $\bar S_{m+1}$ at every nearly flat field if $\bar S_m$ is known up to a small remainder. Up to small errors, from part~(iv) of Definition~\ref{d.admissible} and from the terms omitted in~$\bar S_{m+1}$, these are the derivatives of~$H_{m+1}$, which give the coarse-grained matrix~\eqref{e.cgm} and its first derivatives by the chain rule. To prove it we expand the conditional cumulants which give these derivatives. The tool is an explicit gradient vector field which solves the Helffer--Sj\"ostrand equation of the Gaussian approximation to the conditional law of $U_m$ given~$U_{m+1}$. Tested against local functions and with a cutoff, it satisfies the divergence form of the equation for the true conditional law, with the function centred at its Gaussian mean, up to a residual term and an error of high order (Section~\ref{s.byparts}). Then we pass from averages over an event to a given field. All constants are independent of the number of steps, of $L$, $\beta$ and~$m$. In this section the letter $n$ is the order of a Taylor expansion, not the number of steps.
+
+\subsection{The conditional law}
+\label{s.conditional}
+
+Let $m\ge0$ be such that $U_{m+1}$ is defined, and let $s=\beta_m^{-\nf12}$. The fields on the torus~$\Lambda_m$ of~$U_m$ are called fine and those on~$\Lambda_{m+1}$ coarse. By~\eqref{e.rough} we have $\beta_{m+1}\le\beta_m\le\beta_{m+1}+C$. So by~\eqref{e.side}, with $m+1$ in place of~$m$, the sides of both tori are at least $\exp(c\beta_m)$ if $\beta_m\ge C$.
+
+As in Section~\ref{s.linear} the components in the Lie algebra are suppressed: $\partial_ef$ is the gradient of~$f$ with respect to the component~$A_e$ of the field, and products of elements of the Lie algebra are inner products.
+
+\emph{The data.} Let $q\ge0$, and let $W_0,\ldots,W_q$ be local actions, which may depend on the number of steps and on $L$, $\beta$ and~$m$. We suppose that they satisfy the bounds in part~(i) of Definition~\ref{d.admissible}, and $K=D^2W_0(1)$ those in part~(ii), with constants which depend only on $N$ and~$q$. For some $u\ge\nf12$ we also suppose that the following functions are of order~$u$:
+\begin{equation}
+\label{e.data}
+\mathcal R(A)\coloneqq\bar S_m(U)-\sum_{h=0}^q\beta_m^{1-h}\,W_h(U)\,,\qquad U=\exp(sA)\,.
+\end{equation}
+
+In Sections \ref{s.conditional} to~\ref{s.givenfield} the constants $c>0$ and~$C$ depend only on~$N$, on~$q$ and on the constants in Definition~\ref{d.order} for the functions~$\mathcal R$, unless a further dependence is written.
+
+By~\eqref{e.derivnorm} the form~$K$ satisfies~\eqref{e.class} with $\eta$ and~$\nu$ depending only on $N$ and~$q$. We denote by $\Gamma$, $J$, $Z$ and~$K'$ the objects defined after~\eqref{e.linearstep} for~$K$, whose properties are listed in Lemma~\ref{l.fluctuation}, and by $Y_j$ and~$P_j$ the polynomials \eqref{e.vertices} and~\eqref{e.cumulants}.
+
+These objects are used on~$\Z^4$ and on~$\Lambda_m$; by part~(vi) of the lemma, the bounds for $\Gamma$ and~$J$ in part~(i) hold on~$\Lambda_m$ with the distances on the torus. A field on the torus is regarded as a periodic field on~$\Z^4$, and a derivative of~$\mathcal R$ with respect to given links of the torus is the sum of the derivatives with respect to the links of~$\Z^4$ above them, the link above the first one being fixed. So the sums in~\eqref{e.norm} on the torus are at most those on~$\Z^4$.
+
+As shown after~\eqref{e.everyfield}, the bound~\eqref{e.everyfield} holds for~$\mathcal R$, for $\bar S_m(\exp(sA))$ and for the functions $\beta_m^{1-h}W_h(\exp(sA))$. If $R\ge(\log\beta_m)^4$, its right side is \emph{smaller than every power of~$\beta_m^{-1}$}: for every~$v$ it is at most $C(v)\beta_m^{-v}$. So up to such an error, a derivative of one of these functions which contains a given link~$e$ does not change if $A$ is changed at the links whose distance from~$e$ is at least $(\log\beta_m)^4$. We use this fact several times, because the Gaussian field~$Z$ is large at some places of the torus.
+
+\begin{lemma}[Gaussian averages]
+\label{l.gaussaverage}
+Let $D\ge1$, $\eps>0$ and $1\le j\le3$. Let $A$ be a field on~$\Z^4$ or on~$\Lambda_m$ with $|A|\le(\log\beta_m)^D$, and let $X$ be a centred Gaussian field on the same lattice with $\E[|X_e|^2]\le D$ for every link. Then for every link~$e_1$
+\begin{equation}
+\label{e.gaussaverage}
+\sum_{e_2,\ldots,e_j}\big(1+\mathrm{diam}\{e_1,\ldots,e_j\}\big)^D\,\big\|\partial_{e_1}\cdots\partial_{e_j}\mathcal R(A+X)\big\|_{L^2}\le C(D,\eps)\,\beta_m^{-u+\eps}\,.
+\end{equation}
+In particular the functions $B\mapsto\E[\mathcal R(JB+Z)]$ of coarse fields are of order~$u$.
+\end{lemma}
+
+\begin{proof}
+For bounded~$\beta_m$ the claim follows from~\eqref{e.everyfield}, so let $\beta_m$ be large, depending on $D$ and~$\eps$. By~\eqref{e.everyfield} the terms with a diameter larger than $(\log\beta_m)^4$ contribute less than every power of~$\beta_m^{-1}$, and the number of the other terms and their weights are at most powers of $\log\beta_m$. In each of them we may replace $A+X$ by zero at the links whose distance from~$e_1$ is at least $(\log\beta_m)^4$. The new field is bounded by $(\log\beta_m)^{D+1}$, except on an event with probability at most $C(\log\beta_m)^{16}\exp(-c(\log\beta_m)^{2D+2}/D)$, where the derivative is at most $C\beta_m^C$ by~\eqref{e.everyfield}. Elsewhere it is at most $\|\mathcal R\|_{D+1}\le C(D,\eps)\beta_m^{-u+\nf\eps2}$. This proves~\eqref{e.gaussaverage}.
+
+The derivatives of $\E[\mathcal R(JB+Z)]$ with respect to coarse links are obtained from the expectations of those of~$\mathcal R$ by multiplication with one kernel $J(e,e')$ for each argument and summation over the fine links~$e$. Since $|JB|\le C|B|$ and $|J(e,e')|\le Ce^{-c|e-be'|}$, the last claim follows from~\eqref{e.gaussaverage}.
+\end{proof}
+
+\emph{The law of $U_m$ given~$U_{m+1}$.} By Section~\ref{s.hs} it has a density proportional to $U\mapsto e^{-H_m(U)}\,\Xi(U,U_{m+1})$, with~$\Xi$ as defined there before~\eqref{e.outputdensity}. Let $g'$ be a gauge transformation of~$\Lambda_m$ and let $g(y)=g'(by)$. By part~(ii) of Axiom~\ref{a.average} the field $Q(g'U,\omega)$ has the law of $gQ(U,\omega)$, and $\rho$ is invariant under conjugation. Hence $\Xi(g'U,gV)=\Xi(U,V)$.
+
+We study this law where $U_{m+1}$ is nearly flat in a cube. Let $D\ge6$, and let $Y$ be a cube in~$\Lambda_{m+1}$ with centre~$o$ and a side between $(\log\beta_m)^6$ and $(\log\beta_m)^D$. Let $\mathcal U$ be an event and $g$ a random gauge transformation of~$\Lambda_{m+1}$, both measurable functions of~$U_{m+1}$, with
+\begin{equation}
+\label{e.event}
+\P[\mathcal U]\ge\exp\big(-(\log\beta_m)^D\big)\,,\qquad\big|\log(gU_{m+1})_e\big|\le s\,(\log\beta_m)^D\quad\text{on $\mathcal U$, for every link $e$ of $Y$.}
+\end{equation}
+These hypotheses are in force until the end of Section~\ref{s.byparts}. They allow events whose probability is close to one, and also the events of very small probability which are needed in Section~\ref{s.givenfield} for the comparison at a given field.
+
+On~$\mathcal U$ let $B$ be the coarse field with $B_e=s^{-1}\log(gU_{m+1})_e$ for the links of~$Y$, where the logarithm is the small one of~\eqref{e.event}, and $B_e=0$ for the other links.
+
+There is a unique gauge transformation~$g'$ of~$\Lambda_m$ with $g'(by)=g(y)$ for all~$y$ such that the field $U'=g'U_m$ is one on the tree~$\mathcal T$ of Section~\ref{s.hs}. We write $bY$ for the union of the cells $by+\{0,\ldots,b-1\}^4$ with $y\in Y$. Let $A$ be the fine field which vanishes at the links outside~$bY$ and has the values
+\begin{equation*}
+A_e=s^{-1}\log U'_e
+\end{equation*}
+at those in~$bY$. If $|U'_e|$ is so large that this logarithm is not defined, then $A_e$ is a fixed element of norm~$s^{-1}$.
+
+Given~$U_{m+1}$, the gauge transformation~$g$ is fixed, and as in the tree gauge of Section~\ref{s.hs} the links of~$U'$ outside~$\mathcal T$ have the density
+\begin{equation}
+\label{e.treedensity}
+U'\mapsto\mathrm{const}\cdot e^{-H_m(U')}\,\Xi(U',gU_{m+1})
+\end{equation}
+with respect to the product of the Haar measures. So $g$ enters only as a parameter, which is never differentiated, and the conditional law of~$A$ depends only on $gU_{m+1}$.
+
+\begin{lemma}[Small fine fields]
+\label{l.smallfine}
+If $\beta_m\ge C(D)$, then
+\begin{equation*}
+\P\big[\mathcal U\text{ occurs and }|A_e|>(\log\beta_m)^{2D+7}\text{ for some link }e\big]\le\exp\big(-(\log\beta_m)^{D+1}\big)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Let $\tilde Y$ be the smallest cube in~$\Lambda_m$ which contains all points within distance $(R_0+2)b$ of the points $by$, $y\in Y$. Let $\zeta$ be the noise in the block average $U_{m+1}=\zeta Q(U_m,\omega)$. Consider the event that
+\begin{equation}
+\label{e.goodfine}
+|U_m(p)|\le s\,(\log\beta_m)^{D+2}\qquad\text{and}\qquad|\zeta_e|\le s\,(\log\beta_m)^{D+2}
+\end{equation}
+for all plaquettes~$p$ with vertices in~$\tilde Y$ and all links~$e$ of~$Y$.
+
+For $\beta_m\ge C(D)$ the plaquette threshold in~\eqref{e.goodfine} is at most~$\tau_m$, so~\eqref{e.tail} and the density of~$\zeta_e$ bound the failure probability of each of the at most $C(\log\beta_m)^{4D}$ conditions by $C(D)\beta_m^C\exp(-c(\log\beta_m)^{2D+4})$, and that of their union by $\exp(-(\log\beta_m)^{D+1})$. We show that on~$\mathcal U$ they imply $|A|\le(\log\beta_m)^{2D+7}$.
+
+\emph{Step 2.} We apply Lemma~\ref{l.cubegauge} to~$U_m$ and~$\tilde Y$, with $d\le C(\log\beta_m)^D$ and $\eps=s(\log\beta_m)^{D+2}$. It gives a gauge transformation~$\tilde g$ of~$\Lambda_m$ such that the links of $\tilde gU_m$ in~$\tilde Y$ are at most $s(\log\beta_m)^{2D+3}$, and such that for the links~$e$ of~$Y$ the value $Q_e(\tilde gU_m,\omega)$ does not depend on~$\omega$ and is at most $Cs(\log\beta_m)^{2D+3}$.
+
+Let $\tilde V$ be the transform of~$U_{m+1}$ by $y\mapsto\tilde g(by)$. By the formula in part~(ii) of the lemma, $\tilde V_e$ is the product of a conjugate of~$\zeta_e$ and of $Q_e(\tilde gU_m,\omega)$, so $|\tilde V_e|\le s(\log\beta_m)^{2D+4}$ for the links of~$Y$.
+
+\emph{Step 3.} The fields $\tilde V$ and $gU_{m+1}$ are both small in~$Y$, and they differ by the gauge transformation $h(y)=g(y)\tilde g(by)^{-1}$. For a link~$e$ of~$Y$ from~$y$ to~$y'$ we have $(gU_{m+1})_e=h(y)\tilde V_eh(y')^{-1}$. Since $|\cdot|$ is invariant under conjugation,
+\begin{equation*}
+\big|h(y)h(y')^{-1}\big|\le\big|(gU_{m+1})_e\big|+|\tilde V_e|\le2s\,(\log\beta_m)^{2D+4}\,.
+\end{equation*}
+
+Let $\bar h(x)=h(y)$ for $x$ in the cell of~$by$. The field $\bar h\tilde gU_m$ arises from $\tilde gU_m$ by conjugation at the links inside a cell, and by conjugation and multiplication with $h(y)h(y')^{-1}$ at a link from the cell of~$by$ to that of~$by'$. So its links in~$bY$ are at most $s(\log\beta_m)^{2D+5}$.
+
+Since $\bar h\tilde g$ equals~$g(y)$ at~$by$, $U'$ arises from $\bar h\tilde gU_m$ by the gauge transformation which is one at the points~$by$ and makes the links on~$\mathcal T$ equal to one, which at each point is a product of at most~$b^4$ links on~$\mathcal T$ or their inverses. So $|U'_e|\le s(\log\beta_m)^{2D+6}$ for the links in~$bY$, and the claim follows since $|\log U'_e|\le\pi|U'_e|/2$.
+\end{proof}
+
+\subsection{The Helffer--Sj\"ostrand equation of the conditional law}
+\label{s.byparts}
+
+Let $\chi$ be the product over the links~$e$ in~$bY$ of $\chi_0(|A_e|/(\log\beta_m)^{2D+7})$, where $\chi_0:[0,\infty)\to[0,1]$ is a fixed smooth function with $\chi_0=1$ on $[0,1]$ and $\chi_0=0$ on $[2,\infty)$. For a function~$f$ of a fine and a coarse field let
+\begin{equation*}
+\langle f\rangle\coloneqq\E\big[\chi\,f(A,B)\,\big|\,U_{m+1}\big]\qquad\text{on $\mathcal U$.}
+\end{equation*}
+For functions of~$U_{m+1}$ we write $\|\cdot\|_{p,\mathcal U}$ for the norm in $L^p(\P[\,\cdot\,|\,\mathcal U])$.
+
+The energy of the law~\eqref{e.treedensity}, with the density of Haar measure, is approximately $Y^s(A,B)+\mathcal R(A)$, with the function~$Y^s$ of~\eqref{e.ys}. By~\eqref{e.square} its quadratic part~$Y_0$ has the derivative $\partial_eY_0(A,B)=(\Gamma^{-1}(A-JB))_e$ at the links $e\notin\mathcal T$. Without the other terms, the law of~$A$ would be that of $JB+Z$.
+
+\emph{The Gaussian equation.} We first solve the Helffer--Sj\"ostrand equation of the law of $JB+Z$, for the metric $\ip{\,\cdot\,}{\Gamma^{-1}\,\cdot\,}$ on the fine fields which vanish on~$\mathcal T$. Let $f$ be a measurable function of a fine field which vanishes on~$\mathcal T$ and of a coarse field, with two continuous derivatives in the fine field, and suppose that $f$ and these derivatives grow at most polynomially. For $0\le\vartheta\le1$ let
+\begin{equation*}
+f^\vartheta(A,B)\coloneqq\E\Big[f\big(\vartheta A+(1-\vartheta)JB+(1-\vartheta^2)^{\nf12}Z\,,\,B\big)\Big]\,,
+\end{equation*}
+where the expectation is over the Gaussian field~$Z$ on~$\Lambda_m$. So $f^1=f$ and $f^0=\E[f(JB+Z,B)]$. We define $(\partial_ef)^\vartheta$ in the same way, with $\partial_ef$ in place of~$f$, and for a fine link $e\notin\mathcal T$ we let
+\begin{equation*}
+f_{[e]}\coloneqq\int_0^1(\partial_ef)^\vartheta\dd\vartheta\,.
+\end{equation*}
+
+We differentiate $f^\vartheta$ in~$\vartheta$. The derivative of $(1-\vartheta^2)^{\nf12}$ is $-\vartheta(1-\vartheta^2)^{-\nf12}$, and the derivative of $\partial_ef$, evaluated at the argument in the definition of~$f^\vartheta$, with respect to~$Z_{e'}$ is $(1-\vartheta^2)^{\nf12}$ times $\partial_{e'}\partial_ef$ there. With $\E[Z_eF(Z)]=\sum_{e'}\Gamma(e,e')\E[\partial_{e'}F(Z)]$ for continuously differentiable~$F$ which grow, with their first derivatives, at most polynomially, we obtain for $0<\vartheta<1$
+\begin{equation*}
+\frac{\dd}{\dd\vartheta}f^\vartheta=\sum_e(A-JB)_e\,(\partial_ef)^\vartheta-\vartheta\sum_{e,e'}\Gamma(e,e')\,(\partial_{e'}\partial_ef)^\vartheta\,.
+\end{equation*}
+The integral over~$\vartheta$ of $(\partial_ef)^\vartheta$ is $f_{[e]}$. The derivative of $(\partial_ef)^\vartheta$ with respect to~$A_{e'}$ is $\vartheta\,(\partial_{e'}\partial_ef)^\vartheta$, so the integral of the second term is given by the derivatives of~$f_{[e]}$. Hence
+\begin{equation}
+\label{e.interpolation}
+f(A,B)-\E\big[f(JB+Z,B)\big]=\sum_e(A-JB)_e\,f_{[e]}(A,B)-\sum_{e,e'}\Gamma(e,e')\,\partial_{e'}f_{[e]}(A,B)\,.
+\end{equation}
+
+Let $\mathsf X^f_e\coloneqq\sum_{e'}\Gamma(e,e')f_{[e']}$. The derivative of~$f^\vartheta$ with respect to~$A_e$ is $\vartheta\,(\partial_ef)^\vartheta$. So $\mathsf X^f=\Gamma\partial\phi_f$ with
+\begin{equation*}
+\phi_f\coloneqq\int_0^1\big(f^\vartheta-f^0\big)\,\frac{\dd\vartheta}\vartheta\,,
+\end{equation*}
+where the integral converges because $f^\vartheta-f^0=O(\vartheta)$. Hence $\mathsf X^f$ is the gradient of~$\phi_f$ for the metric $\ip{\,\cdot\,}{\Gamma^{-1}\,\cdot\,}$, and its exterior derivative vanishes. It grows at most polynomially, so it lies in the space~$\fd$ of Section~\ref{s.hs}, defined in the same way for the law of $JB+Z$. For this metric and this law the divergence of a vector field~$\mathsf X$ is $\ip{\Gamma^{-1}(A-JB)}{\mathsf X}-\sum_e\partial_e\mathsf X_e$. By~\eqref{e.interpolation} the divergence of~$\mathsf X^f$ is therefore $f-\E[f(JB+Z,B)]$. As in Lemma~\ref{l.hs}, testing the form~\eqref{e.hsform} of the Gaussian law with~$\mathsf X^f$ gives $\cH_G\mathsf X^f=\Gamma\partial f$, where $\cH_G$ is its Helffer--Sj\"ostrand operator. For a second such function~$G$ let
+\begin{equation*}
+\mathcal M_Gf\coloneqq\mathsf X^f\cdot\partial G=\sum_{e,e'}\Gamma(e,e')\,f_{[e]}\,\partial_{e'}G\,.
+\end{equation*}
+Let $\mathsf X$ be a vector field which grows at most polynomially, with its first derivatives. Since the law of $JB+Z$ has the density proportional to $\exp(-\nf12\ip{A-JB}{\Gamma^{-1}(A-JB)})$ on the fields which vanish on~$\mathcal T$, an integration by parts in each component gives
+\begin{equation*}
+\E\Big[G\,\Big(\ip{\Gamma^{-1}(A-JB)}{\mathsf X}-\sum_e\partial_e\mathsf X_e\Big)\Big]=\E\Big[\sum_e\mathsf X_e\,\partial_eG\Big]\,,
+\end{equation*}
+where the expectations are over $A=JB+Z$ at fixed~$B$; the left side contains the divergence of~$\mathsf X$. For $\mathsf X=\mathsf X^f$ the divergence is $f-\E[f(JB+Z,B)]$, so the left side is the covariance of $f(JB+Z,B)$ and $G(JB+Z,B)$, and the right side is the expectation of~$\mathcal M_Gf$. Therefore
+\begin{equation}
+\label{e.covformula}
+\cov\big[f(JB+Z,B)\,,\,G(JB+Z,B)\big]=\E\big[(\mathcal M_Gf)(JB+Z,B)\big]\,,
+\end{equation}
+which is the covariance formula of Lemma~\ref{l.hs} for the Gaussian law.
+
+\emph{The true law.} The next lemma integrates by parts in the law~\eqref{e.treedensity} and inverts~$\Gamma^{-1}$. A factor $A-JB$ is thereby replaced by a derivative of~$f$ or by a derivative of one of the functions $s^jY_j$, $j\ge1$, and~$\mathcal R$, which are at most $C(\eps)\beta_m^{-\nf12+\eps}$ at nearly flat fields.
+
+\begin{lemma}[Conditional integration by parts]
+\label{l.byparts}
+Let $n\ge0$, $p\ge1$ and $\eps>0$. Let $e\notin\mathcal T$ be a fine link with $|e-bo|\le(\log\beta_m)^5$. Let $f$ be a function of a fine field which vanishes on~$\mathcal T$ and of a coarse field, continuously differentiable in the fine field. Let $F$ be a number such that $|f|\le F$ and $|\partial_{e'}f|\le F$ for every~$e'$ at all fields with $|A|,|B|\le2(\log\beta_m)^{2D+7}$. If $\beta_m\ge C(D,n,p,\eps)$, then
+\begin{equation}
+\label{e.byparts}
+\bigg\|\big\langle(A-JB)_ef\big\rangle-\sum_{e'}\Gamma(e,e')\Big\langle\partial_{e'}f-f\,\partial_{e'}\Big(\sum_{j=1}^ns^jY_j+\mathcal R\Big)\Big\rangle\bigg\|_{p,\mathcal U}\le F\,\beta_m^{-\nf{(n+1)}2+\eps}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We integrate by parts in one link, estimate the errors, and then sum with the weights $\Gamma(e,e')$. The errors which are small only in mean are divided by the probability of~$\mathcal U$. All other errors are estimated at every field, and they are not divided.
+
+\emph{Step 1.} Let $e'\notin\mathcal T$ be a link with $|e'-bo|\le2(\log\beta_m)^5$. On the support of~$\chi$ the links of~$U'$ in~$bY$ are $\exp(sA_{e''})$ with $|A_{e''}|\le2(\log\beta_m)^{2D+7}$. So every plaquette in~$bY$ satisfies $|U'(p)|\le\delta_0$.
+
+By part~(i) of Axiom~\ref{a.average} the functions~$Q_{e''}$ which depend on~$U'_{e'}$ belong to links~$e''$ of~$Y$ within distance $R_0b$ of~$e'$, and the plaquettes in the assumption of part~(iii) for these links lie in~$bY$.
+
+By part~(iii) these functions do not depend on~$\omega$ where $\chi\ne0$, so their factors in $\Xi(U',gU_{m+1})$ can be taken out of the expectation over~$\omega$, and the expectation of the other factors does not depend on~$U'_{e'}$. In the coordinate~$A_{e'}$ the Haar measure has the density $\upsilon(sA_{e'})$, up to a constant, and $\chi f$ has compact support. Integration by parts with the density~\eqref{e.treedensity} gives
+\begin{equation*}
+\langle\partial_{e'}f\rangle+\E\big[f\,\partial_{e'}\chi\,\big|\,U_{m+1}\big]=\Big\langle f\,\partial_{e'}\Big(H_m(U')+\beta_m\sum_{e''}\rho\big(\exp(sB_{e''})\,Q_{e''}(U')^{-1}\big)-\log\upsilon(sA_{e'})\Big)\Big\rangle\,.
+\end{equation*}
+
+By \eqref{e.ys} and~\eqref{e.data} the derivative on the right is $\partial_{e'}(Y^s(A,B)+\mathcal R(A))$, up to the derivatives of $H_m-S_m$ and of $S_m-\bar S_m$ at~$U'$ and the change of the derivative of~$\bar S_m$ if all links of~$U'$ outside~$bY$ are replaced by one.
+
+\emph{Step 2.} The derivative of $S_m-\bar S_m$ is smaller than every power of~$\beta_m^{-1}$ at every field, by Section~\ref{s.strategy}, and so is the change of the derivative of~$\bar S_m$, by~\eqref{e.everyfield}. By Taylor's formula in~$s$, the derivative with respect to~$A_{e'}$ of
+\begin{equation*}
+Y^s(A,B)-Y_0(A,B)-\sum_{j=1}^ns^jY_j(A,B)
+\end{equation*}
+is at most $C(n)s^{n+1}(1+|A|+|B|)^{n+3}$ on the support of~$\chi$, because the derivatives of the actions~$W_h$ and of the functions~$Q_{e''}$ with one argument at~$e'$ are bounded, summed over the other arguments. So this error is at most $C(D,n,\eps)\beta_m^{-\nf{(n+1)}2+\nf\eps2}$.
+
+\emph{Step 3.} Since $H_m-S_m$ is gauge invariant, its derivative with respect to~$A_{e'}$ at~$U'$ is at most $Cs$ times the norm of its gradient at the link~$e'$ of~$U_m$. The derivative of~$\chi$ is at most~$C$, and zero unless $|A_{e''}|>(\log\beta_m)^{2D+7}$ for some~$e''$.
+
+Let $X\ge0$ be either the norm of this gradient or the indicator function of the event in Lemma~\ref{l.smallfine}. By Jensen's inequality for conditional expectations, and since $\mathcal U$ is determined by~$U_{m+1}$,
+\begin{equation}
+\label{e.jensen}
+\big\|\E[X\,|\,U_{m+1}]\big\|_{p,\mathcal U}^p\le\P[\mathcal U]^{-1}\,\E\big[X^p\mathbf 1_{\mathcal U}\big]\le C(D,p)\exp\big((\log\beta_m)^D-(\log\beta_m)^{D+1}\big)\,.
+\end{equation}
+For the gradient we used~\eqref{e.smoothenergy} with $D+1+p$ in place of~$D$. So after multiplication by $|f|\le F$ these errors are, in $\|\cdot\|_{p,\mathcal U}$, at most $F$ times a number smaller than every power of~$\beta_m^{-1}$.
+
+We have shown that for $|e'-bo|\le2(\log\beta_m)^5$
+\begin{equation*}
+\Big\|\Big\langle f\,\big(\Gamma^{-1}(A-JB)\big)_{e'}-\partial_{e'}f+f\,\partial_{e'}\Big(\sum_{j=1}^ns^jY_j+\mathcal R\Big)\Big\rangle\Big\|_{p,\mathcal U}\le C(D,n,p,\eps)\,F\,\beta_m^{-\nf{(n+1)}2+\nf\eps2}\,.
+\end{equation*}
+
+\emph{Step 4.} We multiply by $\Gamma(e,e')$ and sum over all $e'\notin\mathcal T$. For the links with $|e'-bo|\le2(\log\beta_m)^5$ we use Step~3 and $\sum_{e'}|\Gamma(e,e')|\le C$. The other links have distance at least $(\log\beta_m)^5$ from~$e$, so the sum of $|\Gamma(e,e')|$ over them is at most $C\exp(-c(\log\beta_m)^5)$, while the function in the bracket is at most $F(\log\beta_m)^{C(D,n)}$ on the support of~$\chi$.
+
+The sum of $\Gamma(e,e')(\Gamma^{-1}(A-JB))_{e'}$ over~$e'$ is $(A-JB)_e$, since $A$ and~$JB$ vanish on~$\mathcal T$. This proves~\eqref{e.byparts} if $\beta_m$ is large.
+\end{proof}
+
+\emph{The equation for the conditional law.} By Lemma~\ref{l.hs}, the solution of the Helffer--Sj\"ostrand equation of a law with the gradient of~$f$ on the right side is the gradient vector field whose divergence is $f$ minus its mean. We call this the divergence form of the equation. The field~$\mathsf X^f$ solves it exactly for the Gaussian law of $JB+Z$, by~\eqref{e.interpolation}. Suppose for a moment that the conditional law of~$A$ had exactly the energy $Y_0+\sum_{j=1}^ns^jY_j+\mathcal R$. Then integration by parts shows that the divergence of~$\mathsf X^f$ for this law would be
+\begin{equation*}
+f-\E\big[f(JB+Z,B)\big]+\mathsf X^f\cdot\partial\Big(\sum_{j=1}^ns^jY_j+\mathcal R\Big)\,.
+\end{equation*}
+The last term is the \emph{residual}. The divergence of a vector field has mean zero, so the mean of~$f$ for this law is $\E[f(JB+Z,B)]$ minus the mean of the residual. Hence the divergence of~$\mathsf X^f$ minus $f$ plus its mean for this law, which vanishes exactly when $\mathsf X^f$ solves the divergence form, is the residual minus its mean for this law. The next lemma states this identity for the true conditional law, tested against functions~$G$ and with the cutoff~$\chi$, up to an error of high order. It says nothing about the exact solution of the equation for the true conditional law. In Section~\ref{s.givenfield} we expand with this identity the conditional cumulants which give the derivatives of~$H_{m+1}$.
+
+For a function~$f$ as in~\eqref{e.interpolation} and $e\notin\mathcal T$ let $F_e$ be the supremum of $|f_{[e]}|$ and of $|\partial_{e'}f_{[e]}|$ over all~$e'$ and all fields with $|A|,|B|\le2(\log\beta_m)^{2D+7}$.
+
+\begin{lemma}[The divergence form for the conditional law]
+\label{l.hsequation}
+Let $n\ge0$, $w\ge0$, $p\ge1$ and $\eps>0$. Let $f$ be as in~\eqref{e.interpolation}, and suppose that $\sum_eF_e\le C(\eps')\beta_m^{-w+\eps'}$ for every $\eps'>0$, and that the sum of~$F_e$ over the links with $|e-bo|>(\log\beta_m)^5$ is smaller than every power of~$\beta_m^{-1}$.
+
+Let $G$ be a measurable function of a fine and a coarse field, continuously differentiable in the fine field, with $|G|\le G_0$ and $|\partial_{e'}G|\le G_0$ for all~$e'$ at the fields with $|A|,|B|\le2(\log\beta_m)^{2D+7}$. If $\beta_m$ is larger than a constant which depends on $D$, $n$, $p$, $\eps$ and the constants in the hypothesis, then
+\begin{multline}
+\label{e.hsequation}
+\Big\|\big\langle G\,\big(f-\E[f(JB+Z,B)]\big)\big\rangle-\big\langle\mathsf X^f\cdot\partial G\big\rangle+\Big\langle G\,\mathsf X^f\cdot\partial\Big(\sum_{j=1}^ns^jY_j+\mathcal R\Big)\Big\rangle\Big\|_{p,\mathcal U}\\
+\le C\,G_0\,\beta_m^{-w-\nf{(n+1)}2+\eps}\,,
+\end{multline}
+where $C$ depends on the same quantities.
+\end{lemma}
+
+\begin{proof}
+We multiply~\eqref{e.interpolation} by~$G$ and insert it into~$\langle\cdot\rangle$. For $|e-bo|\le(\log\beta_m)^5$ we apply Lemma~\ref{l.byparts}, with $\nf\eps2$ in place of~$\eps$, to the function $Gf_{[e]}$, with $F=2G_0F_e$. Since $\partial_{e'}(Gf_{[e]})=G\,\partial_{e'}f_{[e]}+f_{[e]}\,\partial_{e'}G$, the terms $\Gamma(e,e')\langle G\,\partial_{e'}f_{[e]}\rangle$ cancel. The others add up to $\langle\mathsf X^f\cdot\partial G\rangle$ minus the residual term in~\eqref{e.hsequation}.
+
+The errors add up to $2G_0\beta_m^{-\nf{(n+1)}2+\nf\eps2}\sum_eF_e$, and the hypothesis with $\eps'=\nf\eps2$ bounds this by the right side of~\eqref{e.hsequation}. On the support of~$\chi$, the terms with $|e-bo|>(\log\beta_m)^5$ in all these sums are at most $G_0F_e$ times a power of $\log\beta_m$. By the hypothesis their sum is smaller than every power of~$\beta_m^{-1}$.
+\end{proof}
+
+For $G=1$, \eqref{e.hsequation} becomes
+\begin{equation}
+\label{e.onerecursion}
+\langle f\rangle\simeq_{w+\nf{(n+1)}2}\langle1\rangle\,\E\big[f(JB+Z,B)\big]-\sum_{j=1}^ns^j\big\langle\mathcal M_{Y_j}f\big\rangle-\big\langle\mathcal M_{\mathcal R}f\big\rangle\,,
+\end{equation}
+where we write $\simeq_w$ for equality up to an error whose norm $\|\cdot\|_{p,\mathcal U}$ is at most $C\beta_m^{-w+\eps}$ for all $p$ and~$\eps$.
+
+For a polynomial~$f$ let $\langle f\rangle_j$ be the coefficient of~$s^j$ in the formal power series
+\begin{equation}
+\label{e.formalaverage}
+\frac{\E\big[f(JB+Z,B)\exp\big(-\sum_{j\ge1}s^jY_j(JB+Z,B)\big)\big]}{\E\big[\exp\big(-\sum_{j\ge1}s^jY_j(JB+Z,B)\big)\big]}\,.
+\end{equation}
+This is a polynomial in~$B$. The integration by parts which gives~\eqref{e.covformula}, with the factor $\exp(-\sum_js^jY_j)$ in place of~$G$, shows that~\eqref{e.formalaverage} equals $\E[f(JB+Z,B)]$ minus the sum over~$i\ge1$ of $s^i$ times the same expression for~$\mathcal M_{Y_i}f$. Hence
+\begin{equation}
+\label{e.formalrec}
+\langle f\rangle_0=\E\big[f(JB+Z,B)\big]\,,\qquad\langle f\rangle_j=-\sum_{i=1}^j\big\langle\mathcal M_{Y_i}f\big\rangle_{j-i}\,,\quad j\ge1\,.
+\end{equation}
+
+\emph{Local polynomials.} Let $\mathcal Y$ be a set of at most three points~$y$ of~$Y$ with $|y-o|\le(\log\beta_m)^4$. Let $f$ be a polynomial in the components of a fine field, which vanishes on~$\mathcal T$, and of a coarse field. We say that $f$ is \emph{local at~$\mathcal Y$ with rate~$\nu$} if the sum over its monomials of $e^{\nu r}$ times the absolute value of the coefficient is at most one. Here $r$ is the largest distance of a link of the monomial from~$b\mathcal Y$, and a coarse link $(y,i)$ has the position~$by$.
+
+At fields which are at most $2(\log\beta_m)^{2D+7}$, such a polynomial is bounded by a power of $\log\beta_m$.
+
+The kernels $\Gamma$ and~$J$ and the coefficients of~$Y_j$ decay exponentially, and the components of~$Z$ have bounded variances. So if $f$ is local at~$\mathcal Y$ with rate~$\nu$, then $\mathcal M_{Y_j}f$ is $C(\nu,d,j)$ times a polynomial which is local at~$\mathcal Y$ with a rate $\nu'(\nu,d,j)>0$, where $d$ is the degree of~$f$. By~\eqref{e.formalrec} the same holds for~$\langle f\rangle_j$.
+
+\begin{lemma}[Conditional expectation of local polynomials]
+\label{l.polynomials}
+Let $\nu>0$ and $d,n\ge0$, let $f$ be a polynomial of degree at most~$d$ which is local at~$\mathcal Y$ with rate~$\nu$, and let $v=\min\{u+\nf12,\nf{(n+1)}2\}$. For all $p\ge1$ and $\eps>0$,
+\begin{equation}
+\label{e.polynomials}
+\bigg\|\langle f\rangle-\sum_{j=0}^ns^j\,\langle f\rangle_j+\cov\big[f(JB+Z,B)\,,\,\mathcal R(JB+Z)\big]\bigg\|_{p,\mathcal U}\le C\,\beta_m^{-v+\eps}\,,
+\end{equation}
+where $C$ depends in addition on $D$, $\nu$, $d$, $n$, $p$ and~$\eps$. The covariance is taken with respect to~$Z$, for given~$B$, and it is at most $C\beta_m^{-u+\eps}$ on~$\mathcal U$. Moreover $\|\langle1\rangle-1\|_{p,\mathcal U}$ is smaller than every power of~$\beta_m^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Let $\beta_m$ be large, depending on the parameters in the claim, and let $\simeq_w$ be as in~\eqref{e.onerecursion}, with $C$ as in the lemma. The last claim is~\eqref{e.jensen} for the indicator function. For~$f$, \eqref{e.onerecursion} gives a recursion like~\eqref{e.formalrec}, and one more application to the term with~$\mathcal R$ gives the covariance.
+
+\emph{Step 1.} Let $f$ be a polynomial as in the lemma. Then $F_e\le C(\log\beta_m)^Ce^{-\nu'r}$ for some $\nu'>0$, where $r$ is the distance of~$e$ from~$b\mathcal Y$. So~\eqref{e.onerecursion} holds with $w=0$. Since $\mathcal R$ is of order~$u$, we also have
+\begin{equation}
+\label{e.rvertex}
+\big|\big(\mathcal M_{\mathcal R}f\big)(A,B)\big|\le C\beta_m^{-u+\eps}\qquad\text{if }|A|,|B|\le2(\log\beta_m)^{2D+7}\,.
+\end{equation}
+
+We show by induction on~$n$ that for all such polynomials
+\begin{equation}
+\label{e.halfway}
+\langle f\rangle\simeq_v\sum_{j=0}^ns^j\langle f\rangle_j-\langle\mathcal M_{\mathcal R}f\rangle\,.
+\end{equation}
+For $n=0$ this is~\eqref{e.onerecursion}. Here and below $\langle1\rangle$ is replaced by one, by the last claim of the lemma.
+
+Let $n\ge1$. We apply~\eqref{e.halfway} with $n-j$ in place of~$n$ to the polynomials $\mathcal M_{Y_j}f$ in~\eqref{e.onerecursion}, for $1\le j\le n$. After multiplication by~$s^j$ the error is of order $\min\{u+\nf12,\nf{(n-j+1)}2\}+\nf j2\ge v$, and the term $s^j\langle\mathcal M_{\mathcal R}\mathcal M_{Y_j}f\rangle$ is at most $C\beta_m^{-u-\nf12+\eps}$ by~\eqref{e.rvertex}. What remains is
+\begin{equation*}
+\langle f\rangle_0-\sum_{j=1}^ns^j\sum_{i=0}^{n-j}s^i\big\langle\mathcal M_{Y_j}f\big\rangle_i-\langle\mathcal M_{\mathcal R}f\rangle\,,
+\end{equation*}
+which is the right side of~\eqref{e.halfway} by~\eqref{e.formalrec}.
+
+\emph{Step 2.} It remains to compute $\langle G\rangle$ for $G=\mathcal M_{\mathcal R}f$. By~\eqref{e.covformula} the expectation of $G(JB+Z,B)$ is the covariance in the lemma. We verify the hypotheses of Lemma~\ref{l.hsequation} with $G$ in place of~$f$, $n=0$ and $w=u$.
+
+The function~$G$ is a sum of products of polynomials and first derivatives of~$\mathcal R$. So $G_{[e]}$ contains the first two derivatives of~$\mathcal R$ and $\partial_{e'}G_{[e]}$ the first three. They are evaluated at the sum of a field bounded by $C(\log\beta_m)^{2D+7}$ and a multiple of~$Z$, and averaged over~$Z$. By the Cauchy--Schwarz inequality and Lemma~\ref{l.gaussaverage}, $F_e\le C(\eps)\beta_m^{-u+\eps}$ for every link. The number of links with $|e-bo|\le(\log\beta_m)^5$ is a power of $\log\beta_m$, so the sum of~$F_e$ over them satisfies the same bound.
+
+Let $|e-bo|>(\log\beta_m)^5$. Then the distance~$r$ of~$e$ from~$b\mathcal Y$ is at least $\nf12(\log\beta_m)^5$. In each term of $G_{[e]}$ and~$\partial_{e'}G_{[e]}$, either a coefficient of a polynomial or a kernel~$\Gamma$ contributes a factor $e^{-cr}$, or a derivative of~$\mathcal R$ contains two links at distance at least~$cr$. In the second case~\eqref{e.everyfield} applies. So $F_e\le C\beta_m^C\exp(-cr/(\log\beta_m)^2)$, and the sum over these links is smaller than every power of~$\beta_m^{-1}$.
+
+Now~\eqref{e.onerecursion} gives
+\begin{equation*}
+\langle G\rangle\simeq_{u+\nf12}\langle1\rangle\,\E\big[G(JB+Z,B)\big]-\big\langle\mathcal M_{\mathcal R}G\big\rangle\,.
+\end{equation*}
+On the support of~$\chi$ the function $\mathcal M_{\mathcal R}G$ is at most $C\sum_eF_e$ times the largest first derivative of~$\mathcal R$. This is at most $C\beta_m^{-2u+\eps}$, and $2u\ge u+\nf12$. The expectation is at most $C\beta_m^{-u+\eps}$ by Lemma~\ref{l.gaussaverage}, and $\langle1\rangle$ may be replaced by one. With~\eqref{e.halfway} this proves the lemma.
+\end{proof}
+
+\subsection{The comparison at a given field}
+\label{s.givenfield}
+
+The following proposition contains Proposition~\ref{p.onestep} up to the change of the coefficient. Here $K'$, $J$, $Z$ and the polynomials~$P_j$ are those on~$\Z^4$.
+
+\begin{proposition}[One step for general data]
+\label{p.comparison}
+Let $W_0,\ldots,W_q$ and~$\mathcal R$ be as in~\eqref{e.data}, where $\mathcal R$ is of order $u\ge\nf12$, and let $n\ge0$. Then the functions
+\begin{equation}
+\label{e.comparison}
+B\mapsto\bar S_{m+1}\big(\exp(\beta_m^{-\nf12}B)\big)-\frac12\ip B{K'B}-\sum_{j=1}^n\beta_m^{-\nf j2}P_j(B)-\E\big[\mathcal R(JB+Z)\big]
+\end{equation}
+of the fields at scale~$\ell_{m+1}$ are of order $\min\{u+\nf12,\nf{(n+1)}2\}$. The constants in Definition~\ref{d.order} depend only on $N$, $q$, $n$, $D$, $\eps$ and on the constants in this definition for~$\mathcal R$.
+\end{proposition}
+
+We denote the function~\eqref{e.comparison} by~$\Psi$ and let $v=\min\{u+\nf12,\nf{(n+1)}2\}$.
+
+\begin{lemma}[Comparison on an event]
+\label{l.onevent}
+Under the hypotheses of Proposition~\ref{p.comparison}, let $Y$, $\mathcal U$, $g$ and~$B$ be as in~\eqref{e.event}. Let $1\le j\le3$ and let $e_1,\ldots,e_j$ be links of~$Y$ within distance $(\log\beta_m)^4$ of~$o$. For all $p\ge1$ and $\eps>0$,
+\begin{equation*}
+\big\|\partial_{e_1}\cdots\partial_{e_j}\Psi(B)\big\|_{p,\mathcal U}\le C(D,n,p,\eps)\,\beta_m^{-v+\eps}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+We express the derivatives of~$H_{m+1}$ by conditional cumulants, expand them with Lemma~\ref{l.polynomials}, which rests on the identity~\eqref{e.hsequation}, and compare the result with the derivatives of a formal integral. We may assume that $\beta_m$ is large, and we use $\simeq_w$ as in~\eqref{e.onerecursion}.
+
+\emph{Step 1.} We first replace $\Z^4$ by the torus. On~$\mathcal U$ we have $|B|\le(\log\beta_m)^D$, and $B=0$ outside~$Y$. Let $\Psi^\Lambda$ be the function~\eqref{e.comparison} of the fields on~$\Lambda_{m+1}$, with $K'$, $P_j$, $J$ and~$Z$ on the torus. The derivatives in the lemma for $\Psi^\Lambda$ and~$\Psi$ differ by less than every power of~$\beta_m^{-1}$.
+
+For the first term in~\eqref{e.comparison} this follows from~\eqref{e.everyfield}, since the copies of~$Y$ in~$\Z^4$ are far from each other, and for $K'$ and~$P_j$ from Lemmas \ref{l.fluctuation}(vi) and~\ref{l.graphs}(iv), since the side of the torus is at least $\exp(c\beta_m)$.
+
+In the last term we restrict $JB+Z$ to the links within distance $(\log\beta_m)^5$ of~$bo$, by~\eqref{e.everyfield}. There the kernel of~$J$ and the covariance of~$Z$ on the torus differ from those on~$\Z^4$ by less than every power of~$\beta_m^{-1}$. If the mean and the covariance of a Gaussian vector change, the expectation of a function of it changes by at most the sum of the absolute changes of the means times the supremum of the first derivatives, plus one half of the sum of the absolute changes of the covariances times the supremum of the second derivatives. So~\eqref{e.everyfield} for the derivatives of~$\mathcal R$ of order at most five gives the claim.
+
+\emph{Step 2.} On~$\mathcal U$ let $V=gU_{m+1}$, whose links in~$Y$ are $\exp(sB_e)$, and let $\partial_{e_i}$ be the derivative with respect to~$B_{e_i}$. The gauge transformation~$g$ is fixed. Let
+\begin{equation*}
+\mathcal L=\beta_m\sum_e\rho\big(V_eQ_e(U_m,\omega)^{-1}\big)\,,
+\end{equation*}
+and let $\mathcal L_i$, $\mathcal L_{ik}$ and~$\mathcal L_{123}$ be its derivatives with respect to $B_{e_1}$, $B_{e_2}$ and~$B_{e_3}$. They are bounded by~$C\beta_m$.
+
+Let $\tilde\E$, $\widetilde{\cov}$ and $\widetilde{\mathrm{cum}}$ be the expectation, the covariance and the joint cumulant for the law of $(U_m,\omega)$ given $U_{m+1}=V$. Differentiating~\eqref{e.outputdensity}, we obtain
+\begin{equation}
+\label{e.threederivatives}
+\begin{aligned}
+\partial_{e_1}H_{m+1}(V)&=\tilde\E[\mathcal L_1]\,,\\
+\partial_{e_1}\partial_{e_2}H_{m+1}(V)&=\tilde\E[\mathcal L_{12}]-\widetilde{\cov}[\mathcal L_1,\mathcal L_2]\,,\\
+\partial_{e_1}\partial_{e_2}\partial_{e_3}H_{m+1}(V)&=\tilde\E[\mathcal L_{123}]-\widetilde{\cov}[\mathcal L_{12},\mathcal L_3]-\widetilde{\cov}[\mathcal L_{13},\mathcal L_2]\\
+&\qquad-\widetilde{\cov}[\mathcal L_{23},\mathcal L_1]+\widetilde{\mathrm{cum}}[\mathcal L_1,\mathcal L_2,\mathcal L_3]\,.
+\end{aligned}
+\end{equation}
+The right sides are polynomials in the expectations~$\tilde\E$ of products of derivatives of~$\mathcal L$.
+
+The second line is related to the coarse-grained matrix as follows. Let $V(B')$ be the field which has the links $\exp(sB'_e)$ on~$Y$ and agrees with~$V$ elsewhere, and let $V_t=V(B+tC)$. The second derivative of $H_{m+1}(V_t)$ at $t=0$ is $\cgm_{m+1}(V)(\dot V_0,\dot V_0)$ plus the derivative of~$H_{m+1}$ at~$V$ in the direction of the covariant acceleration of the curve, which vanishes at $B=0$.
+
+In~\eqref{e.threederivatives} the scores~$\mathcal L_i$ are those of the joint law of $U_m$ and~$\omega$. The scores of the transition energy~$\tre$ are their conditional expectations $\tilde\E[\mathcal L_i\,|\,U_m]$. The conditional covariance of the~$\mathcal L_i$ given~$U_m$, which occurs in the second derivative of $\tre=-\log\Xi$, accounts for the difference, by the law of total covariance as in the proof of Proposition~\ref{p.composed}.
+
+\emph{Step 3.} By~\eqref{e.treedensity} the law of~$A$ given $U_{m+1}=V$, for the gauge transformation which is one, is the law of~$A$ given~$U_{m+1}$ for~$g$. So we may insert the factor~$\chi$ in each expectation, with an error at most $C\beta_m^3\,\E[1-\chi\,|\,U_{m+1}]$, which is $\simeq_w0$ for every~$w$ by the last claim of Lemma~\ref{l.polynomials}.
+
+On the support of~$\chi$ the functions~$Q_{e_i}$ do not depend on~$\omega$ and are invariant under gauge transformations which are one at the points~$by$, so a derivative of~$\mathcal L$ is there the corresponding derivative of $Y^s(A,B)$ in~$B$. As in Step~2 of the proof of Lemma~\ref{l.byparts}, it differs from that of $\sum_{i=0}^ns^iY_i(A,B)$ by at most $s^{n+1}$ times a power of $\log\beta_m$.
+
+Hence, up to an error of order $\nf{(n+1)}2$, we may replace $\tilde\E$ by~$\langle\cdot\rangle$ and $\mathcal L$ by this polynomial in~\eqref{e.threederivatives}. The products of derivatives which occur are $C$ times polynomials local at the set of the initial points of $e_1,\ldots,e_j$, with a rate $\nu'(n)>0$, and Lemma~\ref{l.polynomials} applies to them.
+
+\emph{Step 4.} For a coarse field~$B$ on the torus let
+\begin{equation*}
+\mathcal Z_t(B)=\int\exp\bigg(-\sum_{i=0}^ns^iY_i(A,B)-t\,\mathcal R(A)\bigg)\dd A\,,
+\end{equation*}
+over the fine fields which vanish on~$\mathcal T$, as a formal power series in $s$ and~$t$ whose coefficients are Gaussian expectations; they exist since $\mathcal R$ is bounded on the torus. By \eqref{e.square} and~\eqref{e.cumulants},
+\begin{equation*}
+-\log\mathcal Z_t(B)=\mathrm{const}+\frac12\ip B{K'B}+\sum_{i=1}^ns^iP_i(B)+t\,\E\big[\mathcal R(JB+Z)\big]+\ldots\,,
+\end{equation*}
+where the dots stand for terms which contain $s^{n+1}$, $st$ or~$t^2$.
+
+The derivatives of $-\log\mathcal Z_t$ are given by the right sides in~\eqref{e.threederivatives}, with the polynomial of Step~3 in place of~$\mathcal L$ and the normalised formal integral in place of~$\tilde\E$. For a polynomial~$f$ this normalised integral is
+\begin{equation*}
+\sum_{i=0}^ns^i\langle f\rangle_i-t\cov\big[f(JB+Z,B)\,,\,\mathcal R(JB+Z)\big]+\ldots\,,
+\end{equation*}
+with the same meaning of the dots. For $t=1$, and without the terms denoted by dots, this is the approximation of~$\langle f\rangle$ in~\eqref{e.polynomials}.
+
+We insert~\eqref{e.polynomials} into the formulas of Step~3 and multiply out. The polynomials $\langle f\rangle_i$ are bounded by powers of $\log\beta_m$ at~$B$, and the covariances by $C\beta_m^{-u+\eps}$. So the products which contain $s^{n+1}$, $s$ times a covariance, or two covariances are of order $\nf{(n+1)}2$, $u+\nf12$ and $2u\ge u+\nf12$, hence of order~$v$, and the other terms are those of the formal computation. Therefore
+\begin{equation}
+\label{e.energyderivatives}
+\partial_{e_1}\cdots\partial_{e_j}H_{m+1}(V)\simeq_v\partial_{e_1}\cdots\partial_{e_j}\bigg(\frac12\ip B{K'B}+\sum_{i=1}^ns^iP_i(B)+\E\big[\mathcal R(JB+Z)\big]\bigg)\,.
+\end{equation}
+
+\emph{Step 5.} We replace $H_{m+1}$ by~$\bar S_{m+1}$. Since $H_{m+1}-S_{m+1}$ is gauge invariant, as in~\eqref{e.jensen} the bound~\eqref{e.smoothenergy} for~$U_{m+1}$ and the orders one to three shows that its derivatives at~$V$ with respect to the~$B_{e_i}$ are $\simeq_w0$ for every~$w$; the passage to these coordinates is explained after the proof of~\eqref{e.smoothenergy}. The derivatives of $S_{m+1}-\bar S_{m+1}$ are smaller than every power of~$\beta_m^{-1}$ at every field. By~\eqref{e.everyfield} for~$\bar S_{m+1}$, the same holds for the change of its derivatives if all links of~$V$ outside~$Y$ are replaced by one. With~\eqref{e.energyderivatives} and Step~1 the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.comparison}]
+\emph{Step 1.} Let $D\ge1$ and $\eps>0$. At all fields with $|B|\le2(\log\beta_m)^D$, the derivatives of~$\Psi$ of the orders one to four with one argument at a given link, summed over the other arguments, are at most $C(n,D)\beta_m^{C(n)}$. This follows from~\eqref{e.everyfield} for $\bar S_{m+1}$ and~$\mathcal R$ and from the decay of $K'$, $J$ and of the coefficients of~$P_j$. So we may assume that $\beta_m$ is large, depending on $n$, $D$ and~$\eps$.
+
+Let $B^\circ$ be a field on the coarse lattice~$\Z^4$ with $|B^\circ|\le(\log\beta_m)^D$, and let $e_1$ be a coarse link. By the same bounds, the terms in~\eqref{e.norm} with a diameter larger than $(\log\beta_m)^4$ contribute less than every power of~$\beta_m^{-1}$, and the number of the other terms and their weights are at most powers of $\log\beta_m$. So it suffices to show that
+\begin{equation}
+\label{e.target}
+\big|\partial_{e_1}\cdots\partial_{e_j}\Psi(B^\circ)\big|\le C(n,D,\eps)\,\beta_m^{-v+\eps}\,,\qquad1\le j\le3\,,
+\end{equation}
+if the links $e_2,\ldots,e_j$ have distance at most $(\log\beta_m)^4$ from~$e_1$. Let $Y$ be a cube whose centre~$o$ is the initial point of~$e_1$ and whose side is between $(\log\beta_m)^6$ and $2(\log\beta_m)^6$. Again by the same bounds we may assume that $B^\circ=0$ outside~$Y$. We regard~$Y$ as a cube in~$\Lambda_{m+1}$.
+
+\emph{Step 2.} We choose the accuracy of the event. Let $P\ge1$ be a number, depending only on $N$, $q$, $n$ and~$v$, such that for large~$\beta_m$ the derivatives of~$\Psi$ of the orders two to four, summed as in Step~1, are at most $\beta_m^{P-v}$. Let $D_0=\max\{D+1,7,P+1\}$.
+
+We apply Lemma~\ref{l.smallball} to~$U_{m+1}$, with $D_0$ in place of~$D$, to the cube~$Y$ and to the field $(\beta_{m+1}/\beta_m)^{\nf12}B^\circ$. Its hypotheses hold for large~$\beta_m$, since $\beta_m-C\le\beta_{m+1}\le\beta_m$. With probability at least $\exp(-(\log\beta_m)^{6D_0+9})$ there is a gauge transformation~$g$ with
+\begin{equation*}
+\big|s^{-1}\log(gU_{m+1})_e-B^\circ_e\big|\le\frac12\,\beta_m^{-P}\qquad\text{for every link $e$ of~$Y$.}
+\end{equation*}
+
+\emph{Step 3.} We make~$g$ a measurable function of~$U_{m+1}$. We fix a countable dense set of gauge transformations on the points of~$Y$, extended by one outside~$Y$, and an enumeration of it. Let $\mathcal U$ be the event that a member~$g$ of this set satisfies
+\begin{equation}
+\label{e.close}
+\big|s^{-1}\log(gU_{m+1})_e-B^\circ_e\big|<\beta_m^{-P}\qquad\text{for every link $e$ of~$Y$,}
+\end{equation}
+and on~$\mathcal U$ let $g$ be the first such member; outside~$\mathcal U$ let $g=1$. For fixed $U_{m+1}$ the set of gauge transformations on~$Y$ which satisfy~\eqref{e.close} is open, since the logarithm is continuous near the identity. On the event of Step~2 it contains the gauge transformation found there, for which the left side is at most $\nf12\beta_m^{-P}$. So it is a nonempty open set and contains a member of the dense set, and $\mathcal U$ contains the event of Step~2. For each member, the event that it satisfies~\eqref{e.close} is measurable. So $\mathcal U$, a countable union of such events, is measurable, and so is the choice of the first member. Hence~\eqref{e.event} holds with $6D_0+9$ in place of~$D$. Let $B$ be the corresponding field, which vanishes outside~$Y$.
+
+\emph{Step 4.} By~\eqref{e.close} we have $|B-B^\circ|\le\beta_m^{-P}$ on~$\mathcal U$, so by the choice of~$P$ the derivatives of order~$j$ of~$\Psi$ at $B$ and at~$B^\circ$ differ by at most~$\beta_m^{-v}$. For $j=3$ this uses the derivatives of order four of~$\mathcal R$, of which only the bound by a power of~$\beta_m$ in~\eqref{e.everyfield} is known; it suffices, because $P$ is chosen after this power. Elsewhere, derivatives of~$\mathcal R$ of order larger than three occur only in Step~1 of the proof of Lemma~\ref{l.onevent}, multiplied by a factor smaller than every power of~$\beta_m^{-1}$.
+
+With Lemma~\ref{l.onevent} for $p=1$ we obtain
+\begin{equation*}
+\big|\partial_{e_1}\cdots\partial_{e_j}\Psi(B^\circ)\big|\le\beta_m^{-v}+\big\|\partial_{e_1}\cdots\partial_{e_j}\Psi(B)\big\|_{1,\mathcal U}\le C(n,D,\eps)\,\beta_m^{-v+\eps}\,,
+\end{equation*}
+since $P$ and~$D_0$ depend only on $N$, $q$, $n$, $v$ and~$D$. This is~\eqref{e.target}.
+\end{proof}
+
+The constants in this proof are chosen in the following order: $P$, the exponent~$D_0$ in Lemma~\ref{l.smallball}, the exponents in~\eqref{e.goodfine}, in~$\chi$ and in~\eqref{e.smoothenergy}, and at last the lower bound for~$\beta_m$.
+
+\subsection{Proofs of Lemma~\ref{l.start} and Proposition~\ref{p.onestep}}
+\label{s.twoproofs}
+
+\begin{proof}[Proof of Lemma~\ref{l.start}]
+Let $U_m$ be defined. We write $S_m=\beta_m\tilde W_m+E$ for the decomposition in Definition~\ref{d.admissible}, with the terms of~$\tilde W_m$ chosen as at the beginning of Section~\ref{s.strategy}. Let $\bar E_m\coloneqq\bar S_m-\beta_m\tilde W_m$, the part of~$\bar S_m$ which comes from the functions~$E_X$, and $\tilde K_m=D^2\tilde W_m(1)$. Then $\tilde K_0=K_0$, and $\tilde K_m$ satisfies~\eqref{e.class} with constants which depend only on~$N$.
+
+\emph{Step 1.} The functions $A\mapsto\bar E_m(\exp(\beta_m^{-\nf12}A))$ are of order one by part~(iii) of Definition~\ref{d.admissible}. Indeed, each derivative in~$A$ gives a factor~$\beta_m^{-\nf12}$, and $\beta_m^{-\nf12}\tau_m^{-1}\le C$. The weight in~\eqref{e.norm} and the number of links of~$X$ are bounded by powers of $1+\mathrm{diam}(X)$, and these are at most a power of $\log\beta_m$ times the exponential weight in part~(iii).
+
+So if $U_{m+1}$ is defined, Proposition~\ref{p.comparison} applies with $q=0$, $W_0=\tilde W_m$, $\mathcal R(A)=\bar E_m(\exp(\beta_m^{-\nf12}A))$, $u=1$ and $n=0$. The expectation in~\eqref{e.comparison} is of order one by Lemma~\ref{l.gaussaverage}. Hence the functions
+\begin{equation*}
+B\mapsto\beta_{m+1}\tilde W_{m+1}\big(\exp(\beta_m^{-\nf12}B)\big)+\bar E_{m+1}\big(\exp(\beta_m^{-\nf12}B)\big)-\frac12\ip B{(\tilde K_m)'B}
+\end{equation*}
+are of order~$\nf12$, and the second term is of order one.
+
+At $B=0$ the second derivative of the first term is $(\beta_{m+1}/\beta_m)\tilde K_{m+1}$, and $|\beta_{m+1}/\beta_m-1|\le C\beta_m^{-1}$ by~\eqref{e.rough}. With $D=4$ in~\eqref{e.norm} we obtain, whenever $U_{m+1}$ is defined,
+\begin{equation}
+\label{e.ktilde}
+\big\|\tilde K_{m+1}-(\tilde K_m)'\big\|_{(4)}\le C(N,\eps)\,\beta_m^{-\nf12+\eps}\,.
+\end{equation}
+
+\emph{Step 2.} Both forms in~\eqref{e.ktilde} are symmetric, invariant under the symmetries of~$\Z^4$, and have the Maxwell coefficient one, by part~(ii) of Definition~\ref{d.admissible} and Lemma~\ref{l.fluctuation}(ii). Let $U_m$ be defined and $\eps<\nf12$. We apply Lemma~\ref{l.stability} to the forms $\tilde K_0,\ldots,\tilde K_m$, continued by $\tilde K_i=\tilde K_m$ for $i>m$. Its claim at~$m$ contains only the differences~\eqref{e.ktilde} at the levels $i<m$, each at most $C(N,\eps)\beta_m^{-\nf12+\eps}$ since $\beta_i\ge\beta_m$ by~\eqref{e.rough}. The sum in the lemma is geometric, so, uniformly in the number of steps,
+\begin{equation*}
+\big|(\tilde K_m-K_m)(e,e')\big|\le C(N,\eps)\min\big\{\beta_m^{-\nf12+\eps}\,,\,e^{-c|e-e'|}\big\}\,.
+\end{equation*}
+Consequently, for every $D\ge1$,
+\begin{equation}
+\label{e.kdifference}
+\sup_e\sum_{e'}\big(1+|e-e'|\big)^D\,\big|(\tilde K_m-K_m)(e,e')\big|\le C(N,D,\eps)\,\beta_m^{-\nf12+2\eps}\,.
+\end{equation}
+
+\emph{Step 3.} Let $q\ge1$. By~\eqref{e.remainder}, with $U=\exp(\beta_m^{-\nf12}A)$,
+\begin{equation*}
+\mathcal R_m(A)=\beta_m\big(\tilde W_m(U)-W_{m,0}(U)\big)+\bar E_m(U)-\sum_{h=1}^q\beta_m^{1-h}\,W_{m,h}(U)\,.
+\end{equation*}
+The third derivative of the right side at a field with $|A|\le(\log\beta_m)^D$, with the weights and the sum in~\eqref{e.norm}, is at most $C(N,q,D,\eps)\beta_m^{-\nf12+\eps}$. For the actions this follows from part~(i) of Definition~\ref{d.admissible} and Proposition~\ref{p.perturbative}(iv), because three derivatives give the factor $\beta_m^{-\nf32}$.
+
+At $A=0$ the second derivative is $\tilde K_m-K_m$, plus the second derivative of~$\bar E_m(U)$, minus the sum of $\beta_m^{-h}D^2W_{m,h}(1)$ over $1\le h\le q$. By~\eqref{e.kdifference} and Step~1 it satisfies the same bound, for every $\eps>0$. The first derivative vanishes at $A=0$. We integrate the third derivative along the segment from~$0$ to~$A$, and then the second one. Each integration contributes a factor $|A|\le(\log\beta_m)^D$. So the first and the second derivatives at~$A$ also satisfy the bound, and the remainders are of order~$\nf12$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.onestep}]
+Let $D\ge1$ and $\eps>0$. The norm $\|\cdot\|_D$ of each of the three terms of~\eqref{e.onestep} is at most $C(N,q,D,\eps)\,\beta_m^C$, where $C$ depends only on $N$ and~$q$. For the first term this follows from~\eqref{e.everyfield} at the scale~$\ell_{m+1}$, summed over~$R$ with the weights of~\eqref{e.norm}, since $\beta_{m+1}\le\beta_m$.
+
+For the second it follows from Lemma~\ref{l.gaussaverage}. For the third, $|\lambda_m|\le C(N,q)$ by~\eqref{e.rough} and the bounds for the numbers~$a_{m,h}$ in Proposition~\ref{p.perturbative}(iv), and the kernel of~$K_{m+1}$ decays exponentially by Lemma~\ref{l.km}(ii). Since $u\le q+\nf12$, the factor $\beta_m^{-u-\nf12+\eps}$ is at least $\beta_m^{-q-1}$. So the claim holds if $\beta_m$ is bounded by a number which depends on $N$, $q$, $D$ and~$\eps$, and we may assume that $\beta_m$ is larger than such a number.
+
+\emph{Step 1.} By Proposition~\ref{p.perturbative}(iv) the actions $W_h=W_{m,h}$ satisfy the hypotheses of Section~\ref{s.conditional}. Then $\mathcal R=\mathcal R_m$, which is of order~$u$ by assumption, $K=K_m$, $J=J_m$, $Z=Z_m$ and $K'=K_{m+1}$. We apply Proposition~\ref{p.comparison} with $n=2q+1$. Since $u\le q+\nf12$, the minimum of $u+\nf12$ and $\nf{(n+1)}2=q+1$ is $u+\nf12$. So the functions
+\begin{equation}
+\label{e.firstform}
+B\mapsto\bar S_{m+1}\big(\exp(\beta_m^{-\nf12}B)\big)-\frac12\ip B{K_{m+1}B}-\sum_{j=1}^{2q+1}\beta_m^{-\nf j2}P_j(B)-\E\big[\mathcal R_m(J_mB+Z_m)\big]
+\end{equation}
+are of order $u+\nf12$.
+
+Let $\beta'=\beta_m+\sum_{h=1}^qa_{m,h}\beta_m^{1-h}$. By Proposition~\ref{p.perturbative}(iii) the two functions
+\begin{equation*}
+\sum_{h=0}^q(\beta')^{1-h}\,W_{m+1,h}\big(\exp(\beta_m^{-\nf12}B)\big)\qquad\text{and}\qquad\frac12\ip B{K_{m+1}B}+\sum_{j=1}^{2q+1}\beta_m^{-\nf j2}P_j(B)
+\end{equation*}
+have the same expansion in powers of~$\beta_m^{-\nf12}$ up to the order $\beta_m^{-q-\nf12}$. The numbers~$a_{m,h}$ and the derivatives of the actions are bounded uniformly in~$m$. So by Taylor's formula at fields with $|B|\le(\log\beta_m)^D$, the difference of the two functions is of order $q+1\ge u+\nf12$.
+
+\emph{Step 2.} We bound~$\lambda_m$. Let
+\begin{equation*}
+G(B)\coloneqq\bar S_{m+1}\big(\exp(\beta_m^{-\nf12}B)\big)-\sum_{h=0}^q(\beta')^{1-h}\,W_{m+1,h}\big(\exp(\beta_m^{-\nf12}B)\big)\,.
+\end{equation*}
+By~\eqref{e.firstform} and the last claim of Step~1, the function $G(B)-\E[\mathcal R_m(J_mB+Z_m)]$ is of order $u+\nf12$. So $G$ is of order~$u$, by Lemma~\ref{l.gaussaverage}. By~\eqref{e.remainder} at the scale~$\ell_{m+1}$,
+\begin{equation}
+\label{e.gsplit}
+G(B)=\mathcal R_{m+1}\Big(\big(\beta_{m+1}/\beta_m\big)^{\nf12}B\Big)+\sum_{h=0}^q\big(\beta_{m+1}^{1-h}-(\beta')^{1-h}\big)\,W_{m+1,h}\big(\exp(\beta_m^{-\nf12}B)\big)\,.
+\end{equation}
+The function~$G$ is the difference of two gauge invariant functions whose first derivatives vanish at the flat field. So its second derivative $D^2G(0)$ vanishes on gradients, and it is invariant under translations, the symmetries of~$\Z^4$ and conjugation by constants. Lemma~\ref{l.quadratic} therefore applies to $D^2G(0)$ directly; no invariance of the Gaussian average itself is needed.
+
+We read the Maxwell coefficient of $D^2G(0)$ from~\eqref{e.gsplit}. The first term contributes zero, since the Maxwell coefficient of $D^2\mathcal R_{m+1}(0)$ is zero, as shown after~\eqref{e.remainder} with Lemma~\ref{l.torusmoment}. In the coordinates~$B$ the second derivative of $W_{m+1,0}$ at zero is $\beta_m^{-1}K_{m+1}$, so the term with $h=0$ contributes $(\beta_{m+1}-\beta')/\beta_m=\lambda_m$, by~\eqref{e.lambdam}. The coefficient of the term with $h=1$ vanishes, and for $h\ge2$ the Maxwell coefficient of~$W_{m+1,h}$ vanishes by Proposition~\ref{p.perturbative}(ii). Hence $\pi(D^2G(0))=\lambda_m$, and Lemma~\ref{l.quadratic} and the definition~\eqref{e.norm} of~$\|G\|_4$ give
+\begin{equation*}
+|\lambda_m|\le C\,\|D^2G(0)\|_{(4)}\le C\,\|G\|_4\le C(N,q,\eps)\,\beta_m^{-u+\eps}\,.
+\end{equation*}
+
+\emph{Step 3.} By~\eqref{e.gsplit} the function~\eqref{e.onestep} is $G(B)-\E[\mathcal R_m(J_mB+Z_m)]$, which is of order $u+\nf12$ by Step~2, plus
+\begin{equation}
+\label{e.coefficientchange}
+\sum_{h=0}^q\big((\beta')^{1-h}-\beta_{m+1}^{1-h}\big)\,W_{m+1,h}\big(\exp(\beta_m^{-\nf12}B)\big)+\frac{\lambda_m}2\ip B{K_{m+1}B}\,.
+\end{equation}
+
+We show that~\eqref{e.coefficientchange} is $\lambda_m$ times a function of order~$\nf12$. The term with $h=0$ is $-\lambda_m\beta_mW_{m+1,0}(\exp(\beta_m^{-\nf12}B))$. By Taylor's formula, $\beta_mW_{m+1,0}(\exp(\beta_m^{-\nf12}B))$ is $\nf12\ip B{K_{m+1}B}$ plus a function of order~$\nf12$. The quadratic parts cancel, and the term with $h=1$ vanishes.
+
+For $h\ge2$ we use that $|\beta'-\beta_m|$ and $|\beta_{m+1}-\beta_m|$ are at most $C(N,q)$, by the bounds for~$a_{m,h}$ and by~\eqref{e.rough}. So the difference of the two powers in~\eqref{e.coefficientchange} is at most $C(N,q)|\lambda_m|\beta_m^{1-h}$ if $\beta_m$ is large. The derivatives of the action contribute another factor $\beta_m^{-\nf12}$.
+
+So~\eqref{e.coefficientchange} has the norm $\|\cdot\|_D$ at most $C(N,q,D,\eps)\,|\lambda_m|\,\beta_m^{-\nf12+\eps}$. By the bound for~$\lambda_m$ in Step~2 it is of order $u+\nf12$, and the proposition follows.
+\end{proof}

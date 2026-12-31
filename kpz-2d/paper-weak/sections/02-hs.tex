@@ -1,0 +1,137 @@
+\section{The Helffer--Sj\"ostrand equation}\label{s.setting}
+
+The Helffer--Sj\"ostrand equation describes how the mean of an observation at a later time depends on the height at an earlier time. In this section we derive it, together with the formula that writes variances as energies of its solutions. We then derive the equation for the density~$m_s$ of~\eqref{e.m}, and from it the attraction between two positions. The last subsection solves the problem for two particles, which defines the running coupling~$u_R$.
+
+\subsection{The height and its generator}\label{s.height}
+
+The noise~$W$ in~\eqref{e.KPZ} is white noise of strength~$v$ smoothed with~$\eta_\eps$. Its covariance is $w=v\rho_\eps$, and $\rho=\eta*\eta$ is supported in the disk of radius~$\nf14$. Functions on~$\T_L$ are periodic functions on~$\R^2$. Since kernels acting on the torus are summed over the periods, the density~$m_s$, summed over the periods, is the derivative of the smoothed height on the torus.
+
+If $H$ solves~\eqref{e.KPZ}, then so does $H+c$ for every constant~$c$. A law~$\mu$ on heights modulo constants is \emph{stationary} if it is preserved by the evolution. For every $v,\eps,L$ there is exactly one, and all moments of the gradient of the height are finite under it. The reason is that $e^H$ solves a linear equation with a positive kernel~$K$. For positive $f$ and~$g$, $Kf(x)/Kg(x)=\int(f/g)(y)\,K(x,y)g(y)/Kg(x)\,dy$ is an average of~$f/g$, and on a torus the weights for different~$x$ overlap. So the oscillation of the difference of two heights decreases, and the initial height is forgotten modulo constants (see Proposition~\ref{p.field}). From now on $H_0$ has this law, with the constant fixed by $\langle H_0\rangle=0$, and $H_t$ for $t>0$ is the solution of~\eqref{e.KPZ} that starts from~$H_0$.
+
+We differentiate functions of the height. For a function~$\Phi$ of the height, $\dd{\Phi}{h(y)}$ denotes the function of~$y$, or more generally the measure, with
+\begin{equation*}
+\frac{d}{d\kappa}\Phi(h+\kappa\varphi)\Big|_{\kappa=0}=\int\dd{\Phi}{h(y)}\,\varphi(y)\,dy\qquad\text{for every smooth }\varphi\,.
+\end{equation*}
+For instance, for $\Phi(h)=\int\varphi h$ it is~$\varphi(y)$, and for $\Phi(h)=h(0)$ it is the Dirac mass~$\delta(y)$. By It\^o's formula, the \emph{generator}~$\fL$ of the height, that is, the derivative of $\E[\Phi(H_t)\,|\,H_0=h]$ at $t=0$, is
+\begin{equation}\label{e.generator}
+\fL\Phi(h)=\frac12\int\bigl(\Delta h+|\nabla h|^2-w(0)\bigr)(y)\,\dd{\Phi}{h(y)}\,dy+\frac12\iint w(y-z)\,\frac{\delta^2\Phi}{\delta h(y)\,\delta h(z)}\,dy\,dz\,.
+\end{equation}
+The first term is the drift of~\eqref{e.KPZ}, and the second is the effect of the noise.
+
+\subsection{Derivation of the equation}\label{s.HS}
+
+Let $\Phi$ be a function of the height, and let, as in~\eqref{e.n.intro},
+\begin{equation*}
+G_t(h)=\E\bigl[\Phi(H_t)\,\big|\,H_0=h\bigr]\,,\qquad n_t(h,y)=\dd{G_t(h)}{h(y)}\,.
+\end{equation*}
+If we raise the initial height a little near the point~$y$, then the mean of~$\Phi(H_t)$ changes in proportion to~$n_t(h,y)$. For $t=0$ this is the derivative of~$\Phi$ itself.
+
+By the Markov property $\partial_tG_t=\fL G_t$. We differentiate this equation with respect to~$h$ in a direction~$\varphi$. In the second term of~\eqref{e.generator} the coefficient~$w$ does not depend on~$h$, so differentiation commutes with it. In the first term the drift depends on~$h$, and its variation gives one more term:
+\begin{equation*}
+\partial_t\int\varphi\,n_t=\fL\int\varphi\,n_t+\frac12\int\bigl(\Delta\varphi+2\nabla h\cdot\nabla\varphi\bigr)(y)\,n_t(h,y)\,dy\,.
+\end{equation*}
+After an integration by parts,
+\begin{equation}\label{e.HS}
+\partial_tn=\fL n+\frac12\Delta_yn-\nabla_y\cdot(n\nabla h)\,.
+\end{equation}
+This is the \emph{Helffer--Sj\"ostrand equation}. The operator~$\fL$ acts on the variable~$h$ and describes the evolution of the height. The other two terms act on the position~$y$: they are the equation for the density of a particle that moves with velocity~$\nabla h$ and diffuses. The drift comes from the quadratic term of the KPZ equation. If we change the height by a small function~$a$, then by~\eqref{e.KPZ} the change evolves by $\partial_ta=\nf12\Delta a+\nabla H\cdot\nabla a$, so a small bump on the interface spreads and is carried down the slope. Equation~\eqref{e.HS} follows the same motion backwards, from the place where the height is observed to the places on which the observation depends.
+
+\emph{Two examples.} For the linear equation and $\Phi(h)=h(0)$, $n_t(h,y)=p_t(y)$ is the heat kernel; it does not depend on~$h$, so $\fL n=0$. If $\Phi$ increases with the height and $\Phi(h+c)=\Phi(h)+c$ for every constant~$c$, then $n_t(h,\cdot)$ is a probability measure: its integral is the derivative of $G_t(h+c)=G_t(h)+c$ in~$c$, and it is nonnegative since~\eqref{e.KPZ} preserves the order of heights.
+
+\subsection{Variances are energies}
+
+The random variable $G_{t-r}(H_r)=\E[\Phi(H_t)\,|\,H_r]$ is a martingale in $r\in[0,t]$. It starts from $\E[\Phi(H_t)\,|\,H_0]$ and ends at~$\Phi(H_t)$. Since $\partial_tG=\fL G$, the terms with~$dr$ cancel in It\^o's formula, and its increments are $d\,G_{t-r}(H_r)=\int n_{t-r}(H_r,y)\,dW_r(y)\,dy$. Given~$H_0$, the variance of the final value of a martingale is the mean of its quadratic variation. With the \emph{energy} $\abs n_w^2=\iint w(y-z)\,n(y)\,n(z)\,dy\,dz$ of a function~$n$ of one position, we obtain
+\begin{equation}\label{e.HS.energy}
+\Var\bigl[\Phi(H_t)\,\big|\,H_0\bigr]=\int_0^t\E\Bigl[\abs{n_{t-r}(H_r,\cdot)}_w^2\,\Big|\,H_0\Bigr]\,dr\,.
+\end{equation}
+The energy is nonnegative, since $w=v\,\eta_\eps*\eta_\eps$ gives $\abs n_w^2=v\int(\eta_\eps*n)^2$. If $n$ is a probability density, then $\abs n_w^2/v=\iint\rho_\eps(y-z)n(y)n(z)\,dy\,dz$ is the mean of $\rho_\eps(y-z)$ for two particles $y,z$ drawn independently from~$n$: roughly the probability that they are closer than~$\eps$, divided by~$\eps^2$.
+
+For the linear equation and $\Phi(h)=h(0)$ we have $n_t=p_t$, and \eqref{e.HS.energy} is the familiar formula $\int_0^t(w*p_{2r})(0)\,dr$. Formula~\eqref{e.HS.energy} holds for every~$\Phi$ that we need, in particular for $\Phi(h)=F_s(h,0)$, and~\eqref{e.HS} holds at smooth heights for smooth functions of finitely many Fourier coefficients of the height with derivatives of at most polynomial growth (see Proposition~\ref{p.field}).
+
+\subsection{The equation for the density~\texorpdfstring{$m_s$}{m}}\label{s.source}
+
+The smoothed height~$F_s(h,x)$ of~\eqref{e.F} is the height~$h$ evolved for a time~$s$ without noise, and $m_s(h,y)=\dd{F_s(h,0)}{h(y)}$ is the density~\eqref{e.m}. We now find the equation that $m_s$ solves in~$s$, in the same way as~\eqref{e.HS}.
+
+We apply the generator to~$F_s$. From~\eqref{e.m}, the second derivative of the smoothed height is
+\begin{equation}\label{e.second}
+\frac{\delta^2F_s(h,0)}{\delta h(y)\,\delta h(z)}=m_s(y)\,\delta(y-z)-m_s(y)\,m_s(z)\,.
+\end{equation}
+The noiseless flow satisfies $\partial_sF_s(h,0)=\nf12\int(\Delta h+|\nabla h|^2)\,m_s$, since starting it from~$F_\kappa(h,\cdot)$ is the same as running it for the additional time~$\kappa$. Inserting both in~\eqref{e.generator}, the constant~$w(0)$ cancels, and
+\begin{equation}\label{e.F.generator}
+\partial_sF_s=\fL F_s+\frac12\abs{m_s}_w^2\,.
+\end{equation}
+Differentiating~\eqref{e.F.generator} with respect to~$h(y)$ as in Section~\ref{s.HS}, and using~\eqref{e.second} for the derivative of~$m_s$, gives
+\begin{equation}\label{e.HS.source}
+\partial_sm_s=\fL m_s+\frac12\Delta_ym_s-\nabla_y\cdot(m_s\nabla h)+m_s\bigl(w*m_s-\abs{m_s}_w^2\bigr)\,.
+\end{equation}
+This is the Helffer--Sj\"ostrand equation~\eqref{e.HS} with one more term. The additional term moves mass towards the places where $w*m_s$ is above its average $\int m_s(w*m_s)=\abs{m_s}_w^2$. It has integral zero, and it is bounded by the energy of~$m_s$ itself: since $w*m_s\geq0$, we have $\int m_s\,|w*m_s-\abs{m_s}_w^2|\leq2\abs{m_s}_w^2$. With the opposite sign it appears in the equation for the endpoint of a directed polymer~\cite{GuHenderson,GuKomorowski}.
+
+\subsection{Two positions attract each other}\label{s.attraction}
+
+Draw two positions $y$ and~$z$ independently from the density~$m_s(H,\cdot)$, for the same random height~$H$. Given the height they are independent. After averaging over the height they are not: their joint density is $\E[m_s(H,y)\,m_s(H,z)]$. We derive its evolution, and find that the two positions attract each other.
+
+Fix $S>0$ and follow the density $\bar m_t=m_{S-t}(H_t,\cdot)$, for $0\leq t<S$, while the height evolves and the smoothing time decreases. It is the derivative of $F_{S-t}(H_t,0)$, which would not change in time if $v=0$. Explicitly $\bar m_t=p_{S-t}\,e^{H_t-F_{S-t}(H_t,0)}$, and the denominator $e^{F_{S-t}(H_t,0)}=\int p_{S-t}e^{H_t}$ has no drift, $d\,e^{F_{S-t}(H_t,0)}=e^{F_{S-t}(H_t,0)}\int\bar m_t\,dW_t$, since $d\,e^H=\nf12\Delta e^H\,dt+e^H\,dW$ and $\partial_tp_{S-t}=-\nf12\Delta p_{S-t}$. By It\^o's formula for the quotient,
+\begin{equation}\label{e.mbar}
+d\bar m_t=\Bigl(\frac12\Delta\bar m_t-\nabla\cdot(\bar m_t\nabla\log p_{S-t})-\bar m_t\bigl(w*\bar m_t-\abs{\bar m_t}_w^2\bigr)\Bigr)dt+\bar m_t\Bigl(dW_t-\int\bar m_t\,dW_t\Bigr)\,.
+\end{equation}
+The first two terms describe a Brownian motion with the drift $\nabla\log p_{S-t}$, which leads to the origin at time~$S$: a Brownian bridge. On the plane this drift is $-y/(S-t)$. This equation is the same as~\eqref{e.HS.source}, read along the evolution of the height. Since $\nabla m_s=m_s(\nabla\log p_s+\nabla H)$, the drift~$\nabla H$ can be exchanged for the explicit drift~$\nabla\log p_s$.
+
+For the product at two positions there is in addition the covariation of the two noise terms. Divided by $\bar m_t(y)\bar m_t(z)\,dt$ it is
+\begin{equation*}
+w(y-z)-(w*\bar m_t)(y)-(w*\bar m_t)(z)+\abs{\bar m_t}_w^2\,.
+\end{equation*}
+Taking expectations, we find
+\begin{multline}\label{e.pair}
+\partial_t\,\E\bigl[\bar m_t(y)\bar m_t(z)\bigr]=\Bigl(\frac12\Delta_y+\frac12\Delta_z+w(y-z)\Bigr)\E\bigl[\bar m_t(y)\bar m_t(z)\bigr]\\
+-\nabla_y\cdot\bigl(\nabla\log p_{S-t}(y)\,\E[\bar m_t(y)\bar m_t(z)]\bigr)-\nabla_z\cdot\bigl(\nabla\log p_{S-t}(z)\,\E[\bar m_t(y)\bar m_t(z)]\bigr)\\
+-\E\Bigl[\bar m_t(y)\bar m_t(z)\bigl(2\,w*\bar m_t(y)+2\,w*\bar m_t(z)-3\abs{\bar m_t}_w^2\bigr)\Bigr]\,.
+\end{multline}
+The term $w(y-z)$ in the first line is the \emph{attraction}: the joint density grows where the two positions are closer than~$\eps$. It comes from the noise, because both positions feel the same noise when they are close. The last line keeps the total mass equal to one: its integral is $-\E[\abs{\bar m_t}_w^2]$, as much as the attraction adds. It is of first order in~$v$, as the attraction is, and it has no sign; it depends on the densities $(w*\bar m_t)(y)$, $(w*\bar m_t)(z)$ of other positions near $y$ and~$z$, not on the distance $y-z$. How much the close pairs gain is a matter of estimates: \eqref{e.chi.ratio} below predicts the factor, and Proposition~\ref{p.energy} proves it as an upper bound. On functions of the relative position $y-z$ the first line acts as
+\begin{equation}\label{e.pair.generator}
+\Delta+w\,,
+\end{equation}
+since each of the two positions contributes~$\nf12\Delta$. Equations of the form~\eqref{e.pair} for any number of positions are in Lemma~\ref{l.value}. For the endpoint of a directed polymer they are due to Gu and Henderson~\cite{GuHenderson}.
+
+\subsection{The problem for two particles and the running coupling}\label{s.disk}
+
+How strong is the attraction~$w$, of range~$\eps$ and strength $\int w=v$, for two particles whose distance is of order $R\gg\eps$? The answer is not~$v$. Two Brownian particles in the plane that come close once come close many times, on all scales between $\eps$ and~$R$, and each return adds to the attraction.
+
+To compute it, let $\chi$ be the positive solution, constructed below for small~$v$ and $R$ below a length of order~$R_*$, of
+\begin{equation}\label{e.chi}
+\Delta\chi+w\chi=0\quad\text{in }B_R\,,\qquad \chi=1\quad\text{on }\partial B_R\,,
+\end{equation}
+where $w$ is not summed over periods. This is the equilibrium profile of~\eqref{e.pair.generator}: if pairs at distance~$R$ have density one, then pairs at distance~$|z|$ have density~$\chi(z)$. We define the \emph{running coupling}
+\begin{equation}\label{e.disk}
+u_R=\int_{B_R}w\,\chi=-\min\Bigl\{\int_{B_R}\bigl(|\nabla f|^2-wf^2\bigr)\,:\,f=1\text{ on }\partial B_R\Bigr\}\,.
+\end{equation}
+The second equality follows from the identity
+\begin{equation*}
+\int_{B_R}\bigl(|\nabla f|^2-wf^2\bigr)=-u_R+\int_{B_R}\chi^2\,\Bigl|\nabla\frac f\chi\Bigr|^2\qquad\text{if }f=1\text{ on }\partial B_R\,,
+\end{equation*}
+which one checks by writing $f=\chi g$ and integrating by parts.
+
+Where $w=0$, that is, for $\eps\leq|z|\leq R$, the radial function~$\chi$ is harmonic. Its flux through every circle about the origin is $-\int w\chi=-u_R$, so
+\begin{equation}\label{e.chi.log}
+\chi(z)=1+\frac{u_R}{2\pi}\log\frac R{|z|}\qquad(\eps\leq|z|\leq R)\,.
+\end{equation}
+Now let $\eps\leq r\leq R$. On the smaller disk~$B_r$ the function $\chi/\chi(r)$ solves the problem~\eqref{e.chi} at radius~$r$, so $u_r=u_R/\chi(r)$, where $\chi(r)$ is the value of~$\chi$ at distance~$r$. In other words,
+\begin{equation}\label{e.chi.ratio}
+\chi(z)=\frac{u_R}{u_{|z|}}\qquad(\eps\leq|z|\leq R)\,,
+\end{equation}
+and \eqref{e.chi.log} becomes
+\begin{equation}\label{e.u.flow}
+\frac1{u_r}=\frac1{u_R}+\frac1{2\pi}\log\frac Rr\,.
+\end{equation}
+For $r=\eps$ this is~\eqref{e.u}. The flow~\eqref{e.beta} is therefore exact for the problem of two particles. Its starting value~$u_\eps$ is computed on the disk~$B_\eps$, where $\chi=1+O(v)$, and $\chi\geq1$ since $\Delta\chi=-w\chi\leq0$. So $v\leq u_\eps=\int w\chi=v+O(v^2)$, and by scaling $u_\eps$ depends only on~$v$ and~$\rho$, not on~$\eps$. Conversely, for small~$v$ the solution on~$B_\eps$, continued by the radial harmonic function with flux~$-u_\eps$, takes the value $1-(u_\eps/2\pi)\log(R/\eps)=u_\eps/u_R$ on~$\partial B_R$. Dividing by this value gives~$\chi$, as long as $u_R>0$. From now on, a condition such as $0<u_R\leq u_\star$ includes that $v$ and~$R$ are in this range. At the radius where $1/u_R=0$ the attraction is strong enough to bind two particles in the disk: the operator $-\Delta-w$ on~$B_R$ with zero boundary values has the lowest eigenvalue zero. This radius is the length~$R_*$ of~\eqref{e.Rstar}, up to a constant factor.
+
+Formula~\eqref{e.chi.ratio} also suggests how many close pairs to expect. The density of pairs at distance~$r$ should exceed that of independent particles by the factor $u_R/u_r$, which is at most $u_R/u_\eps\approx u_R/v$. Hence the energy of the density~$m_s$ at $s=R^2$ should be $R^2\abs{m_s}_w^2\approx Cv\,u_R/u_\eps\approx Cu_R$, and not of order~$v$. Proposition~\ref{p.energy} proves the corresponding upper bound, in every~$L^p$.
+
+\paragraph{The coarse-grained attraction.} Let $\eps\ll r\ll R$. We want an attraction of range~$r$ that acts on distances of order~$R$ in the same way as~$w$. Let $\rho^\circ_r$ be as in Section~\ref{s.method}: $\rho^\circ$ is the convolution of $\rho_{\nf12}$ with the uniform probability measure on the unit circle, a smooth radial probability density supported in the annulus $\nf78\leq|z|\leq\nf98$. For $2\eps\leq r\leq\nf R8$ the attraction
+\begin{equation}\label{e.wD}
+w_r=u_r\,\rho^\circ_r
+\end{equation}
+has strength~$u_r$. It satisfies
+\begin{equation}\label{e.matching}
+\int w_r\,\chi=u_r\int\rho_r^\circ\,\chi=u_r\cdot\frac{u_R}{u_r}=u_R=\int w\,\chi\,.
+\end{equation}
+In the second equality, $\int\rho^\circ_r\chi$ is the value $u_R/u_r$ of~$\chi$ at distance~$r$, since $\log|y+z|$ averages to $\log r$ over the circle $|z|=r$ if $|y|<r$. So the two attractions $w$ and~$w_r$ have the same effective strength for particles at distance~$R$. Replacing $w$ by~$w_r$ is our renormalisation step: the range grows from $\eps$ to~$r$, and the strength from $v$ to~$u_r$.

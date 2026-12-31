@@ -1,0 +1,214 @@
+\section{Strategy of the proofs}\label{s.strategy}
+
+We work in units of~$R_*$, with $0<v\leq V$ and $\eps=e^{-2\pi/v}$, and follow the order of the paper. Statements are precise only where they are numbered results.
+
+\subsection{What positivity gives}\label{s.strategy.products}
+
+Three facts are used everywhere, about the gain $G_T=G_{0,T}(0,0)$, $T>2$, the height $H_{s,t}$, and the path~$Y$ of $H_{0,T}(0,0)$.
+
+\paragraph{Tails.} By~\eqref{e.FK.intro} the gain $G_T$ is the logarithm of an integral of exponentials of linear functions of the noise. Hence it is a convex function of the noise. By the Ehrhard--Borell inequality~\cite{Ehrhard,Borell}, a convex function of a Gaussian vector has a distribution function of the form
+\begin{equation*}
+\P[G_T\leq z]=\P[\zeta\leq\varphi(z)]\qquad\text{with a standard Gaussian variable~$\zeta$ and a \emph{concave} function }\varphi\,.
+\end{equation*}
+Liu and Xie used this for directed polymers~\cite{LiuXie}. For a Gaussian variable $\varphi$ is affine. A concave~$\varphi$ lies below its tangent at the median~$m$, so the lower tail of~$G_T$ is at most Gaussian. It also lies above its chords: since $\varphi(m)=0$,
+\begin{equation}\label{e.chord.sketch}
+\varphi(y)\geq\frac{y-m}{z-m}\,\varphi(z)\qquad(m<y<z)\,.
+\end{equation}
+If $z$ is a rare level, this gives Gaussian tails between $m$ and~$z$, with the width $(z-m)/\varphi(z)$. If $y$ is reached with a given probability, it gives a lower bound on the probability of the higher level~$z$. For the upper tail let $E$ be an exponential variable of mean one, independent of the noise. Then $\P[G_T+E\geq z]=\E[\min(1,e^{G_T-z})]$. We write $e^{G_T}$ in the numerator of $e^{G_T}/\max(e^z,e^{G_T})$ as an average over the positions of the bridge, and translate the noise so that each position moves to the origin. The Gaussian density of the positions then moves into the denominator, where it keeps the logarithm convex, and $z\mapsto\log\P[G_T+E\geq z]$ is concave. The tangents at the median of $G_T+E$ to the two concave functions $\log\P[G_T+E\leq z]$ and $\log\P[G_T+E\geq z]$ give
+\begin{equation}\label{e.tails.sketch}
+\P\bigl[|G_T-\E[G_T]|>z\,A(T)\bigr]\leq Ce^{-cz}\qquad(z\geq0)
+\end{equation}
+(Lemma~\ref{l.tails}), since the density of $G_T+E$ at its median is comparable to the inverse of its standard deviation. So one number, the standard deviation, bounds all moments.
+
+\paragraph{Displacement.} Let $f$ be an affine function of the positions of the bridge~$X$, with mean zero and variance one. An example is a coordinate of the midpoint, divided by its standard deviation $\nf{\sqrt T}2$. For $\alpha\in\R$ we change the variable in~\eqref{e.FK.intro} from~$X_r$ to $X_r+\alpha\E[X_rf(X)]$. The density of the shifted bridge with respect to the bridge is $\exp(\alpha f(X)-\nf{\alpha^2}2)$. The noise is now evaluated along a translated path, and the translated noise has the same law. So
+\begin{equation*}
+\E_*\bigl[e^{\alpha f(Y)}\,\big|\,W\bigr]=\exp\Bigl(\frac{\alpha^2}2+G_T'-G_T\Bigr)\,,
+\end{equation*}
+where $G_T'$ is the gain for the translated noise and has the law of~$G_T$. Take $\alpha=z\sqrt{A(T)}$. On the event $G_T'-G_T\leq z^2A(T)/4$ the probability of $f(Y)>z\sqrt{A(T)}$, for the given noise, is at most $e^{-z^2A(T)}e^{3z^2A(T)/4}=e^{-z^2A(T)/4}$. By~\eqref{e.tails.sketch} the other event has probability at most~$Ce^{-cz^2}$. So $f(Y)$ is of order~$\sqrt{A(T)}$. For the position at the middle of the interval this is the distance $\rr(T)=\sqrt{T\,A(T)}$ of~\eqref{e.r}. Applying the estimate to the midpoints of smaller and smaller intervals, we find that the whole path stays at a distance of order~$\rr(T)$ from the straight line (Lemma~\ref{l.paths}).
+
+\paragraph{Cutting and joining.} Let $0=t_0<t_1<\dots<t_k=T$, with $t_i-t_{i-1}\geq2$. Without the noise during the unit of time before and after each~$t_i$, $0<i<k$, the kernel from $(0,x_0)$ to $(T,x_k)$ is $\int\prod_iK_{t_{i-1},t_i}(z_{i-1},z_i)\,dz_1\cdots dz_{k-1}$, with $z_0=x_0$ and $z_k=x_k$. By Section~\ref{s.setting}, $K_{0,T}(x_0,x_k)$ is this integral times a product~$\Xi$ of $k-1$ ratios, and $\E[|\log\Xi|]\leq Ck$. Near the cut~$t_i$ the two kernels depend on~$z_i$ only through the heat kernels~$p_1$ of their free units, and since $|x-a|^2+|b-x|^2\geq\nf12|b-a|^2$,
+\begin{equation*}
+\int p_1(z-a)\,p_1(b-z)\,dz=p_2(b-a)\geq\pi\,p_1(x-a)\,p_1(b-x)\qquad\text{for every }x\in\R^2\,.
+\end{equation*}
+So the integral over~$z_i$ is at least $\pi$ times the value at any point~$x_i$, and for arbitrary points $x_1,\dots,x_{k-1}$
+\begin{equation}\label{e.join.sketch}
+H_{0,T}(x_0,x_k)\geq\sum_{i=1}^kH_{t_{i-1},t_i}(x_{i-1},x_i)+(k-1)\log\pi+\log\Xi\,.
+\end{equation}
+In the other direction, let $Y$ be the path of $H_{0,T}(x_0,x_k)$, and $q$ a probability density of the positions at the cuts. Multiplying the law of the path by $e^{H_{0,T}(x_0,x_k)}$ removes its normalisation, and after the average over the noise near the cuts, $\E_*[q(Y_{t_1},\dots,Y_{t_{k-1}})\exp(H_{0,T}(x_0,x_k)-\sum_iH_{t_{i-1},t_i}(Y_{t_{i-1}},Y_{t_i}))]=1$. By Jensen's inequality the mean of $\sum_iH_{t_{i-1},t_i}(Y_{t_{i-1}},Y_{t_i})$ is at least $\E[H_{0,T}(x_0,x_k)]+\E_*[\log q(Y_{t_1},\dots,Y_{t_{k-1}})]$. The path spreads its positions at the cuts over a distance much smaller than~$T$, and with a Gaussian~$q$ of variance~$T^2$ in each coordinate, centred at the points $x_0+\nf{t_i}T\,(x_k-x_0)$ of the straight line, we find
+\begin{equation}\label{e.cut.sketch}
+\E_*\Bigl[\sum_{i=1}^kH_{t_{i-1},t_i}(Y_{t_{i-1}},Y_{t_i})\Bigr]\geq\E\bigl[H_{0,T}(x_0,x_k)\bigr]-Ck\log T
+\end{equation}
+(Lemma~\ref{l.cuts}). In the first inequality we may choose the points as we like, in the second one the path has chosen them. The lower bound on the fluctuations comes from comparing the two.
+
+\subsection{Why the fluctuations grow}\label{s.strategy.lower}
+
+We explain the lower bound $A(T)/A(S)\geq c(T/S)^\delta$. Let $\gamma=\lim_{t\to\infty}\nf1t\E[G_t]$ and
+\begin{equation*}
+D(t)=\gamma t-\E[G_t]\,.
+\end{equation*}
+This number says by how much an interval of length~$t$ with prescribed ends gains less, in the mean, than a piece of the same length of a very long path, which can choose its positions at the two ends. The mean gain is superadditive up to a constant. Indeed, $e^{G_{s+t}}$ is~$\Xi$ times the average, over the position~$x$ at the time~$s$ of the bridge from $(0,0)$ to $(s+t,0)$, of $e^{G_{0,s}(0,x)+G_{s,s+t}(x,0)}$. By Jensen's inequality, and since the law of $G_{0,s}(0,x)$ does not depend on~$x$, we get $\E[G_{s+t}]\geq\E[G_s]+\E[G_t]-C$, and so $\E[G_t]\leq\gamma t+C$ and $D(t)\geq-C$ (Lemma~\ref{l.deficit}). The proof follows the larger of the two numbers,
+\begin{equation*}
+\hat A(t)=\max\{A(t)\,,\,1+D(t)\}\,.
+\end{equation*}
+
+\paragraph{A long range of scales without growth.} Let $\hat A$ pass the values $16^ib_0$ at the first times $t_0\leq t_1\leq t_2\leq\cdots$. If there were an~$\ell$ with $t_{i+2}\leq e^\ell t_i$ for all~$i$, then $t_{2j}\leq e^{j\ell}t_0$ for all~$j$, so the largest value of~$\hat A$ before the time $e^{j\ell}t_0$ would be at least $256^jb_0$, and it would grow at least like the power $t^{\log256/\ell}$. Suppose that it grows more slowly than every power. Then for every~$\ell$ there are, as far out as we like, indices with $t_{i+2}>e^\ell t_i$, and with $s=t_i$ and $b=16^ib_0$,
+\begin{equation}\label{e.flat.sketch}
+b\leq\hat A(s)\qquad\text{and}\qquad\hat A(t)<256\,b\quad\text{for all integers }4\leq t<se^\ell
+\end{equation}
+(Lemma~\ref{l.levels}). On such a range the gain is concentrated. Suppose that $\P[G_s>\gamma s+513\,b]\geq e^{-\alpha}$, where $513=2\cdot256+1$ and $\alpha=\ell/32$. Let $u=se^{3\alpha}$. A path over the time $2u+s$ can spend its middle time~$s$ in any of $e^{2\alpha}$ disjoint disks, at a cost that is small compared with~$b$, and in one of them the gain exceeds $\gamma s+513\,b$, except with probability $\exp(-\nf14e^{\alpha})$. Each outer piece has the mean gain $\gamma u-D(u)\geq\gamma u-256\,b$ by~\eqref{e.flat.sketch}. So $\E[G_{2u+s}]$ would exceed $\gamma(2u+s)+b$ up to terms small compared with~$b$, against $\E[G_t]\leq\gamma t+C$. Hence the level $\gamma s+513\,b$ has probability less than~$e^{-\alpha}$, while the median of~$G_s$ is at least $\gamma s-Cb$. The chord~\eqref{e.chord.sketch} from the median to this level has a slope of at least $c\sqrt\ell/b$, and
+\begin{equation*}
+\Var[G_s]^{\nf12}\leq\frac{C\,b}{\sqrt\ell}
+\end{equation*}
+(Lemma~\ref{l.concentration}). For large~$\ell$ this is small compared with~$b$. Hence $\hat A(s)=1+D(s)\geq b$: an interval of length~$s$ with prescribed ends gains only about $\gamma s-b$.
+
+\paragraph{A piece of a long path.} Now let $Y$ be the path of $H_{0,N}(0,0)$ for a very long time~$N$, and let $k$ be a random time, uniform in $[\nf N3,\nf N2]$. By~\eqref{e.tails.sketch} and~\eqref{e.cut.sketch}, the mean of $H_{0,r}(0,Y_r)$ is $\gamma r$ up to an error of order $\max_{j\leq N}\hat A(j)+\log N$, and the mean of the height of the piece $[k,k+s]$ is the difference of these means at the times $k+s$ and~$k$, up to $C\log N$. In the average over~$k$ the differences telescope, and only the errors of a fraction $s/N$ of the times remain:
+\begin{equation}\label{e.piece.sketch}
+\Bigl|\E_*\bigl[H_{k,k+s}(Y_k,Y_{k+s})\bigr]-\gamma s\Bigr|\leq C\Bigl(\log N+\frac sN\max_{j\leq N}\hat A(j)\Bigr)
+\end{equation}
+(Lemma~\ref{l.sampled}). Since $\hat A$ grows slowly, the levels can be chosen so that $\ell$, $\log N$ and the right side of~\eqref{e.piece.sketch} are small compared with~$b$. So a piece of a long path gains~$\gamma s$, up to an error small compared with~$b$, while an interval with prescribed ends gains about $\gamma s-b$. We show that a path could do better than~$\gamma s$. Let $\bar s=se^{0.9\,\ell}$. In mean square the path moves at most $C\sqrt{\bar sb}$ during each interval of length~$\bar s$ before and after the piece, and $C\sqrt{sb}$ during the piece. So the positions at which the path crosses the piece could be changed within a square of side~$\sqrt{\bar sb}$, which contains $\bar s/s=e^{0.9\,\ell}$ squares of side~$\sqrt{sb}$. The number of attempts is a ratio of areas, and here the dimension enters.
+
+\paragraph{One attempt.} Let $x,y$ lie in one square whose side is a small fixed fraction of~$\sqrt{sb}$. We show
+\begin{equation}\label{e.trial.sketch}
+\P\bigl[H_{k,k+s}(x,y)\geq\gamma s+0.085\,b\bigr]\geq e^{-0.88\,\ell}\,,
+\end{equation}
+even for the paths that stay at a distance of order $\ell\sqrt{sb}$ from~$x$ (Lemma~\ref{l.trial}). We need a much shorter time~$a$ with $\hat A(a)$ a small fraction of~$b$. A time a little before the passage~$t_{i-1}$ of the previous level will do, and for many indices $\log(s/a)$ is at most a little more than~$\nf\ell2$, because the range from~$s=t_i$ to $t_{i+2}$ covers two gaps between consecutive levels. Let $\P$ be the law of the noise during an interval of length~$s$. A second law~$\P'$ is obtained as follows. Take the noise of the long path during a crossing of length $s-2a$, move it in space along an affine function of time, so that the squares of side a small fixed fraction of~$\sqrt{ab}$ that contain the two ends of the crossing are moved to the origin, and attach independent noise of duration~$a$ at both ends. Translations preserve the law of the noise, so $\P'=\P$ if the rounded ends are independent of the noise of the crossing. In general the relative entropy is at most the information that this noise carries about the rounded ends, given the noise before the crossing. What it can tell is the displacement across the crossing, of order~$\sqrt{sb}$, which takes about $s/a$ values at this resolution, and
+\begin{equation*}
+\mathrm{KL}(\P'\,\|\,\P)\leq\log\frac sa+C\,.
+\end{equation*}
+Under~$\P'$ the interval with both ends at the origin can follow the crossing, which gains $\gamma(s-2a)$ in the mean by~\eqref{e.piece.sketch}, and the two attachments gain $\gamma a-D(a)$ each. So the mean of~$G_s$ under~$\P'$ is at least $\gamma s-2D(a)$, up to errors small compared with~$b$, and $2D(a)$ is a fraction of~$b$. Since $-\log\P[G_s+E\geq z]$ is convex, a law at the relative entropy~$J$ that raises the mean of~$G_s$ to a level makes a slightly lower level probable at least about~$e^{-J}$ under~$\P$. Along the chord~\eqref{e.chord.sketch} the exponent of the probability grows with the square of the distance from the median. The median of~$G_s$ lies at least about~$b$ below~$\gamma s$, so this distance grows only by a moderate factor from the level reached under~$\P'$ to $\gamma s+0.085\,b$, and the exponent, a little more than~$\nf\ell2$ at the first level, stays below~$0.88\,\ell$. This is~\eqref{e.trial.sketch}.
+
+\paragraph{Many attempts.} The path has chosen $Y_k$ and~$Y_{k+s}$ with the knowledge of the noise before~$k$ and after~$k+s$. Let $H^{\rm out}_*$ be the sum of the heights of the path on the pieces outside $[k,k+s]$, and $H^{\rm out}(x,y)$ the largest such sum for a path that crosses the piece from~$x$ to~$y$. There are $n=\lfloor e^{0.89\,\ell}\rfloor$ pairs $(x_j,y_j)$ as above, far apart from each other and determined by the noise \emph{outside} $[k,k+s]$, such that
+\begin{equation*}
+\E\Bigl[\min_{j\leq n}H^{\rm out}(x_j,y_j)\Bigr]\geq\E_*\bigl[H^{\rm out}_*\bigr]-0.01\,b
+\end{equation*}
+(Lemma~\ref{l.room}). There is room for so many pairs since $0.89<0.9$. The proof needs that the outside noise does not prescribe the positions of the path: the levels are chosen so that its mutual information with the rounded positions is small compared with~$\ell$.
+
+\paragraph{The contradiction.} Cutting the long path at the times $k$ and~$k+s$, and at the ends of the two neighbours, we find with~\eqref{e.cut.sketch} and~\eqref{e.piece.sketch}
+\begin{equation*}
+\E[H_{0,N}(0,0)]\leq\E_*\bigl[H^{\rm out}_*\bigr]+\gamma s+(\text{small compared with }b)\,.
+\end{equation*}
+On the other hand, we join through the best of the $n$ pairs with~\eqref{e.join.sketch}. Given~$k$ and the noise outside $[k,k+s]$, the pairs are fixed, and the attempts use the noise of disjoint regions, so they are independent, and all of them fail with probability at most
+\begin{equation*}
+\bigl(1-e^{-0.88\,\ell}\bigr)^{\lfloor e^{0.89\,\ell}\rfloor}\leq\exp\bigl(-\tfrac12e^{0.01\,\ell}\bigr)\,,
+\end{equation*}
+and the failures change the mean only by an amount small compared with~$b$. So
+\begin{equation*}
+\E[H_{0,N}(0,0)]\geq\E_*\bigl[H^{\rm out}_*\bigr]-0.01\,b+\gamma s+0.08\,b-C\,.
+\end{equation*}
+For large~$b$ the two bounds contradict each other.
+
+\paragraph{From $\hat A$ to~$A$.} So $\hat A$ grows like a power: for every large~$t$ there is a \emph{record}~$s$ in $[ct,t]$, a time at which $\hat A(s)/s^\delta$ is larger than at all earlier times (Lemma~\ref{l.levels}). At a record, $G_s$ exceeds $\gamma s+z\hat A(s)$ with a probability bounded from below, for each~$z$. Let $t\geq2s$, $h=\hat A(s)$, and suppose that $A(t)\leq h$. Then the path of $H_{0,t}(0,0)$ is at the time $t-s$ in a disk~$U$ of radius $C\sqrt{sh}$, with probability close to one. Cutting there, we find that $H_{0,t}(0,0)$ is at most $\max_{x\in U}H_{0,t-s}(0,x)+\gamma s+Ch$ with probability at least~$\nf34$. The maximum is attained at a point~$\hat x$ that depends only on the noise before $t-s$. Replace the noise during $[t-s,t]$ by an independent copy. With a probability bounded from below, the new last piece from~$\hat x$ to the origin exceeds~$\gamma s$ by a large multiple of~$h$, and joining through~$\hat x$ shows that the new height exceeds the old one by at least~$h$. Both have the law of $H_{0,t}(0,0)$, so $A(t)\geq c\hat A(s)$ (Lemma~\ref{l.after}).
+
+Finally, for $S\leq T$ take a record~$m$ in $[\nf{cT}2,\nf T2]$. Then $A(T)\geq c\hat A(m)$, and $A(S)\leq\hat A(S)\leq C\hat A(m)(S/m)^\delta$ by the choice of~$m$ and since $\hat A(s+t)\leq C(\hat A(s)+\hat A(t))$. So $A(S)\leq CA(T)(S/T)^\delta$.
+
+\subsection{Why they grow more slowly than \texorpdfstring{$\sqrt T$}{the square root}}\label{s.strategy.upper}
+
+For the upper bound divide $[0,t]$ into $n=t/s$ intervals $I_0,\dots,I_{n-1}$ of length~$s$. Let $\E_j[F]=\E[F\,|\,W\text{ outside }I_j]$, and
+\begin{equation*}
+\partial_jF=F-\E_j[F]\,,
+\end{equation*}
+the effect of the noise in~$I_j$ on~$F$. By the Efron--Stein inequality~\cite{EfronStein},
+\begin{equation}\label{e.efron.sketch}
+\Var[G_t]\leq\mathcal E_t(s)\leq C\,n\,A(s)^2\,,\qquad \mathcal E_t(s)=\sum_{j<n}\E\bigl[(\partial_jG_t)^2\bigr]\,.
+\end{equation}
+For the second inequality cut at the ends of~$I_j$. Up to errors of order one, the effect of the noise in~$I_j$ on~$G_t$ is its effect on the gain over~$I_j$ for a law of the ends that the noise outside~$I_j$ determines, and this effect has the size~$A(s)$ on average over~$j$ (Lemma~\ref{l.centring}). Together the two inequalities give $A(t)\leq C(\nf ts)^{\nf12}A(s)$, the square root.
+
+To gain a power we have to improve the first inequality. For two blocks it reads as follows. A function $F$ of two independent noises can be written as $F=\E[F]+F_1+F_2+F_{12}$, where $F_1,F_2$ depend on one noise each, and $F_{12}$ has mean zero given either of them. Then
+\begin{equation*}
+\Var[F]=\E[F_1^2]+\E[F_2^2]+\E[F_{12}^2]\,,\qquad \E\bigl[(\partial_1F)^2\bigr]+\E\bigl[(\partial_2F)^2\bigr]=\E[F_1^2]+\E[F_2^2]+2\,\E[F_{12}^2]\,.
+\end{equation*}
+So the sum over the blocks counts the interaction~$F_{12}$ twice, and it counts an interaction of $k$ blocks $k$ times. If we put the blocks that interact into one group, the sum decreases. We show that a fixed part of $\mathcal E_t(s)$ consists of interactions within groups of~$J$ neighbouring intervals.
+
+The argument compares two ways of moving the noise by a vector~$x$, whose length is a large multiple of~$\rr(s)$.
+\begin{itemize}
+\item \emph{Move the noise in $I_j$ alone by~$x$.} The path~$Y$ visits, during~$I_j$, a region of size~$\rr(s)$. After the translation it meets there the noise of a region which is far away. So the effects $\partial_jG_t$ before and after the translation are nearly uncorrelated, on the average over $x$ and~$j$ (Lemma~\ref{l.decorrelation}).
+\item \emph{Move the noise gradually.} Let the translation increase linearly in time from zero to~$x$ before~$I_j$, be equal to~$x$ during~$I_j$, and decrease to zero after it, within a group of $J$ intervals. We can follow the translation with the path, as in the change of variables of Section~\ref{s.strategy.products}. If $I_j$ is not close to the ends of its group, the price consists of $C|x|^2/(Js)$, which is small compared with~$A(s)$ if $J$ is large, and of a term with the increments of~$Y$, which is small on average as well. So the gradual translation changes~$G_t$ only little.
+\end{itemize}
+During~$I_j$ the two translations agree. They differ on the other intervals of the group. After the first one the effect of~$I_j$ is nearly uncorrelated with~$\partial_jG_t$, after the second it is nearly equal to it. So this effect depends on the noise in the other intervals of the group. Quantitatively, with $\mathcal E_t(Js)$ for the sum in~\eqref{e.efron.sketch} over the groups in place of the intervals,
+\begin{equation}\label{e.drop.sketch}
+\mathcal E_t(s)\leq8\bigl\{\mathcal E_t(s)-\mathcal E_t(Js)\bigr\}+\epsilon\,n\,A(s)^2
+\end{equation}
+for every $\epsilon>0$, with $J$ depending on~$\epsilon$, and all large~$s$ (Lemma~\ref{l.drop}). By~\eqref{e.drop.sketch}, $\mathcal E_t(Js)\leq\nf78\,\mathcal E_t(s)+\nf\epsilon8\,n\,A(s)^2$: each time we group the intervals, the sum loses a fixed fraction, up to a small error. After a fixed number of steps we find $A(Ns)\leq\nf12\sqrt N\,A(s)$ for a fixed integer~$N$ and all large~$s$. Iterating this gives the power $\nf12-\log2/\log N$ (Proposition~\ref{p.upper}). Averaging over translations goes back to Benjamini, Kalai and Schramm~\cite{BenjaminiKalaiSchramm}, and was used to gain a power in every dimension in~\cite{ArmstrongBouRabeeFPP}.
+
+\subsection{From the size to the measurements}\label{s.strategy.measurements}
+
+Let $T=R^2$. The numbers $\NN_R$, $\VV_R$ and~$\QQ_R$ of Definition~\ref{d.measurements} concern the stationary height~$H_0$ on a torus whose side is at least a large multiple of~$\rr(T)$.
+
+\paragraph{The stationary height.} We first show that $H_0$, smoothed over a unit of time, varies by~$A(T)$ over the distance~$\rr(T)$, for every $T\geq2$ with $L\geq C\rr(T)$. Let
+\begin{equation}\label{e.stationary.sketch}
+M=\frac1{A(T)}\,\sup_{x\in\R^2}\frac{|F_1(H_0,x)-F_1(H_0,0)|}{(1+|x|/\rr(T))^{\nf9{10}}}\,.
+\end{equation}
+Proposition~\ref{p.stationary} says that $\E[M^p]\leq C(p)$ for all $p<\infty$. The idea is to let the height run for the time~$T$. Switching off the noise during $[0,2]$ changes $F_1(H_T,z)$ by a term $\log\Xi$ with moments of all orders, and then, by~\eqref{e.HC}, $F_1(H_T,z)$ is the logarithm of $\int e^{F_1(H_0,x)}K_{1,T+1}(x,z)\,dx$, an integral over the positions~$x$ of the path at the time~$1$: the first unit of time without noise smooths~$H_0$ into $F_1(H_0,\cdot)$. At the distance $|x|=r\,\rr(T)$ the initial height contributes at most $A(T)M(1+r)^{\nf9{10}}$ by~\eqref{e.stationary.sketch}, and the parabola in~\eqref{e.G} costs $A(T)\,\nf{r^2}2$, while the gains for all ends at once are at most $A(T)$ times a random constant~$\Theta$ with good moments, up to a logarithm (Lemma~\ref{l.box}). So only points with $r\leq C(1+M+\Theta)^{\nf{10}{11}}$ matter, for every~$z$ with $|z|\leq\rr(T)$. On this set the heights $H_{1,T+1}(x,0)$ and $H_{1,T+1}(x,z)$ differ by at most $A(T)$ times $C(1+M)^{\nf{10}{11}}$ and a random constant with good moments. The initial height cancels in the ratio of the integrands, and the ratio of the integrals lies between the smallest and the largest ratio of the integrands. So the same bound holds for the oscillation of $F_1(H_T,\cdot)$ on the disk of radius~$\rr(T)$. By stationarity it has the law of the same oscillation of $F_1(H_0,\cdot)$, and $M$ is bounded by these oscillations at all larger scales, since $A$ grows more slowly than $\rr^{\nf9{10}}$. Since $\nf{10}{11}<1$, the largest normalised $L^p$ norm~$B$ of the oscillations satisfies $B\leq C(1+B)^{\nf{10}{11}}$, and so the moments of~$M$ are bounded. The same parabola confines the path of $F_T(H_t,0)$, for $t\leq T$, to a distance of order~$\rr(T)$ (Proposition~\ref{p.localisation}).
+
+\paragraph{The lower bounds.} Let $H^1,H^2$ be two solutions that start from the same stationary height~$H_0$, with independent noises, and let $U(y)=F_T(H^1_T,y)-F_T(H^2_T,y)$. Then
+\begin{equation*}
+\E\bigl[\Cov[F_T(H_T,0),F_T(H_T,y)\,|\,H_0]\bigr]=\frac12\,\E\bigl[U(0)U(y)\bigr]\,.
+\end{equation*}
+For large~$T$ the gain from the origin to the origin exceeds $\gamma T+zA(T)$ with a probability $c(z)>0$ for every~$z$, by the chord~\eqref{e.chord.sketch} and Theorem~\ref{t.A}. If this happens for the first noise, while the second solution has a typical value and the noise during $[0,2]$ lowers the first solution by at most $A(T)/2$, then $U(0)\geq A(T)$ (Lemma~\ref{l.futures}). So the covariance is at least~$c\,A(T)^2$ at $y=0$. Since
+\begin{equation*}
+\E\bigl[U(0)^2\bigr]-\E\bigl[U(0)U(y)\bigr]=\frac12\,\E\bigl[(U(y)-U(0))^2\bigr]\leq C\,A(T)^2\,\frac{|y|^2}{\rr(T)^2}\,,
+\end{equation*}
+it is of this order for $|y|\leq c\,\rr(T)$ as well. For all other~$y$ it is nonnegative, because the height is an increasing function of the noise, and beyond~$\rr(T)$ it decays fast, because the two heights can then be approximated by functions of the noise in different regions. This gives $\VV_R$ and~$\QQ_R$ up to constants for large~$R$ (Proposition~\ref{p.contrast}). For radii of order one the lower bounds come from a local test instead: a function of the noise during $[\nf14,\nf34]$ that detects whether the path of $F_T(H_T,0)$ follows a given straight line (Lemma~\ref{l.short}). For the diffusivity we use that the slope of the smoothed height is the mean of~$m_s$, by~\eqref{e.F}:
+\begin{equation*}
+\nabla F_s(H_0,x)\big|_{x=0}=\frac1s\int y\,m_s(y)\,dy\,.
+\end{equation*}
+At a point~$z$ at distance~$C\rr(T)$ we may replace $U(0)$ and~$U(z)$, at a small cost, by variables that are independent and centred given~$H_0$. So $\E[|U(z)-U(0)|]\geq\E[|U(0)|]-(\text{small})\geq c\,A(T)$, by Lemma~\ref{l.futures} and the bounds on the moments. The increments of $F_T(H^i_T,\cdot)$ have the laws of those of $F_T(H_0,\cdot)$, so the stationary height smoothed over the time~$T$ varies by order~$A(T)$ over this distance. Since its law is invariant under translations, its slope has a mean absolute value of at least order $A(T)/\rr(T)=\rr(T)/T$. Then $|\int y\,m_s(y)\,dy|$ is of order~$\rr(T)$ in the mean for~$s$ of order~$T$ (Lemma~\ref{l.spread}), and $\NN_R\geq c\,\rr(T)^2/T=c\,A(T)$.
+
+\subsection{Strong limits}\label{s.strategy.limits}
+
+Let $\cG^T_{s,t}(x,y)=\cL^T_{s,t}(x,y)+|x-y|^2/(2(t-s))$ be the rescaled gain for~\eqref{e.rescaled}. Over a short time~$\tau$ it is small, since by Theorem~\ref{t.A} its size is at most
+\begin{equation*}
+\frac{A(\tau T)}{A(T)}\leq C\,\tau^\delta\qquad(\tau\leq1,\ \tau T\geq2)\,.
+\end{equation*}
+Here the \emph{lower} growth exponent gives regularity. To compare $\cL^T_{s,t}(x,y)$ with $\cL^T_{s,t}(x',y')$, where $|x-x'|+|y-y'|\leq\tau$, we cut both at the times $s+\tau^{\nf13}$ and~$t-\tau^{\nf13}$ and lead the second path through the points of the first. The long pieces are the same. On the short pieces the gains are small, and the parabolas differ little. This gives a modulus of continuity on compact sets at fixed times whose moments, as $T\to\infty$, are small with~$\tau$, and then convergence along subsequences (Theorem~\ref{t.limit}).
+
+A strong limit can be read at every scale. Along the subsequence the limit
+\begin{equation*}
+q(r)=\lim_{T\to\infty}\frac{A(rT)}{A(T)}=\Var\bigl[\cL_{0,r}(0,0)\bigr]^{\nf12}
+\end{equation*}
+exists for every $r>0$. The length $\rr(rT)$, in units of~$\rr(T)$, tends to $\sqrt{rq(r)}$, and
+\begin{equation*}
+\frac{\cL_{rs,rt}\bigl(\sqrt{rq(r)}\,x,\sqrt{rq(r)}\,y\bigr)}{q(r)}
+\end{equation*}
+is again a strong limit, along the times~$rT$ (Proposition~\ref{p.limit.units}). So what we prove for a unit of time and all strong limits holds at every scale.
+
+\subsection{Optimal paths meet}\label{s.strategy.meetings}
+
+In a strong limit we call a continuous function $X:[s,t]\to\R^2$ an \emph{optimal path} if the maximum in~\eqref{e.max} is attained along it, for every subdivision of the interval. For two pieces this means
+\begin{equation*}
+\cL_{s,t}(X_s,X_t)=\cL_{s,r}(X_s,X_r)+\cL_{r,t}(X_r,X_t)\qquad(s<r<t)
+\end{equation*}
+(Definition~\ref{d.optimal}). Between any two points at times $s<t$ there is an optimal path. Two paths \emph{meet} if they are at the same point at the same time. In one space dimension two paths with ends in opposite order have to meet. In the plane they do not. We show that they nevertheless do, if they come from far away. Let $\cG_{s,t}(x,y)=\cL_{s,t}(x,y)+|x-y|^2/(2(t-s))$ be the gain in the limit, and
+\begin{equation*}
+p(z)=\P\bigl[\cG_{0,1}(0,0)\geq z\bigr]\,.
+\end{equation*}
+
+\paragraph{A rare event that attracts all paths.} Suppose that the gain at the origin during the time interval $[0,1]$ is very large, $\cG_{0,1}(0,0)\geq z$, that no crossing of this interval gains much more than~$z$, and that the gains around it, and in the time before and after it, are not exceptional for their distance from the origin. The \emph{slope} of a path from $(s,x)$ to $(t,y)$ is $|y-x|/(t-s)$. Consider an optimal path that comes from far away in time with a small slope, and ends near the origin soon after the interval. Compare it with the path that makes a detour through the origin at the times $0$ and~$1$. The detour costs little, and it gains~$z$. Since no crossing gains much more than~$z$, the optimal path cannot spend much more kinetic energy than the detour, so its slope stays bounded, and it must gain at least $0.99\,z$ where it crosses the interval. Given two such paths, there are two possibilities: either they meet during the interval, or there are two \emph{disjoint} paths during the interval, both of which gain at least $0.99\,z$.
+
+\paragraph{Two disjoint paths are much rarer than one.} Two disjoint paths can be separated by two disjoint regions of space-time, and before the limit we approximate the crossing values by chains of kernels restricted to disjoint regions. The inequality of van den Berg, Kesten and Reimer~\cite{vandenBergKesten,Reimer}, in the form of Goldstein and Rinott~\cite{GoldsteinRinott}, bounds the probability that two events occur because of the noise in disjoint regions by the product of their probabilities. So the probability of two disjoint paths with gains of at least~$0.99\,z$ is at most about
+\begin{equation*}
+p(0.98\,z)^2\,,
+\end{equation*}
+times a factor $e^{C\sqrt z}$ for the choice of the ends (Lemma~\ref{l.disjoint}). We want this to be much smaller than~$p(z)$. For this $p$ must not decrease too fast between $0.98\,z$ and~$z$. We know that $e^{-Cz^2}\leq p(z)\leq e^{-cz}$ for large~$z$. The first bound holds because $n$ independent gains of size at least $c\,n^{-\nf12+\delta}$ over the times~$\nf1n$ occur together with probability at least~$c^n$. Hence there are many levels~$z$ for which
+\begin{equation*}
+p(0.98\,z)\leq p(z)^{\nf34}\,,\qquad\text{so that}\qquad p(0.98\,z)^2\leq p(z)^{\nf32}\ll p(z)
+\end{equation*}
+(Lemma~\ref{l.level}). Indeed, if this failed at the levels $z,\,z/0.98,\,z/0.98^2,\dots$, then $-\log p$ would grow by the factor~$\nf43$ at each step, faster than the factor $0.98^{-2}$ of a quadratic function. At the same level, $p$ of a slightly higher level is smaller than~$p(z)$ by a power, so that some crossing gains much more than~$z$ only with a probability small compared with~$p(z)$. At such a level, given the large gain at the origin, two disjoint paths with almost the same gain are unlikely. So with positive probability every two optimal paths that come from far away with a small slope, and end near the origin soon after the interval, meet during it, provided that the gains before and after it are not exceptional (Lemmas~\ref{l.meeting} and~\ref{l.through}).
+
+\paragraph{Good scales.} We look for such an interval at the scales $r_i=8^ir_0$, in the disjoint time intervals $[-2r_i,-r_i]$. By the change of scale in Section~\ref{s.strategy.limits} the last statement holds at every scale, with the same lower bound on the probability. We call the scale~$i$ \emph{good} if any two optimal paths that start at points $(s,y)$ with $s\leq-8r_i$ and $|y|/|s|\leq\sqrt{q(r_i)/r_i}$, and end at times in $[-\nf{r_i}4,0]$ at distance at most $\sqrt{r_iq(r_i)}$ from the origin, meet in $[-2r_i,-r_i]$. The large gain at the origin concerns the noise of one time interval only, so the tests at candidate scales that are far enough apart are independent, and each is passed with a probability bounded from below. The bounds on the gains at other times connect the scales: a very large gain at one scale can spoil the tests at several others, but the number of spoiled candidates has exponential moments. So (Lemma~\ref{l.good.scales})
+\begin{equation}\label{e.good.sketch}
+\P\bigl[\text{none of $m$ consecutive scales is good}\bigr]\leq Ce^{-cm}\,.
+\end{equation}
+
+\subsection{The exchange of two paths}\label{s.strategy.uniqueness}
+
+Let the scale~$i$ be good, and let $P_1,P_2$ be starting points and $Q_1,Q_2$ ends in space-time as in its definition. We write $\cL(P,Q)$ for $\cL_{s,t}(x,y)$ if $P=(s,x)$ and $Q=(t,y)$. The optimal paths from $P_1$ to~$Q_1$ and from $P_2$ to~$Q_2$ meet at a point~$M$. Exchanging the paths after~$M$ we get a path from $P_1$ to~$Q_2$ and one from $P_2$ to~$Q_1$, so
+\begin{align*}
+\cL(P_1,Q_2)+\cL(P_2,Q_1)&\geq\cL(P_1,M)+\cL(M,Q_2)+\cL(P_2,M)+\cL(M,Q_1)\\
+&=\cL(P_1,Q_1)+\cL(P_2,Q_2)\,.
+\end{align*}
+The other two optimal paths meet as well, which gives the opposite inequality. Hence
+\begin{equation}\label{e.exchange.sketch}
+\cL(P_1,Q_1)-\cL(P_1,Q_2)=\cL(P_2,Q_1)-\cL(P_2,Q_2)\,.
+\end{equation}
+By~\eqref{e.exchange.sketch}, the difference of the heights at two ends does not depend on where the paths start. It stays the same if we add $f(P)$ and maximise over the starting points~$P$, provided that the maximum is attained at points which satisfy the condition on the slope. For a height~$f$ at the time~$-T$ with $f(x)=o(|x|)$ this is the case for large~$T$: in~\eqref{e.hf} the starting point~$y$ has to pay $|y|^2/(2T)$, and if $|y|/T$ is bounded from below, neither $f(y)$ nor the gain, which is of order $q(T)\leq CT^{\nf12-\delta}$ up to a small power of~$|y|$, can compensate this. So $|y|/T\to0$. The stationary height~$h_{-n}$ has, up to a constant, the law of~$h_0$, which grows at most like $|x|^{\nf9{10}}$ with good moments. By the Borel--Cantelli lemma it satisfies the growth condition of Theorem~\ref{t.C} for all large integers~$n$ at once. So for large~$T$ both solutions have the same differences near the origin, and this is~\eqref{e.attraction}. For the bound on the probability in Theorem~\ref{t.C} we use the scales with $8^i\leq S^{\nf1{16}}$, with $r_0$ so large that the points of~$E$ are allowed ends at all of them. There the allowed ratio $|y|/|s|$ is at least $cS^{-\nf1{32}}$, while for $T\geq S$ the starting points $(-T,y)$ of~\eqref{e.hf} have $|y|/T\leq CS^{-\nf1{25}}$. So the exchange applies at the first good scale, and~\eqref{e.good.sketch} with $m$ of order~$\log S$ bounds the probability that there is none.

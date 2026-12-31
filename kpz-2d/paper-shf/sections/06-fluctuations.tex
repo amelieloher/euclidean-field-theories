@@ -1,0 +1,268 @@
+\section{Fluctuations, free energy and the mollified equation}\label{s.fluct}
+
+We prove Theorems~\ref{t.C} and~\ref{t.D} and Corollary~\ref{c.BCT}, and we state and prove Theorem~\ref{t.moll} on the mollified equation. By the scaling~\eqref{e.reduce}, for $R_*=R_*(\theta)$,
+\begin{equation}\label{e.dict.theta}
+G^{\theta,R_*^2}_{s,t}(x,y)\ \law\ G^*_{s/R_*^2,\,t/R_*^2}\bigl(x/R_*,y/R_*\bigr)\,,\qquad A_\theta(T)=A_*\bigl(T/R_*^2\bigr)\,,\qquad\rr_\theta(T)=R_*\,\rr_*\bigl(T/R_*^2\bigr)\,,
+\end{equation}
+jointly in $(s,t,x,y)$, and $\gamma_*\,T/R_*^2=\gamma_*e^{\theta-\theta_*}T=\gamma_0\,e^\theta\,T$ by~\eqref{e.intro.Rtheta} and~\eqref{e.gamma0}. So the statements for the smoothing time~$R_*^2$ are those of Proposition~\ref{p.transfer} in other units. The other statements compare the flow with the noise switched off during other times, or started from a disk, with the reference gain, and the tool is the removal of the noise of short intervals.
+
+\subsection{Removals}\label{s.fl.rem}
+
+\begin{lemma}[A removal changes the gain by at most a constant in~$L^p$]\label{l.rem}
+Assume~\eqref{e.window.one} with $V'\geq1$, on the plane. Let $\omega$ be a deterministic law of ends for the times $s<t$, let $I$ be a finite union of intervals, let $J\subset[s,t]$ be an interval with $0<|J|\leq4$, and let $J_0$ be its middle half. Then for $1\leq p<\infty$
+\begin{equation}\label{e.rem}
+\bigl\|G^I_{s,t}[\omega]-G^{I\setminus J_0}_{s,t}[\omega]\bigr\|_p\leq C(p)\,,
+\end{equation}
+and the ratio $\Xi=\exp(G^I_{s,t}[\omega]-G^{I\setminus J_0}_{s,t}[\omega])$ satisfies $\E[\Xi^{-p}]\leq C(p)$. Consequently, for $0<b<1$ and $t-s\geq2$, removing the noise during $(s+b,s+1)$ from a set~$I$ changes the gain by at most $C(p)(1+\log(\nf1b))$ in~$L^p$, and for $b>1$ and $t-s\geq2b$, removing the noise during $(s+1,s+b)$ changes it by at most $C(p)\,b$. The same holds at the other end.
+\end{lemma}
+
+\begin{proof}
+The assumptions \ref{R1} and~\ref{R2} hold, as in Corollary~\ref{c.starts}(i). By Theorem~\ref{t.junction}, $\E[\Xi^2]\leq C$ and $\E[\Xi^{-p}]\leq C(p)$, and $|\log z|^p\leq C(p)(z+z^{-1})$ for $z>0$. This is~\eqref{e.rem}.
+
+Let $s=0$. For $b<1$ let $k\geq0$ be the integer with $3^kb\leq1<3^{k+1}b$. We remove one after the other the intervals $(3^jb,3^{j+1}b)$, $0\leq j<k$, each of which is the middle half of $[0,4\cdot3^jb]$, of length at most~$\nf43$, and then, if $b'=3^kb<1$, the interval $(b',1)$, which is the middle half of $[\nf{(3b'-1)}2,\nf{(3-b')}2]\subset[0,\nf32]$. These are at most $1+\log(\nf1b)$ removals. For $b>1$ we remove $(1,b)$ in at most~$b$ pieces of length at most~$2$, each of which is the middle half of an interval contained in $[0,b+1]\subset[0,t]$. Minkowski's inequality gives the claims.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.C}\textup{(a)--(c)}}\label{s.fl.abc}
+
+(a) By~\eqref{e.dict.theta} this is Proposition~\ref{p.transfer}(iii) at the times $T/R_*^2\geq S/R_*^2\geq1$. At the time one, $A_\theta(1)=A_*(e^{\theta-\theta_*})$, a function of~$\theta$ because the law of SHF($\theta$) is unique~\ref{T.unique}.
+
+(b) By~\eqref{e.reduce}, $G^{\theta,b}_{0,T}(x,y)$ has the law of a gain of the reference flow with another smoothing time, over other times and between other points, and the three statements on its law are Proposition~\ref{p.transfer}(iv). The bound on the supremum is Proposition~\ref{p.transfer}(vi) at the time $T/R_*^2$, by~\eqref{e.dict.theta}.
+
+(c) By~\eqref{e.reduce} we may take $\theta=\theta_*$, so that $R_*=1$. For the equation in units of~$R_*$ with $v\leq1$, the gains $G^b_{0,T}(0,0)$ and $G_T$ are the gains $G^I_{0,T}[\delta_0\otimes\delta_0]$ with $I=[b,T-b]$ and $I=[1,T-1]$. By Lemma~\ref{l.rem} at both ends,
+\begin{equation*}
+\bigl\|G^b_{0,T}(0,0)-G_T\bigr\|_p\leq C(p)\,\bigl(1+\log_+(\nf1b)+b\,\indc_{b>1}\bigr)\qquad(T>2\max(b,1))\,.
+\end{equation*}
+By Lemma~\ref{l.limit}(c) the pair converges in law to $(G^{\theta_*,b}_{0,T}(0,0),G^*_T)$ as $v\to0$, and the norm in~$L^p$ of the difference is lower semicontinuous for the convergence in law. \qed
+
+\subsection{Proof of Theorem~\ref{t.C}\textup{(d)}: a fixed smoothing time}\label{s.fl.d}
+
+Let $0<b<\nf12$ and $T=e^{\theta-\theta_*}$. By Lemma~\ref{l.scaling} with $R=\sqrt T$, the gain $G^{\theta,b}_{0,1}(0,0)$ has the law of $G^{\theta_*,bT}_{0,T}(0,0)$, which we call~$G$. The noise is now switched off during a time~$bT$ at both ends, which is long, and we compare with the reference gain over the remaining time. Let $bT\geq2$, and
+\begin{equation*}
+s=bT-1\,,\qquad T'=T-2s=(1-2b)\,T+2\,,\qquad A=A_*(T')\,,\qquad\rr=\rr_*(T')\,.
+\end{equation*}
+By Proposition~\ref{p.transfer}(iii), $c(b)A_*(T)\leq A\leq CA_*(T)$. By~\eqref{e.intro.K}, and since $\int p_s(x)\,p_1(x'-x)\,dx=p_{bT}(x')$,
+\begin{equation}\label{e.fixed}
+e^G=\frac1{p_T(0)}\iint p_s(x)\,K^{\theta_*,1}_{s,T-s}(x,y)\,p_s(y)\,dx\,dy=\iint\omega(x,y)\,e^{G^*_{s,T-s}(x,y)}\,dx\,dy\,,
+\end{equation}
+where $\omega(x,y)=p_s(x)\,p_{T'}(y-x)\,p_s(y)/p_T(0)$ is the density of the positions at the times $s$ and~$T-s$ of the Brownian bridge from $(0,0)$ to $(T,0)$. Let
+\begin{equation*}
+\Sigma=\frac1A\,\sup_{x,y\in\R^2}\frac{|G^*_{s,T-s}(\rr x,\rr y)-\gamma_*T'|}{(1+|x|+|y|)^{\nf12}}\,,\qquad\text{so that}\quad\|\Sigma\|_p\leq C(p)\,,
+\end{equation*}
+by Proposition~\ref{p.transfer}(vi) and the invariance~\ref{T.inv} under translations of time.
+
+For the upper bound, $G^*_{s,T-s}(x,y)-\gamma_*T'\leq\Sigma A\,(1+(|x|/\rr)^{\nf12}+(|y|/\rr)^{\nf12})$, and by Young's inequality with the exponents $4$ and~$\nf43$ and $\rr^2=T'A$,
+\begin{equation*}
+\Sigma A\,\Bigl(\frac{|x|}\rr\Bigr)^{\nf12}\leq\frac{|x|^2}{8bT}+C(b)\,\Sigma^{\nf43}A\,.
+\end{equation*}
+Since $\omega(x,y)\leq(T/T')\,p_s(x)\,p_s(y)$ and $\int p_s(x)\,e^{|x|^2/(8bT)}\,dx=(1-s/(4bT))^{-1}\leq\nf43$, \eqref{e.fixed} gives
+\begin{equation*}
+G\leq\gamma_*T'+\bigl(\Sigma+C(b)\,\Sigma^{\nf43}\bigr)\,A+C(b)\,.
+\end{equation*}
+
+For the lower bound, under~$\omega$ each of $x$ and~$y$ is a centred Gaussian vector whose coordinates have variance $s(T-s)/T\leq bT$, so the set $\{|x|\leq\sqrt T,\ |y|\leq\sqrt T\}$ has $\omega$-measure at least $1-2e^{-1/(2b)}\geq\nf14$. On this set $|x|/\rr\leq(T/T')^{\nf12}\leq(1-2b)^{-\nf12}$, since $A\geq1$, and likewise for~$y$. Hence $G\geq\gamma_*T'-C(b)\,\Sigma A-\log4$. The two bounds, with $|\gamma_*(T'-(1-2b)T)|=2|\gamma_*|$ and $\gamma_*T=\gamma_0e^\theta$, give
+\begin{equation}\label{e.fixed.mean}
+\bigl\|G-\gamma_0(1-2b)\,e^\theta\bigr\|_p\leq C(p,b)\,A_*(T)\,,\qquad\E[G]\leq\gamma_*T'+C(b)\,A\,.
+\end{equation}
+In particular $1+\Var[G]^{\nf12}\leq C(b)\,A_*(T)=C(b)\,A_\theta(1)$.
+
+For the variance from below, let $\square=[-\nf12,\nf12]^2$. By~\eqref{e.fixed} and Jensen's inequality on $\square\times\square$, which has measure one, $G\geq\log\min_{\square\times\square}\omega+\iint_{\square\times\square}G^*_{s,T-s}$. The function $(x,y)\mapsto\log K^{\theta_*,1}_{s,T-s}(x,y)+(|x|^2+|y|^2)/2$ is convex, by Lemma~\ref{l.limit}(c), and $\square\times\square$ is symmetric about the origin, so the mean of this function over $\square\times\square$ is at least its value at the origin. Since $p_{T'}(y-x)\leq p_{T'}(0)$ and $\int_\square|x|^2\,dx=\nf16$, we get $\iint_{\square\times\square}G^*_{s,T-s}\geq G^*_{s,T-s}(0,0)-\nf16$. On $\square\times\square$ we have $\omega\geq c\,T^{-2}$, because $s\geq1$, $T'\geq2$, $s\leq T$ and $T'\leq T$. So
+\begin{equation*}
+G\geq G^*_{s,T-s}(0,0)-2\log T-C\,.
+\end{equation*}
+Let $C(b)$ be the constant of~\eqref{e.fixed.mean} and $z=C(b)+3$. By~\ref{T.inv} and Proposition~\ref{p.transfer}(v), if $T'$ is at least the~$T_0$ of that proposition, then $G^*_{s,T-s}(0,0)\geq\gamma_*T'+zA$ with probability at least $e^{-C(1+z)^2}$. By Proposition~\ref{p.transfer}(iii), $2\log T+C\leq2A$ for $T\geq T_1(b)$. Then $G-\E[G]\geq A$ with a probability that is bounded below by a positive constant depending on~$b$, and $\Var[G]\geq c(b)\,A^2\geq c(b)\,A_*(T)^2$. With~\eqref{e.fixed.mean} this is~(d). \qed
+
+\subsection{Proof of Theorem~\ref{t.C}\textup{(e)}: the mass of a disk}\label{s.fl.e}
+
+By~\eqref{e.reduce}, with $T=e^{\theta-\theta_*}=R_*^{-2}$ and the uniform density~$\cU_q$ on the disk~$B_q$,
+\begin{equation}\label{e.disk.scale}
+Z^\theta_{0,1}\bigl(B_d\times\R^2\bigr)\ \law\ \frac1T\,Z^{\theta_*}_{0,T}\bigl(B_{d\sqrt T}\times\R^2\bigr)=\pi d^2\,Z^{\theta_*}_{0,T}\bigl(\cU_{d\sqrt T}\otimes1\bigr)\,.
+\end{equation}
+The flow started from a point is not comparable pointwise with the flow started from a disk. We compare them after the noise next to the start has been removed, and we use Jensen's inequality at the barycentre of the mass at the time~$\nf12$. For $q>0$ let
+\begin{equation*}
+D_T(q)=\log\iint\cU_q(x)\,\cZ_{0,T}(x,y)\,dx\,dy\,,\qquad D^*_T(q)=\log Z^{\theta_*}_{0,T}\bigl(\cU_q\otimes1\bigr)\,,
+\end{equation*}
+the first for the equation on the plane in units of~$R_*$ and the second for the reference flow.
+
+\begin{lemma}[The mass started from a disk]\label{l.ball}
+Let $d>0$. There are $T_1(d)$, $C(p,d)$ and $C(d)$ such that for $0<v\leq1$ and $T\geq T_1(d)$
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\|D_T(d\sqrt T)-\gamma(v)T\|_p\leq C(p,d)\,A_v(T)$ and $\|(D_T(1)-\gamma(v)T)_-\|_p\leq C(p)\,A_v(T)$;
+\item for $z\geq0$, $\P\bigl[D_T(d\sqrt T)\geq\gamma(v)T+zA_v(T-\nf12)-2\log T-C(1+z)^2-C(d)\bigr]\geq\nf12\,e^{-C(1+z)^2}$, with a constant~$C$ that does not depend on~$d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We write $\gamma$, $A$ and~$\rr$ for $\gamma(v)$, $A_v$ and~$\rr_v$. All constants are uniform in $v\leq1$.
+
+\emph{Step 1.} We prove the upper bound
+\begin{equation}\label{e.ball.upper}
+\bigl\|(D_T(d\sqrt T)-\gamma T)_+\bigr\|_p\leq C(p,d)\,A(T)\,.
+\end{equation}
+On $B_{d\sqrt T}$ we have $p_T\geq(2\pi T)^{-1}e^{-d^2/2}$, so $\cU_{d\sqrt T}\leq C(d)\,p_T$. By~\eqref{e.intro.Av} on $[-1,T+1]$, and since $\int p_{T-1}(x)\,p_1(x'-x)\,dx=p_T(x')$ and $\int p_1(y-y')\,dy=1$,
+\begin{equation*}
+\iint p_T(x')\,\cZ_{0,T}(x',y')\,dx'\,dy'=\iint p_{T-1}(x)\,p_{T+2}(y-x)\,e^{G_{-1,T+1}(x,y)}\,dx\,dy\,.
+\end{equation*}
+Let $\Sigma$ be the supremum of $|G_{-1,T+1}(\rr x,\rr y)-\gamma(T+2)|/(A\,(1+|x|+|y|)^{\nf12})$ with $A=A(T+2)$ and $\rr=\rr(T+2)$, so that $\|\Sigma\|_p\leq C(p)$ by Proposition~\ref{p.transfer}(vi). As in Section~\ref{s.fl.d}, by $(|y|/\rr)^{\nf12}\leq(|x|/\rr)^{\nf12}+(|y-x|/\rr)^{\nf12}$ and Young's inequality,
+\begin{equation*}
+G_{-1,T+1}(x,y)\leq\gamma\,(T+2)+\bigl(\Sigma+C\,\Sigma^{\nf43}\bigr)\,A+\frac{|x|^2}{4T}+\frac{|y-x|^2}{8T}\,,
+\end{equation*}
+and for $T\geq2$ the integrals $\int p_{T-1}(x)\,e^{|x|^2/(4T)}\,dx$ and $\int p_{T+2}(z)\,e^{|z|^2/(8T)}\,dz$ are at most~$2$. Since $\gamma\leq0$ and $A(T+2)\leq CA(T)$, this gives $D_T(d\sqrt T)\leq C(d)+\gamma\,T+(\Sigma+C\,\Sigma^{\nf43})\,A(T+2)$ and~\eqref{e.ball.upper}.
+
+\emph{Step 2.} For $T\geq4$ and $d\sqrt T\geq1$ we show that
+\begin{equation}\label{e.ball.lower}
+D_T(d\sqrt T)\geq-\log(d^2T)+D_T(1)\,,\qquad e^{D_T(1)}=\Xi\,\Xi'\int\zeta(dx')\,\Pi(x')\,,
+\end{equation}
+where $\Xi$ and~$\Xi'$ are the ratios of two removals, with $\E[\Xi^{-p}]+\E[\Xi'^{-p}]\leq C(p)$ and $\|\log\Xi\|_p+\|\log\Xi'\|_p\leq C(p)$, and where the random measure and the random function
+\begin{equation*}
+\zeta(dx')=\Bigl(\int\cU_1(x)\,\cZ_{0,\nf12}(x,x')\,dx\Bigr)dx'\,,\qquad\Pi(x')=\int K^1_{\nf12,T}(x',y')\,dy'
+\end{equation*}
+are independent. The inequality holds because $\cU_{d\sqrt T}\geq(d^2T)^{-1}\cU_1$. Since $K^{[0,T]}_{0,T+1}(x,y)=\int\cZ_{0,T}(x,y')\,p_1(y-y')\,dy'$, we have $D_T(1)=G^{[0,T]}_{0,T+1}[\omega]$ for the law of ends $\omega(dx,dy)=\cU_1(x)\,p_{T+1}(y-x)\,dx\,dy$. We remove the noise during $(\nf12,\nf32)$, the middle half of $[0,2]$, and then during $(T-1,T)$, the middle half of $[T-\nf32,T+\nf12]$. By Lemma~\ref{l.rem} the two ratios have the stated moments. The noise that remains acts during $[0,\nf12]\cup[\nf32,T-1]$, and composition at the times $\nf12$ and~$T$ gives the identity. The measure~$\zeta$ is a function of the noise during $[0,\nf12]$ and the function~$\Pi$ of the noise during $[\nf32,T-1]$.
+
+\emph{Step 3.} $\E[\zeta(B_1)^{-p}]\leq C(p)$. The mass $\zeta(B_1)$ is a constant $c\in(0,1)$ times $e^{G^{[0,\nf12]}_{0,\nf12}[\omega']}$ for the deterministic law of ends $\omega'(dx,dx')=c^{-1}\,\cU_1(x)\,p_{\nf12}(x'-x)\,\indc_{B_1}(x')\,dx\,dx'$. By~\cite[Lemma~4.3(i)]{ALstrong} its negative moments are bounded by powers of its second moment. By~\eqref{e.mom}, with the kernel~$k_t$ of $e^{t(\Delta+w)}$, which describes the difference of two paths,
+\begin{equation*}
+\E\bigl[\zeta(\R^2)^2\bigr]=\iint\cU_1(x)\,\cU_1(x')\,\bigl\|k_{\nf12}(x-x',\cdot)\bigr\|_{L^1}\,dx\,dx'\leq C\,,
+\end{equation*}
+since $\|k_{\nf12}(z,\cdot)\|_{L^1}\leq C(1+\log_+(\nf1{|z|}))$ by~\cite[Lemma~4.3(iii)]{ALstrong}.
+
+\emph{Step 4.} The lower bounds in~\textup{(i)} hold. Let $\Sigma'$ be the supremum of $|G_{\nf12,T}(\rr x,\rr y)-\gamma(T-\nf12)|/(A\,(1+|x|+|y|)^{\nf12})$ with $A=A(T-\nf12)$ and $\rr=\rr(T-\nf12)\geq1$; again $\|\Sigma'\|_p\leq C(p)$. For $x',y'\in B_1$ we have $G_{\nf12,T}(x',y')\geq\gamma T-2\Sigma'A$ and $p_{T-\nf12}(y'-x')\geq(2\pi eT)^{-1}$. So $\Pi\geq(2eT)^{-1}e^{\gamma T-2\Sigma'A}$ on~$B_1$, and by~\eqref{e.ball.lower}
+\begin{equation*}
+D_T(1)\geq\log\Xi+\log\Xi'+\log\zeta(B_1)-\log(2eT)+\gamma\,T-2\,\Sigma'\,A\,.
+\end{equation*}
+By Steps 2 and~3 and $\log T\leq CA(T)$, this gives the second bound of~(i), and with~\eqref{e.ball.lower} and~\eqref{e.ball.upper} the first.
+
+\emph{Step 5.} For a random point~$\bar x$ that is a function of the noise during $[0,\nf12]$,
+\begin{equation}\label{e.ball.high}
+D_T(d\sqrt T)\geq G_{\nf12,T}(\bar x,\bar x)-2\log T-C(d)+\log\Xi+\log\Xi'+\log\zeta(B_1)\,,
+\end{equation}
+and this implies~\textup{(ii)}. Let $\zeta_1=\zeta(\,\cdot\cap B_1)/\zeta(B_1)$, a random probability measure on~$B_1$, and let $\bar x=\int x'\,\zeta_1(dx')$ be its barycentre, so that $\int|x'|^2\,\zeta_1(dx')-|\bar x|^2\leq1$. The function $\Pi(x')\,e^{|x'|^2/2}$ is the Laplace transform of a positive measure, so $x'\mapsto\log\Pi(x')+|x'|^2/2$ is convex. By Jensen's inequality, for the logarithm and then for this function,
+\begin{equation*}
+\log\int\zeta_1(dx')\,\Pi(x')\geq\int\zeta_1(dx')\,\log\Pi(x')\geq\log\Pi(\bar x)-\frac12\,.
+\end{equation*}
+By Jensen's inequality on the square $\bar x+\square$ and the convexity~\eqref{e.convex} of $y'\mapsto\log K^1_{\nf12,T}(\bar x,y')+|y'|^2/2$,
+\begin{equation*}
+\log\Pi(\bar x)\geq\int_{\bar x+\square}\log K^1_{\nf12,T}(\bar x,y')\,dy'\geq\log K^1_{\nf12,T}(\bar x,\bar x)-\frac1{12}\,.
+\end{equation*}
+Since $\int\zeta\,\Pi\geq\zeta(B_1)\int\zeta_1\,\Pi$, \eqref{e.ball.lower} gives~\eqref{e.ball.high}.
+
+The field $G_{\nf12,T}$ is continuous in its ends and independent of the noise during $[0,\nf12]$, and its law at a point $(x,x)$ does not depend on~$x$. So $G_{\nf12,T}(\bar x,\bar x)$ has the law of $G_{T-\nf12}$, and by Proposition~\ref{p.transfer}(v) it is at least $\gamma T+zA(T-\nf12)$ with probability at least $e^{-C(1+z)^2}$, if $T-\nf12$ is at least the~$T_0$ of that proposition. By Markov's inequality and the bounds on the third negative moments, the sum of the three logarithms in~\eqref{e.ball.high} is below~$-x$ with probability at most $Ce^{-x}$. With $x=C(1+z)^2$ for a larger constant this is at most half of the former probability, and we obtain~(ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.C}\textup{(e)}]
+Let $T=e^{\theta-\theta_*}$ and $D^*=D^*_T(d\sqrt T)$. Since $\iint\cU_{d\sqrt T}(x)\,p_T(y-x)\,dx\,dy=1$, Lemma~\ref{l.limit}(b) shows that the masses $e^{D_T(d\sqrt T)}$ of the equation at strength~$v$ converge in law to $e^{D^*}$ as $v\to0$. By Lemma~\ref{l.ball}(i) the variables $D_T(d\sqrt T)$ are bounded in every~$L^p$. So the limit is positive, $D_T(d\sqrt T)\to D^*$ in law with all moments, and by Proposition~\ref{p.transfer}(i),(ii)
+\begin{equation*}
+\bigl\|D^*-\gamma_*T\bigr\|_p\leq C(p,d)\,A_*(T)\,,\qquad\E[D^*]\leq\gamma_*T+C(d)\,A_*(T)\,.
+\end{equation*}
+As in the proof of Proposition~\ref{p.transfer}(v), Lemma~\ref{l.ball}(ii) passes to the limit: for $z\geq0$,
+\begin{equation}\label{e.disk.high}
+\P\bigl[D^*\geq\gamma_*T+zA_*(T-\nf12)-2\log T-C(1+z)^2-C(d)\bigr]\geq\nf12\,e^{-C(1+z)^2}\,.
+\end{equation}
+By Proposition~\ref{p.transfer}(iii) there is $z=z(d)$ with $zA_*(T-\nf12)\geq(C(d)+2)\,A_*(T)$, and $2\log T+C(1+z)^2+C(d)\leq A_*(T)$ for $T\geq T_2(d)$. So $D^*-\E[D^*]\geq A_*(T)$ with a probability bounded below, and $\Var[D^*]\geq c(d)A_*(T)^2$. With~\eqref{e.disk.scale}, $\gamma_*T=\gamma_0e^\theta$ and $A_*(T)=A_\theta(1)\geq1$ this proves the bounds on the moments and on the variance.
+
+For the high values, let $x\geq0$. By Proposition~\ref{p.transfer}(iii) there is a constant~$C$ such that $z=C(x+2)$ satisfies $zA_*(T-\nf12)\geq2(x+2)A_*(T)$. Then $C(1+z)^2\leq C(x+2)^2\leq(x+2)A_*(T)$ if $x+2\leq2c\,A_*(T)$ for a small constant~$c$, which holds for $x\leq c\,A_*(T)$ and $T\geq T_2(d)$; for these~$T$ also $2\log T+C(d)+|\log(\pi d^2)|\leq2A_*(T)$. By~\eqref{e.disk.high}, with probability at least $\nf12e^{-C(1+z)^2}\geq ce^{-Cx^2}$,
+\begin{equation*}
+\log(\pi d^2)+D^*\geq\gamma_*T+(x+2)\,A_*(T)-2A_*(T)=\gamma_*T+x\,A_*(T)\,.
+\end{equation*}
+The constants $c$, $C$ of this bound do not depend on~$d$. The level is limited by the term $C(1+z)^2$, which comes from the three logarithms in~\eqref{e.ball.high}, whose lower tails are only exponential.
+
+For the left tail, consider the equation at strength~$v$ and write $D=D_T(d\sqrt T)=G^{[0,T]}_{0,T+1}[\omega]$ for the deterministic law of ends $\omega(dx,dy)=\cU_{d\sqrt T}(x)\,p_{T+1}(y-x)\,dx\,dy$. By the first part of~\cite[Lemma~4.1]{ALstrong}, $\P[D\leq z]=\mathcal N(\varpi(z))$, where $\mathcal N$ is the standard normal distribution function and $\varpi$ is concave; equivalently $D$ is a nondecreasing convex function of a standard Gaussian variable, the representation behind~\cite[Theorem~A]{FourResults}. Let $\bar z$ be the median, so that $\varpi(\bar z)=0$, and let $1/\sigma$ be the slope of a supporting line of~$\varpi$ at~$\bar z$, which is positive because $\varpi$ is nondecreasing and not bounded above. Then $\varpi(z)\leq(z-\bar z)/\sigma$ for all~$z$, and for $x\geq0$
+\begin{equation*}
+\P\bigl[D\leq\bar z-x\bigr]\leq e^{-x^2/(2\sigma^2)}\,,\qquad\P\bigl[D>\bar z+\sigma\bigr]\geq1-\mathcal N(1)>\nf19\,.
+\end{equation*}
+Let $m=3\,\|D-\gamma(v)T\|_2\leq C(d)\,A_v(T)$, by Lemma~\ref{l.ball}(i). By Chebyshev's inequality $|\bar z-\gamma(v)T|\leq m$ and $\bar z+\sigma\leq\gamma(v)T+m$, so $\sigma\leq2m$ and
+\begin{equation*}
+\P\bigl[D\leq\gamma(v)T-m-x\bigr]\leq e^{-x^2/(8m^2)}\qquad(x\geq0)\,.
+\end{equation*}
+This passes to the limit $v\to0$, and with~\eqref{e.disk.scale} and $A_*(T)\geq1$ it gives the left tail of~(e). The Gaussian left tail in units of the standard deviation is also~\cite[Theorem~1.7]{LiuXie}.
+
+For the two ends, the law of the kernels $\cZ_{0,T}(x,y)$ is invariant under the exchange of $x$ and~$y$, by the reversal of time and a translation (Section~\ref{s.set.moll}). By Lemma~\ref{l.limit}(b) and monotone limits, $Z^\theta_{0,1}(B_d\times\R^2)$ and $Z^\theta_{0,1}(\R^2\times B_d)$ have the same law.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.D} and of Corollary~\ref{c.BCT}}\label{s.fl.D}
+
+\begin{proof}[Proof of Theorem~\ref{t.D}]
+(a) By Theorem~\ref{t.C}(c), $\|G^{\theta,b}_{0,T}(0,0)-G_\theta(T)\|_p\leq C(p,b,\theta)$ for large~$T$. By~\eqref{e.dict.theta} and Proposition~\ref{p.transfer}(ii)--(iv),
+\begin{equation*}
+\bigl\|G_\theta(T)-\gamma_0e^\theta T\bigr\|_p\leq C(p)\,A_*\bigl(T/R_*^2\bigr)\leq C(p)\,\bigl(T/R_*^2\bigr)^{\nf12-\delta}\,,
+\end{equation*}
+for the number~$\gamma_0$ of~\eqref{e.gamma0}. So $G^{\theta,b}_{0,T}(0,0)/T\to\gamma_0e^\theta$ in every~$L^p$. For $\theta=0$ and $b=1$ this shows that $\gamma_0=\lim_T\E[G^{0,1}_{0,T}(0,0)]/T$, the number of Section~\ref{s.intro.CD}. The gain $G^{0,1}_{0,T}(0,0)$ is a function of the flow SHF($0$), whose law is determined by the axioms~\ref{T.unique}, and the axioms do not involve a mollifier. So $\gamma_0$ does not depend on~$\rho$, and~\eqref{e.gamma0} holds for every mollifier~$\eta$ as in Section~\ref{s.set.moll}, since~\ref{T.conv} holds for each of them. The numbers $\gamma_*$ and~$\theta_*$ do, and the bounds $-Ce^{-\theta_*}\leq\gamma_0\leq-ce^{-\theta_*}$ of Proposition~\ref{p.transfer}(ii) have constants that depend on~$\rho$. The exchange of limits~\eqref{e.D.exchange} is~\eqref{e.gammastar} with $\gamma_*=\gamma_0e^{-c_\rho}$: in the first double limit $\gamma(v)$ is the limit over~$T$ at fixed~$v$, and in the second $\E[G_T]\to\E[G^*_T]$ as $v\to0$ at fixed~$T$. The two agree because $|\E[G_T]/T-\gamma(v)|\leq CT^{-\nf25}$ with one constant for all $v\leq1$~\cite[Lemma~5.2]{ALstrong}.
+
+(b) and~(c) By~\eqref{e.dict.theta} these are Proposition~\ref{p.transfer}(ii), (iv) and~(v) at the time $T/R_*^2$.
+
+(d) By~\eqref{e.scaling} with $R=\sqrt t$ and $f=\cU_d\otimes1$, and since $\cU_d(x/\sqrt t)=t\,\cU_{d\sqrt t}(x)$, the variable $Z^\theta_{0,t}(\cU_{d\sqrt t}\otimes1)$ has the law of $(\pi d^2)^{-1}Z^{\theta+\log t}_{0,1}(B_d\times\R^2)$. By Theorem~\ref{t.C}(e) its logarithm differs from $\gamma_0e^\theta t$ by at most $C(p,d)\,A_{\theta+\log t}(1)+C(d)$ in~$L^p$, and $A_{\theta+\log t}(1)=A_*(te^{\theta-\theta_*})\leq C(te^{\theta-\theta_*})^{\nf12-\delta}$.
+\end{proof}
+
+\paragraph{The order of the free energy was known.} Let $\mathscr Z^\vartheta_t$ be the flow in the normalisation~\eqref{e.BCT}, and let $C_B$ and~$c_B$ be the two constants of~\cite[Theorem~1.1]{BergerCaravennaTurchi}, for which the mass $M=\mathscr Z^\vartheta_t(\cU_{\sqrt t})$, of mean one, satisfies $C_B^{-1}e^{-C_Bte^\vartheta}\leq\E[\min(M,1)]\leq c_B^{-1}e^{-c_Bte^\vartheta}$~\cite[Theorem~1.1 and Remark~1.2]{BergerCaravennaTurchi}. For all $t>0$ and $\vartheta\in\R$,
+\begin{equation}\label{e.known}
+-4\log C_B-4C_B\,t\,e^\vartheta\leq\E\bigl[\log\mathscr Z^\vartheta_t(\cU_{\sqrt t})\bigr]\leq1+\log\frac1{c_B}-c_B\,t\,e^\vartheta\,.
+\end{equation}
+Indeed, for the upper bound, $\log M=\log\min(M,1)+\log\max(M,1)$, the mean of the second term is at most $\E[M]=1$, and $\E[\log\min(M,1)]\leq\log\E[\min(M,1)]$ by Jensen's inequality. For the lower bound, the comparison of moments~\cite[Theorem~1.6]{LiuXie} gives $\E[\log M]\geq-\log\E[M^q]/(q(q-1))$ for $0<q<1$ and $M=Z^\theta_{0,t}(f\otimes1)$, where $f\geq0$ has $\int f=1$ and is continuous with compact support or a multiple of the indicator of a compact set. It applies to our~$M$ by~\eqref{e.BCT}, and with $q=\nf12$ it gives $\E[\log M]\geq4\log\E[M^{\nf12}]$. Moreover $M^{\nf12}\geq\min(M,1)$. By~\eqref{e.BCT}, $M$ has the law of $Z^\theta_{0,t/2}(\cU_{\sqrt t}\otimes1)$ with $\theta=\vartheta-\gE+\log2$, and $\gamma_0e^\theta\,t/2=\gamma_0e^{-\gE}\,t\,e^\vartheta$. So Theorem~\ref{t.D}(d) with $d=\sqrt2$ gives $t^{-1}\E[\log\mathscr Z^\vartheta_t(\cU_{\sqrt t})]\to\gamma_0\,e^{-\gE}\,e^\vartheta$ as $t\to\infty$, and with~\eqref{e.known}, $c_B\leq|\gamma_0|\,e^{-\gE}\leq4C_B$.
+
+\begin{proof}[Proof of Corollary~\ref{c.BCT}]
+\emph{Step 1.} There are $C$ and~$T_1$ such that for SHF($\theta_*$), $T\geq T_1$, $q\geq8$ and $z>0$,
+\begin{equation}\label{e.largedisks}
+\P\Bigl[Z^{\theta_*}_{0,T}\bigl(B_q\times\R^2\bigr)<\frac{q^2}{16}\,e^{\gamma_*T-zA_*(T)}\Bigr]\leq\frac Cz\,.
+\end{equation}
+Consider the squares $2j+[0,2]^2$, $j\in\Z^2$, that lie in~$B_q$. Every square of this grid that meets $B_{q-2\sqrt2}$ is one of them, so their number is at least $\pi(q-2\sqrt2)^2/4\geq q^2/8$. The closed unit disks about the centres of these squares lie in~$B_q$, and two of them meet in at most one point, which carries no mass almost surely, because the mean of $Z^{\theta_*}_{0,T}(dx\times\R^2)$ is the Lebesgue measure~\ref{T.mean}. By~\ref{T.inv} the mass of each of these disks has the law of $\pi\,e^{D^*_T(1)}$, and $D^*_T(1)$ is the limit in law of the variables $D_T(1)$ of Lemma~\ref{l.ball}. By that lemma and lower semicontinuity, $\|(D^*_T(1)-\gamma_*T)_-\|_1\leq CA_*(T)$ for $T\geq T_1$. So each disk has a mass below $e^{\gamma_*T-zA_*(T)}$ with probability at most~$C/z$. By Markov's inequality the number of such disks exceeds half the number of the squares with probability at most~$2C/z$, and otherwise the mass of~$B_q$ is at least $(q^2/16)\,e^{\gamma_*T-zA_*(T)}$.
+
+\emph{Step 2.} The corollary follows from~\eqref{e.largedisks} with $z=T^{\nf12}$. Let $\theta=\vartheta-\gE+\log2$, $R_*=R_*(\theta)$ and $T=t/(2R_*^2)=t\,e^\vartheta\,e^{-\gE-\theta_*}$. By~\eqref{e.BCT} and~\eqref{e.reduce},
+\begin{equation*}
+\mathscr Z^\vartheta_t\bigl(B_{q'}\bigr)\ \law\ Z^\theta_{0,t/2}\bigl(B_{q'}\times\R^2\bigr)\ \law\ R_*^2\,Z^{\theta_*}_{0,T}\bigl(B_q\times\R^2\bigr)\,,\qquad q'=e^{c\,te^\vartheta}\sqrt t\,,\qquad q=\frac{q'}{R_*}=\sqrt{2T}\,e^{c\,te^\vartheta}\,.
+\end{equation*}
+Here $R_*^2q^2/16=(t/16)\,e^{2c\,te^\vartheta}$ and $\gamma_*T=\gamma_0e^{-\gE}\,te^\vartheta=-2c_\#\,te^\vartheta$. By Proposition~\ref{p.transfer}(iii), $T^{\nf12}A_*(T)\leq CT^{1-\delta}$. So with probability at least $1-CT^{-\nf12}$ the mass is at least $(t/16)\exp(2(c-c_\#)\,te^\vartheta-C(te^\vartheta)^{1-\delta})$, which is at least $t\,e^{\delta'te^\vartheta}$ when $\delta'<2(c-c_\#)$ and $te^\vartheta\geq C$.
+\end{proof}
+
+\subsection{The mollified equation at small strength}\label{s.fl.E}
+
+Let now the smoothing length be one and the strength~$v$ be the parameter in~\eqref{e.intro.she}, so that $R_*=e^{2\pi/v}$, and let
+\begin{equation}\label{e.E.P}
+P^{\mathrm{pp}}_T=\log\frac{\cZ_{0,T}(0,0)}{p_T(0)}\,,\qquad P^{\mathrm{pl}}_T=\log\int\cZ_{0,T}(0,y)\,dy\,,\qquad P^{\mathrm{fl}}_T=\log\int\cZ_{0,T}(x,0)\,dx\,.
+\end{equation}
+These are the logarithms of the partition functions from point to point and from point to plane, and of the solution at $(T,0)$ started from the constant one. In all three the noise acts during the whole time.
+
+\begin{theorem}[Free energy of the mollified equation]\label{t.moll}
+Let $P_T$ be any of the three variables~\eqref{e.E.P}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{One free energy.} For every $v>0$, $P_T/T\to p_\rho(v)=\gamma(v)\,e^{-4\pi/v}$ as $T\to\infty$, in every~$L^p$ and almost surely along the integers, where $\gamma(v)$ is the free energy~\eqref{e.intro.Av} of the equation in units of~$R_*$. For every~$V$ there is $C(p)$ such that for $0<v\leq V$ and $T\geq2e^{4\pi/v}$
+\begin{equation}\label{e.E.quant}
+\bigl\|P_T-p_\rho(v)\,T\bigr\|_p\leq C(p)\,\Bigl(\frac1v+A_v\bigl(T\,e^{-4\pi/v}\bigr)\Bigr)\,,
+\end{equation}
+with the size~$A_v$ of~\eqref{e.intro.Av}, which satisfies $A_v(S)\leq C\,S^{\nf12-\delta}$.
+\item \emph{Bounds.} $-C\,e^{-4\pi/v}\leq p_\rho(v)\leq-c\,e^{-4\pi/v}$ for $0<v\leq V$, with $C,c>0$ depending on $V$ and~$\rho$.
+\item \emph{Asymptotics.} $\lim_{v\to0}p_\rho(v)\,e^{4\pi/v}=\gamma_0\,e^{-c_\rho}$, with the number~$\gamma_0$ of Theorem~\ref{t.D} and the constant~$c_\rho$ of~\eqref{e.intro.tsai}.
+\item \emph{Other smoothing lengths.} For the smoothing length~$\eps$ the three limits exist and are equal to $\eps^{-2}p_\rho(v)$.
+\end{enumerate}
+\end{theorem}
+
+The variable $P^{\mathrm{pl}}_T$ is the logarithm of the partition function of a Brownian directed polymer in a Gaussian environment that is white in time. For such polymers the existence of the free energy from point to plane, almost surely and in mean, is classical~\cite[Lemma~2.4, Proposition~2.6]{RoviraTindel}, \cite[Section~1]{Lacoin11}; the free energy from the constant one is the same by the reversal of time. Part~(b) is~\cite[Corollary~5.22]{ALstrong} in other variables. For covariances that decay like a power and are bounded below by such a power, Cao, Rang and Wu prove $e^{-C/\beta^2}\leq-p(\beta)\leq e^{-c/\beta^2}$ at the inverse temperature~$\beta$~\cite[Theorem~1.2(ii)]{CaoRangWu}; for lattice polymers with correlations in space, Berger and Cottini identify the constant in the exponent but not the prefactor~\cite[Theorem~1.1]{BergerCottini}. New, to our knowledge, are: that the free energy from point to point, with the noise acting up to both ends, exists and equals the other two; the convergence in every~$L^p$ with the bound~\eqref{e.E.quant}, uniform in $v\leq V$; the identity $p_\rho(v)=\gamma(v)e^{-4\pi/v}$; and the asymptotics~(c).
+
+For the proof, all three variables contain the noise up to both ends of the path. The reference gain does not, and the difference is the noise during the time~$R_*^2$ at each end. In units of~$R_*$ this is a unit of time, which contains about $1/v$ scales between $\eps^2$ and one, and each removal changes the gain by at most $C(p)$ in~$L^p$, by Lemma~\ref{l.rem}.
+
+\begin{proof}
+\emph{Step 1.} It suffices to prove, for the equation in units of~$R_*$, $0<v\leq V$ and $S\geq2$, that
+\begin{equation}\label{e.E.goal}
+\bigl\|G^{[0,S]}_{0,S}(0,0)-\gamma(v)S\bigr\|_p+\Bigl\|\log\int\cZ_{0,S}(0,y)\,dy-\gamma(v)S\Bigr\|_p\leq C(p)\,\Bigl(\frac1v+A_v(S)\Bigr)\,.
+\end{equation}
+Indeed, by Lemma~\ref{l.units} with $R=R_*$, the kernels $R_*^2\,K^{R_*^2I}_{R_*^2s,R_*^2t}(R_*x,R_*y)$ are the kernels of the equation in units of~$R_*$, with $\eps=e^{-2\pi/v}<1$. So, with $S=Te^{-4\pi/v}$, $P^{\mathrm{pp}}_T$ has the law of $G^{[0,S]}_{0,S}(0,0)$ and $P^{\mathrm{pl}}_T$ the law of $\log\int\cZ_{0,S}(0,y)\,dy$ for the equation in units of~$R_*$. By the reversal of time, $\cZ_{0,T}(x,0)$ has the law of $\cZ_{0,T}(0,x)$ as a function of~$x$, so $P^{\mathrm{fl}}_T$ has the law of~$P^{\mathrm{pl}}_T$. Hence~\eqref{e.E.goal} is~\eqref{e.E.quant} with $p_\rho(v)=\gamma(v)\,e^{-4\pi/v}$. In these units~\eqref{e.window} holds with $V'=\max(V,1)$.
+
+\emph{Step 2.} $\|\log\Xi_0\|_p\leq C(p)$ for the removal of $[0,\eps^2)$: here $\omega$ is a deterministic law of ends for the times $0<t$ with $t\geq2$, $I\supset[0,\eps^2]$ is a finite union of intervals, and $\Xi_0=\exp(G^I_{0,t}[\omega]-G^{I\setminus[0,\eps^2)}_{0,t}[\omega])$. This interval touches the start of the path and is not the middle half of an interval in $[0,t]$, but it is so short that the potential is bounded on its scale. As in~\eqref{e.ratio}, $\Xi_0$ is the integral of $\cW_{[0,\eps^2]}(X)$ against the law of the path for the times $I\setminus[0,\eps^2)$, which is a function of the noise after the time~$\eps^2$. By~\eqref{e.mom} and $w\leq w(0)=v\rho(0)\eps^{-2}$, the conditional second moment of~$\Xi_0$ given that noise is at most $e^{v\rho(0)}$. By Jensen's inequality $\Xi_0^{-p}$ is at most the integral of $\cW_{[0,\eps^2]}(X)^{-p}$ against the same law, and for a fixed path the integral $\int_0^{\eps^2}dW_u(X_u)$ is a centred Gaussian variable of variance $v\rho(0)$, so that $\E[\cW_{[0,\eps^2]}(X)^{-p}]=e^{(p^2+p)v\rho(0)/2}$. The same holds for the removal of $(t-\eps^2,t]$.
+
+\emph{Step 3.} For $\omega$, $t$ and~$I$ as in Step~2,
+\begin{equation}\label{e.E.start}
+\bigl\|G^I_{0,t}[\omega]-G^{I\setminus[0,1)}_{0,t}[\omega]\bigr\|_p+\bigl\|G^I_{0,t}[\omega]-G^{I\setminus(t-1,t]}_{0,t}[\omega]\bigr\|_p\leq C(p)\,\Bigl(1+\frac1v\Bigr)\,.
+\end{equation}
+By Lemma~\ref{l.rem} with $b=\eps^2$, removing the noise during $(\eps^2,1)$ changes the gain by at most $C(p)(1+\log(\nf1{\eps^2}))=C(p)(1+4\pi/v)$ in~$L^p$. With Step~2 and the mirror image this is~\eqref{e.E.start}.
+
+\emph{Step 4.} The first term of~\eqref{e.E.goal} is bounded. For $\omega=\delta_0\otimes\delta_0$, $t=S$ and $I=[0,S]$, \eqref{e.E.start} at both ends gives $\|G^{[0,S]}_{0,S}(0,0)-G_S\|_p\leq C(p)(1+\nf1v)$. By~\cite[Lemma~4.1 and Corollary~5.21]{ALstrong}, $\|G_S-\gamma(v)S\|_p\leq C(p)\,A_v(S)$.
+
+\emph{Step 5.} The second term of~\eqref{e.E.goal} is bounded. Since $K^{[0,S]}_{0,S+1}(0,y)=\int\cZ_{0,S}(0,y')\,p_1(y-y')\,dy'$, we have $\int\cZ_{0,S}(0,y)\,dy=e^{G^{[0,S]}_{0,S+1}[\omega]}$ for $\omega(dx,dy)=\delta_0(dx)\,p_{S+1}(y)\,dy$. We remove the noise during $[0,1)$ by~\eqref{e.E.start} with $t=S+1$, and then during $(S-1,S]$, the middle half of $[S-\nf32,S+\nf12]$, by Lemma~\ref{l.rem}. What remains is
+\begin{equation*}
+e^{G^{[1,S-1]}_{0,S+1}[\omega]}=\iint K^1_{0,S}(0,y')\,p_1(y-y')\,dy'\,dy=\int p_S(y')\,e^{G_{0,S}(0,y')}\,dy'\,.
+\end{equation*}
+Let $\Sigma$ be the supremum of $|G_{0,S}(\rr x,\rr y)-\gamma(v)S|/(A\,(1+|x|+|y|)^{\nf12})$ with $A=A_v(S)$ and $\rr=\rr_v(S)$, so that $\|\Sigma\|_p\leq C(p)$ by~\cite[Corollary~7.3]{ALstrong}. As in Section~\ref{s.fl.d}, Young's inequality gives $G_{0,S}(0,y')\leq\gamma(v)S+(\Sigma+C\,\Sigma^{\nf43})\,A+|y'|^2/(8S)$, and $\int p_S(y')\,e^{|y'|^2/(8S)}\,dy'=\nf43$. For $|y'|\leq\sqrt S$ we have $G_{0,S}(0,y')\geq\gamma(v)S-\sqrt2\,\Sigma A$, and this disk has mass $1-e^{-\nf12}\geq\nf13$ under~$p_S$. Hence
+\begin{equation*}
+\gamma(v)S-\sqrt2\,\Sigma\,A-\log3\leq\log\int p_S(y')\,e^{G_{0,S}(0,y')}\,dy'\leq\gamma(v)S+\bigl(\Sigma+C\,\Sigma^{\nf43}\bigr)\,A+\log\tfrac43\,,
+\end{equation*}
+which with the removals proves~\eqref{e.E.goal}.
+
+\emph{Step 6.} The four parts of the theorem follow. (a) By~\eqref{e.E.quant} and $A_v(S)\leq CS^{\nf12-\delta}$~\cite[(7.1)]{ALstrong}, $\|P_T/T-p_\rho(v)\|_p\leq C(p,v)\,T^{-\nf12-\delta}$ for large~$T$. For $p=2$ and integer~$T$ the squares of these bounds are summable, and the Borel--Cantelli lemma gives the convergence almost surely along the integers. (b) is $-C\leq\gamma(v)\leq-c$~\cite[Corollary~5.22]{ALstrong}. (c) is $\gamma(v)\to\gamma_*=\gamma_0e^{-c_\rho}$, by~\eqref{e.gammastar} and~\eqref{e.gamma0}. (d) By Lemma~\ref{l.units} with $R=\eps$, the three variables for the parameters $(\eps,v)$ at the time~$T$ have the laws of those for $(1,v)$ at the time $T/\eps^2$.
+\end{proof}

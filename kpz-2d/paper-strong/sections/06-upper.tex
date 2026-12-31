@@ -1,0 +1,498 @@
+\section{The fluctuations grow more slowly than the square root}\label{s.upper}
+
+We work on the plane, in units of~$R_*$, so that $\eps=e^{-2\pi/v}<1$ by~\eqref{e.units}, with $0<v\leq V$. The object of this section is the gain
+\begin{equation*}
+G_t=G_{0,t}(0,0)=H_{0,t}(0,0)-\log p_t(0)\qquad(t\geq2)
+\end{equation*}
+of~\eqref{e.G}: the part of the height grown from the origin, and observed above the origin, that is due to the noise. Its fluctuations have the size $A(t)=1+\Var[G_t]^{\nf12}$, and the path~$Y$ of $H_{0,t}(0,0)$ moves by at most a multiple of $\rr(t)=\sqrt{t\,A(t)}$: $\P_*[\sup_{r\leq t}|Y_r|>z\,\rr(t)]\leq Ce^{-cz^2}$ for $z\geq0$ (Lemma~\ref{l.paths}). Until Section~\ref{s.upper.proof}, $\delta\in(0,\nf1{100})$ is the exponent of Proposition~\ref{p.lower}, so that $A(T)\geq c(\nf TS)^\delta A(S)$ for $T\geq S\geq2$, and $\gamma\in[-C,0]$ is the gain per unit of time, with $|\E[G_t]-\gamma t|\leq C\,A(t)$ for $t\geq2$ by Corollary~\ref{c.growth}. We prove that there are $\delta'>0$ and~$C$ such that
+\begin{equation*}
+A(T)\leq C\Bigl(\frac TS\Bigr)^{\nf12-\delta'}A(S)\qquad(T\geq S\geq2)
+\end{equation*}
+(Proposition~\ref{p.upper}), and then we complete the proof of Theorem~\ref{t.A}.
+
+\paragraph{Shared effects.} We compare the variance of~$G_t$ with the sum of the mean squares of the effects of the noise during single intervals of time. What this loses is visible for two variables. Let $X$ be a square integrable function of two independent random variables $a$ and~$b$. The \emph{effect} of~$a$ on~$X$ is $X-\E[X\,|\,b]$, the part of~$X$ that the average over~$a$ removes, and the \emph{interaction} of $a$ and~$b$ is
+\begin{equation*}
+X_{ab}=X-\E[X\,|\,a]-\E[X\,|\,b]+\E[X]\,.
+\end{equation*}
+It has mean zero given~$a$, and given~$b$. So $X-\E[X]$ is the orthogonal sum of $\E[X\,|\,a]-\E[X]$, $\E[X\,|\,b]-\E[X]$ and~$X_{ab}$, the effect of~$a$ is the sum of the first and the third, that of~$b$ the sum of the second and the third, and
+\begin{equation}\label{e.upper.twovar}
+\E\bigl[(X-\E[X\,|\,b])^2\bigr]+\E\bigl[(X-\E[X\,|\,a])^2\bigr]=\Var[X]+\E[X_{ab}^2]\,.
+\end{equation}
+The left side is at least the variance, which is the inequality of Efron and Stein for two variables, and it counts the interaction twice. For $X=a+b$ the interaction vanishes. For $X=ab$, with $a$ and~$b$ standard Gaussian, $X_{ab}=X$: the variance is~$1$, and the left side is~$2$.
+
+For the gain over $[0,2s]$, let $a$ and~$b$ be the noises during $[0,s]$ and during $[s,2s]$. The path crosses the time~$s$ at a position that both noises choose, and the gain during $[s,2s]$ at this position depends on~$a$ through the position. This is an interaction. The effects of the two halves count it twice, the effect $G_{2s}-\E[G_{2s}]$ of the whole interval once.
+
+\paragraph{The plan.} Section~\ref{s.upper.one} bounds the sum of the mean squares of the effects of $n$ intervals of length~$s$ by $C\,n\,A(s)^2$, which gives the square root. Sections~\ref{s.upper.translations}--\ref{s.upper.drop} show, with two translations of the noise, that grouping $J$ neighbouring intervals lowers this sum by a fixed fraction, unless it is small compared with~$nA(s)^2$. Section~\ref{s.upper.iteration} iterates the grouping. Averaging over translations of the noise goes back to Benjamini, Kalai and Schramm~\cite{BenjaminiKalaiSchramm}, who used it to bound the influence of a single edge on a passage time. It was used to gain a power in every dimension in~\cite{ArmstrongBouRabeeFPP}.
+
+\subsection{The effect of one interval}\label{s.upper.one}
+
+Fix a real number $s\geq4$ and an integer $n\geq1$, let $t=ns$, and divide $[0,t]$ into the intervals $I_j=[js,(j+1)s]$, $0\leq j<n$.
+
+For a square integrable function~$F$ of the noise let $\E_j[F]=\E[F\,|\,\xi\text{ on }(\R\setminus I_j)\times\R^2]$ be the expectation over the noise during~$I_j$, with the noise at all other times fixed, and let
+\begin{equation*}
+\partial_jF=F-\E_j[F]\,,\qquad \mathcal E_t(s)=\sum_{j<n}\E\bigl[(\partial_jG_t)^2\bigr]\,.
+\end{equation*}
+So $\partial_jF$ is the \emph{effect} of the noise during~$I_j$ on~$F$, and $\mathcal E_t(s)$ is the sum of the mean squares of the effects of the intervals on the gain. For $n=1$, $\mathcal E_t(t)=\Var[G_t]$. The noises during the intervals are independent, and the inequality of Efron and Stein~\cite{EfronStein}, which for $n=2$ is~\eqref{e.upper.twovar}, gives $\Var[G_t]\leq\mathcal E_t(s)$. It is an equality if $G_t$ is a sum of functions of the noises of single intervals. The aim of this subsection is the bound $\mathcal E_t(s)\leq C\,n\,A(s)^2$ (Lemma~\ref{l.centring}).
+
+The effect of~$I_j$ on~$G_t$ should be its effect on the gain $G_{js,(j+1)s}(x,y)$ over~$I_j$, where $x$ and~$y$ are the positions of the path at the ends of~$I_j$. For fixed ends, $G_{js,(j+1)s}(x,y)-\gamma s$ has the size~$A(s)$. But the path chooses its positions with the knowledge of the noise during~$I_j$, and it may cross where the gain is unusually large. The next lemma shows that, on average over the intervals, it does not gain more than a multiple of~$A(s)$ in this way, and that it moves by at most a multiple of~$\rr(s)$ during an interval.
+
+\begin{lemma}[Displacement on a partition]\label{l.partition}
+Let $s\geq4$ be real, $n\geq1$ an integer, $t=ns$, and let $Y$ be the path of $H_{0,t}(0,0)$. Then for $z\geq0$
+\begin{gather*}
+\frac1n\sum_{j<n}\E_*\Bigl[\sup_{r\in I_j}|Y_r-Y_{js}|^2\Bigr]\leq C\,\rr(s)^2\,,\\
+\frac1n\sum_{j<n}\P_*\bigl[G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})>\gamma s+z\,A(s)\bigr]\leq Ce^{-cz}\,.
+\end{gather*}
+\end{lemma}
+
+For the bridge without noise the first mean is at most $Cs\leq C\rr(s)^2$. With fixed points $x,y$ in place of $Y_{js},Y_{(j+1)s}$ the probability in the second bound is at most $Ce^{-cz}$, by Lemma~\ref{l.tails} and Corollary~\ref{c.growth}.
+
+\begin{proof}
+To collect many large gains, the path has to cross many intervals between pairs of squares of side~$\rr(s)$ in which the gain is large. For prescribed pairs of squares a large gain is rare, and independent for different~$j$; the path has to reach the pairs that it uses, and it cannot reach many of them without moving far. Moving far has a price: the identity~\eqref{e.cut}, used with the density of a bridge of twice the diffusivity, will give
+\begin{equation*}
+\E_*\Bigl[\sum_{j<n}\frac{|Y_{(j+1)s}-Y_{js}|^2}{4s}\Bigr]\leq(n-1)\log2+\bigl(\gamma t-\E[G_t]\bigr)+\sum_{j<n}\E_*\Bigl[\bigl(G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})-\gamma s\bigr)_+\Bigr]\,.
+\end{equation*}
+We combine the two facts at the times~$js$, and then pass to all times. Let $N_z$ be the number of $j<n$ with $G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})>\gamma s+z\,A(s)$, and let
+\begin{equation*}
+\Lambda=\frac1{n\,\rr(s)^2}\sum_{j<n}\E_*\bigl[|Y_{(j+1)s}-Y_{js}|^2\bigr]
+\end{equation*}
+be the mean square displacement over one interval, in units of~$\rr(s)^2$. It is finite by Lemma~\ref{l.paths}, and at most~$2$ for the bridge without noise.
+
+\emph{Step 1.} We show that $\nf1n\,\E_*[N_z]\leq C(1+\Lambda)^{\nf12}e^{-cz}$. For $x\in\R^2$ let $[x]=\lfloor x/\rr(s)\rfloor\in\Z^2$, with the integer part taken in each coordinate, so that $x$ lies in the closed square $\rr(s)([x]+[0,1]^2)$. For $j<n$ and $a,b\in\Z^2$ let $\indc_j(a,b)$ be the indicator of the event
+\begin{equation*}
+\max\bigl\{G_{js,(j+1)s}(x,y):\ x\in\rr(s)(a+[0,1]^2),\ y\in\rr(s)(b+[0,1]^2)\bigr\}>\gamma s+z\,A(s)\,.
+\end{equation*}
+Lemma~\ref{l.box.upper}, with $t=s$ and $B=A(s)$, and the invariance of the gains under shifts of time give $\E[\indc_j(a,b)]\leq Ce^{-cz}$. Its condition holds since $1+\gamma s-\E[G_s]+\log s\leq CA(s)$ by Corollary~\ref{c.growth} and Proposition~\ref{p.lower}. The indicators for distinct~$j$ are independent, since $G_{js,(j+1)s}$ depends only on the noise during $[js+1,(j+1)s-1]$.
+
+The walk $[Y_0]=0,[Y_s],\dots,[Y_t]=0$ in~$\Z^2$ has the length $\ell=\sum_{j<n}|[Y_{(j+1)s}]-[Y_{js}]|_\infty$, where $|a|_\infty$ is the larger of the absolute values of the coordinates. Each term is at most $1+|Y_{(j+1)s}-Y_{js}|/\rr(s)$, and so $\E_*[\ell]\leq n(1+\Lambda^{\nf12})\leq2n(1+\Lambda)^{\nf12}$ by the Cauchy--Schwarz inequality. We count the $2^{N_z}$ sets of intervals with a large gain, with the weight $e^{-\zeta\ell}$, where $0<\zeta\leq1$. Each interval of such a set is recorded by the squares of its two ends, which the walk reaches by two jumps, and the weight makes the sum over each jump finite:
+\begin{equation}\label{e.upper.count}
+\E_*\bigl[2^{N_z}e^{-\zeta\ell}\bigr]\leq\exp\bigl(Cn\,\zeta^{-4}e^{-cz}\bigr)\,.
+\end{equation}
+
+Let $j_1<\dots<j_k$ be intervals with a large gain. The points $a_0=0$, $a_{2i-1}=[Y_{j_is}]$ and $a_{2i}=[Y_{(j_i+1)s}]$ satisfy $\indc_{j_i}(a_{2i-1},a_{2i})=1$, and their jumps are sums of steps of the walk over disjoint ranges of times, so that $\sum_m|a_m-a_{m-1}|_\infty\leq\ell$. Hence
+\begin{equation*}
+2^{N_z}e^{-\zeta\ell}\leq\sum_{k=0}^n\ \sum_{j_1<\dots<j_k}\ \sum_{a_1,\dots,a_{2k}\in\Z^2}\ \prod_{i=1}^k\indc_{j_i}(a_{2i-1},a_{2i})\prod_{m=1}^{2k}e^{-\zeta|a_m-a_{m-1}|_\infty}\,,
+\end{equation*}
+and the right side depends on the noise only. In its mean the indicators give the factor $(Ce^{-cz})^k$, and each jump gives the factor $\sum_{a\in\Z^2}e^{-\zeta|a|_\infty}\leq C\zeta^{-2}$. So the mean is at most $(1+C\zeta^{-4}e^{-cz})^n$, which proves~\eqref{e.upper.count}. Jensen's inequality in~\eqref{e.upper.count} gives $(\log2)\E_*[N_z]\leq\zeta\E_*[\ell]+Cn\zeta^{-4}e^{-cz}$, and $\zeta=e^{-cz/5}$ proves Step~1.
+
+\emph{Step 2.} We show that $\Lambda\leq C$, which with Step~1 proves the second bound. For $n=1$, $\Lambda=0$. Let $n\geq2$. Under~$\P^{0,0}_{0,t}$ the positions at the times $s,\dots,(n-1)s$ have the density $q_0=p_t(0)^{-1}\prod_{j<n}p_s(x_{j+1}-x_j)$, with $x_0=x_n=0$. Let $q$ be the same expression with $p_{2s}$ and~$p_{2t}$ in place of $p_s$ and~$p_t$, the density for a bridge that spreads more. Then
+\begin{equation*}
+\log\frac q{q_0}(x_1,\dots,x_{n-1})=\sum_{j<n}\frac{|x_{j+1}-x_j|^2}{4s}-(n-1)\log2\,.
+\end{equation*}
+By the identity~\eqref{e.cut} of Lemma~\ref{l.cuts}, the variable
+\begin{equation*}
+\frac q{q_0}(Y_s,\dots,Y_{(n-1)s})\,\exp\Bigl(G_t-\sum_{j<n}G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})\Bigr)
+\end{equation*}
+has mean one, and so, by Jensen's inequality, its logarithm has a mean of at most zero. We bound each gain over~$I_j$ from above by~$\gamma s$ plus its positive part above~$\gamma s$. This bounds the logarithm from below by a sum of terms that are integrable by Lemmas~\ref{l.paths} and~\ref{l.rough} and Step~1, and gives the inequality at the beginning of the proof. Since $\rr(s)^2=sA(s)$, its left side is $\nf14\,nA(s)\Lambda$. On the right, $(n-1)\log2\leq nA(s)$, and the sum of the positive parts is $A(s)\int_0^\infty\E_*[N_z]\,dz\leq CnA(s)(1+\Lambda)^{\nf12}$ by Step~1. By Lemma~\ref{l.deficit} the mean is superadditive up to a constant, so that $\E[G_t]\geq n\E[G_s]-Cn$, and $\gamma t-\E[G_t]\leq n(\gamma s-\E[G_s])+Cn\leq CnA(s)$ by Corollary~\ref{c.growth}. So $\Lambda\leq C+C(1+\Lambda)^{\nf12}$, and $\Lambda\leq C$.
+
+\emph{Step 3.} We prove the first bound. For $h\geq4$ such that $t/h$ is an integer let
+\begin{equation*}
+K_h(X)=\sum_{i<t/h}\ \sup_{ih\leq r\leq(i+1)h}|X_r-X_{ih}|^2\,.
+\end{equation*}
+The mean in the first bound is $\nf st\,\E_*[K_s(Y)]$, so we have to show that $\E_*[K_s(Y)]\leq CtA(s)$. If $t/h$ is even, then on each interval $[a,a+2h]$ with $a=2ih$
+\begin{equation*}
+\sup_{a\leq r\leq a+2h}|Y_r-Y_a|\leq|Y_{a+h}-Y_a|+\max_{b\in\{a,a+h\}}\ \sup_{b\leq r\leq b+h}|Y_r-Y_b|\,.
+\end{equation*}
+We bound the square of the maximum by the sum of the two squares, and Minkowski's inequality gives
+\begin{equation*}
+\E_*[K_{2h}(Y)]^{\nf12}\leq\E_*[K_h(Y)]^{\nf12}+\Bigl(\sum_{i<t/h}\E_*\bigl[|Y_{(i+1)h}-Y_{ih}|^2\bigr]\Bigr)^{\nf12}\,,
+\end{equation*}
+and the last sum is at most $C\nf th\,\rr(h)^2=CtA(h)$ by Step~2 at the scale~$h$. We halve from~$s$ to $h=2^{-k}s\in[4,8)$. Since $A(2^{-i}s)\leq C2^{-i\delta}A(s)$ by Proposition~\ref{p.lower}, the errors add up to at most $C(tA(s))^{\nf12}\sum_i2^{-i\delta/2}\leq C(tA(s))^{\nf12}$, and it remains to show that $\E_*[K_h(Y)]\leq Ct$ for $4\leq h<8$.
+
+At this scale we compare with the bridge. By~\eqref{e.FK.intro} and~\eqref{e.Y}, multiplying the law of the path by~$e^{G_t}$ gives back the law of the bridge, because the exponential in~\eqref{e.FK.intro} has mean one for each path: $\E_*[F(Y)e^{G_t}]=\E^{0,0}_{0,t}[F(X)]$ for every $F\geq0$. With a Brownian motion~$B$ we write $X_r=B_r-\nf rt\,B_t$, so that $K_h(X)\leq2K_h(B)+16|B_t|^2/t$. The suprema of $|B_r-B_{ih}|$ over the disjoint intervals are independent and have Gaussian tails, and $B_t/\sqrt t$ is standard Gaussian. So $\E^{0,0}_{0,t}[e^{cK_h(X)}]\leq e^{Ct}$ for a small absolute constant~$c$, by the Cauchy--Schwarz inequality, and by Jensen's inequality
+\begin{equation*}
+c\,\E_*[K_h(Y)]+\E[G_t]\leq\log\E_*\bigl[e^{cK_h(Y)+G_t}\bigr]=\log\E^{0,0}_{0,t}\bigl[e^{cK_h(X)}\bigr]\leq Ct\,.
+\end{equation*}
+Since $\E[G_t]\geq-Ct$ by Lemma~\ref{l.rough}, this proves the claim.
+\end{proof}
+
+\paragraph{The interval seen from the others.} Fix $j<n$. To separate the noise during~$I_j$ from the rest, we switch off the noise during the unit of time on either side of each end of~$I_j$ that lies in $(0,t)$. By the composition property of Section~\ref{s.setting}, the kernel from $(0,0)$ to $(t,0)$ becomes
+\begin{equation*}
+\iint K_{0,js}(0,x)\,p_s(y-x)\,e^{G_{js,(j+1)s}(x,y)}\,K_{(j+1)s,t}(y,0)\,dx\,dy\,,
+\end{equation*}
+where $K_{0,0}(0,x)\,dx$ and $K_{t,t}(y,0)\,dy$ stand for the unit mass at~$0$. The factor $e^{G_{js,(j+1)s}(x,y)}$ depends on the noise during~$I_j$ only, the two outer kernels on the noise outside~$I_j$ only. Let
+\begin{align}
+\omega_j(dx,dy)&=\frac{K_{0,js}(0,x)\,p_s(y-x)\,K_{(j+1)s,t}(y,0)\,dx\,dy}{\iint K_{0,js}(0,x')\,p_s(y'-x')\,K_{(j+1)s,t}(y',0)\,dx'\,dy'}\,,\label{e.upper.omega}\\
+V_j&=\log\iint e^{G_{js,(j+1)s}(x,y)-\gamma s}\,\omega_j(dx,dy)\,.\label{e.upper.V}
+\end{align}
+The probability measure~$\omega_j$ is the law of the ends of~$I_j$ when the noise is switched off during~$I_j$ and during the unit of time on either side of its ends. Without any noise it is the law of $(X_{js},X_{(j+1)s})$ under~$\P^{0,0}_{0,t}$. The number $V_j+\gamma s$ is the gain over~$I_j$ for the ends drawn from~$\omega_j$, which is $G^{[js+1,(j+1)s-1]}_{js,(j+1)s}[\omega_j]$ in the notation~\eqref{e.G.omega}. For $n=1$ we have $\omega_0=\delta_{(0,0)}$ and $V_0=G_s-\gamma s$.
+
+Let $\Xi_j$ be the ratio of $K_{0,t}(0,0)$ to the kernel displayed above. It is the product of the ratios of at most two successive removals in the sense of Lemma~\ref{l.removal}, since each interval $[r-1,r+1]$ that we switch off is the middle half of $[r-2,r+2]\subset[0,t]$. Then
+\begin{equation}\label{e.upper.split}
+G_t=V_j+\log\Xi_j+\gamma s+\log\Bigl(\frac1{p_t(0)}\iint K_{0,js}(0,x)\,p_s(y-x)\,K_{(j+1)s,t}(y,0)\,dx\,dy\Bigr)\,.
+\end{equation}
+The last two terms do not depend on the noise during~$I_j$, and so $\partial_jG_t=\partial_jV_j+\partial_j\log\Xi_j$: up to the removal, the effect of~$I_j$ on the gain is its effect on~$V_j$.
+
+We write $\bar\P^j_*$ and~$\bar\E^j_*$ for the joint law of the noise and of the path of the kernel after the removal, as in Lemma~\ref{l.removal}. By the density of the path (Section~\ref{s.setting}), for a given noise the ends $(Y_{js},Y_{(j+1)s})$ have under~$\bar\P^j_*$ the law $e^{G_{js,(j+1)s}(x,y)-\gamma s-V_j}\,\omega_j(dx,dy)$: the noise during~$I_j$ reweights~$\omega_j$ by the exponential of the gain over~$I_j$. Given the ends $x$ and~$y$, the path on~$I_j$ is the path of $H_{js,(j+1)s}(x,y)$.
+
+\begin{lemma}[One interval seen from the others]\label{l.tilt}
+Let $s\geq4$ be real, $n\geq1$ an integer, $t=ns$, $1\leq p<\infty$ and $z\geq0$. Then $\|\log\Xi_j\|_p\leq C(p)$ for every $j<n$, and
+\begin{gather*}
+\frac1n\sum_{j<n}\bar\P^j_*\bigl[G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})>\gamma s+z\,A(s)\bigr]\leq Ce^{-cz}\,,\\
+\frac1n\sum_{j<n}\bar\P^j_*\Bigl[\sup_{r\in I_j}|Y_r-Y_{js}|>z\,\rr(s)\Bigr]\leq C(1+z)^{-\nf12}\,,\qquad
+\frac1n\sum_{j<n}\E\bigl[|V_j|^p\bigr]\leq C(p)\,A(s)^p\,.
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+The removal changes the probability of an event that does not involve the removed noise at most by a power (Lemma~\ref{l.removal}), so the two tail bounds follow from Lemma~\ref{l.partition}. The variable~$V_j$ lies between the mean gain over~$I_j$ for the ends drawn from~$\omega_j$ and the mean gain along the path:
+\begin{equation}\label{e.upper.jensen}
+\iint\bigl(G_{js,(j+1)s}-\gamma s\bigr)\,d\omega_j\leq V_j\leq\bar\E^j_*\bigl[G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})-\gamma s\,\big|\,W\bigr]\,.
+\end{equation}
+These are Jensen's inequality for the logarithm in~\eqref{e.upper.V}, and for
+\begin{equation*}
+e^{-V_j}=\bar\E^j_*\bigl[e^{\gamma s-G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})}\,\big|\,W\bigr]\,.
+\end{equation*}
+
+\emph{The ratio.} Since $|\log u|^p\leq C(p)(u^2+u^{-1})$ for $u>0$, Lemma~\ref{l.removal} bounds the $p$-th moment of the logarithm of each of the at most two ratios whose product is~$\Xi_j$.
+
+\emph{The tails.} Both events concern the path and the noise during $[js+1,(j+1)s-1]$, which has not been removed. So Lemma~\ref{l.removal}, with two removals, gives $\bar\P^j_*[\,\cdot\,]\leq C\,\P_*[\,\cdot\,]^{\nf14}$, and by concavity the same holds for the averages over~$j$. Under~$\P_*$ the averages are at most $Ce^{-cz}$ and $C/z^2$, by Lemma~\ref{l.partition} and Chebyshev's inequality.
+
+\emph{The moments of~$V_j$.} Fix the noise outside~$I_j$. Then the measure~$\omega_j$ of~\eqref{e.upper.omega} is fixed, and each $G_{js,(j+1)s}(x,y)$ has the law of~$G_s$, by the invariance under shifts of time and tilts. So the left inequality in~\eqref{e.upper.jensen}, Jensen's inequality, Lemma~\ref{l.tails} and Corollary~\ref{c.growth} give
+\begin{equation*}
+\E\bigl[(V_j)_-^p\bigr]\leq\E\Bigl[\iint\bigl|G_{js,(j+1)s}-\gamma s\bigr|^p\,d\omega_j\Bigr]=\E\bigl[|G_s-\gamma s|^p\bigr]\leq C(p)\,A(s)^p\,.
+\end{equation*}
+By the right inequality and Jensen's inequality, $(V_j)_+^p\leq\bar\E^j_*[(G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})-\gamma s)_+^p\,|\,W]$, and so
+\begin{equation*}
+\frac1n\sum_{j<n}\E\bigl[(V_j)_+^p\bigr]\leq A(s)^p\int_0^\infty pz^{p-1}\,\frac1n\sum_{j<n}\bar\P^j_*\bigl[G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})>\gamma s+zA(s)\bigr]\,dz\,,
+\end{equation*}
+which is at most $C(p)A(s)^p$ by the first tail bound.
+\end{proof}
+
+\begin{lemma}[The effect of one interval]\label{l.centring}
+Let $s\geq4$ be real, $n\geq1$ an integer, $t=ns$ and $1\leq p<\infty$. With $I_j=[js,(j+1)s]$, $\E_j$ the expectation over the noise during~$I_j$ only, and $\partial_jG_t=G_t-\E_j[G_t]$,
+\begin{equation*}
+\frac1n\sum_{j<n}\E\bigl[|\partial_jG_t|^p\bigr]\leq C(p)\,A(s)^p\,,\qquad \Var[G_t]\leq\mathcal E_t(s)=\sum_{j<n}\E\bigl[(\partial_jG_t)^2\bigr]\leq C\,n\,A(s)^2\,.
+\end{equation*}
+Consequently $A(T)\leq C(\nf TS)^{\nf12}A(S)$ for all real $T\geq S\geq2$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{e.upper.split}, $\partial_jG_t=\partial_jV_j+\partial_j\log\Xi_j$. Since $\|\partial_jF\|_p\leq2\|F\|_p$, Lemma~\ref{l.tilt} gives $\|\partial_jG_t\|_p\leq2\|V_j\|_p+C(p)$, and averaging the $p$-th powers over~$j$ gives the first bound, as $A(s)\geq1$. The second bound is the case $p=2$ with the inequality of Efron and Stein; $G_t$ is square integrable by Lemma~\ref{l.rough}.
+
+Let $T\geq S\geq4$ and $n=\lceil\nf TS\rceil$, so that $T\leq nS\leq2T$. By Proposition~\ref{p.lower} and the second bound, $A(T)\leq CA(nS)\leq C(1+\sqrt{Cn}\,A(S))\leq C(\nf TS)^{\nf12}A(S)$. For $2\leq S<4$, Lemma~\ref{l.rough} gives $A(T)\leq C\sqrt T\leq C(\nf TS)^{\nf12}A(S)$.
+\end{proof}
+
+\paragraph{What has to be improved.} Let $J\geq2$ be an integer and $t=J^ks$. Grouping the intervals $J$ at a time, again and again, from the length~$s$ to the single interval $[0,t]$, we find
+\begin{equation*}
+\Var[G_t]=\mathcal E_t(t)\leq\mathcal E_t(J^{k-1}s)\leq\dots\leq\mathcal E_t(Js)\leq\mathcal E_t(s)\leq C\,J^k\,A(s)^2\,.
+\end{equation*}
+The last inequality is Lemma~\ref{l.centring}. The others hold since, for a given noise outside a group, the inequality of Efron and Stein bounds the mean square of the effect of the group by the sum of the mean squares of the effects of its intervals. If each grouping lowered the sum by a fixed fraction, $\mathcal E_t(Js)\leq\nf78\,\mathcal E_t(s)$, then $\Var[G_t]\leq(\nf78)^kCJ^kA(s)^2$, a power better than the square root. Lemma~\ref{l.drop} proves this up to a small error.
+
+\subsection{Two translations of the noise}\label{s.upper.translations}
+
+Let $\xi$ be the space-time white noise, so that $W=\sqrt v\,\eta_\eps*\int\xi\,dt$ as in Section~\ref{s.introduction}. For a measurable function $\varphi:\R\to\R^2$ we move the noise by~$\varphi(r)$ at the time~$r$:
+\begin{equation*}
+(T_\varphi\xi)(r,y)=\xi\bigl(r,y-\varphi(r)\bigr)\,,\qquad T_\varphi F=F(T_\varphi\xi)
+\end{equation*}
+for a function~$F$ of the noise. At each time this is a translation of the plane, so $T_\varphi\xi$ is again a white noise: $T_\varphi$ preserves the law of every function of the noise, and its $L^2$ norm. It commutes with the expectation~$\E_i$ over the noise during~$I_i$ and with $\partial_i=1-\E_i$ (Section~\ref{s.upper.one}), since it moves the noise during~$I_i$ only by the values of~$\varphi$ on~$I_i$.
+
+The noise~$W$ becomes $(T_\varphi W)_r(y)=\int_0^rdW_u(y-\varphi(u))$: after the translation a path~$X$ sees the increments $dW_r(X_r-\varphi(r))$, which the path $X-\varphi$ saw before.
+
+\paragraph{The abrupt translation.} Fix $j<n$ and $x\in\R^2$, and let $T_{j,x}=T_\varphi$ for $\varphi=x\indc_{I_j}$. It moves the noise during~$I_j$ by~$x$ and leaves the noise at all other times in place. A bridge from $a$ to~$b$, moved by~$-x$, is the bridge from $a-x$ to~$b-x$, and so, with $V_j$ of~\eqref{e.upper.V},
+\begin{equation*}
+T_{j,x}G_{js,(j+1)s}(a,b)=G_{js,(j+1)s}(a-x,b-x)\,,\qquad T_{j,x}V_j=\log\iint e^{G_{js,(j+1)s}(a-x,b-x)-\gamma s}\,\omega_j(da,db)\,.
+\end{equation*}
+For given ends the path stays, during~$I_j$, within a distance of order at most~$\rr(s)$ of the segment between them (Lemma~\ref{l.paths}), and if $|x|$ is much larger than~$\rr(s)$ it meets other noise after the translation. The ends are random, and Section~\ref{s.upper.decorrelation} shows that the noise outside~$I_j$ confines them to a few disks, which most translations move off themselves.
+
+\paragraph{The gradual translation.} Let $J\geq2$ be an integer that divides~$n$, and group the intervals into $n/J$ groups of $J$ consecutive intervals. Let $[t_-,t_+]$ be the interval of time covered by the group of~$I_j$, so that $t_+-t_-=Js$, and suppose that $I_j$ is neither the first nor the last interval of its group. Let $\varphi$ be the continuous function that vanishes outside $(t_-,t_+)$, is equal to~$x$ on~$I_j$, and is linear on $[t_-,js]$ and on $[(j+1)s,t_+]$ (Figure~\ref{f.translations}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.85cm]
+\fill[black!8] (3,0) rectangle (4,1.3);
+\draw[->,black!45] (-0.3,-0.25) -- (8.6,-0.25) node[right,black] {time};
+\foreach \k in {0,...,8} \draw[black!45] (\k,-0.18) -- (\k,-0.32);
+\node[below] at (0,-0.32) {$t_-$};
+\node[below] at (8,-0.32) {$t_+$};
+\node[below] at (3.5,-0.32) {$I_j$};
+\draw[dotted] (-0.3,1.3) -- (3,1.3);
+\node[left] at (-0.3,1.3) {$x$};
+\draw[thick] (0,0) -- (3,0) -- (3,1.3);
+\draw[thick] (4,1.3) -- (4,0) -- (8,0);
+\draw[very thick] (3,1.3) -- (4,1.3);
+\draw[thick,dashed] (0,0) -- (3,1.3);
+\draw[thick,dashed] (4,1.3) -- (8,0);
+\end{tikzpicture}
+\caption{The two translations on a group of $J=8$ intervals, as functions of time: the abrupt translation~$T_{j,x}$ (solid) and the gradual translation~$T_\varphi$ (dashed). Both move the noise by~$x$ during~$I_j$.}\label{f.translations}
+\end{figure}
+
+\paragraph{The two translations agree on average.} Let $\E'_j[F]=\E[F\,|\,\xi\text{ on }(I_j\cup(\R\setminus[t_-,t_+]))\times\R^2]$ be the expectation over the noise during $[t_-,t_+]\setminus I_j$, the rest of the group. The translation~$T_\varphi$ moves the noise during~$I_j$ by~$x$, leaves the noise outside the group in place, and preserves the law of the noise during the rest of the group, over which $\E'_j$ integrates. Hence, for every square integrable~$F$,
+\begin{equation}\label{e.upper.agree}
+\E'_j\bigl[T_\varphi F\bigr]=T_{j,x}\,\E'_j[F]\,.
+\end{equation}
+After the abrupt translation the effect of~$I_j$ is nearly uncorrelated with the effect before it, on average over $j$ and~$x$ (Section~\ref{s.upper.decorrelation}). If $I_j$ is far from the ends of its group, the gradual translation changes the gain only a little, since the path can follow it, at a price that we compute by writing out how the law of the bridge changes when it is moved by~$\varphi$.
+
+\begin{lemma}[The price of a gradual translation]\label{l.gradual}
+Let $J$, $j$, $x$, $[t_-,t_+]$ and~$\varphi$ be as above, let $h=\min\{js-t_-,\,t_+-(j+1)s\}$, and let $Y$ be the path of $H_{0,t}(0,0)$. Then
+\begin{equation*}
+\E\bigl[(G_t-T_\varphi G_t)^2\bigr]\leq\frac{4|x|^4}{h^2}+\frac{36|x|^2}{h^2}\,\E_*\Bigl[\sup_{t_-\leq r\leq t_+}|Y_r-Y_{t_-}|^2\Bigr]\,.
+\end{equation*}
+\end{lemma}
+
+The first term comes from the energy $\nf12\int|\varphi'|^2\,dr\leq|x|^2/h$ that the bridge spends to follow the translation, the second from the correlation of~$\varphi'$ with the increments of the path. We will take $|x|\leq M\rr(s)$ for a large fixed~$M$, and $h\geq\kappa Js$ for a small fixed~$\kappa$. Then the energy is at most $M^2A(s)/(\kappa J)$: the price of a translation by $M\rr(s)$, spread over the time~$Js$, is small compared with~$A(s)$ if $J$ is large. On average over the $n/J$ groups, by Lemma~\ref{l.partition} with $Js$ in place of~$s$ and by Lemma~\ref{l.centring},
+\begin{equation}\label{e.upper.group}
+\frac Jn\sum_{\text{groups}}\E_*\Bigl[\sup_{t_-\leq r\leq t_+}|Y_r-Y_{t_-}|^2\Bigr]\leq C\rr(Js)^2\leq CJ^{\nf32}\rr(s)^2\,,
+\end{equation}
+and so the second term is of order $M^2A(s)^2/(\kappa^2\sqrt J)$ on average.
+
+\begin{proof}
+We change the variable~$X$ in~\eqref{e.FK.intro} to $X-\varphi$. After the translation the path~$X$ sees the increments of the noise that $X-\varphi$ saw before, and the law of $X-\varphi$ has an explicit density with respect to that of the bridge. This gives
+\begin{equation}\label{e.upper.tilt}
+T_\varphi G_t-G_t=\log\E_*\Bigl[\exp\Bigl(-\int_0^t\varphi'(r)\cdot dY_r-\frac12\int_0^t|\varphi'(r)|^2\,dr\Bigr)\,\Big|\,W\Bigr]\,.
+\end{equation}
+Jensen's inequality bounds the positive part of $G_t-T_\varphi G_t$ by the energy and two increments of the path, and the translation by~$-\varphi$ bounds the negative part in the same way.
+
+\emph{Step 1.} We prove~\eqref{e.upper.tilt}. Let $h_1=js-t_-$ and $h_2=t_+-(j+1)s$. The times $t_-,js,(j+1)s,t_+$ cut $[0,t]$ into at most five pieces of positive length, on which $\varphi$ is linear: with the slope $x/h_1$ on $[t_-,js]$, $-x/h_2$ on $[(j+1)s,t_+]$, and constant elsewhere. Given its positions at these times, the bridge consists of independent bridges on the pieces, and a bridge plus a linear function is the bridge between the moved ends. So the density of the law of $X-\varphi$ with respect to that of~$X$ is the ratio of the densities of the positions at the cut times.
+
+These positions have the density $p_t(0)^{-1}$ times the product of the heat kernels of the increments over the pieces. At the path~$X$ the ratio compares the positions of $X+\varphi$ with those of~$X$: the increment over $[t_-,js]$ grows by~$x$, the increment over $[(j+1)s,t_+]$ shrinks by~$x$, and the others do not change. So the density is
+\begin{equation*}
+\frac{p_{h_1}(X_{js}-X_{t_-}+x)}{p_{h_1}(X_{js}-X_{t_-})}\cdot\frac{p_{h_2}(X_{t_+}-X_{(j+1)s}-x)}{p_{h_2}(X_{t_+}-X_{(j+1)s})}=\exp\Bigl(-\int_0^t\varphi'\cdot dX-\frac12\int_0^t|\varphi'|^2\,dr\Bigr)\,,
+\end{equation*}
+with $\int_0^t\varphi'\cdot dX=x\cdot(X_{js}-X_{t_-})/h_1-x\cdot(X_{t_+}-X_{(j+1)s})/h_2$.
+
+Let $\mathcal W(X)=\exp(\int_1^{t-1}dW_r(X_r)-w(0)(t-2)/2)$ be the weight in~\eqref{e.FK.intro}. Then $e^{T_\varphi G_t}=\E^{0,0}_{0,t}[\mathcal W(X-\varphi)]$, which is the mean of $\mathcal W(X)$ times this density. Dividing by $e^{G_t}=\E^{0,0}_{0,t}[\mathcal W(X)]$ gives~\eqref{e.upper.tilt}, by~\eqref{e.Y}.
+
+\emph{Step 2.} We bound $G_t-T_\varphi G_t$. Let $D=\sup_{t_-\leq r\leq t_+}|Y_r-Y_{t_-}|$. Then $|Y_{js}-Y_{t_-}|\leq D$, $|Y_{t_+}-Y_{(j+1)s}|\leq2D$, and $\nf12\int|\varphi'|^2\,dr=\nf12\,|x|^2(h_1^{-1}+h_2^{-1})\leq|x|^2/h$. So Jensen's inequality in~\eqref{e.upper.tilt} gives
+\begin{equation*}
+G_t-T_\varphi G_t\leq\E_*\Bigl[\int_0^t\varphi'\cdot dY\,\Big|\,W\Bigr]+\frac{|x|^2}h\leq\frac{3|x|}h\,\E_*[D\,|\,W]+\frac{|x|^2}h\,.
+\end{equation*}
+Since $G_t-T_\varphi G_t=-T_\varphi(G_t-T_{-\varphi}G_t)$ and $T_\varphi$ preserves the law, the negative part of $G_t-T_\varphi G_t$ has the law of the positive part of $G_t-T_{-\varphi}G_t$, which satisfies the same bound. Squaring, with $(a+b)^2\leq2a^2+2b^2$ and $\E_*[D\,|\,W]^2\leq\E_*[D^2\,|\,W]$, we obtain the lemma.
+\end{proof}
+
+\subsection{An abrupt translation decorrelates}\label{s.upper.decorrelation}
+
+Let $\partial_jG_t=G_t-\E_j[G_t]$ be the effect of the noise during $I_j=[js,(j+1)s]$ on the gain, with $t=ns$ (Section~\ref{s.upper.one}), and let $T_{j,x}$ move the noise during~$I_j$ by~$x$ (Section~\ref{s.upper.translations}). We show that the correlation $\E[\partial_jG_t\cdot T_{j,x}\partial_jG_t]$ of the effect with its translate is small compared with~$A(s)^2$, on average over~$j$ and over $|x|\leq M\rr(s)$ for a large~$M$ (Lemma~\ref{l.decorrelation}).
+
+The noise outside~$I_j$ selects a bounded number of disks of radius~$C\rr(s)$. The probability that the path leaves them during~$I_j$ is small on average over~$j$, and the path chooses among them with the help of the noise during~$I_j$. So $\partial_jG_t$ is nearly a function of the noise during~$I_j$ in these disks (Lemma~\ref{l.local}), and most translations by $|x|\leq M\rr(s)$ move the disks off themselves.
+
+For a closed set $U\subset\R^2$ let $G^U_{js,(j+1)s}(x,y)$ be the gain over~$I_j$ collected by the paths that stay in~$U$, with $\log0=-\infty$:
+\begin{equation*}
+G^U_{js,(j+1)s}(x,y)=\log\E^{x,y}_{js,(j+1)s}\Bigl[\exp\Bigl(\int_{js+1}^{(j+1)s-1}dW_r(X_r)-\frac{w(0)}2(s-2)\Bigr)\,;\ X_r\in U\text{ for }r\in I_j\Bigr]\,.
+\end{equation*}
+By~\eqref{e.Y}, $e^{G^U_{js,(j+1)s}-G_{js,(j+1)s}}$ is the probability, for the given noise, that the path of $H_{js,(j+1)s}(x,y)$ stays in~$U$; without noise it is the probability that the bridge stays in~$U$. So $G^U_{js,(j+1)s}\leq G_{js,(j+1)s}$. Since $\eta_\eps$ vanishes outside the disk of radius $\nf\eps8<1$, the confined gain $G^U_{js,(j+1)s}(x,y)$ depends only on the white noise during~$I_j$ at distance at most one from~$U$.
+
+\begin{lemma}[The effect of one interval is local]\label{l.local}
+For every $\epsilon>0$ there are $C(\epsilon)$ and~$s_0$, depending only on $\epsilon$, $V$ and~$\rho$, with the following property.
+
+Let $s\geq s_0$ be real, $n\geq1$ an integer, and $t=ns$. For each $j<n$ there are a closed set~$U_j$, the union of at most~$C(\epsilon)$ disks of radius $C(\epsilon)\rr(s)$ whose centres are functions of the noise outside~$I_j$, and a random variable~$\tilde V_j$ which, for a given noise outside the interval, depends only on the white noise~$\xi$ during the interval in~$U_j$, such that
+\begin{equation*}
+\frac1n\sum_{j<n}\E\bigl[(\partial_jG_t-\partial_j\tilde V_j)^2\bigr]\leq\epsilon\,A(s)^2\,.
+\end{equation*}
+\end{lemma}
+
+For $n=1$ the lemma says that the gain~$G_s$ is, up to a small error in~$L^2$, a function of the noise in a bounded number of fixed disks of radius $C\rr(s)$.
+
+\begin{proof}
+By~\eqref{e.upper.split}, $\partial_jG_t=\partial_jV_j+\partial_j\log\Xi_j$, and $\E[(\log\Xi_j)^2]\leq C$ by Lemma~\ref{l.tilt}. So we have to approximate~$V_j$. The idea is that $V_j$ is large if $\omega_j$ gives a sizable mass to many separated regions, because the chances of a large gain in separated regions are independent, and each of them contributes to~$e^{V_j}$:
+\begin{equation*}
+e^{V_j}\geq\sum_i\iint_{\mathcal C_i}e^{G^{D_i}_{js,(j+1)s}(x,y)-\gamma s}\,\omega_j(dx,dy)
+\end{equation*}
+for disjoint sets of pairs~$\mathcal C_i$ and arbitrary closed sets~$D_i$. Since $V_j$ is rarely large, the pairs of nearby ends carry their mass mostly in a few regions, which the noise outside~$I_j$ selects (Step~2). Restricting the integral in~\eqref{e.upper.V} to the paths that stay in these regions changes~$V_j$ by the logarithm of the probability that the path stays there, which is close to one on average (Steps 3 and~4).
+
+Let $m\geq2$ be a large number, chosen at the end depending on~$\epsilon$ only, and let $s\geq\max\{4,T_0\}$ with the time~$T_0$ of Corollary~\ref{c.growth}. The constants $C$ and~$c$ do not depend on~$m$. With $[x]=\lfloor x/\rr(s)\rfloor$ as in the proof of Lemma~\ref{l.partition}, the \emph{cell} of $i\in\Z^2$ is
+\begin{equation*}
+\mathcal C_i=\bigl\{(x,y):\ [x]=i\,,\ |y-x|\leq m^2\rr(s)\bigr\}\,,
+\end{equation*}
+and $D_i$ is the closed disk of radius $2m^2\rr(s)$ about the centre $\rr(s)(i+(\nf12,\nf12))$ of the square of~$i$. The cells are disjoint. For $(x,y)\in\mathcal C_i$ the segment from $x$ to~$y$ stays within the distance $(m^2+1)\rr(s)$ of the centre, and $G^{D_i}_{js,(j+1)s}$ depends only on the noise during~$I_j$ in the disk of radius $3m^2\rr(s)$ about the centre, the \emph{enlarged disk} of the cell.
+
+\emph{Step 1.} In each cell a large confined gain has a probability bounded from below: for $(x,y)\in\mathcal C_i$ and $m$ larger than a constant,
+\begin{equation*}
+\P\bigl[G^{D_i}_{js,(j+1)s}(x,y)>\gamma s+(2m+2)A(s)\bigr]\geq\theta\,,\qquad\theta=\frac12e^{-C(2m+4)^2}\,.
+\end{equation*}
+A path that leaves~$D_i$ is at a distance larger than $m^2\rr(s)/2$ from the segment from $x$ to~$y$. For the path of $H_{js,(j+1)s}(x,y)$ this has the probability at most $Ce^{-cm^4}$ under~$\P_*$, by Lemma~\ref{l.paths}. By Markov's inequality, outside an event of probability $Ce^{-cm^4}$ the path leaves~$D_i$ with probability at most one half for the given noise, and then $G^{D_i}_{js,(j+1)s}(x,y)\geq G_{js,(j+1)s}(x,y)-A(s)$. Since $G_{js,(j+1)s}(x,y)$ has the law of~$G_s$, Corollary~\ref{c.growth} shows that the probability in the claim is at least
+\begin{equation*}
+\P\bigl[G_s>\gamma s+(2m+3)A(s)\bigr]-Ce^{-cm^4}\geq e^{-C(2m+4)^2}-Ce^{-cm^4}\geq\theta
+\end{equation*}
+if $m$ is large.
+
+\emph{Step 2.} We select at most $k_0$ cells with the noise outside~$I_j$, such that the other cells carry little mass of~$\omega_j$. If $\omega_j(\mathcal C_i)>0$, let
+\begin{equation*}
+Z_i=\frac1{\omega_j(\mathcal C_i)}\iint_{\mathcal C_i}\indc\bigl\{G^{D_i}_{js,(j+1)s}(x,y)>\gamma s+(2m+2)A(s)\bigr\}\,\omega_j(dx,dy)
+\end{equation*}
+be the fraction of the mass of the cell carried by pairs with a large confined gain, and let $Z_i=0$ otherwise. Given the noise outside~$I_j$, the measure~$\omega_j$ is fixed and the noise during~$I_j$ keeps its law, so that $\E_j[Z_i]\geq\theta$ if $\omega_j(\mathcal C_i)>0$, by Step~1.
+
+If $|i-i'|>6m^2$, the enlarged disks of the cells $i$ and~$i'$ are disjoint, and $Z_i$ and~$Z_{i'}$ are independent given the noise outside~$I_j$. At most $(13m^2)^2$ indices~$i'$ satisfy $|i-i'|\leq6m^2$.
+
+We cap the masses of the cells at a common level,
+\begin{equation*}
+k_0=\Bigl\lceil\frac{8\,(13m^2)^2}{\theta^2}\Bigr\rceil\,,\qquad \hat\omega_i=\min\Bigl\{\omega_j(\mathcal C_i)\,,\,\frac{e^{-mA(s)}}{k_0}\Bigr\}\,,
+\end{equation*}
+so that, if $\sum_i\hat\omega_i>e^{-mA(s)}$, no cell carries more than the fraction~$\nf1{k_0}$ of the sum. Then the weighted mean of the~$Z_i$ concentrates, and $V_j>mA(s)$ with probability at least one half. In this rare case we keep no cell. If $\sum_i\hat\omega_i\leq e^{-mA(s)}$, we keep the cells with $\omega_j(\mathcal C_i)\geq e^{-mA(s)}/k_0$. There are at most $k_0$ of them, and the other cells have the total mass at most $e^{-mA(s)}$. Let $O_j$ be the union of the cells that are not kept. We show that
+\begin{equation}\label{e.upper.concentrate}
+\frac1n\sum_{j<n}\P\bigl[\omega_j(O_j)>e^{-mA(s)}\bigr]\leq\frac Cm\,.
+\end{equation}
+
+Suppose that $\sum_i\hat\omega_i>e^{-mA(s)}$, so that $k_0\hat\omega_i\leq\sum_{i'}\hat\omega_{i'}$ for every~$i$. Given the noise outside~$I_j$, the sum $\sum_i\hat\omega_iZ_i$ has the mean at least $\theta\sum_i\hat\omega_i$. Each $Z_i\in[0,1]$ is correlated with at most $(13m^2)^2$ of the~$Z_{i'}$, so the variance over the noise during~$I_j$ is at most $(13m^2)^2k_0^{-1}(\sum_i\hat\omega_i)^2$. By Chebyshev's inequality, with conditional probability at least $1-4(13m^2)^2/(k_0\theta^2)\geq\nf12$ we have $\sum_i\hat\omega_iZ_i>\nf\theta2\,\sum_i\hat\omega_i$, and then, as the cells are disjoint,
+\begin{align*}
+e^{V_j}&\geq\sum_i\iint_{\mathcal C_i}e^{G^{D_i}_{js,(j+1)s}-\gamma s}\,d\omega_j\geq e^{(2m+2)A(s)}\sum_i\hat\omega_iZ_i\\
+&>\frac\theta2\,e^{(2m+2)A(s)}\sum_i\hat\omega_i>\frac\theta2\,e^{(m+2)A(s)}\geq e^{mA(s)}\,,
+\end{align*}
+provided that $e^{2A(s)}\geq2/\theta$, which we assume. So $\P[\omega_j(O_j)>e^{-mA(s)}]\leq2\,\P[V_j>mA(s)]$, and Markov's inequality and Lemma~\ref{l.tilt} give~\eqref{e.upper.concentrate}.
+
+\emph{Step 3.} We show that the kept cells carry the path: $\nf1n\sum_j\bar\P^j_*[F_j^c]\leq\nf Cm$, where $F_j$ is the event that $(Y_{js},Y_{(j+1)s})$ lies in a kept cell~$\mathcal C_i$ and that $Y_r\in D_i$ for all $r\in I_j$. If $\sup_{r\in I_j}|Y_r-Y_{js}|\leq m^2\rr(s)$, then the ends lie in a cell~$\mathcal C_i$, and the path stays within $(m^2+1)\rr(s)$ of its centre, so in~$D_i$. Hence $F_j^c$ is contained in the union of $\{(Y_{js},Y_{(j+1)s})\in O_j\}$ and $\{\sup_{r\in I_j}|Y_r-Y_{js}|>m^2\rr(s)\}$, and the second event has the average probability at most $\nf Cm$ by Lemma~\ref{l.tilt}.
+
+For the first event, suppose that $\omega_j(O_j)\leq e^{-mA(s)}$ and $V_j\geq-mA(s)/3$. Where $G_{js,(j+1)s}-\gamma s\leq mA(s)/3$, the density $e^{G_{js,(j+1)s}-\gamma s-V_j}$ of the law of the ends is at most $e^{2mA(s)/3}$, and so
+\begin{equation*}
+\bar\P^j_*\bigl[(Y_{js},Y_{(j+1)s})\in O_j\,\big|\,W\bigr]\leq e^{-mA(s)/3}+\bar\P^j_*\Bigl[G_{js,(j+1)s}(Y_{js},Y_{(j+1)s})>\gamma s+\frac m3A(s)\,\Big|\,W\Bigr]\,.
+\end{equation*}
+The average over~$j$ of the mean of the right side is at most $e^{-m/3}+Ce^{-cm}$ by Lemma~\ref{l.tilt}. The two assumptions fail with the average probability at most $\nf Cm$, by~\eqref{e.upper.concentrate}, and by Markov's inequality and Lemma~\ref{l.tilt}.
+
+\emph{Step 4.} We construct $\tilde V_j$ and bound $V_j-\tilde V_j$. Let
+\begin{equation*}
+\tilde V_j=\max\Bigl\{\log\sum_{i\text{ kept}}\iint_{\mathcal C_i}e^{G^{D_i}_{js,(j+1)s}(x,y)-\gamma s}\,\omega_j(dx,dy)\,,\ -m^{\nf14}A(s)\Bigr\}\,,
+\end{equation*}
+with $\log0=-\infty$; the floor keeps~$\tilde V_j$ finite if no cell is kept. Given the noise outside~$I_j$, $\tilde V_j$ depends only on the white noise during~$I_j$ in the union~$U_j$ of the enlarged disks of the kept cells: at most $k_0$ disks of radius $3m^2\rr(s)$, placed by the noise outside~$I_j$. This proves the claims of the lemma on $U_j$ and~$\tilde V_j$, with $C(\epsilon)=\max\{k_0,3m^2\}$.
+
+By the law of the ends and of the path under~$\bar\P^j_*$, the sum in the logarithm is $e^{V_j}\,\bar\P^j_*[F_j\,|\,W]$, and so the first term in the maximum is $V_j+\log\bar\P^j_*[F_j\,|\,W]\leq V_j$. Hence $|V_j-\tilde V_j|\leq\log2$ unless $\bar\P^j_*[F_j\,|\,W]<\nf12$ or $|V_j|>m^{\nf14}A(s)$, and always $|V_j-\tilde V_j|\leq|V_j|+m^{\nf14}A(s)$. The exceptional event has the average probability at most $\nf Cm$, by Step~3, Markov's inequality and the fourth moment of~$V_j$ in Lemma~\ref{l.tilt}. With the Cauchy--Schwarz inequality and the fourth moment once more,
+\begin{equation*}
+\frac1n\sum_{j<n}\E\bigl[(V_j-\tilde V_j)^2\bigr]\leq(\log2)^2+C\bigl(m^{-\nf12}+m^{\nf12}m^{-1}\bigr)A(s)^2\leq1+Cm^{-\nf12}A(s)^2\,.
+\end{equation*}
+Since $\partial_j$ is an orthogonal projection in~$L^2$ and $\partial_jG_t-\partial_j\tilde V_j=\partial_j\log\Xi_j+\partial_j(V_j-\tilde V_j)$, the left side of the lemma is at most $C+Cm^{-\nf12}A(s)^2$. We choose $m$ so large that Step~1 holds and $Cm^{-\nf12}\leq\nf\epsilon2$, and then $s_0\geq\max\{4,T_0\}$ such that $e^{2A(s)}\geq2/\theta$ and $C\leq\nf\epsilon2\,A(s)^2$ for $s\geq s_0$, which is possible since $A(s)\geq c(\nf s2)^\delta$ by Proposition~\ref{p.lower}.
+\end{proof}
+
+\begin{lemma}[An abrupt translation decorrelates on average]\label{l.decorrelation}
+For every $\epsilon>0$ there are $M\geq1$ and~$s_0$, depending only on $\epsilon$, $V$ and~$\rho$, such that for all real $s\geq s_0$ and integers $n\geq1$, with $t=ns$,
+\begin{equation*}
+\Bigl|\sum_{j<n}\frac1{\pi M^2\rr(s)^2}\int_{|x|\leq M\rr(s)}\E\bigl[\partial_jG_t\cdot T_{j,x}\partial_jG_t\bigr]\,dx\Bigr|\leq\epsilon\,n\,A(s)^2\,.
+\end{equation*}
+\end{lemma}
+
+Without the translation the same sum is $\mathcal E_t(s)$, which may be as large as $CnA(s)^2$.
+
+\begin{proof}
+It suffices to take $\epsilon\leq1$. Let $\tilde V_j$ and~$U_j$ be given by Lemma~\ref{l.local} with $\epsilon^2$ in place of~$\epsilon$, for $s$ larger than the~$s_0$ given by it.
+
+For a given noise outside~$I_j$, the variable $\partial_j\tilde V_j$ depends only on the noise during~$I_j$ in~$U_j$, and $T_{j,x}\partial_j\tilde V_j$ only on the noise during~$I_j$ in~$U_j-x$. Both have mean zero over the noise during~$I_j$, since $T_{j,x}$ commutes with~$\E_j$. So, if $U_j$ and $U_j-x$ are disjoint,
+\begin{equation*}
+\E_j\bigl[\partial_j\tilde V_j\cdot T_{j,x}\partial_j\tilde V_j\bigr]=\E_j\bigl[\partial_j\tilde V_j\bigr]\,\E_j\bigl[T_{j,x}\partial_j\tilde V_j\bigr]=0\,.
+\end{equation*}
+For most~$x$ in the disk of radius $M\rr(s)$ this is the case.
+
+\emph{Step 1.} Replacing $\partial_jG_t$ by $\partial_j\tilde V_j$ changes the sum in the lemma by at most $C\epsilon nA(s)^2$, for each~$x$. Since $T_{j,x}$ preserves the $L^2$ norm,
+\begin{equation*}
+\bigl|\E[\partial_jG_t\cdot T_{j,x}\partial_jG_t]-\E[\partial_j\tilde V_j\cdot T_{j,x}\partial_j\tilde V_j]\bigr|\leq\|\partial_jG_t-\partial_j\tilde V_j\|_2\bigl(\|\partial_jG_t\|_2+\|\partial_j\tilde V_j\|_2\bigr)\,.
+\end{equation*}
+By Lemma~\ref{l.centring}, $\sum_j\|\partial_jG_t\|_2^2\leq CnA(s)^2$, and by Lemma~\ref{l.local}, $\sum_j\|\partial_jG_t-\partial_j\tilde V_j\|_2^2\leq\epsilon^2nA(s)^2$, so that also $\sum_j\|\partial_j\tilde V_j\|_2^2\leq CnA(s)^2$, as $\epsilon\leq1$. The Cauchy--Schwarz inequality for the sum over~$j$ proves the claim.
+
+\emph{Step 2.} We bound the sum for the local variables. Fix the noise outside~$I_j$. If $U_j\cap(U_j-x)=\emptyset$, the correlation $\E_j[\partial_j\tilde V_j\cdot T_{j,x}\partial_j\tilde V_j]$ vanishes. Otherwise its absolute value is at most $\E_j[(\partial_j\tilde V_j)^2]$, by the Cauchy--Schwarz inequality, since $T_{j,x}$ preserves the law of the noise during~$I_j$. The two sets intersect only if $x$ lies within the distance $2C(\epsilon^2)\rr(s)$ of one of the at most $C(\epsilon^2)^2$ differences of two centres, and these~$x$ form a set of area at most $4\pi C(\epsilon^2)^4\rr(s)^2$. Hence
+\begin{equation*}
+\frac1{\pi M^2\rr(s)^2}\int_{|x|\leq M\rr(s)}\Bigl|\E_j\bigl[\partial_j\tilde V_j\cdot T_{j,x}\partial_j\tilde V_j\bigr]\Bigr|\,dx\leq\frac{4C(\epsilon^2)^4}{M^2}\,\E_j\bigl[(\partial_j\tilde V_j)^2\bigr]\,.
+\end{equation*}
+We take the mean and sum over~$j$. With Step~1, the sum in the lemma is at most $C(\epsilon+C(\epsilon^2)^4M^{-2})\,nA(s)^2$ in absolute value. For $M=C(\epsilon^2)^2/\epsilon$ this is $C\epsilon nA(s)^2$, and applying this with $\epsilon/C$ in place of~$\epsilon$ proves the lemma.
+\end{proof}
+
+\subsection{Grouping lowers the sum}\label{s.upper.drop}
+
+Let $s\geq4$, let $J\geq2$ and $n\geq1$ be integers such that $J$ divides~$n$, and let $t=ns$. We compare the sum $\mathcal E_t(s)=\sum_{j<n}\E[(\partial_jG_t)^2]$ of the mean squares of the effects of the intervals $I_j=[js,(j+1)s]$ (Section~\ref{s.upper.one}) with the same sum $\mathcal E_t(Js)$ for the $n/J$ groups of $J$ consecutive intervals. For a group with the time interval $[t_-,t_+]$ the effect is $G_t$ minus its expectation over the noise during $[t_-,t_+]$.
+
+\paragraph{The count of shared effects.} Let $B$ be the set of the indices of the intervals of one group. For $S\subset B$ let
+\begin{equation*}
+G_S=\Bigl(\prod_{i\in S}\partial_i\Bigr)\Bigl(\prod_{i\in B\setminus S}\E_i\Bigr)G_t\,.
+\end{equation*}
+The operators~$\E_i$ commute and $\E_i+\partial_i=1$, so that expanding $G_t=\prod_{i\in B}(\E_i+\partial_i)G_t$ gives $G_t=\sum_{S\subset B}G_S$. The term~$G_S$ does not depend on the noise during~$I_i$ for $i\in B\setminus S$, and it has mean zero over the noise during~$I_i$ for $i\in S$: for a given noise outside the group, it is the part of~$G_t$ shared exactly by the intervals of the group in~$S$.
+
+For $S\neq S'$ the terms are orthogonal, since for an index~$i$ in one set and not in the other, one of them has mean zero over the noise during~$I_i$ and the other does not depend on it. Since $\partial_iG_t=\sum_{S\ni i}G_S$, and the effect of the group is $G_t-(\prod_{i\in B}\E_i)G_t=\sum_{S\neq\emptyset}G_S$, a part shared by the intervals in~$S$ is counted $|S|$ times in~$\mathcal E_t(s)$ and once in~$\mathcal E_t(Js)$:
+\begin{equation}\label{e.upper.shared}
+\mathcal E_t(s)-\mathcal E_t(Js)=\sum_{\text{groups}}\ \sum_{S\subset B,\ |S|\geq2}\bigl(|S|-1\bigr)\,\E[G_S^2]\geq0\,.
+\end{equation}
+For a group $B=\{i,i+1\}$ of two intervals and a given noise outside it, $G_{\{i,i+1\}}$ is the interaction~$X_{ab}$ of~\eqref{e.upper.twovar}.
+
+\begin{lemma}[Grouping lowers the sum]\label{l.drop}
+For every $\epsilon>0$ there are $s_0<\infty$ and an integer $J\geq2$, depending only on $\epsilon$, $V$ and~$\rho$, such that for all real $s\geq s_0$ and all positive integers~$n$ divisible by~$J$, with $t=ns$,
+\begin{equation*}
+\mathcal E_t(s)\leq8\bigl\{\mathcal E_t(s)-\mathcal E_t(Js)\bigr\}+\epsilon\,n\,A(s)^2\,.
+\end{equation*}
+\end{lemma}
+
+Equivalently, $\mathcal E_t(Js)\leq\nf78\,\mathcal E_t(s)+\nf\epsilon8\,nA(s)^2$: grouping lowers the sum by a fixed fraction, unless it is small compared with~$nA(s)^2$.
+
+\begin{proof}
+On average over~$x$ and~$j$, the abrupt translation decorrelates the effect $\partial_jG_t$, the gradual translation changes~$G_t$ only a little if $I_j$ is far from the ends of its group, and after the expectation~$\E'_j$ over the rest of the group the two translations agree. If $I_j$ is neither the first nor the last interval of its group, $T_\varphi$ is defined; it commutes with~$\partial_j$, and the identity~\eqref{e.upper.agree} for $F=\partial_jG_t$ gives $T_{j,x}\E'_j\partial_jG_t=\E'_j\partial_jT_\varphi G_t$, and so
+\begin{equation}\label{e.upper.decomposition}
+\partial_jG_t-T_{j,x}\partial_jG_t=\bigl(1-T_{j,x}\bigr)\bigl(\partial_jG_t-\E'_j\partial_jG_t\bigr)+\E'_j\partial_j\bigl(G_t-T_\varphi G_t\bigr)\,.
+\end{equation}
+The change of the effect under the abrupt translation is carried by the part of the effect that depends on the rest of the group, up to the small change of~$G_t$ under the gradual translation.
+
+Let $M$ and~$s_0$ be given by Lemma~\ref{l.decorrelation} for $\nf\epsilon3$, and let $s\geq s_0$. Let $\kappa\in(0,1]$ and an integer $J\geq\max\{2,\nf1\kappa\}$ be chosen at the end. We call~$j$ \emph{interior} if $js-t_-\geq\kappa Js$ and $t_+-(j+1)s\geq\kappa Js$, where $[t_-,t_+]$ is the interval of the group of~$I_j$. For interior~$j$ the gradual translation~$T_\varphi$ is defined.
+
+\emph{Step 1.} We bound $\mathcal E_t(s)$ by the change of the effects under the abrupt translation. Since $T_{j,x}$ preserves the $L^2$ norm,
+\begin{equation*}
+\E\bigl[(\partial_jG_t)^2\bigr]=\frac12\E\bigl[(\partial_jG_t-T_{j,x}\partial_jG_t)^2\bigr]+\E\bigl[\partial_jG_t\cdot T_{j,x}\partial_jG_t\bigr]\,.
+\end{equation*}
+We average over the disk $|x|\leq M\rr(s)$, sum over~$j$, and use Lemma~\ref{l.decorrelation}:
+\begin{equation}\label{e.upper.abrupt}
+\mathcal E_t(s)\leq\sum_{j<n}\frac1{\pi M^2\rr(s)^2}\int_{|x|\leq M\rr(s)}\frac12\E\bigl[(\partial_jG_t-T_{j,x}\partial_jG_t)^2\bigr]\,dx+\frac\epsilon3\,n\,A(s)^2\,.
+\end{equation}
+
+\emph{Step 2.} We show that $\sum_{j<n}\E[(\partial_jG_t-\E'_j\partial_jG_t)^2]\leq2\{\mathcal E_t(s)-\mathcal E_t(Js)\}$. We have $\partial_jG_t=\sum_{S\ni j}G_S$. The expectation~$\E'_j$ over the noise during the other intervals of the group kills~$G_S$ if $S$ contains an index other than~$j$, and it leaves~$G_{\{j\}}$ unchanged. So $\partial_jG_t-\E'_j\partial_jG_t=\sum_{S\ni j,\,|S|\geq2}G_S$, and the sum of the mean squares over the indices~$j$ of one group is $\sum_{|S|\geq2}|S|\,\E[G_S^2]$. Since $|S|\leq2(|S|-1)$ for $|S|\geq2$, the claim follows from~\eqref{e.upper.shared}.
+
+\emph{Step 3.} We compare the two translations. Let $j$ be interior. In~\eqref{e.upper.decomposition} the operator $1-T_{j,x}$ has norm at most two on~$L^2$, and $\E'_j$ and~$\partial_j$ are contractions. So
+\begin{equation*}
+\frac12\E\bigl[(\partial_jG_t-T_{j,x}\partial_jG_t)^2\bigr]\leq4\,\E\bigl[(\partial_jG_t-\E'_j\partial_jG_t)^2\bigr]+\E\bigl[(G_t-T_\varphi G_t)^2\bigr]\,.
+\end{equation*}
+
+\emph{Step 4.} We bound the price of the gradual translations. For interior~$j$ and $|x|\leq M\rr(s)$, Lemma~\ref{l.gradual} with $h\geq\kappa Js$ bounds $\E[(G_t-T_\varphi G_t)^2]$ by
+\begin{equation*}
+\frac{4M^4\rr(s)^4}{(\kappa Js)^2}+\frac{36M^2\rr(s)^2}{(\kappa Js)^2}\,\E_*\Bigl[\sup_{t_-\leq r\leq t_+}|Y_r-Y_{t_-}|^2\Bigr]\,.
+\end{equation*}
+We sum over the interior~$j$, at most $J$ in each of the $n/J$ groups. By~\eqref{e.upper.group}, the sum over the groups of the means is at most $C\nf nJ\,J^{\nf32}\rr(s)^2$. With $\rr(s)^2=sA(s)$, the sum over the interior~$j$ of the averages over~$x$ is at most
+\begin{equation*}
+\frac{CnA(s)^2}{\kappa^2}\Bigl(\frac{M^4}{J^2}+\frac{M^2}{\sqrt J}\Bigr)\,.
+\end{equation*}
+
+\emph{Step 5.} We treat the intervals near the ends of a group. In each group at most $2\kappa J+2\leq4\kappa J$ indices are not interior, and so at most $4\kappa n$ in all. For them we use $\nf12\,\E[(\partial_jG_t-T_{j,x}\partial_jG_t)^2]\leq2\E[(\partial_jG_t)^2]$, and the Cauchy--Schwarz inequality and Lemma~\ref{l.centring} with $p=4$ give
+\begin{equation*}
+\sum_{j\text{ not interior}}2\,\E\bigl[(\partial_jG_t)^2\bigr]\leq2\,(4\kappa n)^{\nf12}\Bigl(\sum_{j<n}\E\bigl[(\partial_jG_t)^4\bigr]\Bigr)^{\nf12}\leq C\sqrt\kappa\,n\,A(s)^2\,.
+\end{equation*}
+
+\emph{Conclusion.} We insert Steps~3, 4 and~5 into~\eqref{e.upper.abrupt}, and bound the sum over the interior~$j$ of the first term of Step~3 by Step~2:
+\begin{equation*}
+\mathcal E_t(s)\leq8\bigl\{\mathcal E_t(s)-\mathcal E_t(Js)\bigr\}+\frac{CnA(s)^2}{\kappa^2}\Bigl(\frac{M^4}{J^2}+\frac{M^2}{\sqrt J}\Bigr)+C\sqrt\kappa\,n\,A(s)^2+\frac\epsilon3\,n\,A(s)^2\,.
+\end{equation*}
+We choose $\kappa$ with $C\sqrt\kappa\leq\nf\epsilon3$, and then $J\geq\max\{2,\nf1\kappa\}$ so large that the second term on the right is at most $\nf\epsilon3\,nA(s)^2$.
+\end{proof}
+
+\subsection{The iteration}\label{s.upper.iteration}
+
+\begin{proposition}[The size grows more slowly than the square root]\label{p.upper}
+There are $\delta'\in(0,\nf12)$ and $C$ such that $A(T)\leq C(\nf TS)^{\nf12-\delta'}A(S)$ for all real $T\geq S\geq2$.
+\end{proposition}
+
+\begin{proof}
+Let $t=Ns$ with $N=J^k$. Grouping the intervals $J$ at a time, $k$ times, takes the sum of the mean squares of the effects from $\mathcal E_t(s)$ to $\mathcal E_t(t)=\Var[G_t]$. If $s\geq s_0$ and $J$ is large, each grouping lowers it by the factor~$\nf78$, up to a small error, by Lemma~\ref{l.drop}. For a fixed~$k$ this gives
+\begin{equation}\label{e.upper.onefactor}
+A(Ns)\leq\frac12\sqrt N\,A(s)\qquad(s\geq s_0)\,.
+\end{equation}
+Each application of~\eqref{e.upper.onefactor} halves the bound on $A(u)/\sqrt u$, and this gives the power.
+
+\emph{Step 1.} We prove~\eqref{e.upper.onefactor}. In this step $C\geq1$ is the constant of Lemma~\ref{l.centring}, so that $\mathcal E_u(s)\leq C\nf us\,A(s)^2$ if $\nf us$ is an integer, and $A(T)\leq C(\nf TS)^{\nf12}A(S)$ for $T\geq S\geq2$. We choose $J$ and $s_0\geq4$ by Lemma~\ref{l.drop} with $\epsilon=1/(32C^2)$, then $k\geq1$ with $C(\nf78)^k\leq\nf1{32}$, and we let $N=J^k\geq2^k\geq16$.
+
+Let $s\geq s_0$ and $t=Ns$. For $0\leq i<k$ the interval $[0,t]$ consists of $J^{k-i}$ intervals of length $J^is\geq s_0$, and $J^{k-i}A(J^is)^2\leq J^{k-i}C^2J^iA(s)^2=C^2NA(s)^2$. So Lemma~\ref{l.drop}, with $J^is$ in place of~$s$, gives
+\begin{equation*}
+\mathcal E_t(J^{i+1}s)\leq\frac78\,\mathcal E_t(J^is)+\frac18\,\epsilon\,C^2NA(s)^2\,.
+\end{equation*}
+We start from $\mathcal E_t(s)\leq CNA(s)^2$ and apply this $k$ times. Since $\sum_{i\geq0}(\nf78)^i=8$,
+\begin{equation*}
+\Var[G_t]=\mathcal E_t(J^ks)\leq\Bigl(C\Bigl(\frac78\Bigr)^k+\epsilon\,C^2\Bigr)NA(s)^2\leq\frac1{16}\,NA(s)^2\,.
+\end{equation*}
+So $A(t)\leq1+\nf14\sqrt N\,A(s)\leq\nf12\sqrt N\,A(s)$, since $\sqrt N\,A(s)\geq4$.
+
+\emph{Step 2.} We deduce the power. Let $\delta'=\log2/\log N\in(0,\nf14]$, so that $N^{\delta'}=2$. Let $T\geq S\geq s_0$, and let $i\geq0$ be the integer with $N^i\leq\nf TS<N^{i+1}$. By the square root bound of Lemma~\ref{l.centring} from $N^iS$ to~$T$, by~\eqref{e.upper.onefactor} applied $i$ times, and by $2^{-i}=N^{-i\delta'}\leq2(\nf TS)^{-\delta'}$,
+\begin{equation*}
+\frac{A(T)}{\sqrt T}\leq C\,\frac{A(N^iS)}{\sqrt{N^iS}}\leq C\,2^{-i}\,\frac{A(S)}{\sqrt S}\leq C\Bigl(\frac TS\Bigr)^{-\delta'}\frac{A(S)}{\sqrt S}\,,
+\end{equation*}
+that is, $A(T)\leq C(\nf TS)^{\nf12-\delta'}A(S)$. Let now $2\leq S<s_0$. If $T\leq s_0$, then $A(T)\leq C\sqrt{s_0}$ by Lemma~\ref{l.rough}, which suffices since $A(S)\geq1$. If $T>s_0$, the case just proved and Lemma~\ref{l.rough} give
+\begin{equation*}
+A(T)\leq C\Bigl(\frac T{s_0}\Bigr)^{\nf12-\delta'}A(s_0)\leq C\Bigl(\frac TS\Bigr)^{\nf12-\delta'}A(S)\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.A}}\label{s.upper.proof}
+
+\begin{proof}
+We have to prove~\eqref{e.growth} for $T\geq S\geq1$, where $A(T)=1$ for $1\leq T<2$. For $T\geq S\geq2$, Proposition~\ref{p.lower} gives the lower bound with an exponent in $(0,\nf1{100})$, and Proposition~\ref{p.upper} gives the upper bound with the exponent $\nf12-\delta'$. Since $\nf TS\geq1$, both bounds remain true with the smaller of the two exponents in place of each. It lies in $(0,\nf14)$, and it is the exponent~$\delta$ of Theorem~\ref{t.A}.
+
+Let $1\leq S<2$, so that $A(S)=1$. If $T<2$, then $A(T)=1$ and $\nf TS<2$, and~\eqref{e.growth} holds for $C\geq2$. If $T\geq2$, we use the case just proved from the time~$2$, where $G_2=0$ and $A(2)=1=A(S)$. Since $\nf T{2S}\leq\nf T2\leq\nf TS$, this gives~\eqref{e.growth} with a larger~$C$. The bound~\eqref{e.mean} on the mean is Corollary~\ref{c.growth}.
+\end{proof}
+
+From now on $\delta$ is the exponent of Theorem~\ref{t.A}.

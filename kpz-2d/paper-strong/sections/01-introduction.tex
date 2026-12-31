@@ -1,0 +1,274 @@
+\section{Introduction}\label{s.introduction}
+
+\subsection{The scale at which perturbation theory fails}
+
+The Kardar--Parisi--Zhang equation~\cite{KPZ86}
+\begin{equation*}
+\partial_th=\nu\Delta h+\frac\lambda2|\nabla h|^2+\sqrt D\,\xi
+\end{equation*}
+describes the height $h(t,x)$ of a surface that grows by random deposition. Here $\xi$ is a space-time white noise, $\nu>0$ is the diffusivity, $D$ the strength of the noise, and the quadratic term makes the speed of growth depend on the slope. In two space dimensions a change of units turns the three coefficients into one number: the function $H(t,x)=\nf\lambda{2\nu}\,h\bigl(\nf t{2\nu},x\bigr)$ solves
+\begin{equation}\label{e.KPZ.one}
+\partial_tH=\frac12\Delta H+\frac12|\nabla H|^2+\sqrt v\,\xi\,,\qquad v=\frac{\lambda^2D}{8\nu^3}\,,
+\end{equation}
+with another white noise~$\xi$. We call $v$ the \emph{strength}, or the bare coupling. Two dimensions are critical: if $H$ solves~\eqref{e.KPZ.one}, then so does $H(R^2t,Rx)$ for every $R>0$, with the same~$v$, because $R^2\xi(R^2t,Rx)$ is again a space-time white noise.
+
+White noise is too rough for~\eqref{e.KPZ.one} to make sense as it stands, so we smooth it over a small length~$\eps$. Fix a smooth, radial, nonnegative function~$\eta$ on~$\R^2$ with integral one, supported in the disk of radius~$\nf18$ about the origin, and let $\rho=\eta*\eta$, $\eta_\eps(x)=\eps^{-2}\eta(x/\eps)$ and $\rho_\eps(x)=\eps^{-2}\rho(x/\eps)$. We study the equation
+\begin{equation}\label{e.KPZ}
+dH=\Bigl(\frac12\Delta H+\frac12\bigl(|\nabla H|^2-w(0)\bigr)\Bigr)dt+dW\,,\qquad \E[W_t(x)W_s(y)]=\min(t,s)\,w(x-y)\,,
+\end{equation}
+with $w=v\rho_\eps$, on the plane or on the torus~$\T_L$ of side~$L\geq\eps$. The noise is $W=\sqrt v\,\eta_\eps*\int\xi\,dt$, which has the covariance in~\eqref{e.KPZ}. The constant~$w(0)$ is chosen so that it cancels the It\^o correction in the equation for~$e^H$, which is then linear: $d\,e^H=\nf12\Delta e^H\,dt+e^H\,dW$.
+
+The smoothing introduces a length, and with it an effective coupling~$u_R$ that depends on the radius~$R$ at which one observes the height. Perturbation theory in the quadratic term gives~\cite{KPZ86,MHKZ89,NattermannTang}
+\begin{equation}\label{e.beta}
+\frac{d\,u_R}{d\log R}=\frac{u_R^2}{2\pi}\,,\qquad\text{that is,}\qquad \frac1{u_R}=\frac1v-\frac1{2\pi}\log\frac R\eps
+\end{equation}
+if the coupling is $v$ at $R=\eps$. In a suitable renormalisation scheme the first formula is exact to all orders~\cite{Wiese98}. The coupling grows with the scale. However small $v$ is, it becomes infinite at the length
+\begin{equation}\label{e.Rstar}
+R_*=\eps\,e^{2\pi/v}\,.
+\end{equation}
+In the companion paper~\cite{ALweak} we prove that the coupling follows~\eqref{e.beta} as long as it is small. There the coupling is a number~$g_R$ measured on the stationary height (Definition~\ref{d.measurements} below), and
+\begin{equation}\label{e.weak}
+\Bigl|\frac1{g_R}-\Bigl(\frac1v-\frac1{2\pi}\log\frac R\eps\Bigr)\Bigr|\leq C\qquad(\eps\leq R\leq\min\{R_e,L\})
+\end{equation}
+for small~$v$, with $C$ independent of~$v$ and of the side~$L$ of the torus. Here $R_e$ is the radius at which $u_R$ reaches a small fixed number, so that $R_e/R_*$ lies between two positive constants.
+
+For $R>R_*$ the right side of the second formula in~\eqref{e.beta} is negative. Perturbation theory has no small parameter there and makes no prediction. This paper is about the radii beyond~$R_e$, at which the coupling is strong. We state the theorems for $R\geq R_*$, and Corollary~\ref{c.allscales} covers the bounded range of radii between $R_e$ and~$R_*$. We show three things: the fluctuations of the height grow with the scale between two powers (Theorem~\ref{t.A}); the coupling~$g_R$ stops growing and stays of order one (Theorem~\ref{t.B} and Figure~\ref{f.strong}); and in each scaling limit, two solutions that started long ago from heights of sublinear growth agree exactly on bounded sets, up to a constant, so that the stationary height is unique (Theorem~\ref{t.C}). The theorems hold for every strength $0<v\leq V$, where $V$ is arbitrary, with constants that depend only on~$V$ and~$\rho$. They are uniform as $v\to0$, when the length~$R_*$ tends to infinity compared with~$\eps$. So strong coupling is not a property of a strong noise. It is created by the equation itself on large scales.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.70cm,y=1.05cm,>=stealth]
+\begin{scope}
+\fill[blue!8] (0,0) rectangle (4.3,4);
+\fill[orange!12] (4.3,0) rectangle (9.3,4);
+\fill[orange!40] (4.3,0.3) rectangle (9.3,1.2);
+\draw[->] (0,0) -- (9.7,0) node[below] {$R$};
+\draw[->] (0,0) -- (0,4.3) node[above] {$1/g_R$};
+\draw[very thick,blue!60!black] (0,3.7) -- (4.3,0.74);
+\draw[thick,dashed,blue!60!black] (4.3,0.74) -- (5.375,0);
+\draw[densely dotted] (5.375,0) -- (5.375,4);
+\node[left] at (0,3.7) {$\frac1v$};
+\node[below] at (0,0) {$\eps$}; \node[below] at (4.3,0) {$R_e$}; \node[below] at (5.45,0) {$R_*$};
+\node[blue!50!black,align=center] at (3.1,3.2) {weak coupling\\[2pt]~\cite{ALweak}};
+\node[orange!45!black,align=center] at (7.6,3.2) {strong coupling\\[2pt] (this paper)};
+\node[orange!45!black] at (7.6,0.75) {$g_R\asymp1$};
+\node at (4.6,-1.0) {(a) the inverse of the coupling};
+\end{scope}
+\begin{scope}[xshift=8.1cm]
+\fill[orange!12] (0,0) rectangle (9.3,4);
+\fill[orange!40] (0,0) -- (9.3,0.75) -- (9.3,3.6) -- cycle;
+\draw[->] (0,0) -- (9.7,0) node[below] {$\log T$};
+\draw[->] (0,0) -- (0,4.3) node[above] {$\log A(T)$};
+\draw[thick,orange!60!black] (0,0) -- (9.3,0.75);
+\draw[thick,orange!60!black] (0,0) -- (9.3,3.6);
+\draw[very thick,black,domain=0:9.3,samples=90] plot (\x,{0.235*\x+0.16*sin(57.3*0.9*\x)*min(1,\x/3)});
+\draw[densely dashed] (0,0) -- (8.6,4);
+\node[left] at (0,0) {$0$}; \node[below] at (0,0) {$T=1$};
+\node[orange!45!black] at (8.0,0.22) {slope $\delta$};
+\node[orange!45!black] at (8.3,2.62) {\small slope $\frac12-\delta$};
+\node at (6.3,3.65) {slope $\frac12$};
+\node at (4.6,-1.0) {(b) the size of the fluctuations};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The inverse of the measured coupling, for a small strength~$v$, with the radius~$R$ on a logarithmic axis. Up to~$R_e$ it follows the line of slope~$-1/(2\pi)$ given by~\eqref{e.beta}, up to a bounded error. The dashed line is the continuation of~\eqref{e.beta}, which reaches zero at~$R_*$. From~$R_e$ on, the measured coupling stays between two positive constants (dark band). (b) The size~$A(T)$ of the fluctuations over the time~$T$ in logarithmic coordinates, with $R_*^2$ as the unit of time. By Theorem~\ref{t.A} the curve lies between the two lines, up to a bounded error, and the same holds if one starts from any other point of the curve. We do not know whether the curve is asymptotic to a line.}\label{f.strong}
+\end{figure}
+
+\subsection{The size of the fluctuations}\label{s.size}
+
+\paragraph{Units.} The equation~\eqref{e.KPZ} is invariant under the change of units $(t,x)\mapsto(R^2t,Rx)$, which turns $(\eps,L,v)$ into $(\eps/R,L/R,v)$. From now on we take $R_*$ as the unit of length and $R_*^2$ as the unit of time. Then
+\begin{equation}\label{e.units}
+\eps=e^{-2\pi/v}<1\,,
+\end{equation}
+and strong coupling means radii $R\geq1$ and times $T\geq1$.
+
+\paragraph{The height that grows from a point.} We consider the equation on the whole plane, and the solution $Z=e^H$ of the linear equation that starts from a unit mass at a point. For $s<t$ with $t-s\geq2$ and $x\in\R^2$ let
+\begin{equation}\label{e.K.intro}
+K_{s,t}(x,y)=Z_t(y)\,,\qquad dZ=\frac12\Delta Z\,dr+\indc_{[s+1,t-1]}(r)\,Z\,dW\quad(r\geq s)\,,\qquad Z_s=\delta_x\,.
+\end{equation}
+The noise is switched off during the first and the last unit of time. For instance $K_{s,s+2}=p_2(y-x)$, where $p_t(x)=(2\pi t)^{-1}e^{-|x|^2/(2t)}$ is the heat kernel. The two intervals without noise smooth the ends over a unit length. Without them, the height at one point would also have fluctuations from all the scales between~$\eps$ and~$1$, which tend to infinity as $v\to0$~\cite{CSZ17,GuTsai}. The random kernel~$K_{s,t}$ is positive, and its mean is $p_{t-s}(y-x)$. The function
+\begin{equation}\label{e.H.two}
+H_{s,t}(x,y)=\log K_{s,t}(x,y)
+\end{equation}
+is the height at time~$t$ above~$y$ that has grown from the point~$x$ at time~$s$. Without noise it would be $\log p_{t-s}(y-x)$. The difference
+\begin{equation}\label{e.G}
+G_{s,t}(x,y)=H_{s,t}(x,y)-\log p_{t-s}(y-x)=H_{s,t}(x,y)+\frac{|x-y|^2}{2(t-s)}+\log\bigl(2\pi(t-s)\bigr)
+\end{equation}
+is the part of the height that is due to the noise. We call it the \emph{gain}. By the Feynman--Kac formula, if $X$ is a Brownian bridge from $(s,x)$ to $(t,y)$, independent of the noise, then
+\begin{equation}\label{e.FK.intro}
+e^{G_{s,t}(x,y)}=\E^{x,y}_{s,t}\Bigl[\exp\Bigl(\int_{s+1}^{t-1}dW_r(X_r)-\frac{w(0)}2(t-s-2)\Bigr)\Bigr]\,,
+\end{equation}
+where the expectation is over the bridge only. For a fixed path the stochastic integral is Gaussian with variance $w(0)(t-s-2)$, and the subtracted term is half of this variance, so that $\E[e^{G_{s,t}(x,y)}]=1$. Physicists call the bridge reweighted by the exponential in~\eqref{e.FK.intro} a \emph{directed polymer}, and the gain is its free energy. A change of~$x$ or~$y$ shifts the bridge by an affine function of time, which does not change the law of the noise along it. So the law of $G_{s,t}(x,y)$ depends on $t-s$ only.
+
+\begin{definition}[Size]\label{d.size}
+Let $G_T=G_{0,T}(0,0)$ for $T\geq2$. The \emph{size} of the fluctuations over the time~$T$ is
+\begin{equation}\label{e.A}
+A(T)=1+\Var[G_T]^{\nf12}\qquad(T\geq2)\,,
+\end{equation}
+and $A(T)=1$ for $1\leq T<2$.
+\end{definition}
+
+We add one so that the size is never small: at $T=2$ the gain is zero and $A(2)=1$.
+
+To first order in the noise, \eqref{e.FK.intro} gives $G_T\approx\E^{0,0}_{0,T}[\int_1^{T-1}dW_r(X_r)]$. Let $X,X'$ be two independent bridges. The vector $X_r-X_r'$ has the law of a Gaussian vector with density~$p_{2r(T-r)/T}$, and so
+\begin{align*}
+\Var[G_T]&\approx\int_1^{T-1}\E\bigl[w(X_r-X_r')\bigr]\,dr=v\int_1^{T-1}\bigl(\rho_\eps*p_{2r(T-r)/T}\bigr)(0)\,dr\\
+&\approx v\int_1^{T-1}\frac T{4\pi r(T-r)}\,dr\approx\frac v{2\pi}\log T\,.
+\end{align*}
+This logarithmic growth is the prediction of the expansion to first order about the free height $\log p_T$; each of the two ends of the bridge contributes $\nf v{4\pi}\log T$. On the other side, if the contributions of different units of time were independent and of order one, the variance would be of order~$T$. The first theorem says that the true growth lies strictly between the two, by powers of~$T$, and that this holds from any time~$S$ to any later time~$T$.
+
+\begin{theoremA}[Growth of the fluctuations]\label{t.A}
+For every $V>0$ there are $\delta\in(0,\nf14)$ and $C<\infty$, depending only on $V$ and~$\rho$, such that for all $0<v\leq V$ and all $T\geq S\geq1$
+\begin{equation}\label{e.growth}
+C^{-1}\Bigl(\frac TS\Bigr)^\delta\leq\frac{A(T)}{A(S)}\leq C\Bigl(\frac TS\Bigr)^{\nf12-\delta}\,.
+\end{equation}
+\end{theoremA}
+
+For $S=1$ this says that $c\,T^{2\delta}\leq\Var[G_T]\leq C\,T^{1-2\delta}$ for large~$T$. In the original units, the time~$T$ is $TR_*^2=T\eps^2e^{4\pi/v}$. The mean of~$G_T$ is linear in~$T$ up to an error of the size of the fluctuations: the limit $\gamma=\lim_{T\to\infty}\nf1T\E[G_T]$ exists, and
+\begin{equation}\label{e.mean}
+\bigl|\E[G_T]-\gamma T\bigr|\leq C\,A(T)\qquad(T\geq2)
+\end{equation}
+(Corollary~\ref{c.growth}). The number~$\gamma$ is the gain per unit of time. It is negative and of order one: $-C\leq\gamma\leq-c$ (Corollary~\ref{c.negative}). Since $\E[e^{G_T}]=1$, Jensen's inequality gives $\gamma\leq0$. The inequality is strict because the fluctuations grow: if $\gamma$ were zero, the high values of~$G_T$ that Corollary~\ref{c.growth} provides would make the mean of~$e^{G_T}$ larger than one. In the original units the mean of $\log\bigl(K_{0,T}(0,0)/p_T(0)\bigr)$ therefore decreases at a rate between $cR_*^{-2}$ and $CR_*^{-2}$ per unit of time, where $R_*^{-2}=\eps^{-2}e^{-4\pi/v}$.
+
+\paragraph{The distance travelled.} For a fixed noise, the weights in~\eqref{e.FK.intro} define a random path~$Y$, the polymer:
+\begin{equation*}
+\E\bigl[f(Y)\,\big|\,W\bigr]=e^{-G_T}\;\E^{0,0}_{0,T}\Bigl[f(X)\,\exp\Bigl(\int_1^{T-1}dW_r(X_r)-\frac{w(0)}2(T-2)\Bigr)\Bigr]\,.
+\end{equation*}
+How far does it go from the straight line? The density of the midpoint~$X_{T/2}$ of the bridge at a point~$x$, divided by its value at zero, is $e^{-2|x|^2/T}$. So a path that goes to the distance~$r$ and comes back pays $2r^2/T$. It can gain about~$A(T)$ by the choice of a favourable region. The two balance at the distance
+\begin{equation}\label{e.r}
+\rr(T)=\sqrt{T\,A(T)}\,.
+\end{equation}
+By Theorem~\ref{t.A}, $\rr(T)\geq c\,T^{\nf12+\nf\delta2}$, which is much larger than the distance~$\sqrt T$ of a Brownian path. By Lemma~\ref{l.paths}, $|Y_u|$ exceeds $a\,\rr(T)$ at some time $u\leq T$ with probability at most $Ce^{-ca^2}$. For a path that starts from the stationary height, Theorem~\ref{t.B} gives a lower bound of the same order on the mean square displacement. If $A(T)=T^\beta$, then~\eqref{e.r} says $\rr(T)=T^{\nf1z}$ with $z=\nf2{(1+\beta)}$, the relation between the growth exponent~$\beta$ and the dynamic exponent~$z$ that physicists derive from the invariance under tilts~\cite{ForsterNelsonStephen,MHKZ89}.
+
+\subsection{The coupling stops growing}
+
+Let $H_0$ be the stationary height on the torus~$\T_L$, whose law is unique modulo the addition of constants (Section~\ref{s.setting}), and let $H_t$ be the solution of~\eqref{e.KPZ} that starts from~$H_0$. We continue functions on the torus periodically to the plane. We recall from~\cite{ALweak} how the effective coupling is measured. The height is smoothed over a time~$s$ by the equation without noise,
+\begin{equation}\label{e.F}
+F_s(H,x)=\log\int_{\R^2}p_s(x-y)\,e^{H(y)}\,dy\,,\qquad
+m_s(y)=\dd{F_s(H,0)}{H(y)}=\frac{p_s(y)\,e^{H(y)}}{\int p_s(z)\,e^{H(z)}\,dz}\,.
+\end{equation}
+The function~$m_s$ tells us how much the smoothed height at the origin feels the height at~$y$. It is a random probability density on the plane, equal to~$p_s$ for a constant height. We write $\langle F\rangle$ for the average of a function~$F$ over the torus. At the radius~$R$ we measure three things: how far $m_s$ spreads, how much the noise during a time~$R^2$ changes the smoothed height at one point, and how much it changes its average over the torus.
+
+\begin{definition}[Measurements at radius~$R$]\label{d.measurements}
+For $\eps\leq R\leq L$ let
+\begin{align}
+\NN_R&=\frac1{\log2}\int_{R^2}^{2R^2}\E\Bigl[\int_{\R^2}\frac{|y|^2}{2s}\,m_s(y)\,dy\Bigr]\,\frac{ds}s\qquad\text{with $m_s$ for the height }H_0\,,\label{e.N}\\
+\VV_R&=\E\bigl[\Var[F_{R^2}(H_{R^2},0)\,|\,H_0]\bigr]\Big/\int_{R^2}^{2R^2}(\rho_\eps*p_{2s})(0)\,ds\,,\label{e.V}\\
+\QQ_R&=\frac{L^2}{R^2}\,\E\Bigl[\Var\bigl[\langle F_{R^2}(H_{R^2},\cdot)\rangle\,\big|\,H_0\bigr]\Bigr]\,,\qquad\qquad g_R=\frac{\QQ_R}{\NN_R^3}\,.\label{e.Q}
+\end{align}
+\end{definition}
+
+The number~$\NN_R$ is the effective diffusivity at radius~$R$: it compares the spread of~$m_s$ with that of the heat kernel, for which $\int|y|^2p_s(y)\,dy=2s$. The number~$\VV_R$ compares the variance of the smoothed height at one point, given the height a time~$R^2$ earlier, with its value for the linear equation $dH=\nf12\Delta H\,dt+dW$ at $v=1$, smoothed linearly, which is the denominator in~\eqref{e.V}, with the heat kernel~$p_{2s}$ of the torus. The number~$\QQ_R$ is the variance of the average over the torus, multiplied by the number $L^2/R^2$ of squares of side~$R$ in the torus. So $\QQ_R$ is the effective strength of the noise on large scales. The coupling~$g_R$ is the analogue of $v=\lambda^2D/(8\nu^3)$ with the effective noise and the effective diffusivity. For the linear equation, smoothed linearly, one has $m_s=p_s$, $\NN_R=1$ and $\VV_R=\QQ_R=g_R=v$.
+
+\begin{theoremA}[The measurements at strong coupling]\label{t.B}
+For every $V>0$ there is $C<\infty$, depending only on $V$ and~$\rho$, such that for $0<v\leq V$, $R\geq1$ and $L\geq C\rr(R^2)$ the four numbers
+\begin{equation}\label{e.strong}
+\frac{\NN_R}{A(R^2)}\,,\qquad \frac{\VV_R}{A(R^2)^2}\,,\qquad \frac{\QQ_R}{A(R^2)^3}\,,\qquad g_R
+\end{equation}
+lie between $C^{-1}$ and~$C$.
+\end{theoremA}
+
+The powers of~$A$ are easy to explain. Let $T=R^2$. The density~$m_T$ spreads over the distance~$\rr(T)$, so
+\begin{equation*}
+\NN_R\approx\frac{\rr(T)^2}T=A(T)\,.
+\end{equation*}
+The smoothed height at one point, given the height a time~$T$ earlier, has fluctuations of the size~$A(T)$, which gives $\VV_R\approx A(T)^2$. Given~$H_0$, the covariance of the smoothed heights at two points is nonnegative, since the height is an increasing function of the noise. Its mean over~$H_0$ is of order~$A(T)^2$ if the distance of the points is at most a small multiple of~$\rr(T)$, and it decays faster than any power beyond~$\rr(T)$. The variance of a spatial average is the integral of the covariance, and so
+\begin{equation*}
+\QQ_R=\frac1T\int_{\T_L}\E\Bigl[\Cov\bigl[F_T(H_T,0)\,,\,F_T(H_T,y)\,\big|\,H_0\bigr]\Bigr]\,dy\approx\frac1T\cdot A(T)^2\cdot\rr(T)^2=A(T)^3\,.
+\end{equation*}
+In the ratio $g_R=\QQ_R/\NN_R^3$ the size~$A(T)$ cancels, whatever its growth is. The effective diffusivity and the effective noise both grow without bound, like powers of the radius, but the coupling does not.
+
+With~\eqref{e.weak} we know the coupling at all scales. We return to the original units for the statement.
+
+\begin{corollary}[The coupling at all scales]\label{c.allscales}
+For every $V>0$ there is $C<\infty$, depending only on $V$ and~$\rho$, such that for $0<v\leq V$ and $R\geq\eps$
+\begin{equation}\label{e.allscales}
+\Bigl|\,\frac1{g_R}-\Bigl(\frac1v-\frac1{2\pi}\log\frac R\eps\Bigr)_+\Bigr|\leq C\,,
+\end{equation}
+provided that $L\geq CR$ if $R\leq R_*$, and $L\geq CR_*\,\rr\bigl((R/R_*)^2\bigr)$ if $R\geq R_*$.
+\end{corollary}
+
+For $R\leq R_e$ this is~\eqref{e.weak}, for $R\geq R_*$ it is Theorem~\ref{t.B}. For $R_e\leq R\leq R_*$, in units of~$R$ the length $\eps e^{2\pi/v}=R_*/R$ lies between $1$ and $R_*/R_e$. This is the condition~\eqref{e.window} of Section~\ref{s.setting}, under which the proof of Theorem~\ref{t.B} for radii of order one shows that $g_R$ lies between two positive constants, and the second term in~\eqref{e.allscales} is $\nf1{2\pi}\log(R_*/R)\leq C$. The same holds for all $R\leq R_*$ if $v$ is not small, since then $R_*/\eps$ is bounded.
+
+\subsection{Limits at strong coupling}\label{s.intro.limits}
+
+Theorem~\ref{t.A} gives the units in which one can look for a limit of the height on large scales: time~$T$, height~$A(T)$ and distance~$\rr(T)$. Let $H_{s,t}(x,y)$ be the logarithm of the kernel~\eqref{e.K.intro} for the periodic noise of the torus~$\T_L$, with $x,y$ in the plane, and let $(H_t)_{t\in\R}$ be the solution of~\eqref{e.KPZ} on the torus that is stationary modulo constants (Section~\ref{s.setting}). With the velocity~$\gamma$ of~\eqref{e.mean} let
+\begin{equation}\label{e.rescaled}
+\begin{aligned}
+\cL^T_{s,t}(x,y)&=\frac{H_{Ts,Tt}\bigl(\rr(T)x,\rr(T)y\bigr)-\gamma T(t-s)}{A(T)}\,,\\
+h^T_t(x)&=\frac{F_1\bigl(H_{Tt},\rr(T)x\bigr)-F_1(H_0,0)-\gamma Tt}{A(T)}\,.
+\end{aligned}
+\end{equation}
+The first function measures the growth from a point. The second one follows the stationary height, smoothed over a unit of time and normalised by $h^T_0(0)=0$. The distance~$\rr(T)$ is chosen so that the free part of the height survives in the limit: by~\eqref{e.G},
+\begin{equation*}
+\frac{\log p_{T(t-s)}\bigl(\rr(T)(y-x)\bigr)}{A(T)}=-\frac{|x-y|^2}{2(t-s)}+o(1)\qquad(T\to\infty)\,.
+\end{equation*}
+We consider sequences $v\leq V$, $T\to\infty$ and~$L$ with $L/\rr(T)\to\infty$. The strength~$v$ may vary along the sequence, and may tend to zero. Every such sequence has a subsequence along which $(\cL^T,h^T)$ converges in law, at finitely many times and locally uniformly in space (Theorem~\ref{t.limit}). The limit $(\cL,h)$ is a pair of random functions $\cL_{s,t}(x,y)$, $s<t$, and $h_t(x)$ which are continuous in all variables. We call it a \emph{strong limit}.
+
+In a strong limit the linear equation for~$e^H$ has become a maximisation. Indeed, let $s<r<t$, and let $T$ be so large that $T(r-s)\geq2$ and $T(t-r)\geq2$. The integral $\int K_{Ts,Tr}(x,z)K_{Tr,Tt}(z,y)\,dz$ is the kernel~$K_{Ts,Tt}(x,y)$ without the noise during $[Tr-1,Tr+1]$. This noise changes the logarithm by a quantity of order one, which disappears after the division by~$A(T)$. And if $f$ is continuous and $f(z)\leq C-c|z|^2$, as $\cL_{s,r}(x,z)+\cL_{r,t}(z,y)$ is because of the parabolas, then $\nf1A\log\int e^{Af(z)}dz\to\max f$ as $A\to\infty$. This gives the first identity below. By~\eqref{e.HC} and a removal of the same kind, $e^{F_1(H_{Tt-1},\cdot)}$ is an integral of $K_{Ts,Tt}$ against $e^{F_1(H_{Ts-1},\cdot)}$, up to a factor of order one. The same argument, and the fact that the height moves little in one unit of time, give the second identity:
+\begin{equation}\label{e.max}
+\cL_{s,t}(x,y)=\max_{z\in\R^2}\bigl\{\cL_{s,r}(x,z)+\cL_{r,t}(z,y)\bigr\}\,,\qquad h_t(y)=\max_{x\in\R^2}\bigl\{h_s(x)+\cL_{s,t}(x,y)\bigr\}\,.
+\end{equation}
+The functions $\cL_{s,t}$ on disjoint time intervals are independent, and the law of $\cL_{s,t}(x,y)+|x-y|^2/(2(t-s))$ does not depend on $x$ and~$y$. From now on we work in the limit, and $T$ is a time in the limit. The solution that starts at the time $-T<0$ from a height~$f$, which may be any continuous function of at most linear growth, is
+\begin{equation}\label{e.hf}
+h^{f,T}_t(x)=\max_{y\in\R^2}\bigl\{f(y)+\cL_{-T,t}(y,x)\bigr\}\qquad(t>-T)\,.
+\end{equation}
+
+How much does this height, at times of order one, remember of~$f$ if the starting time is far in the past? Our third theorem says that after a finite time it remembers nothing but a constant.
+
+\begin{theoremA}[Uniqueness of the stationary height in every strong limit]\label{t.C}
+Let $(\cL,h)$ be a strong limit. Almost surely, for every compact set $E\subset\R\times\R^2$ and every continuous~$f$ with $f(x)=o(|x|)$ as $|x|\to\infty$ there is $T_0<\infty$ such that
+\begin{equation}\label{e.attraction}
+h^{f,T}_t(x)-h^{f,T}_0(0)=h_t(x)\qquad\text{for all }(t,x)\in E\text{ and }T\geq T_0\,.
+\end{equation}
+For each $E$ there are $C,c>0$, which do not depend on the strong limit, such that for every $S\geq C$, with probability at least $1-CS^{-c}$, the identity~\eqref{e.attraction} holds for all $T\geq S$ and all continuous~$f$ with $|f(x)-f(0)|\leq T^{\nf1{50}}(1+|x|)^{\nf9{10}}$.
+
+Consequently the law of~$h_0$ is the only law on continuous functions~$f$ with $f(0)=0$ and $f(x)=o(|x|)$ that is invariant, modulo constants, under the map $f\mapsto\max_y\{f(y)+\cL_{0,1}(y,\cdot)\}$ with $\cL$ independent of~$f$. Moreover the law of~$\cL$ determines the law of~$(\cL,h)$.
+\end{theoremA}
+
+The identity~\eqref{e.attraction} gives the uniqueness of the invariant law: if $f$ has an invariant law, start from it at the time~$-n$. The solution at time zero has the same law for every integer~$n$, and for large~$n$ it agrees with~$h_0$ on any given disk. The stationary height itself satisfies the growth condition of the probability bound for large~$T$. The condition $f(x)=o(|x|)$ cannot be dropped, since the equation has a stationary height for every mean slope. By the invariance under tilts, the theorem holds for each slope (Corollary~\ref{c.slopes}).
+
+Theorem~\ref{t.C} concerns one strong limit at a time. We expect, but cannot prove, that all subsequences have the same limit. Our~$\delta$ is small and not explicit.
+
+\subsection{What was known}\label{s.known}
+
+\paragraph{One space dimension.} For the KPZ equation in one space dimension $A(T)\asymp T^{\nf13}$, and the limits are known: the limit of $\cL^T$ is the directed landscape~\cite{DOV22}, that of the height started from~$f$ is the KPZ fixed point~\cite{MQR21}, obtained from the landscape by~\eqref{e.hf}, and the equation converges to both~\cite{Virag,Wu}. These results rest on exact formulas, which are not known in two dimensions. The stationary heights for all slopes, and the uniqueness of their laws, are known both for the equation~\cite{JanjigianRassoulAghaSeppalainen} and in the limit~\cite{BusaniSeppalainenSorensen}, by proofs that use that in one dimension two paths with ends in opposite order have to cross.
+
+\paragraph{Physics.} In two dimensions the exponents are known from simulations: $A(T)\approx T^{0.24}$~\cite{KellingOdor}, and increments of the stationary height at distance~$r$ are of order~$r^{0.39}$~\cite{PagnaniParisi}. There is no accepted derivation of these values; see~\cite{HalpinHealyZhang}.
+
+\paragraph{The equation at radii up to~$R_*$.} Rigorous results on~\eqref{e.KPZ} in two dimensions concern the limit $v\to0$ with
+\begin{equation*}
+v=\frac{2\pi\hat\beta^2}{\log(R/\eps)}\,,\qquad\text{that is,}\qquad \frac R{R_*}=e^{-2\pi(1-\hat\beta^2)/v}\,,
+\end{equation*}
+at radii of order~$R$ and times of order~$R^2$. For fixed $\hat\beta<1$ the height, centred and averaged against a test function on the scale~$R$, converges after division by~$\sqrt v$ to the solution of the linear equation with a noise of strength $1/(1-\hat\beta^2)$, the Edwards--Wilkinson equation~\cite{ChatterjeeDunlap,Gu20,CSZ20}. In this regime $R/R_*\to0$. If $(1-\hat\beta^2)/v$ converges, then $R/R_*$ has a positive limit, and $e^H$ converges to a random measure, the critical stochastic heat flow~\cite{CSZ23,Tsai24}. Its moments were computed in~\cite{BertiniCancrini,CSZ19,GuQuastelTsai}, its logarithm is studied in~\cite{CriticalKPZ,GuTsai}, and between the two regimes there are Gaussian limits~\cite{CaravennaCottiniRossi}. All these results are discussed in~\cite{ALweak}. In our units the critical flow is the limit $v\to0$ at a \emph{fixed} time~$T$. The strong limits are the limits $T\to\infty$. For the critical flow itself, Berger, Caravenna and Turchi~\cite{BergerCaravennaTurchi} showed that the mass of a disk of radius $e^{cT}\sqrt T$ decreases exponentially in~$T$ if $c\geq0$ is small, and grows if $c$ is large. For polymers on the lattice in dimension $1+2$ the free energy per unit of time is strictly negative at every positive inverse temperature~\cite{Lacoin10}; at high temperature the logarithm of this gap is known to leading order~\cite{BergerLacoin17}, and the gap itself up to a constant factor~\cite{BergerCaravennaTurchi,BergerNakajima}. For Brownian polymers in an environment with spatial correlations that decay fast enough, which include~\eqref{e.KPZ}, Lacoin indicated that the method of~\cite{Lacoin10} gives a strictly negative free energy in dimension $1+2$, and predicted that the logarithm of minus the free energy lies between $-C/v$ and $-c/v$ in our notation~\cite[Section~1]{Lacoin11}. Cao, Rang and Wu proved such bounds for correlations that decay like a power $|x|^{-\vartheta}$ with $\vartheta>2$~\cite{CaoRangWu}; Berger and Cottini determined the exponent to leading order on the lattice, for summable correlations~\cite{BergerCottini}; and Berger, Caravenna and Turchi announce versions of their results for the mollified equation~\cite[Remark~2.6]{BergerCaravennaTurchi}. For~\eqref{e.KPZ} we deduce $-C\leq\gamma\leq-c$ in the units of~$R_*$, uniformly in~$v$, from the growth of the fluctuations (Corollary~\ref{c.negative}). In the original units the free energy per unit of time therefore lies between $-C\eps^{-2}e^{-4\pi/v}$ and $-c\eps^{-2}e^{-4\pi/v}$: the exponent is exact and the prefactor is bounded above and below. These results say that the logarithm of the partition function decreases linearly in time. They give no lower bound on its fluctuations as $T\to\infty$.
+
+\paragraph{Bounds on the fluctuations from above.} In first-passage percolation each edge of a lattice, or each region of space, carries a random cost. The \emph{passage time} between two points is the least cost of a path between them. It is the analogue of $-G_T$, with the minimum over paths in place of the logarithm of an integral. Benjamini, Kalai and Schramm~\cite{BenjaminiKalaiSchramm} proved that the variance of the passage time over a distance~$T$, on the lattice of any dimension $d\geq2$ and for edge costs that take two values with equal probability, is at most $C\,T/\log T$. For directed polymers and for the KPZ equation with smooth noise, bounds of the same order are due to Alexander and Zygouras~\cite{AlexanderZygouras} and to Gu and Komorowski~\cite[Theorem~2.3]{GuKomorowskiOverlap}. A power was gained for rotationally invariant first-passage percolation: $\Var\leq C\,T^{1-\epsilon}$, in the plane by Basu, Sidoravicius and Sly~\cite{BSS26}, and in every dimension $d\geq2$ by Armstrong and Bou-Rabee~\cite{ArmstrongBouRabeeFPP}. For~\eqref{e.KPZ}, Theorem~\ref{t.A} saves a power of~$T$ over the bound of order $T/\log T$: it gives $\Var[G_T]\leq C\,T^{1-2\delta}$.
+
+\paragraph{Bounds from below.} In the plane, the variance of the passage time grows at least like $\log T$~\cite{NewmanPiza,DHHX}. For rotationally invariant models in the plane, Basu, Sidoravicius and Sly~\cite{BSS23} proved that it grows like a power, also between two scales. They assume a polynomial lower bound at each scale, and verify it by an argument of Newman and Piza that uses planarity and the curvature of the limit shape. For directed polymers with correlated noise, Lacoin~\cite{Lacoin11} proved that $\Var[\log Z_T]$ grows like a power of~$T$, and that the path moves by more than~$T^{\nf12+c}$, if the covariance of the noise decays slowly: like $|x|^{-\theta}$ with $\theta<\nf43$ for the first result and $\theta<2$ for the second, in two transverse dimensions. The noise in~\eqref{e.KPZ} has finite range.
+
+\paragraph{Stationary heights.} For a Hamilton--Jacobi equation with random forcing on a torus, or for~\eqref{e.KPZ} on a torus, the solution forgets its initial height~\cite{Sinai91}, at an exponential rate and in any dimension~\cite{IKZ,Rosati}. The rate depends on the side of the torus. In infinite volume, existence and uniqueness of stationary solutions with a given slope are a conjecture for a class of such equations~\cite{BakhtinKhanin}. They were proved for the Burgers equation with Poissonian forcing on the line~\cite{BakhtinCatorKhanin}, and for forcing that is white in time, on the line, in~\cite{LiGlobal}. For first-passage percolation Alexander~\cite{AlexanderGeneral} studied geodesics in general dimension, under assumptions on the fluctuations and on the curvature of the limit shape, and proved coalescence in the plane.
+
+\subsection{What is new}\label{s.new}
+
+\paragraph{What makes strong coupling difficult.} At weak coupling the smoothed height is close to a Gaussian field, and one can expand in the small coupling. For $T\gg1$ both tools are lost. The second moment $\E[e^{2G_T}]$ grows exponentially in~$T$, although $\E[G_T]\leq0$, so the moments of $e^H$ say nothing about a typical height. And there is no small parameter. What remains is that the kernels~$K_{s,t}$ are positive, that the kernels of disjoint time intervals are independent, and that their laws are invariant under tilts. Passage times have the corresponding properties: a path through prescribed points bounds the passage time from above, as it bounds the kernel from below in~\eqref{e.join.sketch}, and the costs in disjoint regions are independent. These properties do not give a lower bound on the fluctuations by themselves. In $G_T$ the noise of each unit of time is averaged over the positions that the path may take. A path with many positions to choose from averages more, and one has to exclude that the fluctuations are averaged out altogether.
+
+\paragraph{Strong coupling from any strength.} The constants in the results on polymers and passage times quoted above depend on the law of the medium. Ours are uniform as $v\to0$, when $R_*/\eps=e^{2\pi/v}$ is enormous: they describe what happens to the marginally relevant flow~\eqref{e.beta} after perturbation theory has failed.
+
+\paragraph{A coupling that can be measured at strong coupling.} The definition of~$g_R$ is the same at all radii. Theorem~\ref{t.B} says that it is of order one at strong coupling, although the diffusivity and the noise grow without bound. This is a form of the relation~\eqref{e.r} between the exponents which makes sense, and holds, without exponents. The relation was proved for first-passage percolation by Chatterjee~\cite{Chatterjee13} and for directed polymers by Auffinger and Damron~\cite{AuffingerDamron}, assuming that the exponents exist and, for polymers, that the limit shape has curvature exponent two. Without such an assumption, versions of it were proved for rotationally invariant first-passage percolation in the plane~\cite[Theorem~2]{BSS23}, and for minimal surfaces in a random environment, among them paths with any number of transverse dimensions~\cite[Theorems~1.4--1.6]{DembinElboimHadasPeled}.
+
+\paragraph{Fluctuations that grow like a power.} To our knowledge, Theorem~\ref{t.A} is the first lower bound by a power, or by any function that tends to infinity, for the fluctuations of the KPZ equation with smoothed noise on the plane, with $e^H$ started from a point, as the time tends to infinity at a fixed strength, or equivalently of a Brownian directed polymer in two transverse dimensions in a Gaussian noise of finite range as its length tends to infinity. (The fluctuations from small scales, removed in~\eqref{e.K.intro}, have another origin.) By Theorem~\ref{t.B} we also have
+\begin{equation*}
+\NN_R\geq c\,R^{2\delta}\qquad(R\geq1)\,.
+\end{equation*}
+So a path that ends at the origin, and starts from the stationary height at a time~$s$ between $R^2$ and~$2R^2$ earlier, has a mean square displacement which exceeds~$R^2$ by a power. The proof of the lower bound does not use planarity, for there is none. It compares means: if the fluctuations did not grow, the random path could choose among so many separate favourable regions that its mean gain would be larger than it is. The number of regions is an area, and this is where the dimension enters.
+
+\paragraph{Uniqueness without planarity.} Two paths in the plane, as functions of time, need not cross. We show that optimal paths from far away nevertheless meet, with probability one, because the noise has rare regions that attract all of them. The proof uses a level of the gain at which one exceptional crossing of a region is much more likely than two disjoint ones. Before the limit the height is the logarithm of an integral over all Brownian paths, as in~\eqref{e.FK.intro}; optimal paths appear only in the limit.
+
+\subsection{Organisation}
+
+Section~\ref{s.setting} introduces the random kernels, the random path and the conventions. Section~\ref{s.strategy} describes the proofs. Section~\ref{s.products} collects the estimates on positive kernels on which the paper rests. The two bounds of Theorem~\ref{t.A} are proved in Sections~\ref{s.lower} and~\ref{s.upper}, and Theorem~\ref{t.B} and Corollary~\ref{c.allscales} in Section~\ref{s.measurements}. Section~\ref{s.limits} constructs the strong limits, Section~\ref{s.meetings} shows that their optimal paths meet, and Section~\ref{s.uniqueness} proves Theorem~\ref{t.C}. The companion paper~\cite{ALweak} is used only for the existence of the stationary height, for the problem of two particles that defines the running coupling, and in Corollary~\ref{c.allscales}.
+
+\subsection{The use of artificial intelligence}
+
+The proofs were developed, and the paper was written, by AI agents, building on the work of Armstrong and Loher~\cite{ALweak}. The theorems, with the propositions and lemmas on which they rest, have been proved in the Lean~4 proof assistant. The formal proofs, and a guide to this paper and its two companions, are available at
+\begin{center}
+\url{https://github.com/amelieloher/euclidean-field-theories/tree/main/kpz-2d}\,.
+\end{center}

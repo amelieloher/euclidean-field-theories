@@ -1,0 +1,398 @@
+\section{Contraction}
+\label{s.contraction}
+
+In this section we prove Proposition~\ref{p.contraction}: over many steps the remainder is damped by the product $J_mJ_{m+1}\cdots$ of the Gaussian links of Section~\ref{s.perturbative}, which are the leading order of the links of the exact step. By~\eqref{e.onestep} one step pulls the remainder back by the link~$J_m$ and averages it over~$Z_m$, up to an error of higher order and the term with~$\lambda_m$. Up to gradients, the pullback by the product of $j$ links makes the third derivative smaller by a factor of order~$\ell_j^{-1}$, up to a fixed power of~$\log\beta_m$. The symbol of the pullback of a quadratic form without Maxwell coefficient is at most of order $b^{-2j}|k|^4$ (Lemma~\ref{l.scaling}(ii)). The Maxwell coefficient is reproduced, and it determines~$\lambda_m$. The proposition follows from Theorem~\ref{t.contraction} on arbitrary sequences of functions of the fields on~$\Z^4$. This theorem is deterministic: the only random variables are the Gaussian fields~$Z_m$ of Section~\ref{s.perturbative}. Distances between links are those of Section~\ref{s.linear}.
+
+\subsection{The theorem and its application}
+\label{s.abstract}
+
+\begin{definition}[Weakly local actions]
+\label{d.weaklylocal}
+Let $\beta\ge3$. A \emph{weakly local action with parameter~$\beta$} is a formal sum
+\begin{equation*}
+\mathcal R(A)=\sum_{x\in\Z^4}\sum_Xa_X(\theta_xU)\,,\qquad U=\exp(\beta^{-\nf12}A)\,,
+\end{equation*}
+of functions of the fields~$A$ on~$\Z^4$ with values in the Lie algebra. Here $X$ runs over the finite sets of links of~$\Z^4$, $a_X$ is a gauge invariant function of the links in~$X$ with three continuous derivatives, and $\mathcal R$ is invariant under the symmetries of~$\Z^4$. Moreover there are constants $c,C>0$ such that for $1\le j\le3$, every field~$A$, every link~$e$ and every $R\ge0$
+\begin{equation}
+\label{e.decay}
+\sum_{\mathfrak r}\sum_{e_2,\ldots,e_j}\Big|\frac{\partial^j\mathfrak r}{\partial A_e\,\partial A_{e_2}\cdots\partial A_{e_j}}(A)\Big|\le C\beta^C\exp\Big(-\frac{c\,R}{1+(\log\beta)^2}\Big)\,,
+\end{equation}
+where $\mathfrak r$ runs over the functions $A\mapsto a_X(\theta_xU)$ whose support, a translate of~$X$, contains~$e$ and a link at distance at least~$R$ from~$e$.
+\end{definition}
+
+As for local actions, we only use the derivatives of~$\mathcal R$ with respect to given links, here of the orders one to three. They are the sums of the derivatives of the terms, which converge absolutely by~\eqref{e.decay}. We do not assume that the sum of the third derivatives is continuous. The functions~$\mathfrak r$ are called the \emph{terms} of~$\mathcal R$. The norm~\eqref{e.norm} is defined for weakly local actions, with their parameter in place of~$\beta_m$.
+
+\begin{theorem}[Contraction]
+\label{t.contraction}
+Let $u\ge0$ and $M\ge1$, and let $\beta_0,\ldots,\beta_M\ge3$ satisfy~\eqref{e.rough} for $0\le m<M$. For $0\le m\le M$ let $\mathcal R_m$ be a weakly local action with parameter~$\beta_m$, with constants in~\eqref{e.decay} which do not depend on~$m$, and let $\lambda_0,\ldots,\lambda_{M-1}$ be real numbers. Suppose that the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal R_0=0$, and for every~$m$ the first derivative of~$\mathcal R_m$ at $A=0$ and the Maxwell coefficient of its second derivative at $A=0$ vanish.
+
+\item For all $D\ge1$ and $\eps>0$ there is a constant $C(D,\eps)$ such that $\|\mathcal R_m\|_D\le C(D,\eps)\,\beta_m^{-u+\eps}$ for $0\le m\le M$.
+
+\item For all $D\ge1$ and $\eps>0$ there is a constant $C(D,\eps)$ such that for $0\le m<M$ the norm~$\|\cdot\|_D$ of the function~\eqref{e.onestep} of~$B$, taken with~$\beta_m$, is at most $C(D,\eps)\,\beta_m^{-u-\nf12+\eps}$.
+\end{enumerate}
+Then for all $D\ge1$ and $\eps>0$ there is a constant~$C'$ such that
+\begin{equation*}
+\|\mathcal R_m\|_D\le C'\beta_m^{-u-\nf12+\eps}\quad(0\le m\le M)\,,\qquad|\lambda_m|\le C'\beta_m^{-u-\nf12+\eps}\quad(0\le m<M)\,.
+\end{equation*}
+The constant~$C'$ depends only on $N$, $u$, $D$, $\eps$ and the constants in the hypotheses. In particular it does not depend on $M$, on~$m$ and on the numbers~$\beta_m$.
+\end{theorem}
+
+The Maxwell coefficient in~(i) is defined by Lemma~\ref{l.quadratic}. Indeed, the second derivative at $A=0$ is invariant under the symmetries of~$\Z^4$ and under conjugation by constants. By~\eqref{e.decay} its norm~\eqref{e.formnorm} is finite for some $\nu>0$, which depends on~$\beta_m$. It vanishes on gradients, because $\mathcal R_m$ is gauge invariant and its first derivative vanishes at $A=0$; see~\eqref{e.orbit} below.
+
+The bound~\eqref{e.decay} holds at every field, but its right side is large. The smallness of three derivatives on bounded fields gives no modulus of continuity for the third derivative. In the proof such a modulus follows from the recursion in~(iii), because an average over~$Z_m$ is smoother than the function which is averaged.
+
+\begin{proof}[Proof of Proposition~\ref{p.contraction}]
+Let $U_0,\ldots,U_M$ be the fields which are defined. If $M=0$, there is nothing to prove, since $\mathcal R_0=0$. Let $M\ge1$. We verify the hypotheses of Theorem~\ref{t.contraction} for the remainders~\eqref{e.remainder} and the numbers~\eqref{e.lambdam}. By Axiom~\ref{a.step} the numbers~$\beta_m$ satisfy~\eqref{e.rough}. They are at least~$3$, for $m\ge1$ because $H_m$ is admissible, and for $m=0$ because $\beta_0\ge\beta_1$. In this proof $c$ and~$C$ depend only on $N$ and~$q$.
+
+\emph{Step 1.} We show that $\mathcal R_m$ is a weakly local action with parameter~$\beta_m$, with constants $c$ and~$C$. Its terms are those of $\beta_mW$, the functions~$E_X$ which are retained in~$\bar S_m$, and those of the actions $-\beta_m^{1-h}W_{m,h}$ with $0\le h\le q$. All of them are gauge invariant functions of finitely many links of~$U$ with six continuous derivatives, and $\mathcal R_m$ is invariant under the symmetries of~$\Z^4$.
+
+The bound~\eqref{e.decay} for $1\le j\le3$ is the bound~\eqref{e.everyfield}, which holds for~$\mathcal R_m$ with constants depending only on $N$ and~$q$, since the actions~$W_{m,h}$ have the bounds in part~(i) of Definition~\ref{d.admissible} by part~(iv) of Proposition~\ref{p.perturbative}.
+
+\emph{Step 2.} We verify~(i). We have $\mathcal R_0=0$, since $S_0$ is Wilson's energy $\beta W_{0,0}$ and the actions~$W_{0,h}$ with $h\ge1$ vanish. The derivative of~$\mathcal R_m$ at $A=0$ with respect to~$A_e$ is a linear function on the Lie algebra which is invariant under conjugation, so it vanishes. By Lemma~\ref{l.torusmoment} the second derivative of~$\bar S_m$ at the flat field on~$\Z^4$ has the Maxwell coefficient~$\beta_m$. By part~(ii) of Proposition~\ref{p.perturbative} this is also the Maxwell coefficient of the second derivative of the sum which is subtracted in~\eqref{e.remainder}. So after the rescaling in~\eqref{e.remainder}, the Maxwell coefficient of $D^2\mathcal R_m(0)$ is zero.
+
+The hypotheses (ii) and~(iii) of the theorem are those of the proposition, and no constant depends on $n$, $L$, $\beta$ or~$m$. So Theorem~\ref{t.contraction} gives both claims.
+\end{proof}
+
+\subsection{Localisation and smoothing}
+\label{s.smoothing}
+
+In the rest of this section we assume the hypotheses of Theorem~\ref{t.contraction}. The constants $c$ and~$C$ depend only on~$N$, on~$u$, on the constants in the hypotheses, and on the exponents~$D$ which occur in the statement in question.
+
+Let $w\ge0$. A nonnegative quantity which belongs to a level~$m$, and which may depend on links and fields, is \emph{of order~$w$} if for every $\eps>0$ it is at most $C(\eps)\beta_m^{-w+\eps}$. Here $C(\eps)$ depends on~$\eps$ and otherwise only on what $C$ depends on, so the bound is uniform in the links and fields. The quantity is \emph{of every order} if it is of order~$w$ for every $w\ge0$. This agrees with Definition~\ref{d.order}.
+
+A power of $\log\beta_m$ times a quantity of order~$w$ is of order~$w$. By~\eqref{e.rough} the numbers~$\beta_m$ decrease in~$m$. So for $w>0$ a quantity which belongs to a level $i\le m$ and is of order~$w$ there is also of order~$w$ at the level~$m$.
+
+The norms of derivatives which occur below are at most $C\beta_m^C$, by~\eqref{e.decay} and the bounds for~$J_m$, and so is~$|\lambda_m|$ by~(iii). To show that such a quantity is of order~$w$ it is enough to consider values of~$\beta_m$ which are larger than a constant of the type~$C$. In the proofs we therefore assume that $\beta_m$ is as large as required, in this sense. Since $0<\beta_m-\beta_{m+1}\le C$, we then have $(\log\beta_m)^D\le(\log\beta_{m+1})^{D+1}$. So it makes no difference for the order of a quantity whether a norm is taken with $\beta_m$ or with~$\beta_{m+1}$, if the bound is known for every~$D$.
+
+For a form~$F$ of degree $l\le3$, a link~$e$ and $D\ge0$ let
+\begin{equation}
+\label{e.rownorm}
+\|F\|_{e,D}\coloneqq\sum_{e_2,\ldots,e_l}\big(1+\mathrm{diam}\{e,e_2,\ldots,e_l\}\big)^D\,|F(e,e_2,\ldots,e_l)|\,.
+\end{equation}
+The norm $\|\mathcal R_m\|_D$ is the supremum of $\|D^l\mathcal R_m(A)\|_{e,D}$ over $1\le l\le3$, over the links~$e$ and over the fields with $|A|\le(\log\beta_m)^D$. The Gaussian fields which appear in the argument of~$\mathcal R_m$ are not bounded on the infinite lattice. For a field~$A$ we therefore let
+\begin{equation*}
+|A|_{e,D}\coloneqq\sup_f\frac{|A_f|}{(1+|e-f|)^D}\,,
+\end{equation*}
+and we work with the larger set of fields with $|A|_{e,D}\le(\log\beta_m)^D$, which may grow with the distance from~$e$. Let $Y_m(e)$ be the set of links~$f$ with $|e-f|\le(\log\beta_m)^4$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Localisation]
+\label{l.localisation}
+Let $0\le m\le M$, $1\le l\le3$ and $D\ge1$, and let $e$ be a link.
+\begin{enumerate}[label=(\roman*)]
+\item For every field~$A$ we have $\|D^l\mathcal R_m(A)\|_{e,D}\le C\beta_m^C$. The part of this sum which comes from the terms of~$\mathcal R_m$ whose support is not contained in~$Y_m(e)$ is of every order. In particular $\|D^l\mathcal R_m(A)-D^l\mathcal R_m(A')\|_{e,D}$ is of every order if $A=A'$ on~$Y_m(e)$.
+
+\item Let $w\ge0$. If for every $D\ge1$ the supremum of $\|D^l\mathcal R_m(A)\|_{e,D}$ over~$e$ and $|A|\le(\log\beta_m)^D$ is of order~$w$, then for every $D\ge1$ the supremum over~$e$ and $|A|_{e,D}\le(\log\beta_m)^D$ is of order~$w$. By hypothesis this holds with $w=u$.
+
+\item Let $|A|_{e,D}\le(\log\beta_m)^D$, and let $Z$ be a centred Gaussian field whose components have variance at most $(\log\beta_m)^{2D}$. Then the probability that $|A+Z|_{e,D+2}>(\log\beta_m)^{D+2}$ is of every order, and $\E[\|D^l\mathcal R_m(A+Z)\|_{e,D}^2]$ is of order~$2u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) A term contributes to the sum only if its support contains $e,e_2,\ldots,e_l$. If the largest distance from~$e$ to a link of the support lies in $[R,R+1)$ with an integer~$R$, then the diameter of $\{e,e_2,\ldots,e_l\}$ is at most $2R+2$. So by~\eqref{e.decay}
+\begin{equation*}
+\|D^l\mathcal R_m(A)\|_{e,D}\le\sum_{R\ge0}(2R+3)^D\,C\beta_m^C\exp\Big(-\frac{cR}{1+(\log\beta_m)^2}\Big)\le C\beta_m^C\,.
+\end{equation*}
+The terms whose support is not contained in~$Y_m(e)$ give the part of the sum with $R\ge(\log\beta_m)^4-1$, which is at most $C\beta_m^C\exp(-c(\log\beta_m)^2)$. This is of every order. If $A=A'$ on~$Y_m(e)$, the other terms have the same derivatives at $A$ and at~$A'$.
+
+(ii) Let $|A|_{e,D}\le(\log\beta_m)^D$, and let $A'$ be the field which equals~$A$ on~$Y_m(e)$ and vanishes elsewhere. Then $|A'|\le(\log\beta_m)^D(1+(\log\beta_m)^4)^D\le(\log\beta_m)^{6D}$, so $\|D^l\mathcal R_m(A')\|_{e,D}$ is of order~$w$. By~(i) the same holds for~$A$.
+
+(iii) The component of~$Z$ at~$f$ is larger than $(\log\beta_m)^{D+1}(1+|e-f|)^{D+1}$ with probability at most $C\exp(-c(\log\beta_m)^2(1+|e-f|)^2)$. The sum over~$f$ is of every order, and outside these events $|A+Z|_{e,D+2}\le(\log\beta_m)^{D+2}$ if $\log\beta_m\ge2$. On the exceptional event we bound $\|D^l\mathcal R_m(A+Z)\|_{e,D}$ by~(i), and on its complement by~(ii) with $D+2$ in place of~$D$.
+\end{proof}
+
+\begin{lemma}[Smoothing]
+\label{l.smoothing}
+Let $0\le m<M$ and $D\ge1$, let $e$ be a link, and let $A$ and~$A'$ be fields with $A=A'$ on~$\mathcal T$. For every $w\ge0$
+\begin{equation}
+\label{e.smoothing}
+\big\|\E[D^3\mathcal R_m(A+Z_m)]-\E[D^3\mathcal R_m(A'+Z_m)]\big\|_{e,D}\le C\beta_m^C\max_{f\in Y_m(e)}|A_f-A'_f|+C(w)\beta_m^{-w}\,.
+\end{equation}
+If $|A|_{e,D}$ and~$|A'|_{e,D}$ are at most $(\log\beta_m)^D$, then the factor $C\beta_m^C$ can be replaced by $C(\eps)\beta_m^{-u+\eps}$, for every $\eps>0$. The constants do not depend on $e$, $A$ and~$A'$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal R^e_m$ be the sum of the terms of~$\mathcal R_m$ whose support contains~$e$ and is contained in~$Y_m(e)$. By~\eqref{e.decay} its third derivatives, taken term by term, are bounded Borel functions of the field on~$Y_m(e)$. By Lemma~\ref{l.localisation}(i) we may replace $\mathcal R_m$ by~$\mathcal R_m^e$ in~\eqref{e.smoothing}, since this changes the left side by a quantity of every order.
+
+Let $\dot A=A'-A$, which vanishes on~$\mathcal T$. Let $\Gamma_Y$ be the covariance matrix of the components of~$Z_m$ at the links of $Y_m(e)\setminus\mathcal T$. By Lemmas \ref{l.km}(ii) and~\ref{l.fluctuation}(i) it is at least~$c$. Let $G$ be a bounded Borel function of the field on~$Y_m(e)$. For $0\le s\le1$ we write the expectation of $G(A+s\dot A+Z_m)$ as an integral over the links of $Y_m(e)\setminus\mathcal T$ against the Gaussian density with mean $A+s\dot A$ and covariance~$\Gamma_Y$, and differentiate the density. This gives
+\begin{equation*}
+\frac{\dd}{\dd s}\,\E\big[G(A+s\dot A+Z_m)\big]=\E\big[G(A+s\dot A+Z_m)\,\ip{\dot A}{\Gamma_Y^{-1}Z_m}\big]\,,
+\end{equation*}
+where the inner product is over the same links; for bounded Borel functions~$G$ this holds because the translates of a Gaussian density are differentiable in~$L^1$. The set $Y_m(e)\setminus\mathcal T$ has at most $C(\log\beta_m)^{16}$ links. So the variance of the last factor is
+\begin{equation*}
+\ip{\dot A}{\Gamma_Y^{-1}\dot A}\le C(\log\beta_m)^{16}\max_{f\in Y_m(e)}|A_f-A'_f|^2\,.
+\end{equation*}
+
+We apply this to the functions $G=D^3\mathcal R_m^e(\cdot)(e,e_2,e_3)$, multiply by the weights in~\eqref{e.rownorm}, sum over $e_2$ and~$e_3$, and integrate over~$s$. By the Cauchy--Schwarz inequality the left side of~\eqref{e.smoothing}, with $\mathcal R_m^e$ in place of~$\mathcal R_m$, is at most
+\begin{equation*}
+C(\log\beta_m)^8\max_{f\in Y_m(e)}|A_f-A'_f|\,\sup_{0\le s\le1}\E\big[\|D^3\mathcal R^e_m(A+s\dot A+Z_m)\|_{e,D}^2\big]^{\nf12}\,.
+\end{equation*}
+The last factor is at most $C\beta_m^C$ by Lemma~\ref{l.localisation}(i). If $|A|_{e,D}$ and $|A'|_{e,D}$ are at most $(\log\beta_m)^D$, then so is $|A+s\dot A|_{e,D}$. In this case the last factor is of order~$u$ by Lemma~\ref{l.localisation}(i) and~(iii), since the components of~$Z_m$ have variance at most~$C$.
+\end{proof}
+
+The lemma uses no bound for a fourth derivative of~$\mathcal R_m$. Now we pass to the recursion. We say that a field~$B$ has at most polynomial growth if $|B|_{e,D}<\infty$ for some $D$ and~$e$. For such fields at scale~$\ell_{m+1}$ and $0\le m<M$ let
+\begin{equation}
+\label{e.third}
+\Xi_{m+1}(B)\coloneqq D^3\mathcal R_{m+1}(B)-J_m^*\,\E\big[D^3\mathcal R_m(J_mB+Z_m)\big]\,,
+\end{equation}
+where $J_m^*F$ is the form $F(J_m\,\cdot\,,J_m\,\cdot\,,J_m\,\cdot\,)$, the pullback by the Gaussian link~$J_m$, as in Lemma~\ref{l.scaling}.
+
+\begin{lemma}[One step for the third derivative]
+\label{l.thirdstep}
+Let $D\ge1$ and let $e$ be a link.
+\begin{enumerate}[label=(\roman*)]
+\item Let $0\le m<M$. If $B$ has at most polynomial growth, then $\|\Xi_{m+1}(B)\|_{e,D}\le C\beta_m^C$. If $|B|_{e,D}\le(\log\beta_m)^D$, then $\|\Xi_{m+1}(B)\|_{e,D}$ is of order $u+\nf12$.
+
+\item Let $0\le m\le M$ and let $|B|$ and~$|B'|$ be at most $(\log\beta_m)^D$. For every $\eps>0$
+\begin{equation*}
+\big\|D^3\mathcal R_m(B)-D^3\mathcal R_m(B')\big\|_{e,D}\le C(\eps)\,\beta_m^{-u+\eps}\,|B-B'|+C(\eps)\,\beta_m^{-u-\nf12+\eps}\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove~(i) first for bounded fields, where it follows from hypothesis~(iii) of the theorem, and then for growing fields by localisation. Part~(ii) follows from~(i) and Lemma~\ref{l.smoothing}.
+
+\emph{Step 1.} We bound the pullback of a form. Let $F$ be a form of degree $l\le3$ at scale~$\ell_m$ and let $e$ be a link at scale~$\ell_{m+1}$. Then
+\begin{equation}
+\label{e.pullback}
+\|J_m^*F\|_{e,D}\le C\sum_f|J_m(f,e)|\,(1+|f-be|)^D\,\|F\|_{f,D}\,.
+\end{equation}
+Indeed, the coefficients of $J_m^*F$ are sums of $F(f_1,\ldots,f_l)\prod_sJ_m(f_s,e_s)$ over $f_1,\ldots,f_l$, and the diameter of $\{e_1,\ldots,e_l\}$ is at most that of $\{f_1,\ldots,f_l\}$ plus $2\sum_s|f_s-be_s|$. By~\eqref{e.uniform} the sums $\sum_{e_s}|J_m(f_s,e_s)|(1+2|f_s-be_s|)^D$ are bounded. This proves~\eqref{e.pullback}. By~\eqref{e.uniform} the right side is at most $C\sup_f\|F\|_{f,D}$. With Lemma~\ref{l.localisation}(i) we obtain the first claim in~(i).
+
+\emph{Step 2.} Let $|B|\le(\log\beta_m)^D$. Let $\vartheta=(\beta_m/\beta_{m+1})^{\nf12}$, so that $1\le\vartheta\le1+C\beta_m^{-1}$, and let $\mathcal X$ be the function~\eqref{e.onestep}. Its last term has no third derivative. We take the third derivative of~$\mathcal X$ at the field $\vartheta B$, solve for $D^3\mathcal R_{m+1}(B)$ and insert the result in~\eqref{e.third}. This gives
+\begin{align*}
+\Xi_{m+1}(B)&=\vartheta^3J_m^*\Big(\E\big[D^3\mathcal R_m(\vartheta J_mB+Z_m)\big]-\E\big[D^3\mathcal R_m(J_mB+Z_m)\big]\Big)\\
+&\qquad+(\vartheta^3-1)\,J_m^*\,\E\big[D^3\mathcal R_m(J_mB+Z_m)\big]+\vartheta^3D^3\mathcal X(\vartheta B)\,.
+\end{align*}
+The fields $J_mB$ and $\vartheta J_mB$ vanish on~$\mathcal T$, they are bounded by $C(\log\beta_m)^D$, and they differ by at most $C\beta_m^{-1}(\log\beta_m)^D$. By Lemma~\ref{l.smoothing}, with $D+1$ in place of~$D$, and~\eqref{e.pullback} the norm $\|\cdot\|_{e,D}$ of the first term on the right is of order $u+1$. By Lemma~\ref{l.localisation}(iii) so is that of the second. That of the third is of order $u+\nf12$ by hypothesis~(iii) of the theorem, since $|\vartheta B|\le(\log\beta_m)^{D+1}$.
+
+\emph{Step 3.} Let $|B|_{e,D}\le(\log\beta_m)^D$, let $B'$ be the field which equals~$B$ at the links~$f$ with $|e-f|\le(\log\beta_m)^5$ and vanishes elsewhere, and let $B''=B-B'$. Then $|B'|\le(\log\beta_m)^{7D}$, and by Step~2 the second claim in~(i) holds for~$B'$. By Lemma~\ref{l.localisation}(i), $\|D^3\mathcal R_{m+1}(B)-D^3\mathcal R_{m+1}(B')\|_{e,D}$ is of every order, since $B=B'$ on~$Y_{m+1}(e)$. For the second term in~\eqref{e.third} we use~\eqref{e.pullback}. It remains to show that
+\begin{equation*}
+\sum_f|J_m(f,e)|\,(1+|f-be|)^D\,\big\|\E[D^3\mathcal R_m(J_mB+Z_m)]-\E[D^3\mathcal R_m(J_mB'+Z_m)]\big\|_{f,D}
+\end{equation*}
+is of every order.
+
+The links~$f$ with $|f-be|>(\log\beta_m)^4$ contribute at most $C\beta_m^C\exp(-c(\log\beta_m)^4)$ by~\eqref{e.uniform} and Lemma~\ref{l.localisation}(i). For the other~$f$ we use~\eqref{e.smoothing}. A link $g\in Y_m(f)$ satisfies $|g-be|\le2(\log\beta_m)^4$. At the links~$h$ where $B''$ does not vanish we have $|h-e|>(\log\beta_m)^5$, and so $|g-bh|\ge b|h-e|-|g-be|\ge|h-e|$. By~\eqref{e.uniform}
+\begin{equation*}
+\big|(J_mB'')_g\big|\le C\sum_{h\,:\,|h-e|>(\log\beta_m)^5}e^{-c|h-e|}\,(\log\beta_m)^D\,(1+|h-e|)^D\,,
+\end{equation*}
+which is of every order. This proves~(i).
+
+\emph{Step 4.} We prove~(ii). For $m=0$ the left side vanishes. For $m\ge1$ we express $D^3\mathcal R_m(B)$ and $D^3\mathcal R_m(B')$ by~\eqref{e.third}. The norms of $\Xi_m(B)$ and $\Xi_m(B')$ are of order $u+\nf12$ by~(i). The fields $J_{m-1}B$ and $J_{m-1}B'$ vanish on~$\mathcal T$ and differ by at most $C|B-B'|$. So Lemma~\ref{l.smoothing} and~\eqref{e.pullback}, at the level $m-1$, bound the difference of the two expectations in~\eqref{e.third}. Here $\beta_{m-1}\le C\beta_m$.
+\end{proof}
+
+\subsection{Gauge transformations}
+\label{s.gauge}
+
+By gauge invariance the third derivative is smaller by a factor of order~$\beta_m^{-\nf12}$ if one of its arguments is a gradient, and it changes only by an amount of this size if a gradient is added to the field.
+
+\begin{lemma}[Gauge identities]
+\label{l.gauge}
+Let $0\le m\le M$ and $D\ge1$, and let $e$ be a link with initial point~$x$. Let $\phi$ be a function on~$\Z^4$ with values in the Lie algebra and $|\phi(y)|\le(\log\beta_m)^D(1+|x-y|)^D$ for all~$y$. Let $A$ and~$A_2$ be fields with $|A|_{e,D},|A_2|_{e,D}\le(\log\beta_m)^D$, and let $A_1$ be a field with $|A_1|\le1$ which vanishes outside~$e$. Then
+\begin{equation*}
+\big|D^3\mathcal R_m(A)[A_1,A_2,\nabla\phi]\big|\qquad\text{and}\qquad\big\|D^3\mathcal R_m(A+\nabla\phi)-D^3\mathcal R_m(A)\big\|_{e,D}
+\end{equation*}
+are of order $u+\nf12$.
+\end{lemma}
+
+\begin{proof}
+We differentiate the identity which says that $\mathcal R_m$ does not change under the gauge transformation $\exp(-\beta_m^{-\nf12}\phi)$. On the fields~$A$ this transformation is the addition of~$\nabla\phi$ up to an error of order~$\beta_m^{-\nf12}$.
+
+\emph{Step 1.} We may assume that $A$, $A_2$ and~$\phi$ vanish at distances larger than $(\log\beta_m)^5$ from~$x$, and that they are bounded by $(\log\beta_m)^{7D}$. To see this we replace them by zero at these distances. The fields $A$, $A_2$ and~$\nabla\phi$ do not change on~$Y_m(e)$, so the terms of~$\mathcal R_m$ whose support is contained in~$Y_m(e)$ contribute the same as before. The other terms contribute a quantity of every order to both expressions, before and after the change. This follows from Lemma~\ref{l.localisation}(i), where for the first expression we use the exponent~$2D$, since
+\begin{equation*}
+|(A_2)_{e_2}|\,|(\nabla\phi)_{e_3}|\le C(\log\beta_m)^{2D}\,\big(1+\mathrm{diam}\{e,e_2,e_3\}\big)^{2D}\,.
+\end{equation*}
+
+\emph{Step 2.} Let $t=\beta_m^{-\nf12}$. For $0\le s\le1$ and fields~$A$ with $|A|\le(\log\beta_m)^{7D+1}$ let $\Psi_s(A)$ be the field with
+\begin{equation*}
+\Psi_s(A)_{(y,i)}\coloneqq\frac1t\log\Big(\exp\big(-st\phi(y)\big)\exp\big(tA_{(y,i)}\big)\exp\big(st\phi(y+e_i)\big)\Big)\,.
+\end{equation*}
+The function $\log(e^{-v_1}e^{v_2}e^{v_3})$ of three elements of the Lie algebra is real analytic near zero, and the arguments here are at most $t(\log\beta_m)^{7D+1}$. So $\Psi_s$ is well defined, and $\Psi_s(A)_e$ depends only on~$A_e$, for every link~$e$. The function equals~$v_2$ if $v_1=v_3=0$, and its first order Taylor polynomial at zero is $v_2+v_3-v_1$. With $V(A)\coloneqq\partial_s\Psi_s(A)|_{s=0}$ it follows that
+\begin{equation}
+\label{e.linkmap}
+\begin{gathered}
+|V(A)-\nabla\phi|\,,\qquad|DV(A)|\,,\qquad|D^2V(A)|\,,\\
+|\Psi_1(A)-A-\nabla\phi|\,,\qquad|D\Psi_1(A)-1|\,,\qquad|D^2\Psi_1(A)|\,,\qquad|D^3\Psi_1(A)|
+\end{gathered}
+\end{equation}
+are at most $t$ times a power of $\log\beta_m$. Here the norms of the derivatives are those at a single link.
+
+\emph{Step 3.} The field $\exp(t\Psi_s(A))$ is the image of $\exp(tA)$ under the gauge transformation $y\mapsto\exp(-st\phi(y))$. So every term~$\mathfrak r$ of~$\mathcal R_m$ satisfies $\mathfrak r(\Psi_s(A))=\mathfrak r(A)$. The derivative in~$s$ at $s=0$ gives
+\begin{equation}
+\label{e.orbit}
+D\mathfrak r(A)[V(A)]=0\,.
+\end{equation}
+We differentiate this twice with respect to~$A$, in the directions $A_1$ and~$A_2$, and sum over the terms~$\mathfrak r$ whose support contains~$e$. Since $DV$ and~$D^2V$ act at each link separately, $DV(A)[A_1]$ and $D^2V(A)[A_1,A_2]$ vanish outside~$e$, and
+\begin{align*}
+D^3\mathcal R_m(A)[A_1,A_2,V(A)]={}&-D^2\mathcal R_m(A)\big[A_1,DV(A)[A_2]\big]-D^2\mathcal R_m(A)\big[DV(A)[A_1],A_2\big]\\
+&-D\mathcal R_m(A)\big[D^2V(A)[A_1,A_2]\big]\,.
+\end{align*}
+Each term on the right is at most $\|\mathcal R_m\|_{7D}$ times $t$ times a power of $\log\beta_m$, because in each of them one argument is supported at~$e$ and the others are bounded. This is of order $u+\nf12$. On the left we may replace $V(A)$ by~$\nabla\phi$ with an error of the same form. This proves the first claim.
+
+\emph{Step 4.} We have $D^3\mathcal R_m(A)=D^3(\mathcal R_m\circ\Psi_1)(A)$, since this holds for every term. By the chain rule, with $A'=\Psi_1(A)$, $D^3\mathcal R_m(A)$ is the sum of
+\begin{equation*}
+D^3\mathcal R_m(A')[D\Psi_1\,\cdot\,,D\Psi_1\,\cdot\,,D\Psi_1\,\cdot\,]\,,\quad D^2\mathcal R_m(A')[D^2\Psi_1[\,\cdot\,,\cdot\,],D\Psi_1\,\cdot\,]\,,\quad D\mathcal R_m(A')[D^3\Psi_1[\,\cdot\,,\cdot\,,\cdot\,]]\,,
+\end{equation*}
+where the second expression occurs three times, once for each choice of the argument of~$D\Psi_1$. The derivatives of~$\Psi_1$ are taken at~$A$ and act at each link separately, and $|A'|\le(\log\beta_m)^{7D+1}$. So by~\eqref{e.linkmap} the norm $\|\cdot\|_{e,D}$ of $D^3\mathcal R_m(A)-D^3\mathcal R_m(A')$ is at most $\|\mathcal R_m\|_{7D+1}$ times $t$ times a power of $\log\beta_m$, which is of order $u+\nf12$.
+
+By~\eqref{e.linkmap} the fields $A'$ and $A+\nabla\phi$ differ by at most $t$ times a power of $\log\beta_m$. So Lemma~\ref{l.thirdstep}(ii) with the exponent $7D+1$ shows that $\|D^3\mathcal R_m(A')-D^3\mathcal R_m(A+\nabla\phi)\|_{e,D}$ is of order $u+\nf12$ as well. This proves the second claim.
+\end{proof}
+
+\subsection{The third derivative}
+\label{s.thirdder}
+
+\begin{lemma}[The third derivative]
+\label{l.thirdorder}
+For every $D\ge1$ the supremum of $\|D^3\mathcal R_m(A)\|_{e,D}$ over~$e$ and $|A|\le(\log\beta_m)^D$ is of order $u+\nf12$.
+\end{lemma}
+
+\begin{proof}
+We compare the level~$m$ with the level $m-j$, where $\ell_j$ is a large power of $\log\beta_m$. Up to gradients the three arguments of the third derivative become small and vary slowly, and the field returns to a set of the form $|A|\le(\log\beta_{m-j})^D$ with the same~$D$. So the third derivative is halved, up to an error of order $u+\nf12$.
+
+Let $D\ge3$, let $\|D^3\mathcal R_m\|_*$ be the supremum of $\|D^3\mathcal R_m(A)\|_{e,0}$ over~$e$ and $|A|\le(\log\beta_m)^D$, and let $j$ be the least integer with $\ell_j\ge(\log\beta_m)^{100}$. We show that for every $\eps>0$
+\begin{equation}
+\label{e.halving}
+\begin{aligned}
+\|D^3\mathcal R_m\|_*&\le\frac12\,\|D^3\mathcal R_{m-j}\|_*+C(\eps)\,\beta_m^{-u-\nf12+\eps}&&\text{if $j\le m$,}\\
+\|D^3\mathcal R_m\|_*&\le C(\eps)\,\beta_m^{-u-\nf12+\eps}&&\text{if $j>m$.}
+\end{aligned}
+\end{equation}
+
+The exponents are chosen in the following order. First $D$ is given. The radius $(\log\beta_m)^4$ of~$Y_m(e)$ is such that the terms which leave this cube are of every order. The power $(\log\beta_m)^{100}$ exceeds the power $(\log\beta_m)^{60}$ which is lost in Steps 3 to~5 below, and it does not depend on~$D$. Then an exponent~$D'$ is chosen in Step~1, depending on~$D$, for the fields which occur in the error terms. The number~$\eps$ and the lower bound for~$\beta_m$ come last.
+
+\emph{Step 1.} We write the third derivative at the level~$m$ as an expectation at the level $m'=\max\{m-j,0\}$. Since $j\le C\log\log\beta_m$, every number~$C^j$ is at most a power of $\log\beta_m$, and $\beta_m\le\beta_k\le2\beta_m$ for $m'\le k\le m$. By~\eqref{e.uniform} the sums $\sum_f|J_{k,m-k}(e,f)|$ and $\sum_e|J_{k,m-k}(e,f)|$ are at most~$C^j$.
+
+Let $|B|\le(\log\beta_m)^D$ and let $e_1$ be a link. By Lemma~\ref{l.localisation}(i) we may assume that $B$ vanishes outside~$Y_m(e_1)$, so that $\sum_f|B_f|\le C(\log\beta_m)^{D+16}$. By the same lemma we only have to consider the coefficients of $D^3\mathcal R_m(B)$ at links $e_1$, $e_2$, $e_3$ with $e_2,e_3\in Y_m(e_1)$. For $s=1,2,3$ let $B_s$ be a field with $|B_s|=1$ which vanishes outside~$e_s$.
+
+Let $Z_{m'},\ldots,Z_{m-1}$ be independent, and with the fields $Z_{k,m-k}$ of Lemma~\ref{l.covariance} let
+\begin{equation*}
+X_k\coloneqq J_{k,m-k}B+Z_{k,m-k}\,,\qquad m'\le k\le m\,.
+\end{equation*}
+Then $X_m=B$ and $X_k=J_kX_{k+1}+Z_k$, where $Z_k$ is independent of~$X_{k+1}$. The components of~$X_k$ have mean at most $C^j(\log\beta_m)^D$ and standard deviation at most~$C^j$, by the triangle inequality in~$L^2$. So by Lemma~\ref{l.localisation}(iii) there is~$D'$, depending only on~$D$, such that for all~$k$ and all links~$f$ at scale~$\ell_k$
+\begin{equation}
+\label{e.growth}
+\P\big[|X_k|_{f,D'}>(\log\beta_k)^{D'}\big]\quad\text{is of every order.}
+\end{equation}
+We choose~$D'$ so large that also $C^{j+1}\le(\log\beta_m)^{D'}$ for the constants~$C$ in Steps 3 and~4. By the Borel--Cantelli lemma $X_k$ has at most polynomial growth almost surely. We use~\eqref{e.third} for the levels $m,m-1,\ldots,m'+1$ one after the other. With $A_s\coloneqq J_{m',m-m'}B_s$ we find
+\begin{align*}
+D^3\mathcal R_m(B)[B_1,B_2,B_3]&=\E\big[D^3\mathcal R_{m'}(X_{m'})[A_1,A_2,A_3]\big]\\
+&\qquad+\sum_{k=m'+1}^m\E\big[\Xi_k(X_k)[J_{k,m-k}B_1,J_{k,m-k}B_2,J_{k,m-k}B_3]\big]\,.
+\end{align*}
+Each term of the sum over~$k$ is at most $C^{3j}\sup_f\E[\|\Xi_k(X_k)\|_{f,0}]$. By Lemma~\ref{l.thirdstep}(i) and~\eqref{e.growth} the expectation is of order $u+\nf12$: on the event in~\eqref{e.growth} we use the bound $C\beta_k^C$, and on its complement the second claim of the lemma. There are at most $j$ terms. Hence
+\begin{equation}
+\label{e.telescope}
+\big|D^3\mathcal R_m(B)[B_1,B_2,B_3]-\E\big[D^3\mathcal R_{m'}(X_{m'})[A_1,A_2,A_3]\big]\big|\quad\text{is of order $u+\nf12$.}
+\end{equation}
+
+If $j>m$, then $m'=0$ and $\mathcal R_{m'}=0$. There are at most $C(\log\beta_m)^{32}$ pairs of links $e_2,e_3\in Y_m(e_1)$, so summing over them we obtain the second claim in~\eqref{e.halving}. From now on let $j\le m$, so that $m'=m-j$.
+
+\emph{Step 2.} We choose a new gauge for the field~$X_{m'}$ and show that for every link~$f$
+\begin{equation}
+\label{e.reset}
+\E\big[\|D^3\mathcal R_{m'}(X_{m'})\|_{f,0}\big]\le\|D^3\mathcal R_{m'}\|_*+\big(\text{a quantity of order $u+\nf12$}\big)\,.
+\end{equation}
+Let $\tilde X=\Pi J_{m',j}B+\tilde Z_{m',j}$, with the field~$\tilde Z_{m',j}$ of Lemma~\ref{l.covariance}. By this lemma and Lemma~\ref{l.lift}(i), $X_{m'}-\tilde X$ is a gradient. By Lemma~\ref{l.lift}(ii)
+\begin{equation*}
+\big|\Pi J_{m',j}B\big|\le C\ell_j^{-1}\sum_f|B_f|\le C(\log\beta_m)^{D+16-100}\le\frac12(\log\beta_m)^D\,,
+\end{equation*}
+and the components of~$\tilde Z_{m',j}$ have variance at most~$C$. So outside an event whose probability is of every order we have $|\tilde Z_{m',j}|\le(\log\beta_m)^2$ on~$Y_{m'}(f)$. Since $D\ge3$, it follows that $|\tilde X|\le(\log\beta_m)^D\le(\log\beta_{m'})^D$ on~$Y_{m'}(f)$. Then Lemma~\ref{l.localisation}(i) shows that $\|D^3\mathcal R_{m'}(\tilde X)\|_{f,0}$ is at most $\|D^3\mathcal R_{m'}\|_*$ plus a quantity of every order.
+
+By~\eqref{e.growth} and Lemma~\ref{l.localisation}(iii) we may also assume that $|X_{m'}|_{f,D'}$ and $|\tilde X|_{f,D'}$ are at most $(\log\beta_{m'})^{D'}$. Let $\phi$ be the function with $\nabla\phi=X_{m'}-\tilde X$ which vanishes at the initial point~$x$ of~$f$. We sum $\nabla\phi$ along a path with at most $4|x-y|$ links from~$x$ to~$y$ and obtain
+\begin{equation*}
+|\phi(y)|\le(\log\beta_{m'})^{D'+2}\,(1+|x-y|)^{D'+2}\,.
+\end{equation*}
+So Lemma~\ref{l.gauge} with the field~$\tilde X$ and the exponent $D'+2$ shows that $\|D^3\mathcal R_{m'}(X_{m'})-D^3\mathcal R_{m'}(\tilde X)\|_{f,0}$ is of order $u+\nf12$. On the exceptional events we use Lemma~\ref{l.localisation}(i), and~\eqref{e.reset} follows.
+
+\emph{Step 3.} We replace the first argument~$A_1$ by a smoother field. By Lemma~\ref{l.lift} the field $\tilde A_s\coloneqq\Pi A_s$ differs from~$A_s$ by a gradient, and
+\begin{equation}
+\label{e.slots}
+\begin{gathered}
+|\tilde A_s|\le C\ell_j^{-1}\,,\qquad\big|(\tilde A_s)_{(y,i)}-(\tilde A_s)_{(x,i)}\big|\le C\ell_j^{-2}|x-y|\,,\\
+|(A_s)_f|\le C^j\exp\Big(-\frac{c\,|f-\ell_je_s|}{\ell_j}\Big)\,.
+\end{gathered}
+\end{equation}
+Let $f$ be a link with initial point~$x$, and let $\phi$ be the function with $\nabla\phi=A_1-\tilde A_1$ and $\phi(x)=0$. Then $|\phi(y)|\le C^{j+1}|x-y|$, as in Step~2, and $|A_3|\le C^j$. We apply Lemma~\ref{l.gauge} with the link~$f$, the field~$X_{m'}$, the arguments $A_3$ and~$\nabla\phi$, and the exponent~$D'$. The argument which is supported at this link is the restriction of~$A_2$, divided by its norm. With~\eqref{e.growth} we find that
+\begin{equation*}
+\big|\E\big[D^3\mathcal R_{m'}(X_{m'})[A_1-\tilde A_1,A_2,A_3]\big]\big|\le\sum_f|(A_2)_f|\cdot\big(\text{a quantity of order $u+\nf12$}\big)\,,
+\end{equation*}
+and this is of order $u+\nf12$, since $\sum_f|(A_2)_f|\le C^j$.
+
+Let $Y$ be the set of links~$f$ with $|f-\ell_je_2|\le\ell_j(\log\beta_m)^5$. If we restrict $\tilde A_1$ to~$Y$, the expectation changes by a quantity of every order. Indeed, suppose first that the second argument is restricted to a link~$f_2$ with $|f_2-\ell_je_2|\le\nf12\ell_j(\log\beta_m)^5$. Then the complement of~$Y$ does not meet~$Y_{m'}(f_2)$, and Lemma~\ref{l.localisation}(i) applies with the link~$f_2$. For the other links~$f_2$ the sum of $|(A_2)_{f_2}|$ is of every order by~\eqref{e.slots}.
+
+\emph{Step 4.} Now we fix a link $f\in Y$ of the first argument. Let $x$ be its initial point, and let $A_1'$ be the field which equals $\tilde A_1$ at~$f$ and vanishes elsewhere. For $s=2,3$ let $\bar A_s$ be the constant field with $(\bar A_s)_{(y,i)}=(\tilde A_s)_{(x,i)}$ for all~$y$. It is the gradient of an affine function. So there are functions $\phi_2$ and~$\phi_3$ which vanish at~$x$, with
+\begin{equation*}
+\nabla\phi_s=A_s-\big(\tilde A_s-\bar A_s\big)\,,\qquad|\phi_s(y)|\le C^{j+1}|x-y|\,.
+\end{equation*}
+We replace $A_2$ by $\tilde A_2-\bar A_2$ and then $A_3$ by $\tilde A_3-\bar A_3$ in $\E[D^3\mathcal R_{m'}(X_{m'})[A_1',A_2,A_3]]$. By Lemma~\ref{l.gauge}, applied twice with the link~$f$ and the exponent~$D'$, the error is of order $u+\nf12$. On the event in~\eqref{e.growth} we use again Lemma~\ref{l.localisation}(i). The number of links in~$Y$ is at most $C(\ell_j(\log\beta_m)^5)^4$, which is a power of $\log\beta_m$. So the sum of these errors over $f\in Y$ is of order $u+\nf12$.
+
+By~\eqref{e.slots} the new arguments satisfy $|(\tilde A_s-\bar A_s)_{f_s}|\le C\ell_j^{-2}|f-f_s|$. If $f_2$ and~$f_3$ lie in~$Y_{m'}(f)$, this is at most $C\ell_j^{-2}(\log\beta_m)^4$. The contribution of the other $f_2$ and~$f_3$ is of every order, by Lemma~\ref{l.localisation}(i) with the exponent~$2$. Therefore, up to a quantity of order $u+\nf12$,
+\begin{align*}
+\big|\E\big[D^3\mathcal R_{m'}(X_{m'})[A_1,A_2,A_3]\big]\big|&\le C\,\big(\ell_j(\log\beta_m)^5\big)^4\cdot\ell_j^{-1}\cdot\big(\ell_j^{-2}(\log\beta_m)^4\big)^2\,\sup_f\E\big[\|D^3\mathcal R_{m'}(X_{m'})\|_{f,0}\big]\\
+&=C\,\ell_j^{-1}\,(\log\beta_m)^{28}\,\sup_f\E\big[\|D^3\mathcal R_{m'}(X_{m'})\|_{f,0}\big]\,.
+\end{align*}
+
+\emph{Step 5.} We insert~\eqref{e.reset} and~\eqref{e.telescope} and sum over the at most $C(\log\beta_m)^{32}$ pairs $e_2,e_3\in Y_m(e_1)$. This gives
+\begin{equation*}
+\|D^3\mathcal R_m\|_*\le C\,\ell_j^{-1}\,(\log\beta_m)^{60}\,\|D^3\mathcal R_{m-j}\|_*+C(\eps)\,\beta_m^{-u-\nf12+\eps}\,.
+\end{equation*}
+Since $\ell_j\ge(\log\beta_m)^{100}$, the first coefficient is at most~$\nf12$ if $\beta_m$ is large. This proves~\eqref{e.halving}.
+
+\emph{Step 6.} Let $0<\eps\le u+\nf12$. We apply~\eqref{e.halving} to the level~$m$, then to the level $m-j$ with the number~$j$ which belongs to it, and so on, until the second case occurs. This happens after finitely many applications, because the level decreases each time. The values of~$\beta$ at all these levels are at least~$\beta_m$. Hence
+\begin{equation*}
+\|D^3\mathcal R_m\|_*\le\Big(1+\frac12+\frac14+\cdots\Big)\,C(\eps)\,\beta_m^{-u-\nf12+\eps}=2\,C(\eps)\,\beta_m^{-u-\nf12+\eps}\,.
+\end{equation*}
+So $\|D^3\mathcal R_m\|_*$ is of order $u+\nf12$ for every $D\ge3$. To obtain the lemma for an exponent $D\ge1$ we use this for $\max\{D,3\}$. By Lemma~\ref{l.localisation}(i) the coefficients of $D^3\mathcal R_m(A)$ at $e$, $e_2$, $e_3$ with $e_2$ or~$e_3$ outside~$Y_m(e)$ contribute to $\|D^3\mathcal R_m(A)\|_{e,D}$ a quantity of every order. For the others the weight in~\eqref{e.rownorm} is at most a power of $\log\beta_m$.
+\end{proof}
+
+\subsection{The second derivative at the flat field}
+\label{s.flat}
+
+The second derivative of~$\mathcal R_m$ decays only at the rate $c(\log\beta_m)^{-2}$. We therefore use the bounds of Lemmas \ref{l.quadratic} and~\ref{l.scaling}(ii) with the norm $\|F\|_{(4)}=\sup_e\|F\|_{e,4}$, whose constants depend only on~$N$.
+
+\begin{proof}[Proof of Theorem~\ref{t.contraction}]
+The third derivative is of order $u+\nf12$ by Lemma~\ref{l.thirdorder}. Let $F_m=D^2\mathcal R_m(0)$. We show that the second derivative at the other fields is close to~$F_m$, find~$\lambda_m$ from the Maxwell coefficients, and then bound~$F_m$ by the contraction in Lemma~\ref{l.scaling}(ii).
+
+\emph{Step 1.} We compare the second derivative at other fields with~$F_m$. Let $D\ge1$ and $|A|\le(\log\beta_m)^D$. Since
+\begin{equation}
+\label{e.flattwo}
+D^2\mathcal R_m(A)-F_m=\int_0^1D^3\mathcal R_m(sA)[A,\,\cdot\,,\,\cdot\,]\dd s\,,
+\end{equation}
+Lemma~\ref{l.thirdorder} shows that $\|D^2\mathcal R_m(A)-F_m\|_{e,D}$ is of order $u+\nf12$. We show that $\|\E[D^2\mathcal R_m(Z_m)]-F_m\|_{e,4}$ is of this order as well. If $|Z_m|_{e,3}\le(\log\beta_m)^3$, then by~\eqref{e.flattwo} with $A=Z_m$
+\begin{equation*}
+\|D^2\mathcal R_m(Z_m)-F_m\|_{e,4}\le(\log\beta_m)^3\sup_{0\le s\le1}\|D^3\mathcal R_m(sZ_m)\|_{e,7}\,,
+\end{equation*}
+and the right side is of order $u+\nf12$ by Lemma~\ref{l.thirdorder} and Lemma~\ref{l.localisation}(ii) with $w=u+\nf12$. By Lemma~\ref{l.localisation}(iii) the complementary event has a probability of every order, and there we use Lemma~\ref{l.localisation}(i).
+
+\emph{Step 2.} We bound~$\lambda_m$. Let $0\le m<M$. By hypothesis~(iii) the norm $\|\cdot\|_{e,4}$ of the second derivative of the function~\eqref{e.onestep} at $B=0$ is of order $u+\nf12$. With Step~1 and~\eqref{e.pullback} this gives
+\begin{equation}
+\label{e.hess}
+\frac{\beta_{m+1}}{\beta_m}\,F_{m+1}=J_m^*F_m-\lambda_mK_{m+1}+F'_{m+1}\,,\qquad\text{where $\|F'_{m+1}\|_{(4)}$ is of order $u+\nf12$.}
+\end{equation}
+The forms $F_m$ and~$F_{m+1}$ satisfy the assumptions of Lemma~\ref{l.quadratic}. Only the claim on gradients remains to be explained. For $A=0$ we have $V(0)=\nabla\phi$ in~\eqref{e.orbit}. We differentiate~\eqref{e.orbit} at $A=0$ in a direction~$A_1$ and sum over the terms. Since the first derivative of~$\mathcal R_m$ vanishes at $A=0$, this gives $F_m(A_1,\nabla\phi)=0$.
+
+The Maxwell coefficients of $F_m$ and~$F_{m+1}$ vanish by hypothesis~(i). By Lemma~\ref{l.scaling}(ii) the form $J_m^*F_m$ satisfies the assumptions as well, and its Maxwell coefficient is exactly that of~$F_m$, hence zero. By Lemma~\ref{l.km}(ii) the form~$K_{m+1}$ satisfies them, and its Maxwell coefficient is one. So $F'_{m+1}$ satisfies them, and the Maxwell coefficients in~\eqref{e.hess} give
+\begin{equation*}
+0=-\lambda_m+\pi(F'_{m+1})\,.
+\end{equation*}
+Lemma~\ref{l.quadratic} now shows that $|\lambda_m|$ is of order $u+\nf12$, which is the second claim of the theorem.
+
+\emph{Step 3.} We bound~$F_m$. By~\eqref{e.hess}
+\begin{equation*}
+F''_{m+1}\coloneqq F_{m+1}-J_m^*F_m=F'_{m+1}-\lambda_mK_{m+1}+\Big(1-\frac{\beta_{m+1}}{\beta_m}\Big)F_{m+1}\,.
+\end{equation*}
+The first expression shows that $F''_{m+1}$ satisfies the assumptions of Lemma~\ref{l.quadratic} and has the Maxwell coefficient zero. The second shows that $\|F''_{m+1}\|_{(4)}$ is of order $u+\nf12$, because $0\le1-\beta_{m+1}/\beta_m\le C\beta_m^{-1}$, $\|F_{m+1}\|_{(4)}$ is of order~$u$ by hypothesis~(ii), and $\|K_{m+1}\|_{(4)}\le C$. Since $F_0=0$, we have $F_m=\sum_{i=1}^mJ_{i,m-i}^*F''_i$, and by Lemma~\ref{l.scaling}(ii)
+\begin{equation*}
+|\hat F_m(k)|\le C|k|^4\sum_{i=1}^mb^{-2(m-i)}\|F''_i\|_{(4)}\,.
+\end{equation*}
+Because $\beta_i\ge\beta_m$, the numbers $\|F''_i\|_{(4)}$ with $i\le m$ are of order $u+\nf12$ at the level~$m$, uniformly in~$i$. So the sum is of order $u+\nf12$, uniformly in~$m$, and the same holds for the coefficients $F_m(e,e')$, which are integrals of~$\hat F_m$.
+
+By Lemma~\ref{l.localisation}(i) the links~$e'$ outside~$Y_m(e)$ contribute a quantity of every order to $\|F_m\|_{e,D}$. There are at most $C(\log\beta_m)^{16}$ links in~$Y_m(e)$, and for them the weight is at most a power of $\log\beta_m$. So $\|F_m\|_{e,D}$ is of order $u+\nf12$ for every $D\ge1$.
+
+\emph{Step 4.} Let $|A|\le(\log\beta_m)^D$. By Steps 1 and~3, $\|D^2\mathcal R_m(A)\|_{e,D}$ is of order $u+\nf12$. Since the first derivative of~$\mathcal R_m$ vanishes at $A=0$, for every field~$A_1$ supported at~$e$ with $|A_1|\le1$
+\begin{equation*}
+\big|D\mathcal R_m(A)[A_1]\big|=\bigg|\int_0^1D^2\mathcal R_m(sA)[A_1,A]\dd s\bigg|\le C(\log\beta_m)^D\sup_{0\le s\le1}\|D^2\mathcal R_m(sA)\|_{e,0}\,,
+\end{equation*}
+which is of order $u+\nf12$. Together with Lemma~\ref{l.thirdorder} this shows that $\|\mathcal R_m\|_D$ is of order $u+\nf12$ for every $D\ge1$.
+\end{proof}

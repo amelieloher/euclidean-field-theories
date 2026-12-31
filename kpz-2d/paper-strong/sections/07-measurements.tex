@@ -1,0 +1,710 @@
+\section{The three measurements}\label{s.measurements}
+
+This section proves Theorem~\ref{t.B} and Corollary~\ref{c.allscales}. We work in units of~$R_*$, so that $\eps=e^{-2\pi/v}$ with $0<v\leq V$, and on the torus~$\T_L$ with $L\geq8$. The measurements $\NN_R$, $\VV_R$ and~$\QQ_R$ of Definition~\ref{d.measurements} are computed from the stationary height~$H_0$, whose law~$\mu$ was fixed in Section~\ref{s.setting}, and from the solution~$H_t$ of~\eqref{e.KPZ} that starts from~$H_0$. Let $R\geq1$ and $T=R^2$. We show that
+\begin{equation*}
+\NN_R\asymp A(T)\,,\qquad \VV_R\asymp A(T)^2\,,\qquad \QQ_R\asymp A(T)^3\qquad\text{if }L\geq C\rr(T)\,,
+\end{equation*}
+where $a\asymp b$ means that $C^{-1}\leq a/b\leq C$. As announced in Section~\ref{s.strategy.measurements}, the proof has two parts. First, the stationary height, smoothed over a unit of time, varies by at most~$A(T)$ over the distance~$\rr(T)$ (Proposition~\ref{p.stationary}), and the path of the smoothed height stays within a distance of order~$\rr(T)$ from its end (Proposition~\ref{p.localisation}). Second, let two solutions start from the same~$H_0$ with independent noises. Their difference at one point has the size~$A(T)$, and at two points much farther apart than~$\rr(T)$ the two differences are nearly independent given~$H_0$ (Proposition~\ref{p.contrast}).
+
+The constants $C,c>0$ depend only on $V$, on~$\rho$ and on the parameters named in each statement, and $C$ may increase from line to line. We write $\|X\|_p=\E[|X|^p]^{\nf1p}$, and $\delta$ is the exponent of Theorem~\ref{t.A}. We use Theorem~\ref{t.A} in the following form: for $1\leq s\leq t$,
+\begin{equation}\label{e.measurements.growth}
+A(s)\leq C\,A(t)\,,\qquad \rr(s)\leq C\,\rr(t)\,,\qquad c\,t^\delta\leq A(t)\leq C\,t^{\nf12-\delta}\,.
+\end{equation}
+The bound on~$A(s)$ is the lower bound in~\eqref{e.growth}, the bounds on~$A(t)$ are~\eqref{e.growth} with $S=1$, where $A(1)=1$, and the bound on~$\rr(s)$ follows from $\rr(s)^2=sA(s)$. In particular $(\log t)^2\leq C A(t)$, and $\rr(t)=\sqrt{tA(t)}\leq Ct$. If moreover $t\leq2s$, then also $A(t)\leq CA(s)$ and $\rr(t)\leq C\rr(s)$, by the upper bound in~\eqref{e.growth}.
+
+\subsection{Kernels of the torus and of the plane}\label{s.torus}
+
+The size $A(t)=1+\Var[G_t]^{\nf12}$, the distance $\rr(t)=\sqrt{tA(t)}$ and the velocity $\gamma=\lim_{t\to\infty}t^{-1}\E[G_t]$ are defined with the gain $G_t=G_{0,t}(0,0)$ of the plane (Section~\ref{s.introduction}). The stationary height lives on the torus, and it evolves with the kernels of the torus. So we have to compare the two. On the torus the noise is periodic. In this subsection we write
+\begin{equation*}
+w^{(L)}(x)=\sum_{k\in\Z^2}w(x+Lk)
+\end{equation*}
+for its covariance, and $G^{(L)}_{s,t}(x,y)$, $G^{(L)}_t=G^{(L)}_{0,t}(0,0)$ and $G^{I,(L)}_{s,t}[\omega]$ for the gains~\eqref{e.G} and~\eqref{e.G.omega} computed with the noise of the torus. The letters without the superscript denote the gains of the plane. Without noise all of them vanish.
+
+Two facts make the gains of the torus and of the plane close when $L$ is large. A single path sees noises of the same variance in both cases, because $w^{(L)}(0)=w(0)$: the function~$w$ is supported in the disk of radius~$\nf\eps4\leq\nf14$. And a path that stays in a disk of radius~$\nf L4$ can be given the same noise in both cases (see~\eqref{e.strong.coupled} below). The difference is that on the torus two paths whose displacement lies within~$\nf\eps4$ of a nonzero point of~$L\Z^2$ see correlated noises: $w^{(L)}\geq w$.
+
+\begin{lemma}[Torus and plane]\label{l.compare}
+Let $\omega$ be a deterministic probability measure on pairs of ends, let $I$ be a finite union of intervals and $s<t$, and let $G=G^I_{s,t}[\omega]$ and $G^{(L)}=G^{I,(L)}_{s,t}[\omega]$. If $f\in C^2(0,\infty)$ is concave and
+\begin{equation*}
+|f(z)|+z|f'(z)|+z^2|f''(z)|\leq C_f\bigl(1+z+|\log z|\bigr)\qquad(z>0)\,,
+\end{equation*}
+then $\E[f(e^{G^{(L)}})]\leq\E[f(e^{G})]$. In particular $\E[G^{(L)}]\leq\E[G]$, and for $a\in\R$ and $1\leq p<\infty$
+\begin{equation*}
+\bigl\|(G^{(L)}-a)_+\bigr\|_p\leq\bigl\|(G-a)_+\bigr\|_p+p+1\,.
+\end{equation*}
+\end{lemma}
+
+So the gain of the torus is smaller in the mean, and a bound on the positive deviations of the gain of the plane in~$L^p$ holds on the torus up to the additive error~$p+1$. For $f(z)=z$ both sides are equal to one, since $\E[e^{G^{(L)}}]=\E[e^G]=1$.
+
+\begin{proof}
+The idea is the Gaussian interpolation of Kahane~\cite[Lemma~1, pp.~120--122]{Kahane}. For finitely many fixed paths, the noise integrated along them is a Gaussian vector. The vector of the torus has the larger covariances and the same variances. Increasing the covariances decreases the mean of a concave function of an average of exponentials.
+
+\emph{Step 1: finitely many paths.} Let $J=I\cap[s,t]$, and let $X=(X^1,\dots,X^n)$ be independent paths, independent of the noises, each with the law of the Brownian bridge whose ends are drawn from~$\omega$. By~\eqref{e.FK} and~\eqref{e.G.omega}, $e^G$ is the mean over one such path of the exponential in~\eqref{e.FK}, for the given noise. Let
+\begin{equation*}
+Z_n=\frac1n\sum_{k=1}^n\exp\Bigl(g_k-\frac{w(0)}2\,|J|\Bigr)\,,\qquad g_k=\int_JdW_r(X^k_r)\,,
+\end{equation*}
+and let $Z^{(L)}_n$ and~$g^{(L)}_k$ be the same with the noise of the torus. Given the paths, $(g_k)_{k\leq n}$ is a centred Gaussian vector with
+\begin{equation*}
+\E\bigl[g_kg_j\,\big|\,X\bigr]=\int_Jw(X^k_r-X^j_r)\,dr\,,
+\end{equation*}
+and the same holds for~$(g^{(L)}_k)$ with $w^{(L)}$ in place of~$w$. Since $w\geq0$, we have $w^{(L)}\geq w$, with equality at zero. So the covariances of the torus are larger off the diagonal, and equal on it.
+
+\emph{Step 2: interpolation.} Take the two vectors independent given the paths, for $0\leq\theta\leq1$ let $g_k(\theta)=\sqrt\theta\,g^{(L)}_k+\sqrt{1-\theta}\,g_k$, and let $Z=Z_n(\theta)$ be $Z_n$ computed with $g_k(\theta)$ in place of~$g_k$. With
+\begin{equation*}
+a_k=\frac1n\exp\Bigl(g_k(\theta)-\frac{w(0)}2\,|J|\Bigr)\,,\qquad \partial_{g_j}\partial_{g_k}f(Z)=f''(Z)\,a_ja_k+\delta_{jk}\,f'(Z)\,a_k\,,
+\end{equation*}
+Gaussian integration by parts gives
+\begin{equation*}
+\frac d{d\theta}\E\bigl[f(Z)\,\big|\,X\bigr]=\frac12\sum_{k\neq j}\int_J\bigl(w^{(L)}-w\bigr)(X^k_r-X^j_r)\,dr\;\E\bigl[f''(Z)\,a_ka_j\,\big|\,X\bigr]\leq0\,.
+\end{equation*}
+The terms with $k=j$ vanish, because the variances agree. The differentiation is justified since $\sum_ka_k=Z$, so that $\sum_{j,k}|\partial_{g_j}\partial_{g_k}f(Z)|\leq|f''(Z)|Z^2+|f'(Z)|Z\leq2C_f(1+Z+|\log Z|)$, which is integrable. Integrating in~$\theta$ and over the paths, $\E[f(Z^{(L)}_n)]\leq\E[f(Z_n)]$.
+
+\emph{Step 3: infinitely many paths.} For a given noise the summands of~$Z_n$ are independent, with mean~$e^G$, so $Z_n\to e^G$ almost surely as $n\to\infty$, and $Z^{(L)}_n\to e^{G^{(L)}}$. By convexity of $z\mapsto z^2$ and $z\mapsto z^{-2}$,
+\begin{equation*}
+\E[Z_n^2]\leq\E\bigl[e^{2g_1-w(0)|J|}\bigr]=e^{w(0)|J|}\,,\qquad \E[Z_n^{-2}]\leq\E\bigl[e^{-2g_1+w(0)|J|}\bigr]=e^{3w(0)|J|}\,,
+\end{equation*}
+and the same on the torus. Since $|f(z)|^2\leq C(1+z^2+z^{-2})$, the variables $f(Z_n)$ and $f(Z^{(L)}_n)$ are uniformly integrable, and the inequality of Step~2 passes to the limit.
+
+\emph{Step 4: the two consequences.} The function $f=\log$ satisfies the assumption. For the second consequence let $\ell(z)=\log(e^p+e^{-a}z)$ and $f=\ell^p$. Then $z\ell'(z)\leq1$, $\ell''=-(\ell')^2$ and $\ell\geq p$, so that
+\begin{equation*}
+f''=p\,\ell^{p-2}(\ell')^2\,(p-1-\ell)\leq0\,,
+\end{equation*}
+and $f$ satisfies the growth assumption. Since $\ell(e^G)=\log(e^p+e^{G-a})$ lies between $\max(p,G-a)$ and $\max(p,G-a)+\log2$,
+\begin{equation*}
+(G-a)_+\leq\ell(e^G)\leq(G-a)_++p+\log2\,,
+\end{equation*}
+and the same holds for~$G^{(L)}$. So $\|(G^{(L)}-a)_+\|_p\leq\|\ell(e^{G^{(L)}})\|_p\leq\|\ell(e^G)\|_p\leq\|(G-a)_+\|_p+p+1$.
+\end{proof}
+
+\paragraph{Coupling the two noises.} Lemma~\ref{l.compare} gives no lower bound on the gain of the torus. For this we realise the two noises on one probability space. Identify~$\T_L$ with the square $[-\nf L2,\nf L2)^2$, let $\xi^{(L)}$ be the white noise of the torus, and let the white noise~$\xi$ of the plane be equal to~$\xi^{(L)}$ on $\R\times[-\nf L2,\nf L2)^2$ and independent of it elsewhere. The noise at a point~$x$ uses the white noise within the distance $\nf\eps8\leq\nf18$ of~$x$, since $\eta_\eps$ is supported there. So the noise of the plane and that of the torus agree at all points of the disk $|x|\leq\nf L4$. For a path that stays in this disk during $[1,t-1]$ the exponentials in~\eqref{e.FK} are equal. We show that for $t\geq2$
+\begin{equation}\label{e.strong.coupled}
+\P\bigl[G^{(L)}_t<G_t-\log2\bigr]\leq C\exp\Bigl(-c\,\frac{L^2}{\rr(t)^2}\Bigr)\,.
+\end{equation}
+Split the kernel $K_{0,t}(0,0)$ of the plane into the part~$K_{\rm in}$ from the bridges that stay in the disk $|x|\leq\nf L4$ during $[1,t-1]$, and the rest~$K_{\rm out}$. The kernel of the torus is at least~$K_{\rm in}$. If $K_{\rm out}\leq\nf12K_{0,t}(0,0)$, then the kernel of the torus is at least half that of the plane, that is $G^{(L)}_t\geq G_t-\log2$. For the given noise, $K_{\rm out}/K_{0,t}(0,0)$ is the probability that the path~$Y$ of $H_{0,t}(0,0)$ on the plane leaves the disk during $[1,t-1]$, at most the probability that it leaves it at some time. By Markov's inequality and Lemma~\ref{l.paths}, with $\sqrt{tA(t)}=\rr(t)$,
+\begin{equation*}
+\P\Bigl[\frac{K_{\rm out}}{K_{0,t}(0,0)}>\frac12\Bigr]\leq2\,\P_*\Bigl[\sup_{r\leq t}|Y_r|>\frac L4\Bigr]\leq C\exp\Bigl(-c\,\frac{L^2}{\rr(t)^2}\Bigr)\,.
+\end{equation*}
+
+\paragraph{Convexity.} We want bounds that hold for all ends of a kernel at once. The units of time without noise at the two ends reduce them to bounds at the points of a lattice. Completing a square, $p_1(x-z)\,e^{|x|^2/2}=(2\pi)^{-1}e^{x\cdot z-|z|^2/2}$. Hence, by~\eqref{e.F},
+\begin{equation*}
+F_1(H,x)+\frac{|x|^2}2=\log\int_{\R^2}\frac1{2\pi}\,e^{x\cdot z-|z|^2/2+H(z)}\,dz\,.
+\end{equation*}
+The right side is convex in~$x$ by H\"older's inequality. The units of time without noise at the two ends of a kernel play the role of~$p_1$, and~\eqref{e.convex} gives the same for the gain. So, on the plane and on the torus, for every continuous periodic height~$H$, and almost surely for given $s<t$ with $t-s\geq2$,
+\begin{equation}\label{e.measurements.convex}
+x\mapsto F_1(H,x)+\frac{|x|^2}2\qquad\text{and}\qquad(x,y)\mapsto G_{s,t}(x,y)+\frac{|x|^2+|y|^2}2\qquad\text{are convex}.
+\end{equation}
+A function that is convex up to a quadratic term of this size is bounded by its values at the points of the lattice. If $n\leq4$ and $g:\R^n\to\R$ is such that $g+\nf12|\cdot|^2$ is convex, then the interpolation in Step~2 of the proof of Lemma~\ref{l.input}, which uses the values of~$g$ at a nearest lattice point and at the vertices of the cube of side two about it, gives
+\begin{equation}\label{e.measurements.lattice}
+|g(x)|\leq3\max\bigl\{|g(k)|\,:\,k\in\Z^n,\ |k-x|\leq3\bigr\}+4\qquad(x\in\R^n)\,.
+\end{equation}
+
+\paragraph{All ends at once.} The gain $G^{(L)}_{0,t}(x,y)$ is a random function of the two ends. Its typical value is~$\gamma t$, and the next lemma says that, measured in units of~$A(t)$ and with the ends measured in units of~$\rr(t)$, it stays within a slowly growing distance of~$\gamma t$ simultaneously for all ends. At $x=y=0$ it says that the gain of the torus deviates from~$\gamma t$ by at most $C(p)A(t)$ in~$L^p$, as that of the plane.
+
+\begin{lemma}[All ends at once]\label{l.box}
+There is $C$ such that for $t\geq2$, $L\geq C\rr(t)$, $\alpha>0$ and $1\leq p<\infty$
+\begin{equation}\label{e.box}
+\Bigl\|\sup_{x,y\in\R^2}\frac{|G^{(L)}_{0,t}(\rr(t)x,\rr(t)y)-\gamma t|}{(1+|x|+|y|)^\alpha}\Bigr\|_p\leq C(p,\alpha)\,A(t)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the tilts of Section~\ref{s.setting} it suffices to consider ends in one box of side~$\rr(t)$, and by the convexity~\eqref{e.measurements.convex} only a set~$\mathcal P$ of pairs of points of the lattice~$\Z^2$ near this box. The largest gain over~$\mathcal P$ is at most $\log|\mathcal P|$ plus the gain for the uniform law of ends on~$\mathcal P$, to which Lemma~\ref{l.compare} applies. The smallest gain is bounded by leading the path through coarser and coarser lattices towards the middle of the time interval: the short pieces of the path near its ends are many, but their gains fluctuate less. We write $A=A(t)$ and $\rr=\rr(t)$.
+
+\emph{Step 1: reduction to the lattice points of one box.} We show that for every $q\geq1$
+\begin{equation}\label{e.measurements.onebox}
+\Bigl\|\sup_{(x,y)\in[0,\rr]^4}|G^{(L)}_{0,t}(x,y)-\gamma t|\Bigr\|_q\leq C(q)\,A\,.
+\end{equation}
+This implies~\eqref{e.box}. Indeed, by the tilts (Section~\ref{s.setting}), the function $(x,y)\mapsto G^{(L)}_{0,t}(x+a,y+b)$ has the law of $G^{(L)}_{0,t}$ for all $a,b\in\R^2$, so~\eqref{e.measurements.onebox} holds for every box $[0,\rr]^4+\rr(i,j)$ with $i,j\in\Z^2$. On this box $1+|x|/\rr+|y|/\rr\geq c(1+|i|+|j|)$. Choose $q\geq p$ with $\alpha q\geq5$. The $q$-th moment of the supremum in~\eqref{e.box} is at most the sum over the boxes,
+\begin{equation*}
+\sum_{i,j\in\Z^2}C(q)\,A^q\,c^{-\alpha q}(1+|i|+|j|)^{-\alpha q}\leq C(q,\alpha)\,A^q\,.
+\end{equation*}
+For~\eqref{e.measurements.onebox} let $g(x,y)=G^{(L)}_{0,t}(x,y)-\gamma t$, and let $\mathcal P=(\Z\cap[-3,\rr+3])^4$ be the set of lattice points within the distance~$3$ of the box in each coordinate; it contains the lattice points within the distance~$3$. By~\eqref{e.measurements.convex}, $g+\nf12|\cdot|^2$ is convex on~$\R^4$, and by~\eqref{e.measurements.lattice}
+\begin{equation*}
+\sup_{[0,\rr]^4}|g|\leq3\max_{\mathcal P}|g|+4\,.
+\end{equation*}
+The set~$\mathcal P$ has at most $(\rr+7)^4\leq Ct^4$ elements. As $\max_{\mathcal P}|g|=\max\bigl((\max_{\mathcal P}g)_+,(\min_{\mathcal P}g)_-\bigr)$, it suffices to bound the first number (Step~3) and the second (Step~4).
+
+\emph{Step 2: one pair of ends.} We show that for all $x,y\in\R^2$ and $q\geq1$
+\begin{equation}\label{e.measurements.point}
+\bigl\|G^{(L)}_{0,t}(x,y)-\gamma t\bigr\|_q\leq C(q)\,A\,.
+\end{equation}
+By the tilts it suffices to take $x=y=0$. On the plane, Lemma~\ref{l.tails} bounds the exponential moments of $(G_t-\E[G_t])/A$, and $|\E[G_t]-\gamma t|\leq CA$ by Corollary~\ref{c.growth}. So $\|(G_t-\gamma t)_+\|_q\leq C(q)A$, and Lemma~\ref{l.compare} with $\omega=\delta_{(0,0)}$ gives
+\begin{equation*}
+\bigl\|(G^{(L)}_t-\gamma t)_+\bigr\|_q\leq C(q)\,A+q+1\leq C(q)\,A\,.
+\end{equation*}
+For the lower tail we use the coupling. If $L\geq C\rr$ with $C$ large, then $\P[G^{(L)}_t<G_t-\log2]\leq\nf18$ by~\eqref{e.strong.coupled}. By the two bounds above there is a number~$a$ with $\P[G_t<\gamma t-aA]\leq\nf18$ and $\P[G^{(L)}_t>\gamma t+aA]\leq\nf18$. Then
+\begin{equation*}
+\P\bigl[|G^{(L)}_t-\gamma t|\leq aA+1\bigr]\geq1-\frac38>\frac12\,.
+\end{equation*}
+Let $A^{(L)}=1+\Var[G^{(L)}_t]^{\nf12}$ be the size on the torus. The last bound of Lemma~\ref{l.tails}, for the torus and an interval of length $2aA+2$, gives $\nf12\leq C(2aA+3)/A^{(L)}$, that is $A^{(L)}\leq CA$. By Chebyshev's inequality, $|G^{(L)}_t-\E[G^{(L)}_t]|\leq2A^{(L)}$ with probability at least~$\nf34$. The two events meet, so $|\E[G^{(L)}_t]-\gamma t|\leq aA+1+2A^{(L)}\leq CA$. Finally Lemma~\ref{l.tails} on the torus gives $\|G^{(L)}_t-\E[G^{(L)}_t]\|_q\leq C(q)A^{(L)}$, and~\eqref{e.measurements.point} follows.
+
+If $t<16$, then $|\mathcal P|\leq C$, and~\eqref{e.measurements.point} bounds $\max_{\mathcal P}|g|$ by the sum over~$\mathcal P$. From now on $t\geq16$.
+
+\emph{Step 3: the largest value.} We show that $\|(\max_{\mathcal P}g)_+\|_q\leq C(q)A$. Let $\omega$ be the uniform law on~$\mathcal P$, viewed as a law of pairs of ends, and $I=[1,t-1]$. By~\eqref{e.G.omega}
+\begin{equation*}
+\max_{\mathcal P}G^{(L)}_{0,t}\leq G^{I,(L)}_{0,t}[\omega]+\log|\mathcal P|\,,\qquad G^I_{0,t}[\omega]\leq\max_{\mathcal P}G_{0,t}\,.
+\end{equation*}
+On the plane we use Lemma~\ref{l.box.upper} with the squares $U_1=U_2=[-3,\rr+3]^2$ and $B=49A$. Its assumptions hold with a constant that depends only on $V$ and~$\rho$: the side $\rr+6$ is at most $7\rr=\sqrt{tB}$, and $A+1+|\gamma t-\E[G_t]|+\log t\leq CA$ by Corollary~\ref{c.growth} and~\eqref{e.measurements.growth}. So $\P[\max_{\mathcal P}G_{0,t}>\gamma t+zA]\leq Ce^{-cz}$ for $z\geq0$, and
+\begin{equation*}
+\bigl\|(G^I_{0,t}[\omega]-\gamma t)_+\bigr\|_q\leq C(q)\,A\,.
+\end{equation*}
+Lemma~\ref{l.compare} transfers this bound to $G^{I,(L)}_{0,t}[\omega]$, and $\log|\mathcal P|\leq C\log t\leq CA$ by~\eqref{e.measurements.growth}.
+
+\emph{Step 4: the smallest value.} We show that $\|(\min_{\mathcal P}g)_-\|_q\leq C(q)A$. Let $J\geq1$ be the integer with $4\leq t2^{-J-1}<8$. For $(x,y)\in\mathcal P$ and $1\leq j\leq J$ let $x_j$ and~$y_j$ be the points of the lattice $\rr2^{-j}\Z^2$ nearest to $x$ and~$y$. We lead the path from $(0,x)$ to~$(t,y)$ through the points
+\begin{equation*}
+\bigl(t2^{-j-1},x_j\bigr)\quad\text{and}\quad\bigl(t-t2^{-j-1},y_j\bigr)\qquad(1\leq j\leq J)\,.
+\end{equation*}
+This cuts $[0,t]$ into $2J+1$ pieces. The middle piece $[\nf t4,\nf{3t}4]$, from $x_1$ to~$y_1$, has level~$0$. For $1\leq j<J$ the pieces of level~$j$ are $[t2^{-j-2},t2^{-j-1}]$, from $x_{j+1}$ to~$x_j$, and its mirror image $[t-t2^{-j-1},t-t2^{-j-2}]$, from $y_j$ to~$y_{j+1}$. The two pieces of level~$J$ are $[0,t2^{-J-1}]$, from $x$ to~$x_J$, and $[t-t2^{-J-1},t]$, from $y_J$ to~$y$.
+
+A piece of level~$j$ has a length~$\ell$ between $t2^{-j-2}$ and~$t2^{-j}$, at least~$4$, and its ends are at distance at most $C\rr2^{-j}$ from each other, by the choice of the nearest points and, at level~$0$, by the size of the box. The join inequality~\eqref{e.join} of Lemma~\ref{l.cuts}, with these $2J$ cuts, gives
+\begin{equation}\label{e.measurements.chain}
+G^{(L)}_{0,t}(x,y)\geq\sum_{\rm pieces}G^{(L)}_{\rm piece}+\log q_0-\frac J3+\log\Xi\,,\qquad \Xi=\frac{e^{G^{(L)}_{0,t}(x,y)}}{\E\bigl[e^{G^{(L)}_{0,t}(x,y)}\,\big|\,\mathcal R\bigr]}\,,
+\end{equation}
+where the sum is over the gains of the pieces between their ends, $q_0$ is the density of the positions of the bridge from $(0,x)$ to~$(t,y)$ at the $2J$ times, at the chosen points, and $\mathcal R$ is the noise at the times farther than one from the cuts. We bound the three terms after the sum.
+
+The density~$q_0$ is the product of the heat kernels of the pieces, divided by $p_t(y-x)\leq1$. A piece of level~$j$ from~$z_1$ to~$z_2$, with length~$\ell$, has
+\begin{equation*}
+p_\ell(z_2-z_1)\geq\frac1{2\pi t}\exp\Bigl(-\frac{C\rr^2\,2^{-2j}}{t\,2^{-j-2}}\Bigr)=\frac1{2\pi t}\,e^{-CA2^{-j}}\,,
+\end{equation*}
+since $\rr^2=tA$. As $J\leq C\log t$,
+\begin{equation*}
+\log q_0\geq-(2J+1)\log(2\pi t)-CA\sum_{j\geq0}2^{-j}\geq-C(\log t)^2-CA\geq-CA\,.
+\end{equation*}
+Also $J/3\leq C\log t\leq CA$. By Lemma~\ref{l.cuts} with $2J$ cuts, $\P[|\log\Xi|>z]\leq CJe^{-z/(2J)}$ for each $(x,y)\in\mathcal P$. A union bound over the $|\mathcal P|\leq Ct^4$ points gives $\|\max_{\mathcal P}|\log\Xi|\|_q\leq C(q)(\log t)^2\leq C(q)A$.
+
+The gains of the pieces have the mean~$\gamma\ell$ up to their size. Let $X_j$ be the largest of the numbers $(\gamma\ell-G^{(L)}_{\rm piece})_+$, over the two pieces of level~$j$ and over all the pairs of ends that occur at this level as $(x,y)$ ranges over~$\mathcal P$. The lengths of the pieces add up to~$t$, so~\eqref{e.measurements.chain} gives
+\begin{equation*}
+\min_{\mathcal P}g\geq-CA-2\sum_{j=0}^JX_j-\max_{\mathcal P}|\log\Xi|\,.
+\end{equation*}
+It remains to bound $\sum_jX_j$, by Lemma~\ref{l.chaining}. At a level $1\leq j<J$ the end $x_{j+1}$ is one of the at most $C4^j$ points of $\rr2^{-j-1}\Z^2$ within distance~$\rr$ of the box, and $x_j$ is one of boundedly many points near~$x_{j+1}$. At level~$J$ the end $x$ is one of at most $C\rr^2\leq Ct^2\leq C4^J$ points, and it determines~$x_J$. At level~$0$ there are boundedly many pairs. So $X_j$ is the maximum of at most $C4^j$ variables.
+
+Each of these variables is bounded by~\eqref{e.measurements.point}, applied at the length~$\ell$ of its piece, which is allowed since $\rr(\ell)\leq C\rr$:
+\begin{equation*}
+\bigl\|(\gamma\ell-G^{(L)}_{\rm piece})_+\bigr\|_{q'}\leq C(q')\,A(\ell)\leq C(q')\,2^{-j\delta}A\qquad(1\leq q'<\infty)\,,
+\end{equation*}
+where $A(\ell)\leq C(\ell/t)^\delta A$ by the lower bound in~\eqref{e.growth}. Lemma~\ref{l.chaining}, with the exponent $\max(2,\nf1\delta)$ in the role of its~$\alpha$, gives $\|\sum_jX_j\|_q\leq C(q)A$.
+\end{proof}
+
+The same bound holds on the plane. We state it separately, since it is used for limits as $v\to0$.
+
+\begin{corollary}[All ends at once, on the plane]\label{c.box.plane}
+For $t\geq2$, $\alpha>0$ and $1\leq p<\infty$
+\begin{equation*}
+\Bigl\|\sup_{x,y\in\R^2}\frac{|G_{0,t}(\rr(t)x,\rr(t)y)-\gamma t|}{(1+|x|+|y|)^\alpha}\Bigr\|_p\leq C(p,\alpha)\,A(t)\,,
+\end{equation*}
+with the constant $C(p,\alpha)$ of Lemma~\ref{l.box}.
+\end{corollary}
+
+\begin{proof}
+Couple the noise of the plane with that of the torus~$\T_L$ as in~\eqref{e.strong.coupled}. Fix ends $x,y\in\R^2$. A bridge from~$x$ to~$y$ that stays in the disk $|z|\leq\nf L4$ collects the same noise in both, so the two kernels differ only by the parts from the bridges that leave this disk. Each weight has mean one, so each of these parts has mean $p_t(y-x)\,\P^{x,y}_{0,t}[\sup_r|X_r|>\nf L4]$, and
+\[
+\E\bigl[|K^{(L)}_{0,t}(x,y)-K_{0,t}(x,y)|\bigr]\leq2\,p_t(y-x)\,\P^{x,y}_{0,t}\Bigl[\sup_r|X_r|>\frac L4\Bigr]\longrightarrow0\qquad(L\to\infty)\,.
+\]
+Since $K_{0,t}(x,y)>0$, $G^{(L)}_{0,t}(x,y)\to G_{0,t}(x,y)$ in probability, jointly for finitely many pairs of ends. For a finite set~$F$ of pairs, Fatou's lemma and Lemma~\ref{l.box} bound the $L^p$ norm of the maximum over~$F$ of the quotient in the claim by $C(p,\alpha)A(t)$. Let $F$ increase to a countable dense set; the gain is continuous in the ends, and monotone convergence gives the claim.
+\end{proof}
+
+\begin{lemma}[High values on the torus]\label{l.box.high}
+For every $z\geq0$ there are $C,c>0$, depending on~$z$, such that $\P[G^{(L)}_t>\gamma t+zA(t)]\geq c$ if $t\geq C$ and $L\geq C\rr(t)$.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{c.growth}, $\P[G_t>\gamma t+(z+1)A(t)]\geq e^{-C(2+z)^2}$ for $t\geq C$. On this event, unless $G^{(L)}_t<G_t-\log2$, we have $G^{(L)}_t>\gamma t+zA(t)$, since $A(t)\geq1>\log2$. By~\eqref{e.strong.coupled} the probability is at least $e^{-C(2+z)^2}-Ce^{-c(L/\rr(t))^2}\geq\nf12e^{-C(2+z)^2}$ if $L\geq C\rr(t)$ with $C$ large.
+\end{proof}
+
+\subsection{The stationary height}\label{s.stationary}
+
+From now on all kernels and gains are those of the torus~$\T_L$, and we drop the superscript: $G_{s,t}(x,y)$ is the gain of the torus. The size~$A$, the distance~$\rr$ and the velocity~$\gamma$ remain those of the plane. Let $H_0$ have the law~$\mu$ of Section~\ref{s.setting}, and let $H_t$ be the solution of~\eqref{e.KPZ} that starts from~$H_0$. The object of this subsection is the stationary height smoothed over a unit of time and seen from the origin,
+\begin{equation*}
+\varphi(x)=F_1(H_0,x)-F_1(H_0,0)\qquad(x\in\R^2)\,,
+\end{equation*}
+with $F_1$ as in~\eqref{e.F}. It is a random periodic continuous function that vanishes at the origin. For the linear equation $dH=\nf12\Delta H\,dt+dW$ on the plane, smoothed linearly, it would be a Gaussian field whose variance at a point~$x$ with $|x|\geq2$ is of order $v\log|x|$.
+
+Two invariances are used throughout. Since $\mu$ is invariant under translations (Section~\ref{s.setting}), $x\mapsto F_1(H_0,x_0+x)-F_1(H_0,x_0)$ has the law of~$\varphi$ for every $x_0\in\R^2$. And since $H_t-\langle H_t\rangle$ has the law~$\mu$, the function $x\mapsto F_1(H_t,x)-F_1(H_t,0)$ has the law of~$\varphi$ for every $t\geq0$.
+
+We measure the size of~$\varphi$ at the scale of a time $t\geq2$ by the number of~\eqref{e.stationary.sketch},
+\begin{equation*}
+M=\frac1{A(t)}\,\sup_{x\in\R^2}\frac{|\varphi(x)|}{(1+|x|/\rr(t))^{\nf9{10}}}\,.
+\end{equation*}
+So the smoothed stationary height varies by at most $2MA(t)$ over the distance~$\rr(t)$, and less than linearly in the distance beyond. The exponent~$\nf9{10}$ is larger than~$\nf23$, so that the bounds on distant annuli can be summed (Step~1 of the proof of Proposition~\ref{p.stationary}), and smaller than~$1$, so that $|x|^{\nf9{10}}$ is small against the exponent $|x|^2$ of the heat kernel at large distances. Proposition~\ref{p.stationary} below says that $M$ has bounded moments.
+
+\paragraph{The representation.} Let $t\geq2$. By~\eqref{e.HC},
+\begin{equation*}
+e^{F_1(H_t,y)}=\int_{\R^2}K^{[0,t]}_{0,t+1}(x,y)\,e^{H_0(x)}\,dx\,.
+\end{equation*}
+We switch off the noise during $[0,2]$. This divides the integral by the ratio
+\begin{equation*}
+\Xi(y)=\frac{\int K^{[0,t]}_{0,t+1}(x,y)\,e^{H_0(x)}\,dx}{\int K^{[2,t]}_{0,t+1}(x,y)\,e^{H_0(x)}\,dx}\,,
+\end{equation*}
+which satisfies $\E[\Xi(y)^2+\Xi(y)^{-q}]\leq C(q)$ for all $q<\infty$ by Lemma~\ref{l.removal}. Without noise during $[0,1]$ the kernel first smooths the initial height: $\int p_1(x-x')\,e^{H_0(x')}\,dx'=e^{F_1(H_0,x)}$. From time~$1$ on, the noise is switched off during the first and the last unit of time, $[1,2]$ and $[t,t+1]$, and the kernel is $K_{1,t+1}(x,y)=p_t(y-x)\,e^{G_{1,t+1}(x,y)}$ by~\eqref{e.G}. So, after subtracting $F_1(H_0,0)+\gamma t$,
+\begin{equation}\label{e.measurements.represent}
+\begin{aligned}
+F_1(H_t,y)-F_1(H_0,0)-\gamma t&=\log I(y)+\log\Xi(y)\,,\\
+I(y)&=\int_{\R^2}p_t(y-x)\,\exp\bigl(\varphi(x)+G_{1,t+1}(x,y)-\gamma t\bigr)\,dx\,.
+\end{aligned}
+\end{equation}
+Here $x$ is the position at the time~$1$ of the path of $F_1(H_t,y)$, once the noise during $[0,2]$ is removed. The exponent is the smoothed initial height at~$x$ plus the gain from~$x$ to~$y$, and the heat kernel penalises the displacement. Without noise $G_{1,t+1}=0$, $\Xi=1$ and $\gamma=0$, and~\eqref{e.measurements.represent} says that $F_1(H_t,y)=F_{t+1}(H_0,y)$: the initial height smoothed over the time $t+1$.
+
+\paragraph{The closing inequality.} Why should $M$ be bounded? Let $|y|\leq\rr(t)$, and suppose that $\Xi=1$ and that the gains are typical, $|G_{1,t+1}(x,y)-\gamma t|\leq A(t)$. Since $\rr(t)^2=tA(t)$,
+\begin{equation*}
+p_t(y-x)=\frac1{2\pi t}\exp\Bigl(-\frac{A(t)}2\,\frac{|x-y|^2}{\rr(t)^2}\Bigr)\,,\qquad|\varphi(x)|\leq A(t)\,M\Bigl(2+\frac{|x-y|}{\rr(t)}\Bigr)^{\nf9{10}}\,.
+\end{equation*}
+The heat kernel wins if $|x-y|\geq C(1+M)^{\nf{10}{11}}\rr(t)$. So in $I(y)$ and in~$I(0)$ only the disk $D=\{|x|\leq C(1+M)^{\nf{10}{11}}\rr(t)\}$ matters. The initial height cancels in the ratio of the integrands, and for positive functions $f,g$ on~$D$
+\begin{equation*}
+\Bigl|\log\frac{\int_De^{\varphi}f}{\int_De^{\varphi}g}\Bigr|\leq\sup_D\Bigl|\log\frac fg\Bigr|\,.
+\end{equation*}
+Here $\log(f/g)$ is the change of the parabola, at most $|2x\cdot y-|y|^2|/(2t)\leq C(1+M)^{\nf{10}{11}}\rr(t)^2/t=C(1+M)^{\nf{10}{11}}A(t)$, plus the change of the gain, at most $2A(t)$. Hence $|F_1(H_t,y)-F_1(H_t,0)|\leq CA(t)(1+M)^{\nf{10}{11}}$, and by stationarity the left side has the law of~$|\varphi(y)|$. So the oscillation of~$\varphi$ on the disk of radius~$\rr(t)$ is bounded by the power $\nf{10}{11}<1$ of~$M$, and $M$ is bounded by the oscillations on the disks of radius~$\rr(u)$, $u\geq t$. The proof closes this circle with norms. For the largest~$B$ of the numbers $A(u)^{-1}\|\sup_{|x|\leq\rr(u)}|\varphi(x)|\|_p$ over the times~$u$ allowed by the torus, it shows that
+\begin{equation*}
+\|M\|_p\leq C\,B\,,\qquad B\leq C\,(1+B)^{\nf{10}{11}}\,.
+\end{equation*}
+
+\paragraph{Far starting points do not count.} Let
+\begin{equation*}
+\Theta=\frac1{A(t)}\,\sup_{x,y\in\R^2}\frac{|G_{1,t+1}(x,y)-\gamma t|}{(1+|x|/\rr(t)+|y|/\rr(t))^{\nf1{10}}}
+\end{equation*}
+be the size of the gains that enter~$I(y)$. By Lemma~\ref{l.box} with $\alpha=\nf1{10}$, and since $G_{1,t+1}$ has the law of~$G_{0,t}$, we have $\|\Theta\|_q\leq C(q)$ for all $q<\infty$ if $L\geq C\rr(t)$. We show that, for $|y|\leq4\rr(t)$ and $\lambda\geq C(1+M+\Theta)^{\nf{10}{11}}$ with a suitable constant~$C$,
+\begin{equation}\label{e.measurements.confine}
+\int_{|x-y|\geq\lambda\rr(t)}p_t(y-x)\,\exp\bigl(\varphi(x)+G_{1,t+1}(x,y)-\gamma t\bigr)\,dx\leq e^{-\lambda^2/16}\,I(y)\,.
+\end{equation}
+Write $A=A(t)$, $\rr=\rr(t)$ and $\lambda'=|x-y|/\rr$. Since $|x|\leq|y|+\lambda'\rr\leq(4+\lambda')\rr$, the definitions of $M$ and~$\Theta$ give
+\begin{equation*}
+\bigl|\varphi(x)+G_{1,t+1}(x,y)-\gamma t\bigr|\leq AM(5+\lambda')^{\nf9{10}}+A\Theta(9+\lambda')^{\nf1{10}}\leq5A(1+M+\Theta)(1+\lambda')^{\nf9{10}}\,.
+\end{equation*}
+On the disk $|x-y|\leq\sqrt t$ we have $\lambda'\leq1$, since $\rr\geq\sqrt t$, and so $I(y)\geq c\exp(-10A(1+M+\Theta))$. On the other side, we split the heat kernel into two halves, $p_t(y-x)=(2\pi t)^{-1}e^{-|x-y|^2/(4t)}e^{-A\lambda'^2/4}$. We integrate the first half over~$x$, and compare the second with the initial height, the gain and the lower bound on~$I(y)$. If $\lambda\geq C(1+M+\Theta)^{\nf{10}{11}}$ with $C$ large, then for $\lambda'\geq\lambda$
+\begin{equation*}
+5A(1+M+\Theta)\bigl((1+\lambda')^{\nf9{10}}+2\bigr)\leq\frac{A\lambda'^2}8\,,
+\end{equation*}
+because $1+M+\Theta\leq(\lambda'/C)^{\nf{11}{10}}$. So the integral in~\eqref{e.measurements.confine} is at most
+\begin{equation*}
+e^{-10A(1+M+\Theta)}\,e^{-A\lambda^2/8}\int\frac{e^{-|x-y|^2/(4t)}}{2\pi t}\,dx\leq\frac2c\,e^{-\lambda^2/8}\,I(y)\leq e^{-\lambda^2/16}\,I(y)\,,
+\end{equation*}
+using $A\geq1$ and, for the last step, $\lambda\geq C$.
+
+\begin{proposition}[The stationary height]\label{p.stationary}
+There is $C$ such that the following holds for $1\leq p<\infty$. If $t\geq2$ and $L\geq C\rr(t)$, then
+\begin{equation}\label{e.annuli}
+\Bigl\|\sup_{x\in\R^2}\frac{|F_1(H_0,x)-F_1(H_0,0)|}{(1+|x|/\rr(t))^{\nf9{10}}}\Bigr\|_p\leq C(p)\,A(t)\,.
+\end{equation}
+If $t\geq0$, $b\geq1$ and $L\geq C\rr(t\vee b)$, then
+\begin{equation}\label{e.future}
+\bigl\|F_b(H_t,0)-F_1(H_0,0)-\gamma t\bigr\|_p\leq C(p)\,A(t\vee b)\,.
+\end{equation}
+\end{proposition}
+
+The first bound is $\|M\|_p\leq C(p)$. The second says that, over the time~$t$, the smoothed height at a point moves by~$\gamma t$ up to the size of the fluctuations, and that smoothing it over a time~$b$ changes it only by~$A(b)$. Without noise and for a constant initial height both left sides vanish.
+
+\begin{proof}
+The idea is the closing inequality, made precise with norms. Fix $p\geq1$. Fix also a constant~$C$ such that Lemma~\ref{l.box} and~\eqref{e.measurements.confine} hold for every $t\geq2$ with $L\geq C\rr(t)$, and call such times \emph{admissible}. Let
+\begin{equation*}
+B=\sup\Bigl\{\frac1{A(u)}\,\Bigl\|\sup_{|x|\leq\rr(u)}|\varphi(x)|\Bigr\|_p\ :\ u\text{ admissible}\Bigr\}
+\end{equation*}
+be the best constant in the bound for disks, over all the scales at which the torus is large enough. It is finite: the heat kernel~$p_1$ summed over the periods lies between two positive numbers that depend on~$L$, so $|\varphi|$ is bounded by a number that depends on~$L$ only. We show that for every admissible~$t$
+\begin{equation}\label{e.measurements.closing}
+\|M\|_p\leq C\,B\,,\qquad \Bigl\|\sup_{|y|\leq\rr(t)}|\varphi(y)|\Bigr\|_p\leq C\,A(t)\,(1+B)^{\nf{10}{11}}\,.
+\end{equation}
+Taking the supremum over~$t$ in the second bound gives $B\leq C(1+B)^{\nf{10}{11}}$, hence $B\leq C$, and the first bound is then~\eqref{e.annuli}.
+
+\emph{Step 1: from disks to all distances.} We prove the first bound in~\eqref{e.measurements.closing}. Choose a number $\Lambda\geq2$ so large that the radii $\rr_j=\rr(\Lambda^jt)$ satisfy $\rr_{j+1}\geq2\rr_j$. This is possible by~\eqref{e.growth}, since $\rr(\Lambda u)^2/\rr(u)^2=\Lambda A(\Lambda u)/A(u)\geq c\Lambda^{1+\delta}$, and then also $\rr_{j+1}\leq C\rr_j$. The size grows at most like the square root of the time, $A(\Lambda^jt)\leq C\Lambda^{j/2}A(t)$, and $\Lambda^{j/2}=(\rr_j/\rr_0)\,(A(t)/A(\Lambda^jt))^{\nf12}$. Hence
+\begin{equation*}
+\frac{A(\Lambda^jt)}{A(t)}\leq C\Bigl(\frac{\rr_j}{\rr_0}\Bigr)^{\nf23}\,:
+\end{equation*}
+in terms of the distance the size grows at most like the power~$\nf23$, which is smaller than~$\nf9{10}$. Let $m\geq0$ be the largest index such that $\Lambda^mt$ is admissible. For $1\leq j\leq m$ and $\rr_{j-1}\leq|x|\leq\rr_j$
+\begin{equation*}
+\frac{|\varphi(x)|}{A(t)(1+|x|/\rr_0)^{\nf9{10}}}\leq\Bigl(\frac{\rr_0}{\rr_{j-1}}\Bigr)^{\nf9{10}}\,\frac{\sup_{|x|\leq\rr_j}|\varphi(x)|}{A(t)}\,,
+\end{equation*}
+and the norm in~$L^p$ of the right side is at most $(\rr_0/\rr_{j-1})^{\nf9{10}}B\,A(\Lambda^jt)/A(t)\leq CB(\rr_j/\rr_0)^{\nf23-\nf9{10}}$. On the disk $|x|\leq\rr_0$ the same quotient has norm at most~$B$.
+
+For $|x|\geq\rr_m$ we use the periodicity. Since $\Lambda^{m+1}t$ is not admissible, $L<C\rr_{m+1}\leq C\rr_m$, and the square $[-\nf L2,\nf L2)^2$ is covered by a bounded number of disks of radius~$\rr_m$, and every point of it is joined to the origin by a chain of such disks. As $\varphi(0)=0$, $\sup|\varphi|$ is at most the sum over the disks of the oscillation of~$\varphi$ on each disk. By the invariance under translations each oscillation has the law of the oscillation on the disk about the origin, which is at most $2\sup_{|x|\leq\rr_m}|\varphi(x)|$. So $\|\sup|\varphi|\|_p\leq CBA(\Lambda^mt)$, and the weighted supremum over $|x|\geq\rr_m$ has norm at most $CB(\rr_m/\rr_0)^{\nf23-\nf9{10}}$. As $\rr_j\geq2^j\rr_0$, the sum over~$j$ is a geometric series, and $\|M\|_p\leq CB$.
+
+\emph{Step 2: the closing inequality.} We prove the second bound in~\eqref{e.measurements.closing}. Write $A=A(t)$ and $\rr=\rr(t)$, and let $\lambda=C(1+M+\Theta)^{\nf{10}{11}}$ with the constant of~\eqref{e.measurements.confine}, taken so large that $\lambda\geq4$ and $e^{-\lambda^2/16}\leq\nf12$. Let $|y|\leq4\rr$, and let $I_D(y)$ be the integral~$I(y)$ restricted to the disk $D=\{|x|\leq2\lambda\rr\}$. The disk $|x-y|<\lambda\rr$ lies in~$D$, so by~\eqref{e.measurements.confine}
+\begin{equation*}
+I_D(y)\leq I(y)\leq2\,I_D(y)\,,
+\end{equation*}
+and the same holds at~$0$. On~$D$ the integrands of $I(y)$ and~$I(0)$ differ by the factor
+\begin{equation*}
+\exp\Bigl(\frac{2x\cdot y-|y|^2}{2t}+G_{1,t+1}(x,y)-G_{1,t+1}(x,0)\Bigr)\,,
+\end{equation*}
+in which the initial height has cancelled. As $|x|\leq2\lambda\rr$, $|y|\leq4\rr$ and $\rr^2=tA$, the first term is at most $16\lambda A$ in absolute value, and the difference of the gains is at most $2A\Theta(1+6\lambda)^{\nf1{10}}\leq CA\Theta\lambda^{\nf1{10}}$. Hence $|\log I(y)-\log I(0)|\leq2\log2+CA(\lambda+\Theta\lambda^{\nf1{10}})$, and by~\eqref{e.measurements.represent}
+\begin{equation*}
+|F_1(H_t,y)-F_1(H_t,0)|\leq CA\bigl(\lambda+\Theta\lambda^{\nf1{10}}\bigr)+|\log\Xi(y)|+|\log\Xi(0)|+2\qquad(|y|\leq4\rr)\,.
+\end{equation*}
+To pass to the supremum over~$y$ we use the convexity of $y\mapsto F_1(H_t,y)+\nf12|y|^2$, by~\eqref{e.measurements.convex}. By~\eqref{e.measurements.lattice}, the supremum of $|F_1(H_t,y)-F_1(H_t,0)|$ over $|y|\leq\rr$ is at most three times its maximum over the points $k\in\Z^2$ with $|k|\leq\rr+3\leq4\rr$, plus~$4$. There are at most $C\rr^2\leq Ct^2$ such points. By the moment bounds on~$\Xi(k)$ and a union bound, $\|\max_k|\log\Xi(k)|\|_p\leq C\log t\leq CA$. By stationarity, $\sup_{|y|\leq\rr}|F_1(H_t,y)-F_1(H_t,0)|$ has the law of $\sup_{|y|\leq\rr}|\varphi(y)|$. So
+\begin{equation*}
+\frac1A\,\Bigl\|\sup_{|y|\leq\rr}|\varphi(y)|\Bigr\|_p\leq C\bigl(1+\|\lambda\|_p+\|\Theta\lambda^{\nf1{10}}\|_p\bigr)\leq C\bigl(1+\|1+M+\Theta\|_p^{\nf{10}{11}}+\|\Theta\|_{\nf{11p}{10}}\,\|1+M+\Theta\|_p^{\nf1{11}}\bigr)\,,
+\end{equation*}
+by H\"older's inequality with the exponents $\nf{11}{10}$ and~$11$. Since $\|M\|_p\leq CB$ by Step~1 and $\|\Theta\|_q\leq C(q)$, the right side is at most $C(1+B)^{\nf{10}{11}}$.
+
+\emph{Step 3: the second bound.} We prove~\eqref{e.future}, in three cases.
+
+(i) $t\geq2$ and $b=1$. By~\eqref{e.measurements.represent} at $y=0$ it suffices to show that $|\log I(0)|\leq CA(t)(1+M+\Theta)^{\nf{20}{11}}$. The lower bound $I(0)\geq c\exp(-10A(1+M+\Theta))$ was shown after~\eqref{e.measurements.confine}. For the upper bound, $I(0)\leq2I_D(0)$ as in Step~2, and on~$D$ the exponent in~$I(0)$ is at most $5A(1+M+\Theta)(1+2\lambda)^{\nf9{10}}\leq CA(1+M+\Theta)^{\nf{20}{11}}$, while $\int p_t=1$. The moments of all orders of $M$, $\Theta$ and~$\log\Xi(0)$ are bounded, by~\eqref{e.annuli} for every~$p$, Lemma~\ref{l.box} and Lemma~\ref{l.removal}, and so $\|F_1(H_t,0)-F_1(H_0,0)-\gamma t\|_p\leq CA(t)$.
+
+(ii) $t=0$ and $b>1$: smoothing alone. Since $p_b=p_{b-1}*p_1$, the definition~\eqref{e.F} gives
+\begin{equation*}
+e^{F_b(H_0,0)}=\int p_{b-1}(x)\,e^{F_1(H_0,x)}\,dx\,,\qquad F_b(H_0,0)-F_1(H_0,0)=\log\int p_{b-1}(x)\,e^{\varphi(x)}\,dx\,.
+\end{equation*}
+Let $u=\max(b,2)$, and let $M_u$ be the number~$M$ at the scale~$u$, so that $|\varphi(x)|\leq A(u)M_u(1+|x|/\rr(u))^{\nf9{10}}$. Since $\rr(u)^2=uA(u)\geq(b-1)A(u)$, Young's inequality gives
+\begin{equation*}
+A(u)M_u\Bigl(1+\frac{|x|}{\rr(u)}\Bigr)^{\nf9{10}}\leq\frac{|x|^2}{4(b-1)}+CA(u)(1+M_u)^{\nf{20}{11}}\,,
+\end{equation*}
+and $\int p_{b-1}(x)\,e^{|x|^2/(4(b-1))}\,dx=2$. So $F_b(H_0,0)-F_1(H_0,0)\leq\log2+CA(u)(1+M_u)^{\nf{20}{11}}$. For the lower bound we restrict the integral to $|x|\leq\sqrt{b-1}\leq\rr(u)$, where $\varphi\geq-2A(u)M_u$. By~\eqref{e.annuli} at the scale~$u$, and $A(u)\leq CA(b)$, we find $\|F_b(H_0,0)-F_1(H_0,0)\|_p\leq CA(b)$.
+
+(iii) $0<t<2$ and $b=1$. Switching off the noise during $[0,t]$ gives $F_1(H_t,0)=F_{t+1}(H_0,0)+\log\Xi'$, with a ratio~$\Xi'$ such that $\|\log\Xi'\|_q\leq C(q)$ for all $q<\infty$, by Lemma~\ref{l.removal}. Since $|\gamma|\leq C$, as noted after~\eqref{e.mean}, case~(ii) gives $\|F_1(H_t,0)-F_1(H_0,0)-\gamma t\|_p\leq C$.
+
+For general $t\geq0$ and $b\geq1$ write
+\begin{equation*}
+F_b(H_t,0)-F_1(H_0,0)-\gamma t=\bigl(F_b(H_t,0)-F_1(H_t,0)\bigr)+\bigl(F_1(H_t,0)-F_1(H_0,0)-\gamma t\bigr)\,.
+\end{equation*}
+The first difference depends on~$H_t$ only through $H_t-\langle H_t\rangle$, which has the law~$\mu$, so it has the law of $F_b(H_0,0)-F_1(H_0,0)$ and is bounded by~(ii). The second one is bounded by (i) or~(iii). Since $A(t\vee1)$ and~$A(b)$ are at most $CA(t\vee b)$, this is~\eqref{e.future}.
+\end{proof}
+
+\subsection{Localisation}\label{s.localisation}
+
+Let $t\geq0$, $b\geq1$ and $y\in\R^2$, and let $Y$ be the path of $F_b(H_t,y)$ of Section~\ref{s.setting}: for a given initial height and noise, its starting point~$Y_0$ has the density~\eqref{e.derivative}, and given~$Y_0$ it is the path of the kernel $K^{[0,t]}_{0,t+b}(Y_0,y)$. It ends at~$y$ at the time $T=t+b$, and it starts where the initial height matters for $F_b(H_t,y)$. Without noise and for a constant initial height, $Y$ is a Brownian motion run backwards from~$(T,y)$, which moves by~$\sqrt T$. The next proposition says that its largest displacement, divided by the distance~$\rr(T)$ of~\eqref{e.r}, has bounded moments.
+
+\begin{proposition}[Localisation]\label{p.localisation}
+There is $C$ such that the following holds. Let $t\geq0$, $b\geq1$, $T=t+b$, $y\in\R^2$, $z\geq1$ and $1\leq p<\infty$. If $L\geq C\rr(T)$, then the path~$Y$ of $F_b(H_t,y)$ satisfies
+\begin{equation*}
+\P_*\Bigl[\sup_{0\leq s\leq T}|Y_s-y|>z\,\rr(T)\Bigr]\leq C(p)\,z^{-p}\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+We follow the path backwards from the time~$t$, along dyadic intervals of time. After the noise is switched off near the two ends of an interval, the conditional law of the earlier position, given the later one, is the normalised integrand of~$I(y)$ in~\eqref{e.measurements.represent}, at the scale of the interval. So the confinement~\eqref{e.measurements.confine} at this scale keeps the earlier position near the later one. An interval of level~$j$, of length $t2^{-j}$, is allowed the displacement $z\rr(T)2^{-j/4}/32$. These allowances add up to less than $z\rr(T)/4$, and their ratios to the natural displacements $\rr(t2^{-j})$ grow like~$2^{j/4}$.
+
+By the invariance under translations we may take $y=0$. Write $\rr=\rr(T)$, and note that $\rr(t\vee1)+\rr(b)\leq C\rr$ by~\eqref{e.measurements.growth}, and $\rr\geq\sqrt T$. We take $L\geq C\rr$ with $C$ so large that Proposition~\ref{p.stationary} and Lemma~\ref{l.box} apply at all the times up to~$2T$, which is possible by~\eqref{e.measurements.growth}.
+
+\emph{Step 1: the last stretch.} We show that
+\begin{equation}\label{e.measurements.last}
+\P_*\Bigl[\sup_{t\leq s\leq T}|Y_s|>\frac{z\rr}2\Bigr]\leq Cz^{-p}\,.
+\end{equation}
+There is no noise after the time~$t$. So, for a given height and noise, $Y_t$ has the density $m_b$ of~\eqref{e.F} for the height~$H_t$, that is $x\mapsto p_b(x)e^{H_t(x)}/\int p_be^{H_t}$, and given~$Y_t$ the path is a Brownian bridge from $(t,Y_t)$ to~$(T,0)$. Since $p_b(x)=2\,p_{2b}(x)\,e^{-|x|^2/(4b)}$,
+\begin{equation*}
+\int_{|x|\geq z\rr/4}m_b(x)\,dx\leq2\exp\Bigl(F_{2b}(H_t,0)-F_b(H_t,0)-\frac{z^2\rr^2}{64\,b}\Bigr)\,.
+\end{equation*}
+By stationarity and case~(ii) in the proof of Proposition~\ref{p.stationary}, $F_{2b}(H_t,0)-F_b(H_t,0)$ has the norm at most $C(q)A(b)$ in~$L^q$, for every $q<\infty$. Moreover $\rr^2/b=TA(T)/b\geq A(T)\geq cA(b)$. So by Markov's inequality the difference exceeds $z^2\rr^2/(128b)$ with probability at most $C(q)z^{-2q}$, and otherwise the integral is at most $2e^{-cz^2}$. Hence $\P_*[|Y_t|>z\rr/4]\leq Cz^{-p}$. The bridge over the time~$b$ deviates from its chord by more than $z\rr/4\geq z\sqrt b/4$ with probability at most $Ce^{-cz^2}$. This proves~\eqref{e.measurements.last}.
+
+If $t=0$, the proof is complete. If $0<t<2$, switch off the noise during $[0,t]$. The path becomes the path of $F_T(H_0,0)$, to which~\eqref{e.measurements.last} applies with $0$ and~$T$ in place of $t$ and~$b$, with the exponent~$2p$. Lemma~\ref{l.removal} gives back the original law at the price of a square root, $\P_*[E]\leq C\bar\P_*[E]^{\nf12}$, where $\bar\P_*$ is the law after the removal.
+
+\emph{Step 2: one interval.} Let now $t\geq2$. We start the height at the time~$-2$ instead of~$0$: let $H_{-2}$ have the law~$\mu$, and run the equation from the time~$-2$. Then $H_0-\langle H_0\rangle$ has the law~$\mu$, and the path of $F_b(H_t,0)$ for the height started at the time~$-2$, restricted to $[0,T]$, has the law of the path of $F_b(H_t,0)$ started from~$H_0$, since constants added to~$H_0$ cancel in~\eqref{e.derivative}. This leaves room to switch off the noise before the time~$0$.
+
+Let $[a,a+h]\subset[0,t]$ with $h\geq2$. Switch off the noise during $[a-1,a+1]$ and $[a+h-1,a+h]$, the middle halves of $[a-2,a+2]$ and $[a+h-\nf32,a+h+\nf12]$, which lie in $[-2,T]$. Let $\bar\P_*$ be the law of the noise and the path after these two removals. Given~$H_{-2}$, the noise that is not switched off and $Y_{a+h}=y'$, the law of~$Y_a$ under~$\bar\P_*$ has the density
+\begin{equation*}
+x\mapsto\frac{e^{F_1(H_{a-1},x)}\,K_{a,a+h}(x,y')}{\int e^{F_1(H_{a-1},x')}\,K_{a,a+h}(x',y')\,dx'}\,,\qquad K_{a,a+h}(x,y')=p_h(y'-x)\,e^{G_{a,a+h}(x,y')}\,.
+\end{equation*}
+Indeed, up to the time $a-1$ the kernels produce~$e^{H_{a-1}}$ by~\eqref{e.HC}, during the unit $[a-1,a]$ without noise they smooth it to $e^{F_1(H_{a-1},x)}$, from~$a$ to~$a+h$ the noise is off during the first and the last unit of time, and what comes after the time $a+h$ depends on~$y'$ only. Fix $x_0\in\R^2$. Up to the factor $\exp(F_1(H_{a-1},x_0)+\gamma h)$, the numerator is the integrand of~$I(y')$ in~\eqref{e.measurements.represent}, with the time $a-1$ in place of~$0$, the duration~$h$ in place of~$t$ and~$x_0$ in place of the origin.
+
+The numbers $M$ and~$\Theta$ of Section~\ref{s.stationary}, computed at the scale~$h$ for the height~$H_{a-1}$ and the gains~$G_{a,a+h}$, with $x_0$ in place of the origin, have bounded moments of all orders: by stationarity, the invariance under translations and the time shift, they have the laws of $M$ and~$\Theta$ at the scale~$h$, which are bounded by~\eqref{e.annuli} and Lemma~\ref{l.box}. Switching off noise does not change the law of the noise that remains.
+
+By~\eqref{e.measurements.confine}, if $\lambda\geq C(1+M+\Theta)^{\nf{10}{11}}$, then for all~$y'$ with $|y'-x_0|\leq\rr(h)$ at once, the conditional probability that $|Y_a-y'|\geq\lambda\rr(h)$ is at most $e^{-\lambda^2/16}$; so this holds also at the random point $y'=Y_{a+h}$. By Markov's inequality the condition on~$\lambda$ fails with probability at most $C(q)\lambda^{-4q}$. So
+\begin{equation*}
+\bar\P_*\bigl[|Y_a-Y_{a+h}|>\lambda\rr(h)\,,\ |Y_{a+h}-x_0|\leq\rr(h)\bigr]\leq C(q)\,\lambda^{-4q}\,,
+\end{equation*}
+and Lemma~\ref{l.removal}, for two removals, gives back the original law at the price of the power~$\nf14$:
+\begin{equation}\label{e.measurements.piece}
+\P_*\bigl[|Y_a-Y_{a+h}|>\lambda\rr(h)\,,\ |Y_{a+h}-x_0|\leq\rr(h)\bigr]\leq C(q)\,\lambda^{-q}\qquad(\lambda>0,\ 1\leq q<\infty)\,.
+\end{equation}
+
+\emph{Step 3: all intervals.} Let $J$ be the integer with $2\leq t2^{-J}<4$, and for $0\leq j\leq J$ divide $[0,t]$ into $2^j$ intervals of length $h_j=t2^{-j}$. Call an interval $[a,a+h_j]$ \emph{bad} if
+\begin{equation*}
+|Y_a-Y_{a+h_j}|>\frac{z\rr}{32}\,2^{-j/4}\qquad\text{and}\qquad|Y_{a+h_j}|\leq z\rr\,.
+\end{equation*}
+Suppose that no interval is bad and that $|Y_t|\leq z\rr/2$. Going backwards from~$t$ to a time~$kh_J$, one crosses at most one interval of each level~$j$, the longest first, by the binary expansion of $(t-kh_J)/t$. Since $\sum_j2^{-j/4}<8$, all the positions $Y_{kh_J}$ have the norm at most $z\rr/2+8z\rr/32=3z\rr/4$, and the condition $|Y_{a+h_j}|\leq z\rr$ holds at every step.
+
+We bound the probability that some interval is bad. Write the threshold as $\lambda_j\rr(h_j)$. Since $\rr(h_j)^2=h_jA(h_j)\leq C2^{-j}tA(T)\leq C2^{-j}\rr^2$, we have $\lambda_j\geq cz2^{j/4}$. Cover the disk $|x|\leq z\rr$ by at most $C(z\rr/\rr(h_j))^2\leq C2^{j/2}\lambda_j^2$ disks of radius~$\rr(h_j)$. Apply~\eqref{e.measurements.piece} with $q=p+10$ to each of these disks and each of the $2^j$ intervals of level~$j$:
+\begin{equation*}
+\P_*\bigl[\text{some interval is bad}\bigr]\leq C\sum_{j=0}^J2^j\,2^{j/2}\lambda_j^2\,\lambda_j^{-p-10}\leq Cz^{-p-8}\sum_{j\geq0}2^{3j/2-(p+8)j/4}\leq Cz^{-p}\,.
+\end{equation*}
+It remains to bound the path between the times~$kh_J$. We treat each interval of level~$J$ separately, with two removals, and sum the probabilities. On the interval, switch off the noise on its two halves. Each half is the middle half of an interval of length less than~$4$ in $[-2,T]$. After this the path on the interval is a Brownian bridge between its ends, which deviates from its chord by more than~$z\rr/4$ with probability at most $Ce^{-cz^2\rr^2}\leq Ce^{-cz^2t}$, since $h_J<4$ and $\rr^2\geq t$. By Lemma~\ref{l.removal} the same bound holds for the original law, with another constant~$c$. Summing over the $2^J\leq t$ intervals gives at most $Cte^{-cz^2t}\leq Cz^{-p}$.
+
+Outside the events excluded in Steps 1 and~3, $|Y_s|\leq3z\rr/4+z\rr/4=z\rr$ for $s\leq t$, and $|Y_s|\leq z\rr/2$ for $s\geq t$.
+\end{proof}
+
+At $t=0$ and $y=0$ the starting point~$Y_0$ of the path of $F_b(H_0,0)$ has the density~$m_b$ of~\eqref{e.F}, for the height~$H_0$ (Section~\ref{s.setting}). Integrating the tail bound of Proposition~\ref{p.localisation} with $p=3$ we find, for $b\geq1$ and $L\geq C\rr(b)$,
+\begin{equation}\label{e.measurements.spread}
+\E\Bigl[\int_{\R^2}|x|^2\,m_b(x)\,dx\Bigr]=\E_*\bigl[|Y_0|^2\bigr]\leq C\,\rr(b)^2\,.
+\end{equation}
+For the heat kernel, $\int|x|^2p_b(x)\,dx=2b=2\rr(b)^2/A(b)$.
+
+\subsection{Two solutions from one stationary height}\label{s.contrast}
+
+Let $H_0$ have the law~$\mu$, and let $H^1_t$ and~$H^2_t$ be the solutions of~\eqref{e.KPZ} that start from the same~$H_0$, with two independent noises $W^1$ and~$W^2$, independent of~$H_0$. Given~$H_0$, they are independent, and each has the law of~$H_t$. For $t\geq0$ and $b\geq1$ let
+\begin{equation*}
+U(y)=F_b(H^1_t,y)-F_b(H^2_t,y)\qquad(y\in\R^2)
+\end{equation*}
+be the difference of their smoothed heights above~$y$, where $t$ and~$b$ will be fixed in each statement. Given~$H_0$ its law is symmetric, so $\E[U(y)\,|\,H_0]=0$. For the linear equation smoothed linearly, $U(y)$ would be a centred Gaussian variable, independent of~$H_0$, with the variance $2\int_0^t(w*p_{2(t+b-s)})(0)\,ds$.
+
+The variable~$U$ measures what the noise after the time~$0$ does to the height, as the next identity shows. If $X$ and~$X'$ are square integrable functions of the height at the time~$t$, and $X^i,X'^i$ are the same functions of~$H^i_t$, then
+\begin{equation}\label{e.measurements.copies}
+\E\bigl[\Cov[X,X'\,|\,H_0]\bigr]=\frac12\,\E\bigl[(X^1-X^2)(X'^1-X'^2)\bigr]\,.
+\end{equation}
+Indeed, given~$H_0$ the pairs $(X^1,X'^1)$ and $(X^2,X'^2)$ are independent with the law of~$(X,X')$, so that $\E[(X^1-X^2)(X'^1-X'^2)\,|\,H_0]=2\E[XX'\,|\,H_0]-2\E[X\,|\,H_0]\,\E[X'\,|\,H_0]$. With $X=F_b(H_t,0)$ and $X'=F_b(H_t,y)$, the mean conditional covariance of the smoothed heights above $0$ and~$y$ is $\nf12\E[U(0)U(y)]$.
+
+\begin{lemma}[Two solutions separate]\label{l.futures}
+There are $C,c>0$ such that for $t\geq C$, $b\in\{1,t\}$ and $L\geq C\rr(t)$
+\begin{equation*}
+\P\bigl[F_b(H^1_t,0)-F_b(H^2_t,0)>A(t)\bigr]\geq c\,.
+\end{equation*}
+\end{lemma}
+
+So the noise during $[0,t]$ moves the smoothed height at the origin by at least~$A(t)$ with a probability bounded below, even if it is smoothed over the long time $b=t$.
+
+\begin{proof}
+A high gain from the origin to the origin in the first noise raises the first solution at the origin, while the second solution is typical. The initial height cannot spoil this, because $\varphi(x)+G^1_{1,t+1}(x,0)+|x|^2$ is convex: its average over the unit disk is at least its value at the centre, and the average of~$|x|^2$ is~$\nf12$. We find
+\begin{equation}\label{e.measurements.high}
+F_b(H^1_t,0)-F_1(H_0,0)\geq G^1_{1,t+1}(0,0)+\log\Xi(0)-2\log t-C\,,
+\end{equation}
+where $G^1$ is the gain for the noise~$W^1$ and $\Xi(0)$ is the ratio of~\eqref{e.measurements.represent} for the first solution, with $b$ in place of~$1$.
+
+\emph{Step 1: proof of~\eqref{e.measurements.high}.} As in~\eqref{e.measurements.represent}, we switch off the noise during $[0,2]$ and smooth the initial height during $[0,1]$:
+\begin{equation*}
+F_b(H^1_t,0)=F_1(H_0,0)+\log\Xi(0)+\log\int_{\R^2}e^{\varphi(x)}\,K^{[2,t]}_{1,t+b}(x,0)\,dx\,.
+\end{equation*}
+After the time~$t$ there is no noise, so the composition at the time~$t$ joins $K^{[2,t]}_{1,t}$ with~$p_b$, and $K_{1,t+1}=K^{[2,t]}_{1,t+1}$ joins it with~$p_1$. Since $p_b\geq p_1/b\geq p_1/t$ for $1\leq b\leq t$, this gives $K^{[2,t]}_{1,t+b}(x,0)\geq t^{-1}K_{1,t+1}(x,0)=t^{-1}p_t(x)\,e^{G^1_{1,t+1}(x,0)}$. Also $p_t(x)\geq c/t$ on the unit disk~$B_1$. So
+\begin{equation*}
+F_b(H^1_t,0)-F_1(H_0,0)\geq\log\Xi(0)-2\log t-C+\log\Bigl(\frac1\pi\int_{B_1}e^{\varphi(x)+G^1_{1,t+1}(x,0)}\,dx\Bigr)\,.
+\end{equation*}
+By Jensen's inequality the last logarithm is at least the average of the exponent over~$B_1$, which is at least $G^1_{1,t+1}(0,0)-\nf12$ by the convexity~\eqref{e.measurements.convex}.
+
+\emph{Step 2: the three events.} Let $A=A(t)$. By~\eqref{e.future} at the times $t$ and~$b$, and Markov's inequality, there is a number~$z$ with
+\begin{equation*}
+\P\bigl[F_b(H^2_t,0)-F_1(H_0,0)\leq\gamma t+zA\bigr]\geq\frac12\,.
+\end{equation*}
+By Lemma~\ref{l.box.high} with $z+2$ in place of~$z$, and the time shift, $\P[G^1_{1,t+1}(0,0)>\gamma t+(z+2)A]\geq c$ for $t\geq C$ and $L\geq C\rr(t)$. This event depends only on~$W^1$, so it is independent of the first one, and both occur with probability at least~$\nf c2$. By Lemma~\ref{l.removal}, $\P[\log\Xi(0)<-A/2]\leq\E[\Xi(0)^{-1}]\,e^{-A/2}\leq Ce^{-A/2}$, which is at most~$\nf c4$ for $t\geq C$, by~\eqref{e.measurements.growth}. Also $2\log t+C\leq A/2$ for $t\geq C$. On the first two events and on $\{\log\Xi(0)\geq-A/2\}$, \eqref{e.measurements.high} gives
+\begin{equation*}
+F_b(H^1_t,0)-F_b(H^2_t,0)>(z+2)A-\frac A2-\frac A2-zA=A\,,
+\end{equation*}
+with probability at least~$\nf c4$.
+\end{proof}
+
+\paragraph{Two distant points.} Let $t\geq0$, $b\geq1$ and $u=t+b$, let $L\geq C\rr(u)$, and let $z\in[-\nf L2,\nf L2)^2$ with $|z|\geq4\rr(u)$, so that $|z|$ is the distance from~$0$ to~$z$ on the torus. We show that $U(0)$ and~$U(z)$ are nearly independent given~$H_0$: there are variables $\tilde U(0)$ and~$\tilde U(z)$, independent and centred given~$H_0$, with
+\begin{equation}\label{e.measurements.resample}
+\bigl\|U(y)-\tilde U(y)\bigr\|_2\leq C(p)\,A(u)\Bigl(\frac{|z|}{\rr(u)}\Bigr)^{-p}\qquad(y\in\{0,z\},\ 1\leq p<\infty)\,.
+\end{equation}
+The reason is that $F_b(H^i_t,y)$ depends on the noise~$W^i$ only through the kernel $K^{[0,t]}_{0,u}(\cdot,y)$ of~\eqref{e.HC}. Restricting this kernel to the paths that stay near~$y$ discards a fraction of the integral in~\eqref{e.HC} equal to the conditional probability that the path of $F_b(H^i_t,y)$ leaves the vicinity of~$y$ during $[0,t]$, which is small.
+
+Let $D_y$ be the disk $|x-y|\leq|z|/4$, and let $S_y$ be the set of points $(r,x)$ of space-time with $0\leq r\leq t$ and $x$ within the distance~$\eps/8$ of~$D_y$. Since $\eta_\eps$ is supported in the disk of radius~$\eps/8$, the noise at the points of~$D_y$ during $[0,t]$ depends only on the white noise on~$S_y$. The sets $S_0$ and~$S_z$ are disjoint, as the distance of $D_0$ and~$D_z$ on the torus is $|z|/2\geq2>\eps/4$.
+
+Let $\tilde U(y)$ be $U(y)$ computed after the two white noises behind $W^1$ and~$W^2$ have been replaced off~$S_y$ by independent copies, chosen independently for $y=0$ and for $y=z$. Given~$H_0$, the variables $\tilde U(0)$ and~$\tilde U(z)$ are independent, and each has the conditional law of~$U(y)$, so that $\E[\tilde U(y)\,|\,H_0]=0$.
+
+We apply Lemma~\ref{l.resampling}, with the $\sigma$-field of~$H_0$, to $U(y)=\log M_1-\log M_2$, where
+\begin{equation*}
+M_i=e^{F_b(H^i_t,y)}=\int K^{i,[0,t]}_{0,u}(x,y)\,e^{H_0(x)}\,dx\,,
+\end{equation*}
+and with $M_i'$ the same integral restricted to the paths that stay in~$D_y$ during $[0,t]$, which depends only on the white noise on~$S_y$. The lemma needs two inputs. First, $\|U(y)\|_4\leq CA(u)$, by~\eqref{e.future} applied to $F_b(H^i_t,y)-F_1(H_0,y)-\gamma t$ and the invariance under translations. Second, the mean fraction $\E[1-M_i'/M_i]$ lost by the restriction is the probability that the path of $F_b(H^i_t,y)$ leaves~$D_y$ during $[0,t]$, which is at most $C(p)(|z|/\rr(u))^{-4p}$ by Proposition~\ref{p.localisation}. The lemma then bounds $\|U(y)-\tilde U(y)\|_2$ by $C(p)(|z|/\rr(u))^{-2p}+C(p)(|z|/\rr(u))^{-p}A(u)$, which gives~\eqref{e.measurements.resample}.
+
+\paragraph{The slope of the smoothed height.} Differentiating~\eqref{e.F} in~$x$ gives, for every height~$H$ and $s>0$,
+\begin{equation}\label{e.measurements.gradient}
+\nabla F_s(H,x)\big|_{x=0}=\frac1s\int_{\R^2}y\,m_s(y)\,dy\,.
+\end{equation}
+The slope of the smoothed height is the mean position of the density~$m_s$, divided by~$s$. For a constant height $m_s=p_s$, whose mean is zero. The next lemma says that, at strong coupling, the mean of~$m_b$ is typically at the distance~$\rr(b)$ from the origin.
+
+\begin{lemma}[The mean position]\label{l.spread}
+There are $C,c>0$ such that for $b\geq C$ and $L\geq C\rr(b)$
+\begin{equation*}
+\E\Bigl[\Bigl|\int_{\R^2}x\,m_b(x)\,dx\Bigr|\Bigr]\geq c\,\rr(b)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let $s=\Lambda b$ and $|z|=D\rr(s+1)$ for large numbers $\Lambda$ and~$D$, and let $U(y)=F_1(H^1_s,y)-F_1(H^2_s,y)$. At one point the two solutions differ by~$A(s)$, by Lemma~\ref{l.futures}, and by~\eqref{e.measurements.resample} the difference at~$z$ is nearly independent of that at~$0$, given~$H_0$. So the stationary height itself differs by~$A(s)$ between $0$ and~$z$. As $s$ is much larger than~$b$, smoothing over the time~$b$ removes only a small part of this difference, and the slope~\eqref{e.measurements.gradient} must be large on the segment from $0$ to~$z$:
+\begin{equation*}
+c\,A(s)\leq\E\bigl[|U(z)-U(0)|\bigr]\leq2\,\E\bigl[|\varphi(z)|\bigr]\leq C\,A(b)+\frac{2|z|}b\,\E\Bigl[\Bigl|\int x\,m_b(x)\,dx\Bigr|\Bigr]\,.
+\end{equation*}
+
+\emph{Step 1: the first inequality.} Let $s\geq C$, so that Lemma~\ref{l.futures} applies at the time~$s$ with $b=1$, let $D\geq4$, $z=(D\rr(s+1),0)$, and let $L\geq4|z|$ and $L\geq C\rr(s+1)$. Given~$H_0$ and~$\tilde U(0)$, the variable~$\tilde U(z)$ has mean zero. So, by Jensen's inequality for the conditional mean and by Lemma~\ref{l.futures},
+\begin{equation*}
+\E\bigl[|\tilde U(z)-\tilde U(0)|\bigr]\geq\E\bigl[|\tilde U(0)|\bigr]=\E\bigl[|U(0)|\bigr]\geq A(s)\,\P\bigl[U(0)>A(s)\bigr]\geq c\,A(s)\,.
+\end{equation*}
+By~\eqref{e.measurements.resample} with $p=2$, $\E[|U(y)-\tilde U(y)|]\leq CA(s+1)D^{-2}\leq CA(s)D^{-2}$ for $y=0,z$. For $D$ large the two errors are together at most $\nf c2A(s)$, and $\E[|U(z)-U(0)|]\geq\nf c2A(s)$.
+
+\emph{Step 2: the second inequality.} The difference $U(z)-U(0)$ is the difference of $F_1(H^1_s,z)-F_1(H^1_s,0)$ and $F_1(H^2_s,z)-F_1(H^2_s,0)$. By stationarity each of them has the law of~$\varphi(z)$.
+
+\emph{Step 3: the third inequality.} Write
+\begin{equation*}
+\varphi(z)=\bigl(F_1(H_0,z)-F_b(H_0,z)\bigr)+\bigl(F_b(H_0,z)-F_b(H_0,0)\bigr)+\bigl(F_b(H_0,0)-F_1(H_0,0)\bigr)\,.
+\end{equation*}
+By~\eqref{e.future} at the time~$0$, and the invariance under translations, the first and the last difference have the norm at most $CA(b)$ in~$L^1$, if $L\geq C\rr(b)$. The middle one is $\int_0^1z\cdot\nabla F_b(H_0,\theta z)\,d\theta$. By the invariance under translations and~\eqref{e.measurements.gradient}, $\E[|\nabla F_b(H_0,\theta z)|]=b^{-1}\E[|\int x\,m_b(x)\,dx|]$.
+
+\emph{Step 4: the choice of $\Lambda$ and~$D$.} Fix $D$ as in Step~1. Steps 1 to~3 give
+\begin{equation*}
+\frac c2\,A(s)\leq C\,A(b)+\frac{2|z|}b\,\E\Bigl[\Bigl|\int x\,m_b(x)\,dx\Bigr|\Bigr]\,.
+\end{equation*}
+By the lower bound in~\eqref{e.growth}, $A(\Lambda b)\geq c\Lambda^\delta A(b)$, so for $\Lambda$ large $CA(b)\leq\nf c4A(s)$. Then
+\begin{equation*}
+\E\Bigl[\Bigl|\int x\,m_b(x)\,dx\Bigr|\Bigr]\geq c\,\frac{b\,A(s)}{|z|}\geq\frac c{D}\,\frac{b\,A(s)}{\rr(s)}=\frac c{D}\sqrt{\frac{b\,A(s)}\Lambda}\geq\frac c{D\sqrt\Lambda}\,\rr(b)\,,
+\end{equation*}
+using $|z|=D\rr(s+1)\leq CD\rr(s)$, $\rr(s)^2=\Lambda bA(s)$ and $A(s)\geq cA(b)$. The conditions on~$s$ and~$L$ hold if $b\geq C$ and $L\geq C\rr(b)$, with $C$ depending on $\Lambda$ and~$D$, by~\eqref{e.measurements.growth}.
+\end{proof}
+
+\paragraph{The covariance of the smoothed heights.} For $T\geq1$, $0\leq t\leq T$ and $y\in\R^2$ let
+\begin{equation*}
+\kappa_t(y)=\E\bigl[\Cov[F_T(H_t,0),F_T(H_t,y)\,|\,H_0]\bigr]=\frac12\,\E\bigl[U(0)U(y)\bigr]\,,
+\end{equation*}
+with $U$ for the times $t$ and $b=T$, by~\eqref{e.measurements.copies}. The time~$T$ is fixed and not shown. This is the covariance of the smoothed heights above $0$ and~$y$ that the noise during $[0,t]$ creates, on average over~$H_0$. By the invariance under translations it is also the mean covariance above any two points at the difference~$y$. For the linear equation smoothed linearly it would be $\int_0^t(w*p_{2(T+t-s)})(y)\,ds$, with the heat kernel of the torus. At $y=0$ and $t=T$ this is $v\int_T^{2T}(\rho_\eps*p_{2s})(0)\,ds$, which is $v$~times the denominator in the definition~\eqref{e.V} of~$\VV_R$ with $R=\sqrt T$.
+
+The covariance cannot decrease fast near the origin, because the smoothed height has a small slope. Since $U(y)$ and~$U(0)$ have the same law, $\kappa_T(0)-\kappa_T(y)=\nf14\E[(U(y)-U(0))^2]$. Each of the two solutions contributes to $U(y)-U(0)$ the difference $F_T(H^i_T,y)-F_T(H^i_T,0)$, which has the law of $F_T(H_0,y)-F_T(H_0,0)=\int_0^1y\cdot\nabla F_T(H_0,\theta y)\,d\theta$. With the invariance under translations, \eqref{e.measurements.gradient}, Jensen's inequality and~\eqref{e.measurements.spread} we find, for $L\geq C\rr(T)$,
+\begin{equation}\label{e.measurements.increment}
+\kappa_T(0)-\kappa_T(y)\leq|y|^2\,\E\bigl[|\nabla F_T(H_0,0)|^2\bigr]\leq\frac{|y|^2}{T^2}\,\E\Bigl[\int|x|^2\,m_T(x)\,dx\Bigr]\leq C\,A(T)^2\,\frac{|y|^2}{\rr(T)^2}\,,
+\end{equation}
+since $\rr(T)^2/T^2=A(T)/T=A(T)^2/\rr(T)^2$. The first two inequalities hold for every $T\geq1$ and every~$L$.
+
+\begin{proposition}[Covariances of two solutions]\label{p.contrast}
+There are $C,c>0$ with the following property. Let $T\geq1$, $L\geq C\rr(T)$, $0\leq t\leq T$ and $y\in[-\nf L2,\nf L2)^2$. For $1\leq p<\infty$
+\begin{equation*}
+0\leq\E\bigl[\Cov[F_T(H_t,0),F_T(H_t,y)\,|\,H_0]\bigr]\leq C(p)\,A(T)^2\Bigl(1+\frac{|y|}{\rr(T)}\Bigr)^{-p}\,.
+\end{equation*}
+If $T\geq C$ and $|y|\leq c\,\rr(T)$, then $\E[\Cov[F_T(H_T,0),F_T(H_T,y)\,|\,H_0]]\geq c\,A(T)^2$.
+\end{proposition}
+
+\begin{proof}
+Nonnegativity comes from the monotonicity of the height in the noise, the decay from~\eqref{e.measurements.resample}, and the lower bound from Lemma~\ref{l.futures} and~\eqref{e.measurements.increment}.
+
+\emph{Nonnegativity.} Given~$H_0$, the smoothed height $F_T(H^i_t,y)$ is a nondecreasing function of the noise~$W^i$, by~\eqref{e.HC}, since $\eta_\eps\geq0$ and the exponential in~\eqref{e.FK} is increasing in the noise. So is $F_T(H^i_t,y)-F_1(H_0,y)$, which is square integrable by~\eqref{e.future} and the invariance under translations, and $U(y)$ is the difference of these two functions for $i=1,2$. So Lemma~\ref{l.covariance}(ii), with the $\sigma$-field of~$H_0$, gives $\E[U(0)U(y)]\geq0$.
+
+\emph{Upper bound.} Let $u=t+T\in[T,2T]$, so that $A(u)\leq CA(T)$ and $\rr(u)\leq C\rr(T)$, and $\|U(y)\|_2\leq CA(T)$ by~\eqref{e.future}. If $|y|<4\rr(u)$, then $2\kappa_t(y)\leq\|U(0)\|_2\|U(y)\|_2\leq CA(T)^2$, which is the claim, as $|y|/\rr(T)\leq C$. If $|y|\geq4\rr(u)$, then $\E[\tilde U(0)\tilde U(y)]=0$, since the two variables are independent and centred given~$H_0$. So
+\begin{equation*}
+2\kappa_t(y)=\E\bigl[(U(0)-\tilde U(0))\,U(y)\bigr]+\E\bigl[\tilde U(0)\,(U(y)-\tilde U(y))\bigr]\leq C(p)\,A(T)^2\Bigl(\frac{|y|}{\rr(T)}\Bigr)^{-p}
+\end{equation*}
+by the Cauchy--Schwarz inequality and~\eqref{e.measurements.resample}.
+
+\emph{Lower bound.} By Lemma~\ref{l.futures} with $t=b=T$, $\kappa_T(0)=\nf12\E[U(0)^2]\geq\nf12A(T)^2\,\P[U(0)>A(T)]\geq cA(T)^2$ for $T\geq C$. By~\eqref{e.measurements.increment}, $\kappa_T(y)\geq cA(T)^2-CA(T)^2|y|^2/\rr(T)^2\geq\nf c2A(T)^2$ if $|y|^2\leq c\rr(T)^2/(2C)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.B}}\label{s.measurements.proof}
+
+We now compute the three measurements of Definition~\ref{d.measurements} from the spread of~$m_s$ and from the covariance~$\kappa_T$, first for large radii and then for radii of order one. Let $R\geq1$ and $T=R^2$.
+
+\paragraph{The measurements as covariances.} The variance in~\eqref{e.V} is $\kappa_T(0)$. In~\eqref{e.Q}, $\langle F\rangle=L^{-2}\int_{\T_L}F(x)\,dx$, and on average over~$H_0$ the conditional covariance of $F_T(H_T,x)$ and~$F_T(H_T,x')$ is $\kappa_T(x'-x)$, by the invariance under translations. Since $\kappa_T$ is periodic,
+\begin{equation}\label{e.measurements.formulas}
+\VV_R=\frac{\kappa_T(0)}{\int_T^{2T}(\rho_\eps*p_{2s})(0)\,ds}\,,\qquad \QQ_R=\frac1{TL^2}\iint_{\T_L^2}\kappa_T(x'-x)\,dx\,dx'=\frac1T\int_{\T_L}\kappa_T(y)\,dy\,.
+\end{equation}
+For the linear equation smoothed linearly, both are equal to~$v$, by the value of~$\kappa$ given after its definition. The denominator of~$\VV_R$ lies between $c$ and~$C$ if $\eps\leq1$, $T\geq1$ and $L\geq\sqrt T$. Indeed, $\rho_\eps$ is a probability density supported in the disk of radius $\eps/4\leq1$, and for $|x|\leq1$ and $s\geq1$ the heat kernel of the torus, $\sum_{k\in\Z^2}p_{2s}(x+Lk)$, lies between $c/s$ and $C(1/s+1/L^2)$.
+
+\paragraph{The spread identity.} Differentiating~\eqref{e.F} in~$s$, with the derivative of the heat kernel, we find for every height~$H$ on the torus
+\begin{equation*}
+\partial_sp_s(y)=\Bigl(\frac{|y|^2}{2s^2}-\frac1s\Bigr)\,p_s(y)\,,\qquad\int_{\R^2}\frac{|y|^2}{2s}\,m_s(y)\,dy=1+s\,\partial_sF_s(H,0)\,.
+\end{equation*}
+So the spread $\int|y|^2m_s(y)\,dy$ differs from the spread~$2s$ of the heat kernel by $2s^2\,\partial_sF_s(H,0)$, the change of the smoothed height with the smoothing time. We integrate against $ds/s$ over $[T,2T]$ and take the mean. As the left side is nonnegative, we may exchange the integrals, and~\eqref{e.N} gives
+\begin{equation}\label{e.measurements.spreadid}
+\NN_R=1+\frac{\E\bigl[F_{2T}(H_0,0)-F_T(H_0,0)\bigr]}{\log2}\geq1\,.
+\end{equation}
+For a constant height both smoothed heights are equal and $\NN_R=1$. The mean exists, since $F_{2T}(H_0,\cdot)$ and~$F_T(H_0,\cdot)$ are logarithms of averages of~$e^{F_1(H_0,\cdot)}$, so that their difference is at most the oscillation $\max F_1(H_0,\cdot)-\min F_1(H_0,\cdot)$, which has finite moments by Lemma~\ref{l.input}. The mean is nonnegative: by Jensen's inequality, for every $x$,
+\begin{equation*}
+F_{2T}(H_0,x)=\log\int p_T(x-z)\,e^{F_T(H_0,z)}\,dz\geq\int p_T(x-z)\,F_T(H_0,z)\,dz\,,
+\end{equation*}
+and the average over~$x$ in the torus of the right side is the average of $F_T(H_0,\cdot)$. So the difference $F_{2T}(H_0,x)-F_T(H_0,x)$ has a nonnegative average over the torus, and its mean does not depend on~$x$, by the invariance under translations.
+
+\begin{proposition}[Large radii]\label{p.strong}
+There are $C$ and $T_1\geq2$ such that for $R\geq1$ with $T=R^2\geq T_1$, and for $L\geq C\rr(T)$,
+\begin{equation*}
+\NN_R\asymp A(T)\,,\qquad\VV_R\asymp A(T)^2\,,\qquad\QQ_R\asymp A(T)^3\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Each measurement is a moment of an object whose size we know: the density~$m_s$ spreads over the distance~$\rr(s)$, and the covariance~$\kappa_T$ is of order $A(T)^2$ on the disk of radius~$c\rr(T)$ and decays beyond~$\rr(T)$. Let $T\leq s\leq2T$, so that $A(s)\asymp A(T)$ and $\rr(s)\asymp\rr(T)$ by~\eqref{e.measurements.growth}. Let $T_1$ and~$C$ be so large that Lemma~\ref{l.spread} applies at the time~$s$, Proposition~\ref{p.contrast} at the time~$T$, and~\eqref{e.measurements.spread} at the time~$s$.
+
+\emph{The diffusivity.} By Lemma~\ref{l.spread}, Jensen's inequality and~\eqref{e.measurements.spread},
+\begin{equation*}
+c\,\rr(s)^2\leq\Bigl(\E\Bigl[\Bigl|\int y\,m_s(y)\,dy\Bigr|\Bigr]\Bigr)^2\leq\E\Bigl[\int|y|^2\,m_s(y)\,dy\Bigr]\leq C\,\rr(s)^2\,.
+\end{equation*}
+As $\rr(s)^2/s=A(s)\asymp A(T)$, the mean in~\eqref{e.N} lies between $cA(T)$ and $CA(T)$ for each~$s$. The measure $ds/(s\log2)$ on $[T,2T]$ has mass one, so $\NN_R\asymp A(T)$.
+
+\emph{The variance.} By~\eqref{e.measurements.formulas}, $\VV_R\asymp\kappa_T(0)$, and by Proposition~\ref{p.contrast} at $y=0$, $cA(T)^2\leq\kappa_T(0)\leq CA(T)^2$.
+
+\emph{The noise.} By Proposition~\ref{p.contrast} with $p=3$, and $\rr(T)^2=TA(T)$,
+\begin{equation*}
+\QQ_R\leq\frac{C\,A(T)^2}T\int_{\R^2}\Bigl(1+\frac{|y|}{\rr(T)}\Bigr)^{-3}dy=\frac{C\,A(T)^2\,\rr(T)^2}T=C\,A(T)^3\,.
+\end{equation*}
+Conversely $\kappa_T\geq0$ everywhere and $\kappa_T\geq cA(T)^2$ on the disk of radius $c\rr(T)$, which lies in $[-\nf L2,\nf L2)^2$. So $\QQ_R\geq T^{-1}cA(T)^2\,\pi c^2\rr(T)^2=cA(T)^3$.
+\end{proof}
+
+\paragraph{Radii of order one.} For $1\leq R\leq C$ the bounds of Theorem~\ref{t.B} say that the three measurements lie between two positive constants. The upper bounds and $\NN_R\geq1$ are easy. The lower bounds on $\VV_R$ and~$\QQ_R$ say that the noise during the time~$T$ moves the smoothed height by an amount of order one, and this needs an argument. We prove the bounds under the condition~\eqref{e.window}, since Corollary~\ref{c.allscales} uses them in another unit of length. In units of~$R_*$, \eqref{e.window} holds with $V'=\max(V,1)$.
+
+\begin{lemma}[Radii of order one]\label{l.short}
+Assume~\eqref{e.window} with a constant $V'\geq1$, and let $T_0\geq1$. There are $C,c>0$, depending only on $T_0$, $V'$ and~$\rho$, such that for $1\leq R\leq\sqrt{T_0}$ and $L\geq C$
+\begin{equation*}
+1\leq\NN_R\leq C\,,\qquad c\leq\VV_R\leq C\,,\qquad c\leq\QQ_R\leq C\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The idea is to test whether the noise during $[\nf14,\nf34]$ favours the chords that the path of $F_T(H_T,0)$ follows. Let $T=R^2\in[1,T_0]$, and let
+\begin{equation*}
+\psi=F_T(H_T,0)-F_{2T}(H_0,0)
+\end{equation*}
+be the change that the noise during $[0,T]$ makes to the smoothed height at the origin; without noise $\psi=0$, by~\eqref{e.HC}. Lemma~\ref{l.signal} gives a bounded centred function~$X$ of the noise during $[\nf14,\nf34]$ that is correlated with~$\psi$. As $X$ is independent of~$H_0$, only the part of~$\psi$ that is not determined by~$H_0$ contributes, and by the Cauchy--Schwarz inequality
+\begin{equation}\label{e.measurements.test}
+c\leq\E[X\psi]=\E\bigl[X\bigl(\psi-\E[\psi\,|\,H_0]\bigr)\bigr]\leq\|X\|_2\,\kappa_T(0)^{\nf12}\,.
+\end{equation}
+Here $\psi-\E[\psi\,|\,H_0]=F_T(H_T,0)-\E[F_T(H_T,0)\,|\,H_0]$, whose mean square is $\kappa_T(0)$. In this proof $C$ and~$c$ depend on $T_0$, $V'$ and~$\rho$.
+
+\emph{Step 1: the upper bounds.} We use Lemma~\ref{l.input} with $T_1=2T_0$: for $0\leq t\leq2T_0$, $1\leq b\leq2T_0$, $y\in\R^2$, $z\geq1$ and $1\leq p<\infty$,
+\begin{equation*}
+\|F_b(H_t,y)-F_1(H_0,y)\|_p\leq C(p)\,,\qquad\P_*\Bigl[\sup_{0\leq s\leq t+b}|Y_s-y|>z\Bigr]\leq C(p)\,z^{-p}\,,
+\end{equation*}
+where $Y$ is the path of $F_b(H_t,y)$. With $t=0$ and $b\in\{T,2T\}$, \eqref{e.measurements.spreadid} gives $1\leq\NN_R\leq1+2C/\log2$. With $t=b=T$, $\kappa_T(0)\leq\E[(F_T(H_T,0)-F_1(H_0,0))^2]\leq C$, since a conditional variance is at most the conditional mean square about any function of~$H_0$; by~\eqref{e.measurements.formulas}, $\VV_R\leq C$.
+
+For~$\QQ_R$ we need the decay of~$\kappa_T$. The proof of~\eqref{e.measurements.resample} used only two inputs, a bound on~$\|U(y)\|_4$ and a bound on the probability that the path leaves~$D_y$. By the two bounds above, for $y\in[-\nf L2,\nf L2)^2$ with $|y|\geq4$ they hold with $A(u)$ and~$\rr(u)$ replaced by a constant. As in the proof of the upper bound in Proposition~\ref{p.contrast}, we obtain $\kappa_T(y)\leq C(1+|y|)^{-3}$, and by~\eqref{e.measurements.formulas}, $\QQ_R\leq C\int(1+|y|)^{-3}\,dy\leq C$.
+
+\emph{Step 2: the test.} We apply Lemma~\ref{l.signal} on the time interval $[0,1]$ to the gain $G^{[0,T]}_{0,2T}[\omega]$ of~\eqref{e.G.omega} with the law of the ends $\omega(dx,dy)=m_{2T}(x)\,dx\,\delta_0(dy)$, where $m_{2T}$ is the density~\eqref{e.F} for~$H_0$. By~\eqref{e.HC} with $t=b=T$,
+\begin{equation*}
+G^{[0,T]}_{0,2T}[\omega]=\log\int\frac{K^{[0,T]}_{0,2T}(x,0)}{p_{2T}(x)}\,\frac{p_{2T}(x)\,e^{H_0(x)}}{\int p_{2T}(x')\,e^{H_0(x')}\,dx'}\,dx=\psi\,,
+\end{equation*}
+and its path is the path~$Y$ of $F_T(H_T,0)$. The law~$\omega$ is a function of~$H_0$, so it is independent of the noise, and $\psi$ is square integrable by Step~1. Lemma~\ref{l.signal} gives functions $f_{x,\dot x}\in[0,C]$ of the noise during $[\nf14,\nf34]$, for $(x,\dot x)\in\Z^2\times\Z^2$. They are built from the mass that this noise gives to a Brownian particle following the line through~$x$ with the velocity~$\dot x$, and so detect whether the noise favours this line. The path~$Y$ follows it if the chord of~$Y$ from the time~$\nf14$ to the time~$\nf34$ has, at the time~$\nf38$, a position and a velocity
+\begin{equation*}
+\frac{3Y_{1/4}+Y_{3/4}}4\,,\qquad 2\bigl(Y_{3/4}-Y_{1/4}\bigr)
+\end{equation*}
+within the distance one of $x$ and~$\dot x$. Let $\mathcal K\subset\Z^2\times\Z^2$ be a finite set with $n_1$ positions~$x$, at mutual distance at least one modulo~$L\Z^2$, and $n_2$ velocities~$\dot x$, and let $X=\sum_{\mathcal K}(f_{x,\dot x}-\E[f_{x,\dot x}])$. Then
+\begin{equation*}
+\E[X^2]\leq C\,n_1n_2^2\,,\qquad\E[X\psi]\geq c\,\P_*\bigl[Y\text{ follows some }(x,\dot x)\in\mathcal K\bigr]^4\,.
+\end{equation*}
+
+\emph{Step 3: the choice of~$\mathcal K$.} By Step~1 there is $D\geq1$ with $\P_*[\sup_{0\leq s\leq2T}|Y_s|>D]\leq\nf12$. On the complement, $|(3Y_{1/4}+Y_{3/4})/4|\leq D$ and $|2(Y_{3/4}-Y_{1/4})|\leq4D$, and the nearest points of~$\Z^2$ are at distance at most~$1$. So $Y$ follows some element of
+\begin{equation*}
+\mathcal K=\bigl\{(x,\dot x)\in\Z^2\times\Z^2:\ |x|\leq D+1,\ |\dot x|\leq4D+1\bigr\}
+\end{equation*}
+with probability at least~$\nf12$. Distinct points of~$\Z^2$ in the disk of radius $D+1$ are at mutual distance at least one modulo~$L\Z^2$ if $L\geq2D+3$. As $\mathcal K$ has at most $CD^2$ positions and $CD^2$ velocities, we get $\E[X^2]\leq CD^6$ and $\E[X\psi]\geq c\,2^{-4}$.
+
+\emph{Step 4: the lower bounds.} The function~$X$ is independent of~$H_0$ and centred, so $\E[X\,\E[\psi\,|\,H_0]]=0$, and~\eqref{e.measurements.test} gives $c\,2^{-4}\leq CD^3\kappa_T(0)^{\nf12}$. Hence $\kappa_T(0)\geq c$, and $\VV_R\geq c$ by~\eqref{e.measurements.formulas}. For~$\QQ_R$, the covariance $\kappa_T$ is nonnegative, as in the proof of Proposition~\ref{p.contrast}, with square integrability from Step~1. By the first two inequalities in~\eqref{e.measurements.increment},
+\begin{equation*}
+\kappa_T(y)\geq\kappa_T(0)-\frac{|y|^2}{T^2}\,\E\Bigl[\int|x|^2\,m_T(x)\,dx\Bigr]\geq c-C|y|^2\,,
+\end{equation*}
+since $m_T$ is the law of~$Y_0$ for the path~$Y$ of~$F_T(H_0,0)$, and $\E_*[|Y_0|^2]\leq C$ by Step~1 with $t=0$. So $\kappa_T\geq\nf c2$ on the disk $|y|^2\leq c/(2C)$, and by~\eqref{e.measurements.formulas} $\QQ_R\geq T_0^{-1}\,(\nf c2)\,\pi c/(2C)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.B}]
+Let $R\geq1$ and $T=R^2$, and let $T_1$ and~$C$ be as in Proposition~\ref{p.strong}. If $T\geq T_1$ and $L\geq C\rr(T)$, Proposition~\ref{p.strong} bounds the three normalised measurements in~\eqref{e.strong}. If $1\leq T\leq T_1$, then $1\leq A(T)\leq C$ by~\eqref{e.measurements.growth}, and Lemma~\ref{l.short} with $V'=\max(V,1)$ and $T_0=T_1$ bounds them, provided that $L\geq C$; this follows from $L\geq C\rr(T)$, since $\rr(T)\geq1$. Finally
+\begin{equation*}
+g_R=\frac{\QQ_R}{\NN_R^3}=\frac{\QQ_R/A(T)^3}{(\NN_R/A(T))^3}
+\end{equation*}
+lies between $C^{-4}$ and~$C^4$.
+\end{proof}
+
+\subsection{The coupling at all scales}\label{s.measurements.allscales}
+
+Corollary~\ref{c.allscales} joins Theorem~\ref{t.B} with the weak coupling bound~\eqref{e.weak}. The quantity to be estimated is
+\begin{equation*}
+\Bigl|\,\frac1{g_R}-\Bigl(\frac1v-\frac1{2\pi}\log\frac R\eps\Bigr)_+\Bigr|\,,
+\end{equation*}
+the distance of the measured inverse coupling from the inverse of the perturbative coupling~\eqref{e.beta}, cut off at zero. Theorem~\ref{t.B} covers the radii $R\geq R_*$, and~\eqref{e.weak} covers small~$v$ and small~$R$. Only the radii in between need work. There $R/R_*$ is bounded below, so that with~$R$ as the unit of length we are in the window~\eqref{e.window}, where Lemma~\ref{l.short} applies.
+
+\begin{proof}[Proof of Corollary~\ref{c.allscales}]
+Under the change of units $(t,x)\mapsto(a^2t,ax)$, the radius~$R$ becomes $R/a$, and the three measurements do not change. Indeed, the heights are not changed, and the substitution $z\mapsto az$ in~\eqref{e.F} gives, for $H'(x)=H(ax)$,
+\begin{equation*}
+F_s(H',x)=F_{a^2s}(H,ax)\,,\qquad m_s'(x)=a^2\,m_{a^2s}(ax)\,,
+\end{equation*}
+where $m'_s$ is the density~\eqref{e.F} for~$H'$. So~\eqref{e.N} for~$H'$ at the radius~$R/a$ equals~\eqref{e.N} for~$H$ at the radius~$R$, by the substitutions $s\mapsto a^2s$ and $y\mapsto ay$. The denominator in~\eqref{e.V} is an integral over the time of a density in space, and $L^2/R^2$ is a ratio of lengths. The quantity above depends only on $g_R$, $v$ and~$R/\eps$. So we may work in units of~$R_*$. There $1/v=(2\pi)^{-1}\log(1/\eps)$, the cut-off quantity is
+\begin{equation*}
+\Bigl(\frac1v-\frac1{2\pi}\log\frac R\eps\Bigr)_+=\Bigl(\frac1{2\pi}\log\frac1R\Bigr)_+\,,
+\end{equation*}
+and the conditions on~$L$ read $L\geq CR$ if $R\leq1$ and $L\geq C\rr(R^2)$ if $R\geq1$. By~\cite[Theorem~A(ii)]{ALweak}, as recalled in~\eqref{e.weak}, there is $c_0\in(0,1]$, depending only on~$\rho$, such that~\eqref{e.weak} holds with a constant~$C$ depending only on~$\rho$ if $v\leq c_0$, $\eps\leq R\leq c_0$ and $L\geq R$; the condition there, that the running coupling is small, holds for these $v$ and~$R$, since for small~$v$ its inverse differs from $(2\pi)^{-1}\log(1/R)$ by at most a constant. We distinguish three ranges of radii.
+
+\emph{Large radii, $R\geq1$.} The cut-off quantity is zero, and $1/g_R\leq C$ by Theorem~\ref{t.B}.
+
+\emph{Weak coupling, $v\leq c_0$ and $\eps\leq R\leq c_0$.} The cut-off quantity is $1/v-(2\pi)^{-1}\log(R/\eps)\geq0$, and~\eqref{e.weak} is the claim.
+
+\emph{The remaining radii.} Here $\eps\leq R<1$, and $v>c_0$ or $R>c_0$. In both cases $R\geq e^{-2\pi/c_0}$: if $v>c_0$, then $R\geq\eps=e^{-2\pi/v}>e^{-2\pi/c_0}$, and otherwise $R>c_0\geq e^{-2\pi/c_0}$. We change the unit of length to~$R$. The radius becomes~$1$, the side of the torus becomes $L/R\geq C$, the smoothing length becomes $\eps/R\leq1$, and the difference in~\eqref{e.window} becomes
+\begin{equation*}
+\frac1v-\frac1{2\pi}\log\frac R\eps=\frac1{2\pi}\log\frac1R\in\Bigl[0,\frac1{c_0}\Bigr]\,.
+\end{equation*}
+So~\eqref{e.window} holds with $V'=\max(V,1,\nf1{c_0})$. Lemma~\ref{l.short} with $T_0=1$, applied in these units at the radius~$1$, gives $\NN_R\leq C$ and $\QQ_R\geq c$, hence $g_R\geq c$, if $L/R\geq C$. Both $1/g_R$ and the cut-off quantity lie in $[0,C]$, and so does their distance.
+\end{proof}

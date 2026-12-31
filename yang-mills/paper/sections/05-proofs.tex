@@ -1,0 +1,302 @@
+\section{Proof of the main theorems}
+\label{s.mainproofs}
+
+This section proves the theorems of Section~\ref{s.results} on the coarse-grained coefficient, on the least energy and the coupling, and on the correlation length. The coarse-grained coefficient is a moment of the coarse-grained matrix at the flat field, and by Lemma~\ref{l.torusmoment} it differs from~$\beta_m$ by less than every power of~$\beta_m^{-1}$, so that Theorem~\ref{t.maxwellflow} follows from the flow~\eqref{e.betaflow} of~$\beta_m$, with the coefficients of Proposition~\ref{p.coefficients} and the range of Corollary~\ref{c.exit}. By Lemma~\ref{l.hs} the least energy is the inverse of the variance of~$\rho(U_m(p))$, and the covariances of local functions are the pairings $\E_m\ip{\partial F}{\cH_m^{-1}\partial F'}$ of Theorem~\ref{t.expansion}. Their expansion~\eqref{e.covexp}, which follows from Proposition~\ref{p.local}, gives the least energy, the coupling and Theorem~\ref{t.expansion}, and with Lemma~\ref{l.maxwell} and reflection positivity it gives Theorem~\ref{t.xi}.
+
+In this section $\delta$, $R_e$, $M$, $L$ and $n$ are as in Corollary~\ref{c.exit}, with $\beta_M\ge\beta_{**}$. We call the sides~$L$ which are multiples of $L_1\ell_M$ \emph{allowed}.
+
+The number $\beta_{**}$ depends only on~$N$. It is chosen large in the proof of Theorem~\ref{t.maxwellflow}, in Section~\ref{s.coupling}, in Step~1 of the proof of Theorem~\ref{t.xi}, and in the proof of Theorem~\ref{t.cubeenergy} in Section~\ref{s.cube}, and none of these choices depends on~$\delta$. By~\eqref{e.rough} we have $\beta_m\ge\beta_M\ge\beta_{**}$ for $m\le M$. All theorems of Section~\ref{s.results} are proved for this choice of~$\beta_{**}$ and for the numbers $\delta$, $L_1$ and~$\bar\beta$ which Corollary~\ref{c.exit} gives for it.
+
+\subsection{Covariances of local functions}
+
+Let $F$ and $F'$ be smooth gauge invariant functions of finitely many links and let $q\ge0$. We claim that there are numbers $\bar v_{m,0},\ldots,\bar v_{m,q}$, which do not depend on $\beta$ and~$L$ and converge as $m\to\infty$, such that for $m\le M$
+\begin{equation}
+\label{e.covexp}
+\Big|\beta_m^2\cov_m[F,F']-\sum_{j=0}^q\bar v_{m,j}\,\beta_m^{-j}\Big|\le C(N,q,F,F')\,\beta_m^{-q-1}\,,
+\end{equation}
+and that for a Gaussian field $A$ with energy $\nf12\ip A{K_mA}$
+\begin{equation}
+\label{e.covleading}
+\bar v_{m,0}=\cov\Big[\frac12D^2F(1)[A,A]\,,\,\frac12D^2F'(1)[A,A]\Big]\,.
+\end{equation}
+
+To prove this we may assume that $F(1)=F'(1)=0$. By the remark after Proposition~\ref{p.local}, $F$ and $F'$ vanish at the flat field with their first derivatives, and $FF'$ vanishes there with its derivatives of order at most three. We apply Proposition~\ref{p.local} with $q+2$ in place of $q$ to $F$, $F'$ and $FF'$. The expansions of $\E_m[F]$ and $\E_m[F']$ begin with the order~$\beta_m^{-1}$. For $FF'$ the coefficients of orders zero and one vanish by~\eqref{e.localleading}, since the second derivative of $FF'$ at the flat field is zero. Hence
+\begin{equation*}
+\cov_m[F,F']=\E_m[FF']-\E_m[F]\,\E_m[F']
+\end{equation*}
+has an expansion in powers of $\beta_m^{-1}$ which begins with $\beta_m^{-2}$, up to an error $O(\beta_m^{-q-3})$. This is~\eqref{e.covexp}. The coefficients converge because those in Proposition~\ref{p.local} do, and as there the constant does not depend on the choice of $\beta_{**}$ and~$\delta$. The first three derivatives of $FF'$ vanish at the flat field, so by~\eqref{e.localleading} for $FF'$, $F$ and~$F'$,
+\begin{equation*}
+\bar v_{m,0}=\frac1{24}\,\E\big[D^4(FF')(1)[A,A,A,A]\big]-\frac12\,\E\big[D^2F(1)[A,A]\big]\cdot\frac12\,\E\big[D^2F'(1)[A,A]\big]\,.
+\end{equation*}
+By the Leibniz rule $D^4(FF')(1)[A,A,A,A]=6\,D^2F(1)[A,A]\,D^2F'(1)[A,A]$, and we obtain~\eqref{e.covleading}.
+
+\subsection{The coarse-grained coefficient}
+\label{s.coarsecoefficient}
+
+The moment~\eqref{e.measuremaxwell} which defines the coarse-grained coefficient is taken on the torus. The next lemma compares it with the coefficient~$\beta_m$ of the admissible energy. The two terms of $S_m=\beta_mW+E$ are treated separately: the moment of~$W$ is its Maxwell coefficient one up to the periodic images, and the terms of~$E$ with a small support do not contribute, by the last sentence of part~(iii) of Definition~\ref{d.admissible}.
+
+\begin{lemma}[The coarse-grained coefficient on the torus]
+\label{l.torusmoment}
+Let $U_m$ be defined. Then $\bar a_0=\beta$, and
+\begin{equation}
+\label{e.pererror}
+|\bar a_m-\beta_m|\le C\beta_m\exp\Big(-\frac{c\,L/\ell_m}{1+(\log\beta_m)^2}\Big)\,.
+\end{equation}
+For every $j\ge0$ the right side is at most $C(N,j)\,\beta_m^{-j}$. The second derivative of~$\bar S_m$ at the flat field on~$\Z^4$ has the Maxwell coefficient~$\beta_m$.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha=\beta_m$ and $P=L/\ell_m$. By Proposition~\ref{p.composed} for $m\ge1$, and by definition for $m=0$, $\cgm_m(1)=\Hess H_m(1)$. Near the flat field $H_m-S_m$ is constant, by part~(iv) of Definition~\ref{d.admissible}, so $\cgm_m(1)=\alpha\Hess W(1)+\Hess E(1)$, with $W$ and~$E$ as in the definition.
+
+The constant gauge transformations fix the flat field, and they act on each block of a Hessian at the flat field by conjugation with the same element at both links. They preserve $W$ and~$E$, so every block of $\Hess W(1)$ and of $\Hess E(1)$ is a real linear map of the Lie algebra which commutes with the adjoint action. Its complex linear extension commutes with the adjoint action on the complexified Lie algebra, which is irreducible. By Schur's lemma this extension is a complex multiple of the identity, and the multiple is real since the block maps the Lie algebra to itself. So every block is a real multiple of the identity, and for a block we write $Q(e,f)$ also for this real number. So $\bar a_m$ is the sum of the moments~\eqref{e.measuremaxwell} of $\alpha\Hess W(1)$ and of $\Hess E(1)$. For an integer~$t$ we write $|t|_{\rm per}$ for its distance from~$P\Z$, which is the distance $|x_1|$ in~\eqref{e.measuremaxwell} for $t=x_1$.
+
+Let $K^W$ be the second derivative of $W$ at the flat field on~$\Z^4$, as in part~(ii) of the definition. The entry $(2,2)$ of its symbol at $k=te_1$ is $\sum_xK^W((0,2),(x,2))e^{\mathrm itx_1}$, and half its second derivative at $t=0$ is the moment
+\begin{equation*}
+-\frac12\sum_xx_1^2\,K^W\big((0,2),(x,2)\big)\,.
+\end{equation*}
+With $h_i(k)=e^{\mathrm ik_i}-1$ as in Section~\ref{s.linear}, this entry for~$K_0$ is $|h(te_1)|^2=4\sin^2(t/2)$, and half its second derivative at zero is one. Since $|\hat K^W-\hat K_0|\le C|k|^3$, the two second derivatives agree, and the moment of~$K^W$ on~$\Z^4$ is one.
+
+On the torus the kernel of $\Hess W(1)$ at $((0,2),(x,2))$ is the sum of $K^W((0,2),(x+z,2))$ over $z\in P\Z^4$. A term $a_X(\theta_x\,\cdot\,)$ contributes to $K^W(e,f)$ only if $2d(X)\ge|e-f|$, so by part~(i) of the definition $\sum_f e^{c|e-f|}|K^W(e,f)|\le C$. Since $|y_1|_{\rm per}=|y_1|$ for $|y_1|\le P/2$, the moment of $\alpha\Hess W(1)$ differs from~$\alpha$ by at most
+\begin{equation*}
+\frac\alpha2\sum_{|y|>P/2}|y|^2\,\big|K^W\big((0,2),(y,2)\big)\big|\le C\alpha e^{-cP}\,.
+\end{equation*}
+For $m=0$ this difference vanishes: $W$ is Wilson's action, $K^W(e,f)=0$ for $|e-f|>1$, and $P\ge4$. Moreover $E=0$ for $m=0$, so $\bar a_0=\beta$.
+
+The function~$E$ is invariant under the translations of the torus, by Definition~\ref{d.admissible}. So $\sum_X\Hess E_X(1)((0,2),(x,2))$ is the average over the points~$y$ of the same sum at $((y,2),(y+x,2))$, and the moment of $\Hess E(1)$ is
+\begin{equation*}
+-\frac1{2|\Lambda_m|}\sum_X\ \sum_{e,f}\big|x_1(e)-x_1(f)\big|_{\rm per}^2\,\Hess E_X(1)(e,f)\,,
+\end{equation*}
+where $|\Lambda_m|$ is the number of points of the torus, $e$ and~$f$ run over the links of~$X$ in the direction~$2$, and $x(e)$ is the initial point of~$e$. Let first $\mathrm{diam}(X)\le P/10$. We regard $X$ as a set of links of~$\Z^4$, so that the periodic distances are those of~$\Z^4$, and we expand $(x_1(e)-x_1(f))^2$.
+
+The function $E_X$ is gauge invariant, so by the argument above each block of $\Hess E_X(1)$ is a real multiple of the identity. Let $\xi$ be a unit vector of the Lie algebra; then $\Hess E_X(1)(e,f)$ is the value of the block at $(\xi,\xi)$. The product $x_1(e)x_1(f)$ gives $\Hess E_X(1)[x_1\xi,x_1\xi]$, where $x_1\xi$ is the field which is $x_1(e)\xi$ on the links~$e$ of~$X$ in the direction~$2$ and zero on the others. This is zero by the last sentence of part~(iii) of the definition, since the field has affine components.
+
+The term $x_1(e)^2$ gives $\Hess E_X(1)[x_1^2\xi,\nabla\phi]$ with $\phi(x)=x_2\xi$, since $\nabla\phi$ is the field~$\xi$ on the links in the direction~$2$ and zero on the others.
+
+For a gauge invariant function~$G$ with $DG(1)=0$, differentiating the invariance twice at the flat field gives $D^2G(1)[\nabla\phi,B]=0$ for every~$B$ and every function~$\phi$ on the points. Here $G=E_X$, which depends only on the links of~$X$, and $DE_X(1)=0$ by the invariance under constant conjugation. So the term $x_1(e)^2$ gives zero, and so does $x_1(f)^2$. Hence
+\begin{equation}
+\label{e.pointmoment}
+\sum_{e,f}\big(x_1(e)-x_1(f)\big)^2\,\Hess E_X(1)(e,f)=0
+\end{equation}
+for every~$X$ with $\mathrm{diam}(X)\le P/10$, regarded as a set of links of~$\Z^4$, and these sets do not contribute to the moment.
+
+The sets with $\mathrm{diam}(X)>P/10$ contribute at most $C\alpha^{-c}(\log\alpha)^{12}\exp(-cP/(10(\log\alpha)^2))$, by~\eqref{e.omission} with $D=2$ and $r=P/10$, since $|x_1(e)-x_1(f)|_{\rm per}\le|e-f|$. Together with the bound for~$W$ and $\log\alpha\ge1$, this proves~\eqref{e.pererror}.
+
+The side $P$ is a multiple of $L_0b^{n-m}$, so $P\ge4$, and by~\eqref{e.side} $P\ge\exp((\alpha/2-\beta_*-\kappa\log b)/\kappa)$. For every~$j$ the function $\alpha\mapsto\alpha^{j+1}\exp(-c\max\{4,\exp((\alpha/2-\beta_*-\kappa\log b)/\kappa)\}/(1+(\log\alpha)^2))$ is bounded on $[3,\infty)$ by a constant which depends only on $N$ and~$j$. This gives the bound by $C(N,j)\,\alpha^{-j}$.
+
+On~$\Z^4$ the second derivative of~$\bar S_m$ at the flat field is $\alpha K^W+K^E$, where $K^E$ is that of the retained terms~$E_X$. These have $\mathrm{diam}(X)\le P/10$, and by the definition of~$\bar S_m$ as a formal sum, the moment of~$K^E$ is
+\begin{equation*}
+-\frac1{2|\Lambda_m|}\sum_X\ \sum_{e,f}\big(x_1(e)-x_1(f)\big)^2\,\Hess E_X(1)(e,f)\,,
+\end{equation*}
+averaged over the symmetries of the lattice which fix the origin, where $X$ runs over the retained sets. By~\eqref{e.pointmoment} every term vanishes; after a symmetry of the lattice the same argument applies, since the symmetry maps fields with affine components to fields with affine components. The forms $K^W$ and~$K^E$ have the invariance properties of Lemma~\ref{l.quadratic}, and $\|K^W\|_{(4)}$ and $\|K^E\|_{(4)}$ are finite. By that lemma the symbol of each of them is its Maxwell coefficient times $\hat K_0$, up to $C|k|^4$, so its Maxwell coefficient is its moment, as for~$K^W$ above. Hence the Maxwell coefficient of $\alpha K^W+K^E$ is $\alpha\cdot1+0=\alpha$.
+\end{proof}
+
+If $\beta_{**}$ is large, the lemma gives $|\bar a_m-\beta_m|\le\min\{\nf18\,\kappa\log b,\beta_m^{-3}\}$ for $m\le M$. With Corollary~\ref{c.matrix}(ii) for $q=0$ and the bound $\|K_m\|\le C$ on the torus, which follows from Lemma~\ref{l.km}(ii), it gives $\|\cgm_m(1)-\bar a_mK_m\|\le C$ in the operator norm, for $m\le M$.
+
+\begin{proof}[Proof of Theorem~\ref{t.maxwellflow}]
+We use Corollary~\ref{c.exit} with the number~$\beta_{**}$ of this section. For $\beta\ge\bar\beta$ and every allowed side the fields $U_m$ are defined for $m\le M+\beta_M/C$, and $\beta_m\ge\beta_{**}$ for $m\le M$. By Lemma~\ref{l.torusmoment}, $\bar a_0=\beta$.
+
+Let $m<M$. By~\eqref{e.betaflow} with $q=2$, \eqref{e.oneloop} and~\eqref{e.twoloop},
+\begin{equation*}
+\beta_{m+1}-\beta_m+\kappa\log b+\frac{51}{121}\,\frac{\kappa^2\log b}{\beta_m}=(s_m-s_{m+1})+\frac{s'_m-s'_{m+1}}{\beta_m}+O(\beta_m^{-2})\,.
+\end{equation*}
+Here $s_m-s_{m+1}=a_{m,1}+\kappa\log b$ and $s'_m-s'_{m+1}=a_{m,2}+\nf{51}{121}\,\kappa^2\log b$ are at most $Ce^{-cm}$, by Proposition~\ref{p.coefficients} and the exponential convergence in Proposition~\ref{p.perturbative}(iv). We replace $\beta_m$ and~$\beta_{m+1}$ by $\bar a_m$ and~$\bar a_{m+1}$. Since $|\bar a_i-\beta_i|\le\beta_i^{-3}$, $\beta_{m+1}\ge\beta_m/2$ and $\beta_m\le2\bar a_m$, this changes the left side by at most $C\bar a_m^{-2}$, and the bound of the theorem follows.
+
+In the same way, \eqref{e.betaflow} for every~$q$ shows that $\bar a_m$ follows the whole expansion. Here we use the estimate following~\eqref{e.pererror} with $j=q+1$, which gives $|\bar a_i-\beta_i|\le C(N,q)\,\beta_i^{-q-1}$, in place of the bound $\beta_i^{-3}$. The result is
+\begin{equation*}
+\Big|\bar a_{m+1}-\bar a_m-\sum_{h=1}^qa_{m,h}\,\bar a_m^{1-h}\Big|\le C(N,q)\,\bar a_m^{-q}\,.
+\end{equation*}
+
+By~\eqref{e.rough}, $\beta_{m+1}-\beta_m\le-\nf34\,\kappa\log b$, and so $\bar a_{m+1}-\bar a_m\le-\nf12\,\kappa\log b$. If $\beta_{**}\ge8$, then $\bar a_M\ge\beta_M-1\ge3$. By Step~2 of the proof of Corollary~\ref{c.exit} and~\eqref{e.hM}, $\bar a_M\le2\beta_M\le4h_M<4\kappa\log(1/\delta)+8\kappa\log b$, which depends only on~$N$.
+\end{proof}
+
+\subsection{The coupling}
+\label{s.coupling}
+
+Let $p$ be the plaquette at the origin in the plane of $e_1$ and~$e_2$, and let $\bar v_{m,0},\bar v_{m,1},\bar v_{m,2}$ be the coefficients in~\eqref{e.covexp} for $F=F'=\rho(U(p))$. The numbers in the definition~\eqref{e.gm} of the coupling are
+\begin{equation}
+\label{e.normalising}
+\sigma_m\coloneqq \bar v_{m,0}^{\nf12}\,,\qquad c_m\coloneqq s_m+\frac{\bar v_{m,1}}{2\bar v_{m,0}}\,,\qquad c'_m\coloneqq s'_m-\frac{3\bar v_{m,1}^2}{8\bar v_{m,0}^2}+\frac{\bar v_{m,2}}{2\bar v_{m,0}}\,.
+\end{equation}
+They depend only on~$N$, the block average and~$m$. They are well defined and converge as $m\to\infty$, because $\bar v_{m,0}$ has a positive lower bound which does not depend on~$m$. This is seen as follows.
+
+The quadratic part of $\rho(U(p))$ is $\nf12\,|(\curl A)(p)|^2$, so by~\eqref{e.covleading} $\sigma_m$ is the standard deviation of $\nf12\,|(\curl A)(p)|^2$ for the Gaussian field~$A$ with energy $\nf12\ip A{K_mA}$, as in Section~\ref{s.results}.
+
+The components of $(\curl A)(p)$ in an orthonormal basis of the Lie algebra are $N^2-1$ independent centred Gaussian variables with the same variance. For centred Gaussian variables $X$ and $Y$ the covariance of $X^2$ and $Y^2$ is $2\,\E[XY]^2$. So if $A$ denotes a real valued Gaussian field with energy $\nf12\ip A{K_mA}$,
+\begin{equation}
+\label{e.sigma}
+\sigma_m^2=\frac{N^2-1}2\,\E\big[(\curl A)(p)^2\big]^2\,.
+\end{equation}
+
+For $m=0$ the form is $K_0=\curl^*\curl$, and $\E[(\curl A)(p)^2]$ is a diagonal entry of the orthogonal projection onto the closure of the range of $\curl$. By symmetry this entry is the same for all plaquettes. There are six plaquettes per point, and the trace of the projection per point is $4-1=3$, because the fields~$A$ have four components per point and the gradients one. Hence $\E[(\curl A)(p)^2]=\nf12$ and
+\begin{equation*}
+\sigma_0^2=\frac{N^2-1}8\,.
+\end{equation*}
+For every $m$, part~(ii) of Lemma~\ref{l.km} gives $c\,\ip A{K_0A}\le\ip A{K_mA}\le C\ip A{K_0A}$, with constants which do not depend on~$m$. The variance of a linear function of a Gaussian field which vanishes on gradients decreases if the energy increases. Hence $\E[(\curl A)(p)^2]$ lies between $1/(2C)$ and $1/(2c)$, and by~\eqref{e.sigma} the numbers $\sigma_m$ have positive upper and lower bounds which do not depend on~$m$.
+
+\emph{The least energy.} Let $F(V)=\rho(V(p))$, and let $\cgm_{*,m}$ be the least energy of Section~\ref{s.results} for this function and the law~$\mu_m$. The variance of~$F$ is positive, since $F$ is not constant and $\mu_m$ has a positive continuous density. By the last assertion of Lemma~\ref{l.hs}, $\cgm_{*,m}=1/\var_m[F]$, and the minimum is attained exactly at the solution $\cH_m^{-1}\partial F$, divided by $\var_m[F]$.
+
+By~\eqref{e.covexp} with $q=0$ and~\eqref{e.normalising}, for $m\le M$
+\begin{equation}
+\label{e.fvariance}
+\beta_m^2\var_m[F]=\sigma_m^2+O(\beta_m^{-1})\,,
+\end{equation}
+with a constant which depends only on~$N$. Since $\sigma_m$ is bounded below, $\sigma_m^2\cgm_{*,m}=\beta_m^2(1+O(\beta_m^{-1}))$, and by Lemma~\ref{l.torusmoment} we may replace $\beta_m$ by~$\bar a_m$. This proves~\eqref{e.responsevalue} for $m\le M$. We shall use that $\sigma_m\cgm_{*,m}^{\nf12}=\sigma_m/\sd_m[\rho(U_m(p))]$.
+
+The number $1/g_m$ is close to the number $y_m$ of~\eqref{e.ym}: for $m\le M$,
+\begin{equation}
+\label{e.gy}
+\Big|\frac1{g_m}-y_m\Big|\le C\beta_m^{-2}\,.
+\end{equation}
+To prove this we write $\var_m$ for the variance of $\rho(U_m(p))$. By~\eqref{e.covexp} with $q=2$,
+\begin{equation*}
+\frac{\beta_m^2\var_m}{\sigma_m^2}=1+\frac{\bar v_{m,1}}{\bar v_{m,0}\,\beta_m}+\frac{\bar v_{m,2}}{\bar v_{m,0}\,\beta_m^2}+O(\beta_m^{-3})\,.
+\end{equation*}
+If $\beta_{**}$ is large, the left side lies between $\nf14$ and $4$. Taking the power $-\nf12$ and multiplying by $\beta_m$ we obtain
+\begin{equation*}
+\sigma_m\cgm_{*,m}^{\nf12}=\beta_m-\frac{\bar v_{m,1}}{2\bar v_{m,0}}+\Big(\frac{3\bar v_{m,1}^2}{8\bar v_{m,0}^2}-\frac{\bar v_{m,2}}{2\bar v_{m,0}}\Big)\frac1{\beta_m}+O(\beta_m^{-2})\,.
+\end{equation*}
+The inverse of the left side is $\beta_m^{-1}+O(\beta_m^{-2})$. Inserting both in~\eqref{e.gm} and using~\eqref{e.normalising}, we find that $g_m^{-1}=\beta_m+s_m+s'_m\beta_m^{-1}+O(\beta_m^{-2})$. This is~\eqref{e.gy}. If $\beta_{**}$ is large, it also implies that $\beta_m/2\le g_m^{-1}\le2\beta_m$ for $m\le M$.
+
+\begin{proof}[Proof of Theorem~\ref{t.flow}]
+By~\eqref{e.gy} for $m=0$ and $y_0=\beta$ we have $|g_0^{-1}-\beta|\le C\beta^{-2}$. Let $m<M$. The numbers $\beta_m$ and $\beta_{m+1}$ are comparable by~\eqref{e.rough}. So by~\eqref{e.gy} for $m$ and for $m+1$, the difference $g_{m+1}^{-1}-g_m^{-1}$ equals $y_{m+1}-y_m$ up to $O(\beta_m^{-2})$. Moreover $|g_m-1/y_m|\le C\beta_m^{-4}$. Hence~\eqref{e.yflow} gives~\eqref{e.flow} with the error $C\beta_m^{-2}\le4Cg_m^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c.clock}]
+We divide~\eqref{e.clock} by~$\kappa$ and use $m\log b=\log\ell_m$ and $\beta/\kappa-\nf{51}{121}\,\log\beta=\log(R_e/\delta)$. This gives the claim with $y_m$ in place of $g_m^{-1}$. By~\eqref{e.gy} the replacement of $y_m$ by $g_m^{-1}$ changes the left side by $O(\beta_m^{-2})$.
+
+At $m=M$ the number $\log(R_e/(\delta\ell_M))$ lies in $[\log(1/\delta),\log(b/\delta))$, by the definition of~$M$, and $g_M\le2/\beta_M\le2/\beta_{**}$, by the comparison which follows~\eqref{e.gy}. So, by the first assertion, $\kappa^{-1}g_M^{-1}-\nf{51}{121}\,\log g_M^{-1}$ is bounded by a constant which depends only on~$N$, and therefore so is~$g_M^{-1}$. Moreover $g_M^{-1}\ge\beta_M/2\ge\beta_{**}/2$.
+\end{proof}
+
+\emph{The coupling and the coarse-grained coefficient.} By~\eqref{e.gy}, \eqref{e.ym} and Lemma~\ref{l.torusmoment}, which gives $|\bar a_m-\beta_m|\le\beta_m^{-3}$ and $\beta_m\le2\bar a_m$, uniformly for $m\le M$,
+\begin{equation}
+\label{e.conversion}
+\frac1{g_m}=\bar a_m+s_m+\frac{s'_m}{\bar a_m}+O(\bar a_m^{-2})\,.
+\end{equation}
+Since $s_m$ is bounded, $\log g_m^{-1}=\log\bar a_m+O(\bar a_m^{-1})$ and $g_m\le C\bar a_m^{-1}$. Inserting this and~\eqref{e.conversion} in Corollary~\ref{c.clock} we obtain
+\begin{equation}
+\label{e.infrared}
+\frac{\bar a_m+s_m}\kappa-\frac{51}{121}\,\log\bar a_m=\log\frac{R_e}{\delta\,\ell_m}+O(\bar a_m^{-1})\,.
+\end{equation}
+Let $t\coloneqq\log(R_e/(\delta\ell_m))$. By~\eqref{e.infrared}, $\bar a_m=\kappa t+O(1+\log t)$, so $\log\bar a_m=\log(\kappa t)+O((1+\log t)/t)$, and inserting this in~\eqref{e.infrared} we find
+\begin{equation*}
+\bar a_m=\kappa t+\frac{51}{121}\,\kappa\log(\kappa t)-s_m+O\Big(\frac{1+\log t}t\Big)
+\end{equation*}
+as $t\to\infty$, uniformly in $m\le M$. So $\bar a_m$ is asymptotic to $\kappa\log(R_e/\ell_m)$ when this logarithm tends to infinity. At $m=M$ the number~$t$ lies in $[\log(1/\delta),\log(b/\delta))$, by the definition of~$M$.
+
+\emph{The numbers $c_m$ and $c'_m$ at a fixed level.} Let $m$ be fixed, and let $\beta\to\infty$; then $M\ge m$ for large~$\beta$. We write $O_m(\beta^{-j})$ for a quantity bounded by $C(N,m)\beta^{-j}$, uniformly in the allowed sides. By Theorem~\ref{t.flow}, $g_i^{-1}=\beta+O_m(1)$ and hence $g_i=\beta^{-1}+O_m(\beta^{-2})$ for $i\le m$. Summing~\eqref{e.flow} over $i<m$ gives
+\begin{equation*}
+\frac1{g_m}=\beta-m\kappa\log b-\frac{51}{121}\,\frac{m\kappa^2\log b}\beta+O_m(\beta^{-2})\,,
+\end{equation*}
+which is the expansion of Section~\ref{s.results}. Suppose that numbers $\tilde c_m$ and~$\tilde c'_m$, which do not depend on $\beta$ and~$L$, give the same expansion when they replace $c_m$ and~$c'_m$ in~\eqref{e.gm}. Then $(c_m-\tilde c_m)+(c'_m-\tilde c'_m)/(\sigma_m\cgm_{*,m}^{\nf12})=O_m(\beta^{-2})$. By~\eqref{e.responsevalue} and Theorem~\ref{t.maxwellflow}, $\sigma_m\cgm_{*,m}^{\nf12}=\bar a_m+O(1)=\beta+O_m(1)$. Letting $\beta\to\infty$ we find $\tilde c_m=c_m$, and then multiplying by~$\beta$ and letting $\beta\to\infty$ we find $\tilde c'_m=c'_m$. So the numbers~\eqref{e.normalising} are the unique ones described in Section~\ref{s.results}.
+
+\begin{proof}[Proof of Theorem~\ref{t.expansion}]
+By Lemma~\ref{l.hs} for the law~$\mu_m$, the field $\cH_m^{-1}\partial F'$ is the gradient~$\mathsf X_{F'}$, and
+\begin{equation*}
+\E_m\ip{\partial F}{\cH_m^{-1}\partial F'}=\cov_m[F,F']\,.
+\end{equation*}
+
+Let $w_m\coloneqq(\beta_mg_m)^{-1}$. Since $\sigma_m\cgm_{*,m}^{\nf12}/\beta_m=\sigma_m/(\beta_m\sd_m[\rho(U_m(p))])$, we may take the inverse square root of $\beta_m^2\var_m/\sigma_m^2$ in~\eqref{e.covexp} for the plaquette as in the proof of~\eqref{e.gy}, now to the order~$q$. With~\eqref{e.gm} this gives
+\begin{equation*}
+w_m=P_m(g_mw_m)+O(g_m^{q+1})\,,
+\end{equation*}
+since $\beta_m^{-1}=g_mw_m$ and $w_m$ is bounded. Here $P_m$ is a polynomial of degree at most~$q$ with constant term one, whose coefficients converge as $m\to\infty$ and do not depend on $\beta$ and~$L$.
+
+Since $w_m$ is bounded, the identity gives $w_m=1+O(g_m)$. Each substitution of the expansion of~$w_m$ into the right side gains one order, so after $q$ substitutions $w_m$ is a polynomial in~$g_m$ of degree~$q$ with such coefficients, up to an error $O(g_m^{q+1})$. Now
+\begin{equation*}
+g_m^{-2}\cov_m[F,F']=w_m^2\,\beta_m^2\cov_m[F,F']\,.
+\end{equation*}
+On the right we insert~\eqref{e.covexp} with $\beta_m^{-1}=g_mw_m$ and the expansion of~$w_m$. This is the expansion of Theorem~\ref{t.expansion}, with coefficients which converge as $m\to\infty$ and do not depend on $\beta$ and~$L$. Its constant term is $\bar v_{m,0}$, the covariance of the quadratic parts $\nf12D^2F(1)[A,A]$ and $\nf12D^2F'(1)[A,A]$, by~\eqref{e.covleading}. Here $\nf12D^2F(1)[A,A]$ is the quadratic term of $A\mapsto F(\exp A)$ at zero, and the Gaussian field~$A$ with energy $\nf12\ip A{K_mA}$ is the field at the scale~$\ell_m$ of the linear model with coefficient one, as in the theorem.
+\end{proof}
+
+\subsection{The correlation length}
+
+The proof of Theorem~\ref{t.xi} uses~\eqref{e.covexp} only with $q=0$, for two plaquettes at a fixed distance. The leading coefficient is then computed from the following lemma, in which the error is uniform in~$m$. It is proved in Section~\ref{s.linear}.
+
+\begin{lemma}[Maxwell covariance at large distance]
+\label{l.maxwell}
+Let $A$ be a real valued Gaussian field with energy $\nf12\ip A{K_mA}$. For the plaquettes $p$ and $p+Re_4$, where $p$ lies in the plane of $e_1$ and~$e_2$,
+\begin{equation*}
+\Big|\E\big[(\curl A)(p)\,(\curl A)(p+Re_4)\big]-\frac1{\pi^2R^4}\Big|\le\frac C{R^5}\,,
+\end{equation*}
+with $C$ depending only on~$N$, for all $m\ge0$ and all integers $R\ge1$. There are $0<\eps_*\le\nf18$ and~$R_*$, depending only on~$N$, such that for all $m\ge0$, all $R\ge R_*$ and all $x\in\Z^4$ with $|x_i|\le\eps_*R$ for $i\le3$ and $|x_4-R|\le\eps_*R$,
+\begin{equation*}
+\E\big[(\curl A)(p)\,(\curl A)(p+x)\big]\ge\frac1{4\pi^2R^4}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{t.xi}]
+We compare two correlations. At scale $\ell_M$ two plaquettes at distance $R$ have a correlation which is bounded from below. Their conditional expectations given $U_0$ are local functions of the field with Wilson's law. Their correlation is at least as large, and reflection positivity bounds it by a power of $e^{-1/\xi(\beta)}$. In this proof $c$ and $C$ depend only on~$N$. For a function $F$ of the field and $x\in\Z^4$ we write $\theta_xF$ for its translate, which depends on the links $e+x$ if $F$ depends on the links~$e$.
+
+\emph{Step 1.} Let $p$ be the plaquette at the origin in the plane of $e_1$ and~$e_2$, and let $F_R$ be the function $\rho(U_M(p+Re_4))$ of~$U_M$. As in~\eqref{e.sigma}, the leading coefficient of $\beta_M^2\cov_M[F_0,F_R]$ is
+\begin{equation*}
+\frac{N^2-1}2\,\E\big[(\curl A)(p)\,(\curl A)(p+Re_4)\big]^2\ge\frac{N^2-1}{8\pi^4R^8}\,.
+\end{equation*}
+The inequality follows from Lemma~\ref{l.maxwell} if $R\ge2\pi^2C$ with the constant of the lemma. We fix such a multiple $R$ of four, depending only on~$N$, which also satisfies the condition in Step~2. By~\eqref{e.covexp} with $q=0$ the error is at most $C\beta_M^{-1}$, where $C$ depends only on~$N$, since $R$ does. We choose $\beta_{**}$ so large that this is at most half of the right side above. As $\beta_M^2\var_M[F_0]$ is bounded, we obtain
+\begin{equation}
+\label{e.lowercorr}
+\cov_M[F_0,F_R]\ge c\,\var_M[F_0]\qquad\text{and}\qquad\cov_M[F_0,F_R]\ge c\,\beta_M^{-2}\,,
+\end{equation}
+where $0<c<1$.
+
+\emph{Step 2.} Let $\bar F_R$ be the conditional expectation of $F_R$ given $U_0$, as a function of~$U_0$. By part~(i) of Lemma~\ref{l.realise}, $U_M(p)$ is a function of the links of~$U_0$ and of the variables of the block averages which are attached to points within distance $C\ell_M$ of the origin. The condition on $R$ is that $R\ell_M/4$ is larger than this distance plus one, so that these links have both endpoints within distance $R\ell_M/4$ of the origin. It holds if $R$ is large, depending only on~$N$.
+
+The variables of the block averages are independent of~$U_0$ and of each other. If the torus is large, then for given $U_0$ the functions $F_0$ and $F_R$ depend on disjoint sets of these variables, so they are conditionally independent. Therefore
+\begin{equation}
+\label{e.condcov}
+\cov_0[\bar F_0,\bar F_R]=\cov_M[F_0,F_R]\qquad\text{and}\qquad\var_0[\bar F_0]\le\var_M[F_0]\,.
+\end{equation}
+The functions $\bar F_0$ and $\bar F_R$ take values in $[0,2]$. They are gauge invariant by part~(ii) of Axiom~\ref{a.average}, since the law of the variables $\zeta_e$ is invariant under conjugation. From now on let $y$ be the point $(R\ell_M/4)\,e_4$ of~$\Z^4$. The translation by~$4y$ maps $\ell_M\Z^4$ onto itself, so $\bar F_R=\theta_{4y}\bar F_0$ by part~(ii) of Lemma~\ref{l.realise}.
+
+\emph{Step 3.} We pass to the infinite volume. Let $L$ tend to infinity along a sequence of multiples of $L_1\ell_M$ for which the laws~\eqref{e.wilson} converge weakly to~$\mu_\beta$. The level $M$ is the same for all these tori.
+
+Let $Y$ be a finite set of links of~$\Z^4$, which we regard as a set of links of the torus if $L$ is large. We show that the densities of the links in~$Y$ with respect to the product of the Haar measures converge uniformly to their density under~$\mu_\beta$. Given the other links, the law of the links in~$Y$ has a density which is proportional to $\exp(-\beta\sum_p\rho(U(p)))$, where the sum is over the plaquettes that contain a link of~$Y$. The normalising integral depends only on the other links of these plaquettes, which we call the neighbouring links. So the conditional density is a continuous function of the links in~$Y$ and of the neighbouring links, the same for all large tori. The density on~$Y$ is the average of the conditional density over the law of the neighbouring links. Since $\mu_\beta$ is the weak limit of the laws on these tori, and the conditional density is a continuous function of the neighbouring links, the densities converge pointwise to the density on~$Y$ under~$\mu_\beta$. The conditional density is uniformly continuous on the compact product, so the densities are equicontinuous and the convergence is uniform.
+
+Let $Y_0$ be the set of links with both endpoints within distance $R\ell_M/4$ of the origin. By Step~2, $\bar F_0$ is a function of the links in~$Y_0$, and $\bar F_R$ one of the links in $Y_0+4y$; these two sets are disjoint. The function $\bar F_0$ may depend on~$L$, through the numbers~$\beta_m$ and the block averages~$Q_e$, and need only be measurable.
+
+Let $Y=Y_0\cup(Y_0+4y)$, and let $\delta_L$ be the uniform norm of the difference between the densities of the links in~$Y$ on the torus of side~$L$ and under~$\mu_\beta$.
+
+Since $\bar F_0$ and~$\bar F_R$ take values in $[0,2]$, if the law of~$U_0$ is replaced by~$\mu_\beta$, their first moments change by at most $2\delta_L$, their second moments, including the mixed moment, by at most $4\delta_L$, and their variances and their covariance by at most $12\delta_L$. This tends to zero as $L\to\infty$ at fixed~$\beta$.
+
+By~\eqref{e.condcov} and~\eqref{e.lowercorr}, $\cov_0[\bar F_0,\bar F_R]$ is at least $c\var_0[\bar F_0]$ and at least $c\beta_M^{-2}$. The second bound is positive uniformly in~$L$, since $\beta_M\le2g_M^{-1}$ is bounded uniformly in~$L$, by Corollary~\ref{c.clock}. We fix one torus of the sequence so large that $48\delta_L\le\cov_0[\bar F_0,\bar F_R]$, and let $\bar F$ be the function~$\bar F_0$ of this torus. Then
+\begin{equation*}
+\cov_{\mu_\beta}\big[\bar F,\theta_{4y}\bar F\big]\ge\cov_0[\bar F_0,\bar F_R]-12\delta_L\ge\frac12\cov_0[\bar F_0,\bar F_R]+12\delta_L\,.
+\end{equation*}
+Since $\cov_0[\bar F_0,\bar F_R]\ge c\var_0[\bar F_0]\ge c(\var_{\mu_\beta}[\bar F]-12\delta_L)$ and $c<1$, the right side is at least $\nf c2\,\var_{\mu_\beta}[\bar F]$. We replace $c$ by~$c/2$ and conclude that
+\begin{equation}
+\label{e.infcorr}
+\cov_{\mu_\beta}\big[\bar F,\theta_{4y}\bar F\big]\ge c\,\var_{\mu_\beta}[\bar F]\qquad\text{and}\qquad\cov_{\mu_\beta}\big[\bar F,\theta_{4y}\bar F\big]>0\,.
+\end{equation}
+The function $\bar F$ is gauge invariant, by Step~2.
+
+\emph{Step 4.} The transfer operator is defined as follows. Let $\Theta$ be the operation on functions of the field which is given by the reflection $x_4\mapsto-x_4$. Let $\mathcal A_+$ be the set of bounded measurable real gauge invariant functions of finitely many links of~$\Z^4$ whose endpoints satisfy $x_4\ge0$. For $\Psi\in\mathcal A_+$
+\begin{equation}
+\label{e.rp}
+\E_{\mu_\beta}\big[(\Theta\Psi)\,\Psi\big]\ge0\qquad\text{and}\qquad\E_{\mu_\beta}\big[(\Theta\Psi)\,\theta_{e_4}\Psi\big]\ge0\,.
+\end{equation}
+This is the reflection positivity of Wilson's action with respect to the hyperplanes $\{x_4=0\}$ and $\{x_4=\nf12\}$, which is proved in~\cite{osterwalder-seiler,luscher77} for continuous functions and Wilson's law on a torus of even side. For a fixed torus both sides of~\eqref{e.rp} are continuous in $\Psi$ with respect to the norm of~$L^2$, so the inequalities extend to bounded measurable functions. By Step~3 the densities of finitely many links converge uniformly, and hence they hold for~$\mu_\beta$.
+
+By the first inequality, $\ip\Psi{\Psi'}_\Theta\coloneqq\E_{\mu_\beta}[(\Theta\Psi)\Psi']$ is a positive semidefinite inner product on~$\mathcal A_+$. Let $\|\Psi\|_\Theta$ be the corresponding seminorm. The shift $\theta_{e_4}$ is symmetric for this inner product, because $\mu_\beta$ is invariant under translations. By the Cauchy--Schwarz inequality, applied $j$ times, $\|\theta_{e_4}\Psi\|_\Theta$ is at most $\|\Psi\|_\Theta^{1-2^{-j}}(\sup|\Psi|)^{2^{-j}}$, and $j\to\infty$ shows that the shift is a contraction. So it defines a self-adjoint operator on the Hilbert space obtained from~$\mathcal A_+$, and this operator is nonnegative by the second inequality in~\eqref{e.rp}.
+
+It is the transfer operator of Section~\ref{s.results}. Indeed, on each finite set of links in the half-space $x_4\ge0$, continuous functions are dense in~$L^2$ of the marginal of~$\mu_\beta$, and the average over the gauge transformations at the endpoints is a contraction which preserves continuity and fixes the gauge invariant functions. Since $\|\Psi\|_\Theta\le\|\Psi\|_{L^2(\mu_\beta)}$, by the Cauchy--Schwarz inequality and the invariance of~$\mu_\beta$ under the reflection, the continuous gauge invariant functions give the same completion and the same operator.
+
+The constants are fixed by this operator, and a function $\Psi'\in\mathcal A_+$ with expectation zero is orthogonal to them, since $\ip1{\Psi'}_\Theta=\E_{\mu_\beta}[\Psi']$. By the definition of $\xi(\beta)$, the largest point of the spectrum on the orthogonal complement of the constants is~$e^{-1/\xi(\beta)}$. By the spectral theorem~\cite[Chapter~VII]{reed-simon}, for $\Psi,\Psi'\in\mathcal A_+$ with expectation zero and every integer $s\ge1$,
+\begin{equation}
+\label{e.spectral}
+\big|\E_{\mu_\beta}\big[(\Theta\Psi)\,\theta_{se_4}\Psi'\big]\big|\le e^{-s/\xi(\beta)}\,\|\Psi\|_\Theta\,\|\Psi'\|_\Theta\,.
+\end{equation}
+If $\xi(\beta)=\infty$, there is nothing to prove, and we assume that it is finite. If $\xi(\beta)=0$, then $e^{-s/\xi(\beta)}$ is read as zero, and~\eqref{e.spectral} still holds.
+
+\emph{Step 5.} Let $G=\bar F-\E_{\mu_\beta}[\bar F]$. The function $G$ depends on links whose endpoints satisfy $|x_4|\le R\ell_M/4$. We do not know how it behaves under~$\Theta$, so we use two different functions. Let $\Psi\coloneqq\theta_y\Theta G$ and $\Psi'\coloneqq\theta_yG$. Both lie in~$\mathcal A_+$ and have expectation zero. Since $\Theta\theta_y\Theta=\theta_{-y}$, we have $\Theta\Psi=\theta_{-y}G$. By translation invariance
+\begin{equation*}
+\E_{\mu_\beta}\big[(\Theta\Psi)\,\theta_{2y}\Psi'\big]=\E_{\mu_\beta}\big[(\theta_{-y}G)\,\theta_{3y}G\big]=\cov_{\mu_\beta}\big[\bar F,\theta_{4y}\bar F\big]\,.
+\end{equation*}
+By the Cauchy--Schwarz inequality, and since $\mu_\beta$ is invariant under translations and under the reflection, $\|\Psi\|_\Theta^2$ and $\|\Psi'\|_\Theta^2$ are at most $\var_{\mu_\beta}[\bar F]$. The point $2y$ is $(R\ell_M/2)\,e_4$. Hence~\eqref{e.infcorr} and~\eqref{e.spectral} with $s=R\ell_M/2$ give
+\begin{equation*}
+c\,\var_{\mu_\beta}[\bar F]\le\cov_{\mu_\beta}\big[\bar F,\theta_{4y}\bar F\big]\le\exp\Big(-\frac{R\,\ell_M}{2\,\xi(\beta)}\Big)\,\var_{\mu_\beta}[\bar F]\,.
+\end{equation*}
+The covariance is positive, so the variance is positive, and we can divide by it; in particular $\xi(\beta)>0$. Hence
+\begin{equation*}
+\xi(\beta)\ge\frac{R\,\ell_M}{2\log(1/c)}\,.
+\end{equation*}
+By the definition of $M$ we have $\ell_M\ge b^{-1}R_e$. The numbers $R$, $c$, $b$ and $\delta$ depend only on~$N$, and~\eqref{e.Re} gives the claim.
+\end{proof}

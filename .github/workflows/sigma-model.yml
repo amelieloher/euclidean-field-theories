@@ -1,0 +1,34 @@
+name: O(n) model
+
+# Builds and checks the Lean code in sigma-model/ (see lean.yml).
+# It runs when this Lean code changes, and by hand.
+"on":
+  public: # the first build, when the repository becomes public
+  push:
+    branches: [main]
+    paths:
+      - "sigma-model/lean/**"
+      - "!**/*.md"
+  pull_request:
+    paths:
+      - "sigma-model/lean/**"
+      - "!**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A build in progress is never cancelled: what it saves is where the next run
+# starts.
+concurrency:
+  group: sigma-model-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    uses: ./.github/workflows/lean.yml
+    with:
+      theory: sigma-model
+      lake: sigma-model/lean
+      targets: SigmaModel Comparator
+      keys: '["Relaxation", "Stiffness"]'

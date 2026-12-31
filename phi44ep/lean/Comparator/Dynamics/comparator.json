@@ -1,0 +1,3 @@
+{"challenge_module": "Comparator.Dynamics.Challenge", "solution_module": "Comparator.Dynamics.Solution",
+  "theorem_names": ["Phi44EpsComparator.Dynamics.main"], "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"], "enable_nanoda": true}

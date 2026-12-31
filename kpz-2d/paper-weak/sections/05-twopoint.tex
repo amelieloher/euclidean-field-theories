@@ -1,0 +1,837 @@
+\section{The coarse-graining step}\label{s.twopoint}
+
+This section proves the three estimates of Sections~\ref{s.strategy.energy} to~\ref{s.strategy.interval}: we bound the energy of~$m_s$, replace $w$ by~$w_r$, and expand the law of positions drawn from~$m_s$ over one interval of time. As in Section~\ref{s.strategy}, the radius of observation is the unit of length: $R=1$, so that $0<\eps\leq1\leq L$, and $u=u_1$. By~\eqref{e.u.flow},
+\begin{equation*}
+\frac u{u_r}=1+\frac u{2\pi}\log\frac1r\quad(\eps\leq r\leq1)\,,\qquad u_r=u_\eps\quad(0\leq r<\eps)\,,
+\end{equation*}
+and by~\eqref{e.chi.ratio}, for two particles in equilibrium in the unit disk, the density of pairs at distance~$r$ is $u/u_r\geq1$ times its value at distance one. The energy bound is the corresponding upper bound for positions drawn independently from the density~$m_s$ of~\eqref{e.m}. With $s$ of order one, the three estimates are the following.
+\begin{itemize}
+\item \emph{The energy bound} (Proposition~\ref{p.energy}): the density of pairs at distance~$r$ is at most of order~$u/u_r$ in every~$L^p$, for $\eps\leq r\leq1$; this is~\eqref{e.energy.sketch}.
+\item \emph{The coarse-graining step} (Proposition~\ref{p.comparison}): for $2\eps\leq r\leq\nf18$ and $n\geq2$ positions, replacing~$w$ by the coarse-grained attraction $w_r=u_r\rho^\circ_r$ of~\eqref{e.wD} costs $C\,u\,r^\theta$ in every~$L^p$; this is~\eqref{e.comparison.sketch}.
+\item \emph{One interval} (Proposition~\ref{p.interval}): the joint law of positions drawn from~$m_s(H_T,\cdot)$, for $0\leq T\leq1$, is expressed through the law of positions drawn from~$m_{s+T}(H_0,\cdot)$, by an expansion in powers of~$u$ in which each insertion contains a coarse-grained attraction, with its own range, in place of~$w$.
+\end{itemize}
+Sections~\ref{s.field} to~\ref{s.contacts} provide the tools: the equation at fixed parameters, the exact equations for positions drawn from~$m_s$ while the height evolves, the kernel of $n$ attracting particles, and a H\"older estimate for two attracting pairs. Sections~\ref{s.energy} to~\ref{s.interval} prove the three estimates.
+
+\paragraph{Conventions.} For $z\in\T_L$ we write $|z|$ for the distance from $z$ to the origin in~$\T_L$. Points of~$\T_L^n$ are written $X=(x_1,\dots,x_n)$, $Z=(z_1,\dots,z_n)$, and $p_t(X)=\prod_ip_t(x_i)$. For a density~$m$ on~$\T_L$ we write
+\begin{equation*}
+m^{\otimes n}(X)=\prod_{i=1}^nm(x_i)\,,\qquad \int f\,m^{\otimes n}=\int_{\T_L^n}f(X)\,m^{\otimes n}(X)\,dX\,,
+\end{equation*}
+which is the expectation of $f(x_1,\dots,x_n)$ for positions drawn independently from~$m$; for a measure~$m$, $m^{\otimes n}$ is the product measure. A \emph{test} of $n$ positions is a bounded measurable function on~$\T_L^n$; for $n=0$ it is a constant, and $m^{\otimes0}=1$. The constants $C$ and the exponents~$\theta>0$ depend only on~$\rho$ and on the numbers named in each statement; $C$ may increase and $\theta$ decrease from line to line. A condition $u\leq u_\star$ always includes $u>0$, and hence that Proposition~\ref{p.disk} applies at radius one.
+
+\subsection{The equation at fixed parameters}\label{s.field}
+
+In this subsection $\eps$, $L$ and~$v$ are fixed. We collect what we use about the smoothed height~$F_s$ of~\eqref{e.F} and its derivative~$m_s$, and prove that~\eqref{e.KPZ} is well posed and has exactly one stationary law.
+
+\paragraph{The smoothed height and its derivative.} Let $H$ be a height on~$\T_L$, extended periodically to~$\R^2$. By~\eqref{e.F},
+\begin{equation*}
+e^{F_s(H,x)}=\int_{\R^2}p_s(x-y)\,e^{H(y)}\,dy\,.
+\end{equation*}
+The derivative of $F_s(H,x)$ with respect to the height at~$y$ is
+\begin{equation*}
+m_s^x(y)=\dd{F_s(H,x)}{H(y)}=p_s(x-y)\,e^{H(y)-F_s(H,x)}\,,\qquad m_s=m_s^0\,.
+\end{equation*}
+Summed over the periods, $m_s^x$ is a probability density on~$\T_L$, denoted by the same letter, as is~$p_s$. So $F_s(\cdot,x)$ is Lipschitz in the supremum norm with constant one, and its second derivative is~\eqref{e.second}.
+
+\begin{proposition}[The equation at fixed parameters]\label{p.field}
+From every continuous initial height, \eqref{e.KPZ} has a unique solution, and it is smooth in space at positive times. Modulo constants there is exactly one stationary law~$\mu$. It is invariant under translations and reflections, and
+\begin{equation*}
+\E\bigl[e^{p\osc H_0}+\norm{\nabla^jH_0}_\infty^p\bigr]<\infty\qquad(1\leq p<\infty,\ j\geq1)\,,
+\end{equation*}
+uniformly in $0<v\leq1$ for fixed $\eps,L,p,j$. If $\Phi$ is a smooth function of finitely many Fourier coefficients of the height, with derivatives of at most polynomial growth, then~\eqref{e.HS} holds at smooth heights. If $\Phi$ is continuously differentiable on $C(\T_L)$ and Lipschitz in the supremum norm, then~\eqref{e.HS.energy} holds for every $t>0$. This includes $\Phi=F_s(\cdot,x)$.
+\end{proposition}
+
+Here $\osc H=\sup H-\inf H$. The existence and uniqueness of the stationary law are known: Gu and Komorowski~\cite[Theorem~2.3]{GuKomorowski} proved them, with exponential convergence, for the normalised exponential of the height, by an argument inspired by Sinai~\cite{Sinai91}; see also the synchronisation theorem of Rosati~\cite[Theorem~4.3]{Rosati}. We include a short proof by the maximum principle, because we need the bounds.
+
+\begin{proof}
+If we subtract the noise from the height, what remains is differentiable in time, and its exponential solves a linear parabolic equation with smooth random coefficients. Its maximum principle gives a contraction in the supremum norm, and, with the energy identity, the bound $\E_h[\osc H_1]\leq C+\nf12\osc h$; the first gives uniqueness, the second tightness. Write $W_t=\sqrt v\,\eta_\eps*B_t$, where $B$ is a cylindrical Brownian motion on $L^2(\T_L)$, and $\varphi=H-W$. Since $dH-dW$ has no noise, \eqref{e.KPZ} becomes, with $H=\varphi+W$,
+\begin{equation}\label{e.tp.phi}
+\partial_t\varphi=\frac12\Delta\varphi+\frac12|\nabla\varphi|^2+\nabla W\cdot\nabla\varphi+U\,,\qquad U=\frac12\bigl(\Delta W+|\nabla W|^2-w(0)\bigr)\,,
+\end{equation}
+that is, $\partial_te^\varphi=\nf12\Delta e^\varphi+\nabla W\cdot\nabla e^\varphi+Ue^\varphi$, which is linear in~$e^\varphi$. On bounded time intervals the field~$W$ has, in every norm $C^j(\T_L)$, paths that are H\"older continuous in time of every order below~$\nf12$, with Gaussian moments that are uniform in $0<v\leq1$. Everything below holds for each path of~$W$.
+
+\emph{Step 1: solutions and their derivatives.} For a continuous initial height~$h$, linear parabolic theory gives a unique solution~$e^\varphi$, smooth in space at positive times. Write $\norm U$ for the supremum of~$|U|$ over $[0,t]\times\T_L$. The functions $e^{\sup h+t\norm U}$ and $e^{\inf h-t\norm U}$, constant in space, are a supersolution and a subsolution, and comparison gives
+\begin{equation*}
+\inf h-t\norm U\leq\varphi_t\leq\sup h+t\norm U\,.
+\end{equation*}
+If $H'$ is another solution with the same noise, comparing $e^\varphi$ with $e^{c}e^{\varphi'}$ for constants~$c$ gives $\sup|H_t-H'_t|\leq\sup|h-h'|$: the flow contracts in the supremum norm.
+
+Next we bound $\sqrt t\,\nabla\varphi_t$ by $C(W)(1+\osc h)^{\nf12}$, sublinearly in the oscillation of~$h$. Let $h$ be smooth, $t_2\geq1$, and $\mathcal L=\partial_t-\nf12\Delta-(\nabla W+\nabla\varphi)\cdot\nabla$. From~\eqref{e.tp.phi},
+\begin{equation*}
+\mathcal L\varphi=U-\frac12|\nabla\varphi|^2\,,\qquad
+\mathcal L|\nabla\varphi|^2=-|\nabla^2\varphi|^2+2\nabla\varphi\cdot(\nabla^2W)\nabla\varphi+2\nabla\varphi\cdot\nabla U\leq A|\nabla\varphi|^2+\norm{\nabla U}^2\,,
+\end{equation*}
+with $A=1+2\norm{\nabla^2W}$. For $0\leq t\leq t_2$, the terms with~$|\nabla\varphi|^2$ in $\mathcal L\bigl(t|\nabla\varphi|^2+4(1+t_2)A\varphi\bigr)$ add up to $(1+tA-2(1+t_2)A)|\nabla\varphi|^2\leq0$. The maximum principle and the lower bound on~$\varphi_t$ therefore give
+\begin{equation}\label{e.tp.bernstein}
+\sup_{0<t\leq t_2}\sqrt t\,\norm{\nabla\varphi_t}_\infty\leq C(W)\,(1+\osc h)^{\nf12}\,,
+\end{equation}
+where $C(W)$ is a polynomial in $1+t_2$ and in the norm of $W$ in $C^3$ on $[0,t_2]$. By approximation, \eqref{e.tp.bernstein} holds for continuous~$h$. For smooth~$h$, the same argument with $1+t$ in place of~$t$ bounds $\nabla\varphi$ up to time zero in terms of~$\nabla h$.
+
+Higher derivatives are bounded by induction. Let $0<t_0<t_2$ and suppose that the derivatives of~$\varphi$ of order $1$ to $j-1$ are bounded on $[\nf{t_0}2,t_2]$ by polynomials in $1+\osc h$ and in norms of~$W$. In the equation for $\nabla^{j-1}\varphi$, obtained by differentiating~\eqref{e.tp.phi}, the only term of order~$j$ besides the Laplacian is $(\nabla W+\nabla\varphi)\cdot\nabla\nabla^{j-1}\varphi$. We write this equation in Duhamel form with the heat kernel on an interval $[t_1,t_1+\tau]\subset[\nf{t_0}2,t_2]$ with $\tau\leq1$. Since $\norm{\nabla p_t}_{L^1}\leq Ct^{-\nf12}$ and $\int_0^t(t-t')^{-\nf12}t'^{-\nf12}\,dt'=\pi$, the number $N=\sup_{0<t'\leq\tau}\sqrt{t'}\,\norm{\nabla^j\varphi_{t_1+t'}}_\infty$ satisfies
+\begin{equation*}
+N\leq P+C\sqrt\tau\,\norm{\nabla W+\nabla\varphi}_\infty\,N\,,
+\end{equation*}
+with $P$ a polynomial in the data. A time $\tau\leq\nf{t_0}2$ whose inverse is bounded by a polynomial in the data makes the coefficient of~$N$ at most~$\nf12$, and every $t\in[t_0,t_2]$ is the end of such an interval. For smooth~$h$ the same induction, without the weight~$\sqrt{t'}$, bounds the derivatives up to time zero in terms of those of~$h$.
+
+\emph{Step 2: the energy identity~\eqref{e.HS.energy}.} We make the computation of Section~\ref{s.HS} rigorous. A small change~$a$ of the height at time~$t'$ evolves by the \emph{tangent flow}: $J_{t',t}a$ is the solution of
+\begin{equation*}
+\partial_ta_t=\frac12\Delta a_t+\nabla H_t\cdot\nabla a_t\qquad(t\geq t')\,,\qquad a_{t'}=a\,,
+\end{equation*}
+obtained by differentiating the linear flow of Step~1 with respect to its initial value. It preserves constants and nonnegative functions. Differentiating $\E[\Phi(H_t)\,|\,H_0=h]$ in~$h$ by the chain rule gives the solution of the Helffer--Sj\"ostrand equation,
+\begin{equation*}
+n_t(h,\cdot)=\E\bigl[J_{0,t}^{\top}D\Phi(H_t)\,\big|\,H_0=h\bigr]\,,
+\end{equation*}
+where the derivative $D\Phi(H_t)$ is a finite signed measure and~$J^\top$, the adjoint of~$J$, acts on measures. Differentiation under the expectation is justified, for both classes of~$\Phi$ in the statement, by the contraction and the bounds of Step~1.
+
+Let $\Phi$ be continuously differentiable and Lipschitz, and fix~$h$. If we shift the Brownian motion~$B$ by $\int_0^\cdot k_{t'}\,dt'$ with $k\in L^2([0,t]\times\T_L)$, then the forcing $\sqrt v\,\eta_\eps*k_{t'}$ is added to~\eqref{e.KPZ}. By comparison the height at time~$t$ moves in the supremum norm by at most
+\begin{equation*}
+\int_0^t\norm{\sqrt v\,\eta_\eps*k_{t'}}_\infty\,dt'\leq\bigl(t\,w(0)\bigr)^{\nf12}\,\norm k_{L^2([0,t]\times\T_L)}\,,
+\end{equation*}
+since $v\norm{\eta_\eps}_{L^2}^2=v\rho_\eps(0)=w(0)$, and its first variation is $\int_0^tJ_{t',t}(\sqrt v\,\eta_\eps*k_{t'})\,dt'$. If we realise $B$ in the Sobolev space $H^{-2}(\T_L)$, these shifts are its Cameron--Martin directions. So $\Phi(H_t)$, which is square integrable by Step~1 and Lipschitz along these directions, is Malliavin differentiable~\cite{EnchevStroock}, with derivative $\sqrt v\,\eta_\eps*J_{t',t}^\top D\Phi(H_t)$ at time~$t'$. Given the noise up to time~$t'$, the conditional expectation of this derivative is $\sqrt v\,\eta_\eps*n_{t-t'}(H_{t'},\cdot)$, by the Markov property. The Clark--Ocone formula~\cite[Theorem~6.6]{MaasVanNeerven} gives
+\begin{equation*}
+\Phi(H_t)-\E\bigl[\Phi(H_t)\,\big|\,H_0=h\bigr]=\int_0^t\bigl\langle\sqrt v\,\eta_\eps*n_{t-t'}(H_{t'},\cdot)\,,\,dB_{t'}\bigr\rangle_{L^2(\T_L)}\,.
+\end{equation*}
+The squared norm of the integrand is $v\norm{\eta_\eps*n}_{L^2}^2=\abs n_w^2$, and It\^o's isometry gives~\eqref{e.HS.energy}. This applies to $\Phi=F_s(\cdot,x)$, which is continuously differentiable with derivative~$m_s^x$ and Lipschitz with constant one.
+
+\emph{Step 3: the stationary law.} We first bound the oscillation after one unit of time. Apply Step~2 at $t=1$ to the smooth approximations $\Phi_j(H)=j^{-1}\log(\langle e^{jH}\rangle\langle e^{-jH}\rangle)$ of~$\osc H$. They are Lipschitz with constant two, so the derivatives $n_{1-t'}$ have total variation at most two, and $\abs{n_{1-t'}}_w^2\leq4w(0)$. The martingale in Step~2 thus has a bracket at most~$4w(0)$, and the exponential martingale inequality gives $\E_h[e^{p(\Phi_j(H_1)-\E_h[\Phi_j(H_1)])}]\leq e^{2p^2w(0)}$, where $\E_h$ is the expectation for the initial height~$h$. Letting $j\to\infty$, by dominated convergence of the means and Fatou's lemma, the same holds for~$\osc H_1$. Since $H_1=\varphi_1+W_1$ and the oscillation of a function on~$\T_L$ is at most $L$ times the supremum of its gradient, \eqref{e.tp.bernstein} at $t=1$ gives
+\begin{equation*}
+\E_h[\osc H_1]\leq C\,(1+\osc h)^{\nf12}\leq C+\frac12\osc h\,,\qquad\text{hence}\qquad \E_h\bigl[e^{p\osc H_1}\bigr]\leq C_p\,e^{\nf p2\osc h}\,,
+\end{equation*}
+uniformly in $0<v\leq1$. Starting from $h=0$, Jensen's inequality and induction give $\E[e^{p\osc H_k}]\leq C_p^2$ at all integer times~$k$. Step~1 on the last unit interval then bounds all moments of all spatial derivatives of~$H_k$ for $k\geq1$.
+
+The Ces\`aro averages of the laws of $H_k-\langle H_k\rangle$, $k\geq1$, are therefore tight in $C(\T_L)$. The transition over one unit of time is Feller, by the contraction of Step~1, so every limit law is invariant under it, and the moment bounds pass to this law by lower semicontinuity. For uniqueness, let $\mu,\mu'$ be two such laws, and run two heights with the same noise from initial heights distributed by $\mu$ and~$\mu'$. The joint laws are tight, since their marginals are fixed, and Ces\`aro averaging gives an invariant law of the pair. The difference $\delta=H-H'$ solves $\partial_t\delta=\nf12\Delta\delta+\nf12\nabla(H+H')\cdot\nabla\delta$, without noise. By the strong maximum principle $\osc\delta_1<\osc\delta_0$ unless $\delta_0$ is constant. The invariance of $\E[\arctan\osc\delta]$ therefore forces $\delta_0$ to be constant almost surely, and $\mu=\mu'$ modulo constants. The transitions over all times commute with the transition over one unit of time, and so do translations and reflections, by the symmetries of the equation and of the noise. By uniqueness, $\mu$ is stationary for all times and invariant under translations and reflections.
+
+\emph{Step 4: the equation~\eqref{e.HS}.} Let $\Phi$ depend smoothly on finitely many Fourier coefficients, let $h$ be smooth and $a$ a smooth test function. First, $\langle n_t(h),a\rangle=\E_h[\langle D\Phi(H_t),J_{0,t}a\rangle]$ is differentiable in~$t$: by It\^o's formula for this product of a finite-dimensional It\^o process and a process of finite variation, its drift has a continuous expectation by Step~1, and its martingale part has mean zero by the same moment bounds. To identify the derivative we evolve over a short time~$\delta$ first. The Markov property gives
+\begin{equation*}
+\langle n_{t+\delta}(h),a\rangle=\E_h\bigl[\langle n_t(H_\delta),J_{0,\delta}a\rangle\bigr]\,.
+\end{equation*}
+As $\delta\to0$, $(J_{0,\delta}a-a)/\delta\to\nf12\Delta a+\nabla h\cdot\nabla a$ in every~$L^p$ of the supremum norm, by the derivative bounds of Step~1, whose induction also applies to the tangent equation. And $n_t(H_\delta)\to n_t(h)$ weakly, with locally bounded moments of its total variation, by Steps 1 and~2. Divide
+\begin{equation*}
+\langle n_{t+\delta}(h)-n_t(h),a\rangle=\E_h\bigl[\langle n_t(H_\delta),J_{0,\delta}a-a\rangle\bigr]+\E_h\bigl[\langle n_t(H_\delta),a\rangle\bigr]-\langle n_t(h),a\rangle
+\end{equation*}
+by~$\delta$. The left side and the first term on the right converge, so the last difference quotient converges too, to $\fL\langle n_t(\cdot),a\rangle(h)$. Hence
+\begin{equation*}
+\partial_t\langle n_t,a\rangle=\fL\langle n_t,a\rangle+\Bigl\langle n_t,\frac12\Delta a+\nabla h\cdot\nabla a\Bigr\rangle\,,
+\end{equation*}
+and an integration by parts in the last term gives~\eqref{e.HS}.
+\end{proof}
+
+\subsection{Positions drawn from the density along the flow}\label{s.positions}
+
+Fix $S>0$, let $H$ solve~\eqref{e.KPZ} from a height~$H_0$, and follow, as in Section~\ref{s.attraction}, the density and the change of the smoothed height since time zero,
+\begin{equation*}
+\bar m_t=m_{S-t}(H_t,\cdot)\,,\qquad\mathcal Y_t=F_{S-t}(H_t,0)-F_S(H_0,0)\qquad(0\leq t<S)\,.
+\end{equation*}
+The smoothing time $S-t$ decreases while time runs, so that without noise $\mathcal Y_t=-tw(0)/2$, from the constant in~\eqref{e.KPZ} alone. We derive the evolution of $n$ positions drawn independently from~$\bar m_t$, averaged over the noise and weighted by~$e^{\mathsf z\mathcal Y_t}$, $\mathsf z\in\R$ (Lemma~\ref{l.value}). The weight counts powers of~$\mathcal Y_T$:
+\begin{equation*}
+\E\Bigl[e^{\mathsf z\mathcal Y_T}\int f\,\bar m_T^{\otimes n}\,\Big|\,H_0\Bigr]=\sum_{k\geq0}\frac{\mathsf z^k}{k!}\,\E\Bigl[\mathcal Y_T^k\int f\,\bar m_T^{\otimes n}\,\Big|\,H_0\Bigr]\,.
+\end{equation*}
+For instance, let $S=1+T$. Given~$H_0$ the number $F_{1+T}(H_0,0)$ is known, so that
+\begin{equation*}
+\Var[F_1(H_T,0)\,|\,H_0]=\E[\mathcal Y_T^2\,|\,H_0]-\E[\mathcal Y_T\,|\,H_0]^2\,,
+\end{equation*}
+and these are the coefficients of $\mathsf z^2/2$ and~$\mathsf z$ for $n=0$. The variance~$\VV_R$ of Definition~\ref{d.measurements} is of this form. We begin with one and two positions at $\mathsf z=0$, where we recover~\eqref{e.mbar} and~\eqref{e.pair}.
+
+\paragraph{The unnormalised density.} Since $F_{S-t}(H_t,0)=\log\int p_{S-t}e^{H_t}$, the density multiplied by its normalisation is
+\begin{equation*}
+e^{\mathcal Y_t}\,\bar m_t=p_{S-t}\,e^{H_t-F_S(H_0,0)}\,.
+\end{equation*}
+This is linear in~$e^{H_t}$. By It\^o's formula, $de^{H_t}=e^{H_t}(dH_t+\nf12w(0)\,dt)=\nf12\Delta e^{H_t}\,dt+e^{H_t}dW_t$: the constant $w(0)$ in~\eqref{e.KPZ} is the one for which $e^H$ solves the stochastic heat equation. Since $\partial_tp_{S-t}=-\nf12\Delta p_{S-t}$ and $\nf12(p\Delta e^H-e^H\Delta p)=\nf12\Delta(pe^H)-\nabla\cdot(pe^H\nabla\log p)$, we obtain
+\begin{equation}\label{e.tp.linear}
+d\bigl(e^{\mathcal Y_t}\bar m_t\bigr)=\Bigl(\frac12\Delta\bigl(e^{\mathcal Y_t}\bar m_t\bigr)-\nabla\cdot\bigl(e^{\mathcal Y_t}\bar m_t\,\nabla\log p_{S-t}\bigr)\Bigr)\,dt+e^{\mathcal Y_t}\bar m_t\,dW_t\,.
+\end{equation}
+The first two terms move the mass like particles that diffuse with generator~$\nf12\Delta$ and drift with the velocity $\nabla\log p_{S-t}(y)=-y/(S-t)$ (on the plane), which brings them to the origin at time~$S$: they are Brownian bridges. For instance, without the last term and started from~$p_S$, the solution is~$p_{S-t}$. The last term multiplies the mass at~$y$ by the noise at~$y$.
+
+Integrating~\eqref{e.tp.linear} over~$y$, the transport terms disappear and $de^{\mathcal Y_t}=e^{\mathcal Y_t}\int\bar m_t\,dW_t$. The martingale $\int\bar m_t\,dW_t$ has the quadratic variation $\iint w(y-z)\bar m_t(y)\bar m_t(z)\,dy\,dz\,dt=\abs{\bar m_t}_w^2\,dt$, and It\^o's formula for the logarithm gives
+\begin{equation*}
+d\mathcal Y_t=\int\bar m_t\,dW_t-\frac12\abs{\bar m_t}_w^2\,dt\,.
+\end{equation*}
+So the smoothed height changes by the noise averaged over~$\bar m_t$, a martingale whose quadratic variation grows at the rate~$\abs{\bar m_t}_w^2$, and by a drift of minus half this rate. For the linear equation, observed through $\int p_{S-t}H_t$, the rate is the deterministic number $\abs{p_{S-t}}_w^2$.
+
+\paragraph{One position.} We normalise: $\bar m_t=e^{-\mathcal Y_t}\cdot e^{\mathcal Y_t}\bar m_t$. By It\^o's formula $de^{-\mathcal Y_t}=e^{-\mathcal Y_t}(-\int\bar m_t\,dW_t+\abs{\bar m_t}_w^2\,dt)$, and the covariation of $e^{-\mathcal Y_t}$ with $e^{\mathcal Y_t}\bar m_t(y)$ is $-\bar m_t(y)\,(w*\bar m_t)(y)\,dt$, since $\int\bar m_t(z)w(z-y)\,dz=(w*\bar m_t)(y)$. The product rule gives~\eqref{e.mbar}. Compared with~\eqref{e.tp.linear}, the noise is centred by its average over~$\bar m_t$, and a drift with integral zero appears, which keeps the mass equal to one. Tested against a function~$f$ of one position, and written with two more positions $x_2,x_3$ drawn independently from~$\bar m_t$, this drift is
+\begin{equation*}
+-\int f(x_1)\bigl(w(x_1-x_2)-w(x_2-x_3)\bigr)\,\bar m_t^{\otimes3}(X)\,dX\,.
+\end{equation*}
+
+\paragraph{Two positions.} For the product $\bar m_t(y)\bar m_t(z)$ the covariation of the two noise terms of~\eqref{e.mbar} is added. It is $\bar m_t(y)\bar m_t(z)\,dt$ times the covariance $w(y-z)-(w*\bar m_t)(y)-(w*\bar m_t)(z)+\abs{\bar m_t}_w^2$ of the centred noises at $y$ and~$z$, as in Section~\ref{s.attraction}. Adding the drifts of the two factors and taking expectations gives~\eqref{e.pair}: the joint density of the two positions moves by two Brownian bridges, grows by the attraction $w(y-z)$, and changes by the terms $-2w*\bar m_t(y)-2w*\bar m_t(z)+3\abs{\bar m_t}_w^2$ of the normalisation, which integrate to $-\abs{\bar m_t}_w^2$ against it, so that the mass stays one. The attraction comes only from the covariation: two positions that are close feel the same noise. With two more positions $x_3,x_4$ drawn from~$\bar m_t$, the terms with~$w$ act on a test~$f$ of two positions as
+\begin{equation*}
+\int f(x_1,x_2)\bigl(w(x_1-x_2)-2w(x_1-x_3)-2w(x_2-x_3)+3w(x_3-x_4)\bigr)\,\bar m_t^{\otimes4}(X)\,dX\,.
+\end{equation*}
+
+\paragraph{Any number of positions.} For $n$ positions the covariations give one attraction $w(x_i-x_j)$ for each pair, and the normalisation gives terms with one or two further positions, as above. We also weight by $e^{\mathsf z\mathcal Y_t}$. Since
+\begin{equation*}
+e^{\mathsf z\mathcal Y_t}\,\bar m_t^{\otimes n}=e^{(\mathsf z-n)\mathcal Y_t}\bigl(e^{\mathcal Y_t}\bar m_t\bigr)^{\otimes n}\,,
+\end{equation*}
+this is the product of $n$ copies of the solution of the linear equation~\eqref{e.tp.linear} and of a power of their mass. We need three objects. The generator of $n$ Brownian bridges at smoothing time~$t$, and the \emph{total attraction} of $n$ positions, are
+\begin{equation*}
+\mathcal D_t=\frac12\Delta_X+\nabla\log p_t(X)\cdot\nabla_X\,,\qquad V(X)=\sum_{1\leq i<j\leq n}w(x_i-x_j)\,:
+\end{equation*}
+under~$\mathcal D_t$ each position diffuses and drifts towards the origin, which it reaches at smoothing time zero. For $n\geq0$ and $\mathsf z\in\R$, the \emph{insertion}~$\mathcal I_{n,\mathsf z}$ sends a test~$f$ of $n$ positions to the symmetrisation over $n+2$ positions of
+\begin{equation}\label{e.insertion}
+f(x_1,\dots,x_n)\Bigl(\sum_{i<j\leq n}w(x_i-x_j)+(\mathsf z-n)\sum_{i\leq n}w(x_i-x_{n+1})+\frac{(\mathsf z-n)(\mathsf z-n-1)}2\,w(x_{n+1}-x_{n+2})\Bigr)\,.
+\end{equation}
+The symmetrisation, the average over the permutations of the $n+2$ positions, does not change integrals against $\bar m_t^{\otimes(n+2)}$. For an even function~$w'$ we write $\mathcal I^{w'}_{n,\mathsf z}$ for~\eqref{e.insertion} with $w'$ in place of~$w$; from Section~\ref{s.interval} on, $w'$ will be the coarse-grained attraction~$w_r$.
+
+The insertion adds two positions $x_{n+1},x_{n+2}$, drawn like the others from~$\bar m_t$. Its three coefficients come from the covariations between distinct factors of $(e^{\mathcal Y_t}\bar m_t)^{\otimes n}$, from their covariation with the power $e^{(\mathsf z-n)\mathcal Y_t}$ of the mass, and from the drift of this power. Integrating out the new positions,
+\begin{equation*}
+\int\mathcal I_{n,\mathsf z}f\,\bar m_t^{\otimes(n+2)}=\int f(X)\Bigl(V(X)+(\mathsf z-n)\sum_{i\leq n}(w*\bar m_t)(x_i)+\frac{(\mathsf z-n)(\mathsf z-n-1)}2\abs{\bar m_t}_w^2\Bigr)\bar m_t^{\otimes n}(X)\,dX\,.
+\end{equation*}
+For $n=1$ and $n=2$ at $\mathsf z=0$ these are the two displays above. At $\mathsf z=n$ only the total attraction~$V$ remains. At $\mathsf z=0$ the insertion annihilates constant tests, since $n(n-1)/2-n\cdot n+n(n+1)/2=0$: the positions remain distributed by a probability density. For the endpoint density of a directed polymer, the equations of Lemma~\ref{l.value} at $\mathsf z=0$ are due to Gu and Henderson~\cite[Theorem~1.1]{GuHenderson}, with the coefficients of~\eqref{e.insertion}. Here the positions carry the drift $\nabla\log p_{S-t}$, the height moves with them, and we also need the weight~$e^{\mathsf z\mathcal Y_t}$.
+
+\begin{lemma}[The smoothed height along the flow]\label{l.value}
+Let $S>0$, let $H$ solve~\eqref{e.KPZ} from a smooth~$H_0$, and for $0\leq t<S$ let $\bar m_t=m_{S-t}(H_t,\cdot)$ and $\mathcal Y_t=F_{S-t}(H_t,0)-F_S(H_0,0)$. Then $d\mathcal Y_t=\int\bar m_t\,dW_t-\nf12\abs{\bar m_t}_w^2\,dt$. For $n\geq1$ and $f\in C^{1,2}([0,S)\times\T_L^n)$,
+\begin{multline*}
+d\int f(t)\,\bar m_t^{\otimes n}=\Bigl(\int(\partial_t+\mathcal D_{S-t})f(t)\,\bar m_t^{\otimes n}+\int\mathcal I_{n,0}f(t)\,\bar m_t^{\otimes(n+2)}\Bigr)\,dt\\
++\int f(t,X)\sum_{i=1}^n\Bigl(dW_t(x_i)-\int\bar m_t\,dW_t\Bigr)\,\bar m_t^{\otimes n}(X)\,dX\,.
+\end{multline*}
+More generally, for $n\geq0$, $\mathsf z\in\R$ and $f$ as above (a function of~$t$ alone if $n=0$), the drift of $e^{\mathsf z\mathcal Y_t}\int f(t)\,\bar m_t^{\otimes n}$ is
+\begin{equation}\label{e.weighted}
+e^{\mathsf z\mathcal Y_t}\Bigl(\int(\partial_t+\mathcal D_{S-t})f(t)\,\bar m_t^{\otimes n}+\int\mathcal I_{n,\mathsf z}f(t)\,\bar m_t^{\otimes(n+2)}\Bigr)\,,
+\end{equation}
+and its martingale part is $e^{\mathsf z\mathcal Y_t}\int f(t,X)\bigl(\sum_idW_t(x_i)+(\mathsf z-n)\int\bar m_t\,dW_t\bigr)\bar m_t^{\otimes n}(X)\,dX$.
+\end{lemma}
+
+\begin{proof}
+Everything follows from the linear equation~\eqref{e.tp.linear}, since $e^{\mathsf z\mathcal Y_t}$ is a power of the mass of the unnormalised density. By Proposition~\ref{p.field} the height is smooth, so It\^o's formula and the stochastic Fubini theorem apply on every interval $[0,t_1]$ with $t_1<S$, after localisation. The formula for $d\mathcal Y_t$ was derived above. By~\eqref{e.tp.linear} and the product rule, the product $\prod_i(e^{\mathcal Y_t}\bar m_t)(x_i)$ moves by the $n$ Brownian bridges, has the martingale part $\sum_idW_t(x_i)$ times itself, and, from the covariations $d\langle W(x_i),W(x_j)\rangle=w(x_i-x_j)\,dt$ of distinct factors, the drift $V(X)$ times itself. By It\^o's formula
+\begin{equation*}
+de^{(\mathsf z-n)\mathcal Y_t}=e^{(\mathsf z-n)\mathcal Y_t}\Bigl((\mathsf z-n)\int\bar m_t\,dW_t+\frac{(\mathsf z-n)(\mathsf z-n-1)}2\abs{\bar m_t}_w^2\,dt\Bigr)\,,
+\end{equation*}
+and the covariation of this power with the product is $e^{\mathsf z\mathcal Y_t}\bar m_t^{\otimes n}(X)\,(\mathsf z-n)\sum_i(w*\bar m_t)(x_i)\,dt$. Hence the martingale parts add up to the one in the statement, and the drift of $e^{\mathsf z\mathcal Y_t}\bar m_t^{\otimes n}(X)$ is $e^{\mathsf z\mathcal Y_t}$ times
+\begin{multline*}
+\sum_i\Bigl(\frac12\Delta_{x_i}-\nabla_{x_i}\cdot\bigl(\,\cdot\,\nabla\log p_{S-t}(x_i)\bigr)\Bigr)\bar m_t^{\otimes n}(X)\\
++\Bigl(V(X)+(\mathsf z-n)\sum_i(w*\bar m_t)(x_i)+\frac{(\mathsf z-n)(\mathsf z-n-1)}2\abs{\bar m_t}_w^2\Bigr)\bar m_t^{\otimes n}(X)\,.
+\end{multline*}
+We test against $f(t)$ and integrate by parts in~$X$. The first sum becomes $\int\mathcal D_{S-t}f(t)\,\bar m_t^{\otimes n}$, the second is $\int\mathcal I_{n,\mathsf z}f(t)\,\bar m_t^{\otimes(n+2)}$ by the formula after~\eqref{e.insertion}, and the time dependence of~$f$ adds $\int\partial_tf(t)\,\bar m_t^{\otimes n}$. This is~\eqref{e.weighted}. At $\mathsf z=0$ the martingale part is $\sum_i(dW_t(x_i)-\int\bar m_t\,dW_t)$ times the integrand, which proves the formula for $d\int f(t)\bar m_t^{\otimes n}$.
+\end{proof}
+
+\paragraph{The free and the attracted transfer.} The bridges in Lemma~\ref{l.value} and the total attraction~$V$ are solved by two families of operators. Let $p^w_t(Z,X)$ be the heat kernel of $\nf12\Delta+V$ on~$\T_L^n$. For $0<s\leq t$ and a test~$f$ of $n$ positions let
+\begin{equation}\label{e.transfer}
+\mathcal P_{s,t}f(Z)=\int\frac{p_{t-s}(X-Z)\,p_s(X)}{p_t(Z)}\,f(X)\,dX\,,\qquad
+\mathcal P^w_{s,t}f(Z)=\int\frac{p^w_{t-s}(Z,X)\,p_s(X)}{p_t(Z)}\,f(X)\,dX\,,
+\end{equation}
+both equal to~$f$ if $s=t$, and to the constant~$f$ if $n=0$. Let $B_1,\dots,B_n$ be independent Brownian motions on~$\T_L$ with generator~$\nf12\Delta$, started at the origin. Then the \emph{free transfer} is
+\begin{equation*}
+\mathcal P_{s,t}f(Z)=\E\bigl[f(B_1(s),\dots,B_n(s))\,\big|\,B_i(t)=z_i\text{ for all }i\bigr]\,:
+\end{equation*}
+it takes positions at smoothing time~$t$ to smoothing time~$s$ along Brownian bridges to the origin. If $Z$ is drawn from~$p_t^{\otimes n}$, then the positions it produces are drawn from~$p_s^{\otimes n}$, so for the linear equation, where $m_t=p_t$, the free transfer is the whole evolution. The \emph{attracted transfer} weights each path of the bridges by $\exp\int V$ along it, by the Feynman--Kac formula: paths on which pairs come close count more, and $\mathcal P^w_{s,t}1\geq1$. Since $p_t(Z)\mathcal P^w_{s,t}f(Z)$ solves $\partial_t=\nf12\Delta_Z+V$ and $\partial_tp_t=\nf12\Delta p_t$,
+\begin{equation*}
+\partial_t\mathcal P^w_{s,t}f=(\mathcal D_t+V)\,\mathcal P^w_{s,t}f\,,\qquad\partial_t\mathcal P_{s,t}f=\mathcal D_t\,\mathcal P_{s,t}f\,.
+\end{equation*}
+
+In Lemma~\ref{l.value} the transfers remove the bridges. Let $0<T<S$ and $f$ be smooth. If $f(t)=\mathcal P^w_{S-T,S-t}f$, then $(\partial_t+\mathcal D_{S-t})f(t)=-Vf(t)$, which cancels the insertion at $\mathsf z=n$. The martingale part has mean zero, since $f(t)$ is bounded at fixed parameters and $\abs{\bar m_t}_w^2\leq w(0)$ gives exponential moments of $\sup_{t\leq T}|\mathcal Y_t|$. So
+\begin{equation}\label{e.tp.exact}
+\E\Bigl[e^{n\mathcal Y_T}\int f\,\bar m_T^{\otimes n}\,\Big|\,H_0\Bigr]=\int\mathcal P^w_{S-T,S}f\,\bar m_0^{\otimes n}\,.
+\end{equation}
+The right side is the conditional $n$-th moment measure of the unnormalised density $e^{\mathcal Y_T}\bar m_T$, tested against~$f$; its mass is $\E[e^{n\mathcal Y_T}\,|\,H_0]$. If instead $f(t)=\mathcal P_{S-T,S-t}f$ and $\mathsf z=0$, only the insertion remains, and Duhamel's formula is
+\begin{equation*}
+\E\Bigl[\int f\,\bar m_T^{\otimes n}\,\Big|\,H_0\Bigr]=\int\mathcal P_{S-T,S}f\,\bar m_0^{\otimes n}+\int_0^T\E\Bigl[\int\mathcal I_{n,0}\,\mathcal P_{S-T,S-t}f\;\bar m_t^{\otimes(n+2)}\,\Big|\,H_0\Bigr]\,dt\,.
+\end{equation*}
+This is the expansion of Section~\ref{s.strategy.interval}, at first order.
+
+The free transfer has a simple description on the plane. It acts on each position separately, with the kernel $\mathcal P_{s,t}(z,y)=p_{t-s}(y-z)p_s(y)/p_t(z)$. Lift~$z$ to a point $\tilde z\in z+L\Z^2$, chosen with probability $p_t(\tilde z)/p_t(z)$, where $p_t(\tilde z)$ is the planar kernel and $p_t(z)$ its sum over the periods. Completing the square,
+\begin{equation*}
+\frac{p_{t-s}(\tilde y-\tilde z)\,p_s(\tilde y)}{p_t(\tilde z)}=\frac{t}{2\pi s(t-s)}\exp\Bigl(-\frac{t\,|\tilde y-s\tilde z/t|^2}{2s(t-s)}\Bigr)
+\end{equation*}
+on the plane. So, given the lift, $y$ is the projection to~$\T_L$ of a Gaussian point with mean $s\tilde z/t$ and covariance $s(t-s)/t$ times the identity: the free transfer contracts towards the origin by the factor $s/t$ and adds a Gaussian displacement. In particular, if $t\leq2s$ and $t-s\leq1$, the density of~$y$ is at most $C/(t-s)$, since $L\geq1$.
+
+\begin{corollary}[The mean square slope]\label{c.velocity}
+Let $H_0$ be distributed by~$\mu$. Then for every $s>0$
+\begin{equation*}
+\E\bigl[|\nabla F_s(H_0,0)|^2\bigr]-\E\bigl[\abs{m_s}_w^2\bigr]=\E\bigl[\langle|\nabla H_0|^2\rangle\bigr]-w(0)\leq0\,.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+We compute the mean drift of $F_{S-t}(H_t,0)$ at $t=0$ in two ways. By Lemma~\ref{l.value} it is $-\nf12\E[\abs{m_S}_w^2]$, since $\abs{\bar m_t}_w^2\leq w(0)$ makes the martingale part a true martingale. On the other hand $H_t-\langle H_t\rangle$ has the law~$\mu$ with mean zero, so
+\begin{equation*}
+\E\bigl[F_{S-t}(H_t,0)\bigr]=\E\bigl[F_{S-t}(H_0,0)\bigr]+\E\bigl[\langle H_t\rangle\bigr]\,.
+\end{equation*}
+The first term has the derivative $-\nf12\E[(\Delta F_S+|\nabla F_S|^2)(H_0,0)]=-\nf12\E[|\nabla F_S(H_0,0)|^2]$ at $t=0$, by the noiseless equation and since $\E[\Delta F_S(H_0,0)]=\E[\langle\Delta F_S(H_0,\cdot)\rangle]=0$ by translation invariance. Averaging~\eqref{e.KPZ} over the torus, the second term has the derivative $\nf12\E[\langle|\nabla H_0|^2\rangle]-\nf12w(0)$. Equating the two derivatives proves the identity; the moments of Proposition~\ref{p.field} justify the differentiations. The left side does not depend on~$s$. As $s\to\infty$, $|\nabla F_s(H_0,0)|\leq\norm{\nabla\log p_s}_\infty\to0$, because $p_s\to L^{-2}$ in~$C^1$, while $\E[\abs{m_s}_w^2]\geq0$. This gives the sign.
+\end{proof}
+
+\subsection{Two particles, and \texorpdfstring{$n$}{n} attracting particles}\label{s.kernel}
+
+The attracted transfer~\eqref{e.transfer} contains the heat kernel~$p^w_t$ of $\nf12\Delta+V$, for $n$ particles that attract each other in pairs. For two particles the relative position has the generator $\Delta+w$ of~\eqref{e.pair.generator}, and the problem~\eqref{e.chi} in a disk defines the running coupling. We prove the facts about this problem stated in Section~\ref{s.disk} (Proposition~\ref{p.disk}, the only statement in which the radius~$R$ is a variable), and we bound $p^w_t$ by the free kernel times one factor~\eqref{e.chi.ratio} for each close pair (Proposition~\ref{p.kernel}).
+
+\paragraph{The problem for two particles.} By Section~\ref{s.disk}, $\chi$ solves $\Delta\chi+w\chi=0$ in the disk~$B_R$ with $\chi=1$ on its boundary, with $w=v\rho_\eps$ not summed over periods, and $u_R=\int_{B_R}w\chi$ is minus the minimum in~\eqref{e.disk}. By scaling, $u_\eps$ depends only on $v$ and~$\rho$.
+
+\begin{proposition}[The problem for two particles]\label{p.disk}
+There are $v_1>0$ and~$C$, depending only on~$\rho$, such that $u_\eps$ is a real analytic function of $v\in[0,v_1]$ with $v\leq u_\eps\leq v+Cv^2$, and the following holds. Let $0<v\leq v_1$ and $R\geq\eps$ with $u_\eps\log(R/\eps)<2\pi$. Then the minimum in~\eqref{e.disk} is attained at a unique function~$\chi$, which solves~\eqref{e.chi}, and \eqref{e.u} and~\eqref{e.chi.ratio} hold. Moreover
+\begin{equation*}
+\frac{u_R}{u_\eps}\leq\chi(z)\leq(1+Cv)\,\frac{u_R}{u_\eps}\quad(|z|\leq\eps)\,,\qquad |z|\,|\nabla\chi(z)|\leq Cu_R\,\chi(z)\quad(|z|\leq R)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+On the disk~$B_\eps$ the problem is a small perturbation of the Laplacian, and we solve it by a series in~$v$. Outside~$B_\eps$ the solution is the logarithm~\eqref{e.chi.log}, and we match the two pieces on the circle $|z|=\eps$. The minimum is identified by the following \emph{ground state identity}. Let $\chi>0$ solve $\Delta\chi+w\chi=0$ in~$B_R$ with $\chi=1$ on~$\partial B_R$. Then for every~$f$ with $f-1\in H^1_0(B_R)$,
+\begin{equation}\label{e.tp.groundstate}
+\int_{B_R}\bigl(|\nabla f|^2-wf^2\bigr)=-\int_{B_R}w\chi+\int_{B_R}\chi^2\,\Bigl|\nabla\frac f\chi\Bigr|^2\,.
+\end{equation}
+Indeed, for $f=\chi g$ we have $|\nabla f|^2=\chi^2|\nabla g|^2+\nabla\chi\cdot\nabla(\chi g^2)$, and an integration by parts with $g=1$ on the boundary gives $\int\nabla\chi\cdot\nabla(\chi g^2)=\int_{\partial B_R}\partial_\nu\chi+\int w\chi^2g^2$, where $\int_{\partial B_R}\partial_\nu\chi=\int\Delta\chi=-\int w\chi$. This holds for smooth~$f$, and then by density. So the minimum in~\eqref{e.disk} is $-\int w\chi$, and it is attained only at $f=\chi$, since the last term of~\eqref{e.tp.groundstate} vanishes only if $f/\chi$ is constant, and the constant is one by the boundary condition.
+
+\emph{Step 1: the disk~$B_\eps$.} By scaling we may take $\eps=1$, so that $w=v\rho$. Let $G$ be the inverse of~$-\Delta$ on~$B_1$ with zero boundary values. The equation for $\chi$ is $\chi=1+vG(\rho\chi)$. The map $g\mapsto G(\rho g)$ preserves positivity and radial symmetry, and is bounded from $C(\bar B_1)$ to $C^1(\bar B_1)$, with some norm $c_\rho$. So the series
+\begin{equation*}
+\chi=\sum_{j\geq0}v^j\,(G\rho)^j\,1
+\end{equation*}
+converges for $|v|<1/c_\rho$, depends analytically on~$v$ and is radial. For $0\leq v\leq v_1=1/(2c_\rho)$ it satisfies $\chi\geq1$ and $\norm{\chi-1}_{C^1}\leq2c_\rho v$. By~\eqref{e.tp.groundstate}, $u_1=v\int\rho\chi$, which is analytic in~$v$ and lies between $v$ and $v(1+2c_\rho v)$, since $\int\rho=1$. Back in the original units: the solution $\chi_\eps$ of~\eqref{e.chi} in~$B_\eps$ satisfies $1\leq\chi_\eps\leq1+Cv$ and $|\nabla\chi_\eps|\leq Cv/\eps$, and $\int w\chi_\eps=u_\eps$.
+
+\emph{Step 2: any radius.} Let $R$ be as in the statement, and define $u_R>0$ by~\eqref{e.u}. Let
+\begin{equation*}
+\chi(z)=
+\begin{cases}
+\dfrac{u_R}{u_\eps}\,\chi_\eps(z)&(|z|\leq\eps)\,,\\[6pt]
+1+\dfrac{u_R}{2\pi}\log\dfrac R{|z|}&(\eps\leq|z|\leq R)\,.
+\end{cases}
+\end{equation*}
+The two values on the circle $|z|=\eps$ agree, by~\eqref{e.u}. So do the two radial derivatives: the flux of~$\chi_\eps$ through the circle is $\int_{B_\eps}\Delta\chi_\eps=-u_\eps$, so both derivatives equal $-u_R/(2\pi\eps)$. Both pieces solve $\Delta\chi+w\chi=0$, since $w$ vanishes outside~$B_{\nf\eps4}$. So $\chi\geq1$ is a solution of~\eqref{e.chi}, by~\eqref{e.tp.groundstate} it is the unique minimiser, and $\int w\chi=(u_R/u_\eps)\,u_\eps=u_R$: the two definitions of~$u_R$, by~\eqref{e.disk} and by~\eqref{e.u}, agree. For $\eps\leq|z|\leq R$, \eqref{e.u} at the radius~$|z|$ gives $\chi(z)=u_R\bigl(1/u_R+(2\pi)^{-1}\log(R/|z|)\bigr)=u_R/u_{|z|}$, which is~\eqref{e.chi.ratio}. The bounds inside~$B_\eps$ follow from Step~1 and $v\leq u_\eps$: there $|z||\nabla\chi|\leq(u_R/u_\eps)\,Cv\leq Cu_R$. Outside, $|z||\nabla\chi(z)|=u_R/(2\pi)$. In both cases $\chi\geq1$ gives the last bound.
+\end{proof}
+
+\paragraph{The coarse-grained attraction.} From now on $R=1$, and $\chi$ is the solution of~\eqref{e.chi} in the unit disk. Let $\rho^\circ$ and $w_r=u_r\rho^\circ_r$ be as in~\eqref{e.wD}, for $2\eps\leq r\leq\nf18$. By~\eqref{e.matching}, $\int w_r\chi=\int w\chi=u$. For $0<r<2\eps$ we set $w_r=w$. On the torus, $w_r$ is summed over the periods, like~$w$. In all cases $w_r\geq0$, $\int w_r\leq u$ and $w_r\leq Cu\,r^{-2}$; for the last bound when $r<2\eps$, note $w\leq Cv\eps^{-2}$ and $v\leq u$. For $2\eps\leq r\leq\nf18$ the function~$w_r$ vanishes outside the annulus $\nf78r\leq|z|\leq\nf98r$.
+
+\paragraph{The kernel of $n$ attracting particles.} Let $n\geq2$, and let $p^w_t(Z,X)$ be the heat kernel of $\nf12\Delta+V$ on~$\T_L^n$. For a pair at distance~$|z|$, the factor
+\begin{equation*}
+\frac{u_{\sqrt t}}{u_{|z|\wedge\sqrt t}}=1+\frac{u_{\sqrt t}}{2\pi}\log^+\frac{\sqrt t}{|z|\vee\eps}
+\end{equation*}
+is, by~\eqref{e.chi.ratio} and for $\eps\leq|z|\leq\sqrt t$, the value at~$z$ of the solution of~\eqref{e.chi} in the disk of radius~$\sqrt t$, the distance over which the particles diffuse in the time~$t$. It is one for $|z|\geq\sqrt t$, and at most $u/u_\eps$, which is of order $u/v$.
+
+\begin{proposition}[One factor per close pair]\label{p.kernel}
+For every $n\geq2$ there are $u_\star>0$ and~$C$, depending only on $n$ and~$\rho$, such that for $u\leq u_\star$, $\eps^2\leq t\leq1$ and $Z,X\in\T_L^n$
+\begin{equation*}
+p^w_t(Z,X)\leq C\,p_t(X-Z)\prod_{1\leq i<j\leq n}\frac{u_{\sqrt t}}{u_{|z_i-z_j|\wedge\sqrt t}}\cdot\frac{u_{\sqrt t}}{u_{|x_i-x_j|\wedge\sqrt t}}\,.
+\end{equation*}
+\end{proposition}
+
+\paragraph{The idea of the proof.} By scaling we may take $t=1$. Fix lifts to~$(\R^2)^n$ of the endpoints, $Z$ at time zero and $X$ at time one, and work on the plane with the periodic potential~$V$; at the end we sum over the lifts of~$X$. Under the free kernel, $n$ Brownian particles with these endpoints are at time $\tau\in(0,1)$ at the point
+\begin{equation*}
+\xi(\tau)+r(\tau)\,Y\,,\qquad \xi(\tau)=Z+\tau(X-Z)\,,\qquad r(\tau)=\sqrt{\tau(1-\tau)}\,,
+\end{equation*}
+where $Y$ has the standard Gaussian law~$\gamma$ on~$(\R^2)^n$. The ratio of the attracted to the free kernel, in the variable~$Y$, evolves by the Ornstein--Uhlenbeck operator plus the potential $2r^2V(\xi+rY)$, as we show below, and its norm in $L^2(\gamma)$ grows at most at the rate given by the top of the spectrum of this operator. To first order in~$w$ the top of the spectrum is
+\begin{equation*}
+2r^2\int V(\xi+rY)\,\gamma(dY)=2r^2\sum_{i<j}(w*p_{2r^2})(\xi_i-\xi_j)\approx2r^2\,v\sum_{i<j}p_{2r^2}(\xi_i-\xi_j)\,,
+\end{equation*}
+since $r(y_i-y_j)$ has the density~$p_{2r^2}$, and $w*p_{2r^2}\approx v\,p_{2r^2}$ for $\eps\ll r$. The following lemma bounds the top of the spectrum by this first-order value, with the exact coefficient but the strength~$v$ of~$w$ replaced by the running coupling~$u_r$ at the width~$r$, and two error terms.
+
+\begin{lemma}[The top of the spectrum]\label{l.gauss}
+For every $n\geq2$ there are $u_\star>0$ and~$C$, depending only on $n$ and~$\rho$, such that for $u\leq u_\star$, $\eps\leq r\leq\nf12$, $\xi\in(\R^2)^n$ and every~$f$ with $\int(f^2+|\nabla f|^2)\,d\gamma<\infty$
+\begin{equation*}
+\int\bigl(2r^2V(\xi+rY)\,f(Y)^2-|\nabla f(Y)|^2\bigr)\,\gamma(dY)\leq\Bigl(2u_r\,r^2\sum_{i<j}p_{2r^2}(\xi_i-\xi_j)+Cu_r^2+Cu_r\frac{\eps^2}{r^2}\Bigr)\int f^2\,d\gamma\,.
+\end{equation*}
+Here $V$ and $p_{2r^2}$ are summed over the periods.
+\end{lemma}
+
+Integrated over time, the leading term gives, for each pair, the strength~$u_r$ times the density of meetings of the two bridges, $\int_0^1u_{r(\tau)}\,p_{2r(\tau)^2}(\xi_i(\tau)-\xi_j(\tau))\,d\tau$. For a pair at distance~$|z|$ at time zero, the times $|z|^2\leq\tau\leq\nf12$ contribute at most $\int_{|z|\vee\eps}^1(u_r/2\pi)\,dr/r+C=\log(u/u_{|z|})+C$, since $r\,du_r/dr=u_r^2/2\pi$ by~\eqref{e.u.flow}, and exponentiating gives at most $C$ times the factor $u/u_{|z|}$; the earlier times contribute a bounded amount (Step~2 below). This is why the coefficient of the leading term in Lemma~\ref{l.gauss} must be exact: a relative error~$c$ in it would turn the factor into $(u/u_{|z|})^{1+c}$, which is not bounded uniformly in~$\eps$.
+
+\begin{proof}[Proof of Proposition~\ref{p.kernel}]
+\emph{Scaling.} In units of length~$\sqrt t$ and time~$t$, the parameters $\eps$, $L$ and~$u$ become $\eps/\sqrt t\leq1$, $L/\sqrt t\geq1$ and $u_{\sqrt t}\leq u$, the kernel at time~$t$ becomes the kernel at time one, and the factors keep their form, because the flow~\eqref{e.u.flow} is invariant under a change of the unit of length. So we take $t=1$.
+
+\emph{Step 1: the growth of the kernel ratio.} We show that the ratio of the kernels at time one is bounded by the time integral of the top of the spectrum:
+\begin{equation}\label{e.tp.growth}
+\log\frac{p^w_1(Z,X)}{p_1(X-Z)}\leq\int_0^1\frac{\lambda(\tau)}{2r(\tau)^2}\,d\tau\,,
+\end{equation}
+for lifts of $Z,X$ to~$(\R^2)^n$ and the kernels on the plane with the periodic potential~$V$, where $\lambda(\tau)$ is any bound for the supremum of the left side of Lemma~\ref{l.gauss} over $\int f^2d\gamma=1$, at $r=r(\tau)$ and $\xi=\xi(\tau)$. The kernel on~$\T_L^n$ is the sum over the lifts of~$X$ of the kernel on the plane, and the factors in the proposition depend only on distances in~$\T_L$; so it suffices to bound each lift.
+
+The ratio $k_\tau(Y)=p^w_\tau(Z,Y)/p_\tau(Y-Z)$ solves $\partial_\tau k=\nf12\Delta k-\tau^{-1}(Y-Z)\cdot\nabla k+Vk$, since $\nabla\log p_\tau(Y-Z)=-(Y-Z)/\tau$. By comparison $1\leq k_\tau\leq e^{\tau\norm V_\infty}$. In the bridge variables let $g_\tau(Y)=k_\tau(\xi(\tau)+r(\tau)Y)$. Since $\xi'=X-Z=(\xi-Z)/\tau$ and $r'-r/\tau=-1/(2r)$, the drift terms combine into
+\begin{equation*}
+2r^2\,\partial_\tau g_\tau=\bigl(\Delta-Y\cdot\nabla+2r^2V(\xi+rY)\bigr)g_\tau\,.
+\end{equation*}
+The operator $\Delta-Y\cdot\nabla$ is symmetric in $L^2(\gamma)$, with the form $-\int|\nabla g|^2d\gamma$. Hence
+\begin{equation*}
+\partial_\tau\int g_\tau^2\,d\gamma=\frac1{r^2}\int\bigl(2r^2V(\xi+rY)\,g_\tau^2-|\nabla g_\tau|^2\bigr)\,d\gamma\leq\frac{\lambda(\tau)}{r^2}\int g_\tau^2\,d\gamma\,.
+\end{equation*}
+As $\tau\to0$ the norm of~$g_\tau$ in $L^2(\gamma)$ tends to one, and as $\tau\to1$ it tends to $k_1(X)$, since $r(\tau)\to0$ and $k$ is continuous. This proves~\eqref{e.tp.growth}.
+
+\emph{Step 2: a moving pair.} Before the time~$|z|^2$, diffusion alone rarely closes the distance~$|z|$ of a pair. The drift of the bridges can close it earlier, but then the pair passes the origin quickly. Let $z\in\R^2$ be a point whose length is its distance to~$L\Z^2$, let $\varrho=\min(1,|z|)$ and $a\in\R^2$. We show
+\begin{equation}\label{e.tp.moving}
+\int_0^{\min(\nf12,\varrho^2)}p_{2\tau}(z+\tau a)\,d\tau\leq C\,,
+\end{equation}
+uniformly in $a$ and~$L\geq1$, with $p_{2\tau}$ summed over the periods. While $\tau|a|\leq\varrho/2$, the point $z+\tau a$ has distance at least $\varrho/2$ from~$L\Z^2$, so $p_{2\tau}(z+\tau a)\leq C\tau^{-1}e^{-\varrho^2/(32\tau)}$, since $\tau\leq1\leq L$. This part contributes at most $\int_0^{\varrho^2}\tau^{-1}e^{-\varrho^2/(32\tau)}\,d\tau=C$. The remaining times $\varrho/(2|a|)\leq\tau\leq\varrho^2$ exist only if $\varrho|a|>\nf12$. We cover them by the intervals $[\sigma_j,2\sigma_j]$ with $\sigma_j=2^j\varrho/(2|a|)\leq\varrho^2$, and choose a coordinate, say the first, with $|a_1|\geq|a|/\sqrt2$. On $[\sigma_j,2\sigma_j]$ the kernel $p_{2\tau}$ is at most $C\sigma_j^{-1}$ times a product of two one-dimensional Gaussian sums of variance $4\sigma_j$, and the sum in the second coordinate is bounded. Substituting $x=z_1+\tau a_1$,
+\begin{equation*}
+\int_{\sigma_j}^{2\sigma_j}p_{2\tau}(z+\tau a)\,d\tau\leq\frac C{\sigma_j|a_1|}\int_I\sum_{k\in\Z}e^{-(x-kL)^2/(8\sigma_j)}\,dx\leq C\Bigl(\frac1{|a|\sqrt{\sigma_j}}+\frac{\sqrt{\sigma_j}}L\Bigr)\,,
+\end{equation*}
+where $I$ is an interval of length $\sigma_j|a_1|$. Summing over~$j$ gives at most $C((\varrho|a|)^{-\nf12}+\varrho/L)\leq C$.
+
+\emph{Step 3: integration over time.} We bound the right side of~\eqref{e.tp.growth} on $0<\tau\leq\nf12$; the interval $\nf12\leq\tau<1$ is the same with $Z$ and~$X$ exchanged, since $\xi(\tau)=X+(1-\tau)(Z-X)$ and $r(1-\tau)=r(\tau)$. For $\tau\leq\nf12$ we have $\nf\tau2\leq r^2\leq\tau$, $r$ increases, and $d\tau/(2r^2)=dr/r+d\tau/(1-\tau)$.
+
+Where $r<\eps$, which implies $\tau<2\eps^2$, we use $\lambda\leq2r^2\norm V_\infty\leq Cr^2v\eps^{-2}$, which contributes at most~$Cv$. Where $r\geq\eps$, we use Lemma~\ref{l.gauss}. Its error terms contribute at most $C\int_\eps^1(u_r^2+u_r\eps^2/r^2)\,dr/r+Cu\leq Cu$, since $r\,du_r/dr=u_r^2/2\pi$ gives $\int_\eps^1u_r^2\,dr/r=2\pi(u-u_\eps)$.
+
+Its leading term contributes, for each pair $i<j$, the integral of $u_r\,p_{2r^2}(\xi_i-\xi_j)$ in~$\tau$, where $\xi_i-\xi_j=z+\tau a$ with $z=z_i-z_j$ and $a=(x_i-x_j)-(z_i-z_j)$. Since $p_{2r^2}$ is summed over the periods, we may replace~$z$ by the shortest point of $z+L\Z^2$, keeping~$a$; then $|z|$ is the distance in~$\T_L$. Let $\varrho=\min(1,|z|)$. For $\tau\leq\min(\nf12,\varrho^2)$ we use $p_{2r^2}\leq2p_{2\tau}$, which holds since $\nf\tau2\leq r^2\leq\tau$, and~\eqref{e.tp.moving}: this part is at most~$Cu$. For $\tau\geq\varrho^2$ we have $r\geq\varrho/\sqrt2$, and $p_{2r^2}\leq(1+Cr^2)/(4\pi r^2)$, since all periodic copies of a point except the nearest one are at distance at least $L/2\geq\nf12$. Hence this part vanishes if $\max(\eps,\varrho/\sqrt2)>\nf12$, and otherwise it is at most
+\begin{equation*}
+\int_{\max(\eps,\varrho/\sqrt2)}^{\nf12}\frac{u_r}{2\pi}\Bigl(\frac{dr}r+\frac{d\tau}{1-\tau}\Bigr)(1+Cr^2)\leq\log\frac{u_{\nf12}}{u_{\max(\eps,\varrho/\sqrt2)}}+Cu\leq\log\frac u{u_{|z|\wedge1}}+Cu\,.
+\end{equation*}
+In the last step, replacing $\varrho/\sqrt2$ by~$\varrho$ changes $u/u_{|z|\wedge1}$ by at most $(u/2\pi)\log\sqrt2$, by~\eqref{e.u.flow}. Adding the two halves of the time interval and all pairs, \eqref{e.tp.growth} gives
+\begin{equation*}
+\frac{p^w_1(Z,X)}{p_1(X-Z)}\leq e^{Cu}\prod_{i<j}\frac u{u_{|z_i-z_j|\wedge1}}\cdot\frac u{u_{|x_i-x_j|\wedge1}}
+\end{equation*}
+for each lift, and summing over the lifts of~$X$ proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l.gauss}]
+We divide $f$ by a product~$\Xi$ of solutions of the problem for two particles, one for each pair, and use the spectral gap of the Ornstein--Uhlenbeck operator. The product cancels each singular potential separately. Its cutoffs add errors~$O(u_r)$, and differentiating two different factors gives a cross term, singular like $1/(|\zeta_e||\zeta_f|)$ where the relative positions $\zeta_e,\zeta_f$ of two pairs are both small; a Hardy inequality in these four variables bounds it by the Dirichlet form. The substitution $\varphi f=\Xi g$ below sends $f=\Xi$ to the Gaussian ground state $g=\varphi$, and the orthogonal complement of~$\varphi$ raises the bound by at most~$Cu_r^2$. At $f=\Xi$ each pair contributes $\int w\chi_r=u_r$, which gives the exact leading coefficient.
+
+\emph{The pair factors.} For a pair $e=(i,j)$ with $i<j$, let $\zeta_e\in\R^2$ be the relative position of the pair in units of~$r$: the point of $(\xi_i-\xi_j)/r+y_i-y_j+(L/r)\Z^2$ closest to the origin. Since $w$ is periodic, $r^2V(\xi+rY)=\sum_er^2w(r\zeta_e)$, where $r^2w(r\zeta)=v\rho_{\eps/r}(\zeta)$ vanishes for $|\zeta|\geq\nf14$, and the period $L/r$ is at least two. Let $\chi_r$ be the solution of~\eqref{e.chi} in the disk~$B_r$ (Proposition~\ref{p.disk} at the radius~$r$). Fix a smooth radial function $0\leq\kappa\leq1$ that equals one on~$B_{\nf12}$ and vanishes outside~$B_{\nf34}$, and let
+\begin{equation*}
+\chi_e=1+\kappa(2\zeta_e)\bigl(\chi_r(r\zeta_e)-1\bigr)\,,\qquad\Xi=\prod_e\chi_e\,,\qquad T_e=\frac{\kappa(\zeta_e)}{|\zeta_e|}\,,
+\end{equation*}
+as functions of $Y\in(\R^2)^n$. So $\chi_e$ is the solution for the pair~$e$ where $|\zeta_e|\leq\nf14$, it is one where $|\zeta_e|\geq\nf38$, and $T_e$ is the inverse distance of the pair, cut off. By Proposition~\ref{p.disk} at the radius~$r$ and~\eqref{e.chi.log},
+\begin{equation*}
+1\leq\chi_e\leq1+Cu_r\Bigl(1+\log^+\frac1{|\zeta_e|}\Bigr)\,,\qquad|\nabla\chi_e|\leq Cu_r\,T_e\,\chi_e\,.
+\end{equation*}
+
+\emph{Step 1: the product almost solves the equation.} We show
+\begin{equation}\label{e.tp.product}
+\bigl(\Delta+2r^2V(\xi+rY)\bigr)\,\Xi=A\,\Xi\qquad\text{with}\qquad|A|\leq Cu_r+Cu_r^2\sum_{e\neq f}T_eT_f\,.
+\end{equation}
+The Laplacian in~$Y$ of a function of $y_i-y_j$ is twice the Laplacian in the plane. So where $|\zeta_e|\leq\nf14$, $(\Delta+2r^2w(r\zeta_e))\chi_r(r\zeta_e)=2r^2(\Delta\chi_r+w\chi_r)(r\zeta_e)=0$. Where the cutoff acts, $\nf14\leq|\zeta_e|\leq\nf38$, we have $r|\zeta_e|\geq\nf\eps4$, so $w(r\zeta_e)=0$; there $\chi_r$ is radial and harmonic, equal to one at the radius~$r$, with flux $-\int w\chi_r=-u_r$, so that $\chi_r(r\zeta_e)=1+(u_r/2\pi)\log(1/|\zeta_e|)$ and $(\Delta+2r^2w(r\zeta_e))\chi_e=O(u_r)$. By the product rule, $A$ is the sum of these terms divided by~$\chi_e$ and of $\nabla\chi_e\cdot\nabla\chi_f/(\chi_e\chi_f)$ over $e\neq f$, which gives~\eqref{e.tp.product}.
+
+We also need integrability on cubes. For $e\neq f$ the map $Y\mapsto(y_i-y_j,y_k-y_l)$ to the two relative positions has rank four, also if the pairs share a position. On a cube of side one in~$(\R^2)^n$, each~$\zeta_e$ meets boundedly many periodic copies of the origin, since the period is at least two. Since $\log^k(1/|\zeta|)$ and $|\zeta|^{-\nf32}$ are integrable on disks of the plane, Fubini's theorem and H\"older's inequality give, on every cube~$\mathcal C$ of side one and for every $k<\infty$,
+\begin{equation}\label{e.tp.cube}
+\norm{\Xi^2-1}_{L^k(\mathcal C)}+\norm{\Xi-1}_{L^k(\mathcal C)}\leq C_ku_r\,,\qquad\norm{T_e}_{L^{\nf32}(\mathcal C)}+\Bigl\|\sum_{e\neq f}T_eT_f\Bigr\|_{L^{\nf32}(\mathcal C)}\leq C\,.
+\end{equation}
+
+\emph{Step 2: two close pairs at once.} We show the Hardy inequality
+\begin{equation}\label{e.tp.hardy}
+\int\sum_{e\neq f}T_eT_f\,\Xi^2g^2\,dY\leq C\int\Xi^2\bigl(|\nabla g|^2+g^2\bigr)\,dY
+\end{equation}
+for smooth compactly supported~$g$. For two pairs $e\neq f$, consider in the variables $(\zeta_e,\zeta_f)\in\R^4$ the vector field
+\begin{equation*}
+k_{ef}=\frac{\kappa(\zeta_e)\kappa(\zeta_f)}{|\zeta_e|+|\zeta_f|}\Bigl(\frac{\zeta_e}{|\zeta_e|},\frac{\zeta_f}{|\zeta_f|}\Bigr)\,.
+\end{equation*}
+Since $\nabla\cdot(\zeta/|\zeta|)=1/|\zeta|$ in the plane, and $(|\zeta_e|+|\zeta_f|)^2\geq4|\zeta_e||\zeta_f|$, the divergence of the field without the cutoffs is
+\begin{equation*}
+\frac1{|\zeta_e|\,(|\zeta_e|+|\zeta_f|)}+\frac1{|\zeta_f|\,(|\zeta_e|+|\zeta_f|)}-\frac2{(|\zeta_e|+|\zeta_f|)^2}=\frac1{|\zeta_e||\zeta_f|}-\frac2{(|\zeta_e|+|\zeta_f|)^2}\geq\frac1{2|\zeta_e||\zeta_f|}\,.
+\end{equation*}
+The derivatives of the cutoffs are bounded, since they vanish unless $|\zeta_e|\geq\nf12$ or $|\zeta_f|\geq\nf12$. Let $P$ be the linear map $Y\mapsto(y_i-y_j,y_k-y_l)$ onto~$\R^4$ and $P'$ a linear map with $PP'=I$. Since $(\zeta_e,\zeta_f)$ is $PY$ plus a constant where $k_{ef}\neq0$, the field $K_{ef}=P'k_{ef}(\zeta_e,\zeta_f)$ on~$(\R^2)^n$ has the divergence $\operatorname{tr}(P'\,Dk_{ef}\,P)=\operatorname{tr}(Dk_{ef})$, that of~$k_{ef}$. Its flux through small tubes around $\{\zeta_e=0\}$ or $\{\zeta_f=0\}$ tends to zero, since $|k_{ef}|\leq\min(T_e,T_f)$ up to a constant. So $K=\sum_{e\neq f}K_{ef}$ satisfies, in the sense of distributions,
+\begin{equation*}
+\nabla\cdot K\geq\frac12\sum_{e\neq f}T_eT_f-C\,,\qquad |K|^2+|K|\sum_eT_e\leq C\sum_{e\neq f}T_eT_f\,.
+\end{equation*}
+We integrate $\nabla\cdot K$ against $\Xi^2g^2$ and integrate by parts. The term in which the derivative falls on~$\Xi$ is at most $Cu_r\int\sum_{e\neq f}T_eT_f\,\Xi^2g^2$, by $|\nabla\log\Xi|\leq Cu_r\sum_eT_e$. The term in which it falls on~$g$ is at most $\nf18\int\sum_{e\neq f}T_eT_f\,\Xi^2g^2+C\int\Xi^2|\nabla g|^2$, by Cauchy--Schwarz. For small~$u$ both multiples of the left side of~\eqref{e.tp.hardy} are absorbed.
+
+\emph{Step 3: reduction to the value at the product.} Let $\varphi=(d\gamma/dY)^{\nf12}$, so $\varphi(Y)=(2\pi)^{-\nf n2}e^{-|Y|^2/4}$, and define~$g$ by $\varphi f=\Xi g$. Two integrations by parts, first with $\nabla\log\varphi=-Y/2$ and then with~\eqref{e.tp.product}, give
+\begin{equation*}
+\int\bigl(|\nabla f|^2-2r^2V(\xi+rY)f^2\bigr)\,d\gamma=\mathcal Q(g,g)\,,\qquad \mathcal Q(g,g)=\int\Xi^2\Bigl(|\nabla g|^2+\Bigl(\frac{|Y|^2}4-n-A\Bigr)g^2\Bigr)\,dY\,,
+\end{equation*}
+first for smooth compactly supported~$f$ and then by density. Let $D_\Xi(g)=\int\Xi^2(|\nabla g|^2+\nf14|Y|^2g^2)\,dY$, and $D_1$ the same with $\Xi=1$. The operator $-\Delta+\nf14|Y|^2-n$ is the harmonic oscillator, with ground state~$\varphi$ and spectral gap one. So $D_1(g)\geq n\norm g_{L^2}^2$, and $D_1(g)\geq(n+1)\norm g_{L^2}^2$ if $g$ is orthogonal to~$\varphi$; and $D_\Xi\geq D_1$ since $\Xi\geq1$. On each cube~$\mathcal C$ of side one, \eqref{e.tp.cube} with $k>n$ and the Sobolev embedding of $H^1(\mathcal C)$ into $L^{2k/(k-1)}(\mathcal C)$ give
+\begin{equation*}
+\int_{\mathcal C}(\Xi^2-1)g^2\leq\norm{\Xi^2-1}_{L^k(\mathcal C)}\norm g_{L^{2k/(k-1)}(\mathcal C)}^2\leq Cu_r\norm g_{H^1(\mathcal C)}^2\,,
+\end{equation*}
+and summing over the cubes, $\int(\Xi^2-1)g^2\leq Cu_rD_1(g)$. With~\eqref{e.tp.product} and~\eqref{e.tp.hardy}, $\int\Xi^2|A|g^2\leq Cu_rD_\Xi(g)$. Hence, for $g$ orthogonal to~$\varphi$ and $u$ small,
+\begin{equation*}
+\mathcal Q(g,g)\geq(1-Cu_r)D_\Xi(g)-n\norm g_{L^2}^2\geq c\,D_\Xi(g)\,.
+\end{equation*}
+For the mixed term we use $(-\Delta+\nf14|Y|^2-n)\varphi=0$, so that the part with $\Xi=1$ vanishes:
+\begin{equation*}
+\mathcal Q(\varphi,g)=\int(\Xi^2-1)\Bigl(\nabla\varphi\cdot\nabla g+\Bigl(\frac{|Y|^2}4-n\Bigr)\varphi g\Bigr)\,dY-\int\Xi^2A\,\varphi g\,dY\,.
+\end{equation*}
+By Cauchy--Schwarz, \eqref{e.tp.cube} with $k=2$ and the Gaussian decay of~$\varphi$, the first integral is at most $Cu_rD_1(g)^{\nf12}$; the second is at most $Cu_r(D_\Xi(\varphi)D_\Xi(g))^{\nf12}$, and $D_\Xi(\varphi)\leq C$. Now write $g=b\varphi+g_1$ with $g_1$ orthogonal to~$\varphi$. Then
+\begin{equation*}
+\mathcal Q(g,g)\geq b^2\mathcal Q(\varphi,\varphi)-Cu_r|b|\,D_\Xi(g_1)^{\nf12}+c\,D_\Xi(g_1)\geq b^2\bigl(\mathcal Q(\varphi,\varphi)-Cu_r^2\bigr)\,,
+\end{equation*}
+and $b^2\leq\norm g_{L^2}^2=\int\varphi^2f^2/\Xi^2\leq\int f^2d\gamma$. So the left side of the lemma is at most $\max(0,-\mathcal Q(\varphi,\varphi)+Cu_r^2)\int f^2d\gamma$, and it remains to show
+\begin{equation}\label{e.tp.top}
+-\mathcal Q(\varphi,\varphi)\leq2u_r\,r^2\sum_{i<j}p_{2r^2}(\xi_i-\xi_j)+Cu_r^2+Cu_r\frac{\eps^2}{r^2}\,.
+\end{equation}
+
+\emph{Step 4: the value at the product.} The number $\mathcal Q(\varphi,\varphi)$ is the form at $f=\Xi$:
+\begin{equation*}
+\mathcal Q(\varphi,\varphi)=\int\Xi\,\bigl(-\Delta+Y\cdot\nabla-2r^2V(\xi+rY)\bigr)\Xi\,d\gamma\,.
+\end{equation*}
+Since $\int(-\Delta+Y\cdot\nabla)\Xi\,d\gamma=0$, replacing the left factor~$\Xi$ by one gives $-2\int r^2V(\xi+rY)\,\Xi\,d\gamma$. By~\eqref{e.tp.product} the operator applied to~$\Xi$ is $Y\cdot\nabla\Xi-A\Xi$, so the error of the replacement is at most
+\begin{equation*}
+\int|\Xi-1|\,\Xi\,\bigl(|Y|\,|\nabla\log\Xi|+|A|\bigr)\,d\gamma\leq Cu_r^2\,,
+\end{equation*}
+by $|\nabla\log\Xi|\leq Cu_r\sum_eT_e$, \eqref{e.tp.product}, \eqref{e.tp.cube} with the exponents $3$ and~$\nf32$ on each cube, and the Gaussian tails. Hence
+\begin{equation*}
+-\mathcal Q(\varphi,\varphi)=2\sum_e\int r^2w(r\zeta_e)\,\Xi\,d\gamma+O(u_r^2)\,.
+\end{equation*}
+Fix a pair $e=(i,j)$. Given $y_i-y_j$, every other difference $y_k-y_l$ is Gaussian with covariance $\nf32$ or~$2$ times the identity, so the logarithmic bound on the pair factors and H\"older's inequality give $\E_\gamma[\prod_{f\neq e}\chi_f\,|\,y_i-y_j]=1+O(u_r)$, uniformly in the conditional mean. On the support of $w(r\zeta_e)$ we have $\chi_e=\chi_r(r\zeta_e)$. The point $r\zeta_e$ is $\xi_i-\xi_j+r(y_i-y_j)$ reduced modulo~$L$, and $r(y_i-y_j)$ has the density~$p_{2r^2}$. Therefore
+\begin{equation*}
+\int r^2w(r\zeta_e)\,\Xi\,d\gamma=\bigl(1+O(u_r)\bigr)\,r^2\int_{B_r}w(x)\,\chi_r(x)\,p_{2r^2}\bigl(x-(\xi_i-\xi_j)\bigr)\,dx\,.
+\end{equation*}
+We expand $p_{2r^2}(x-(\xi_i-\xi_j))$ to second order at $x=0$. The linear term integrates to zero against the radial function~$w\chi_r$; the second derivatives of $p_{2r^2}$ are at most $Cr^{-4}$, since $L\geq1\geq2r$; and $|x|\leq\nf\eps4$ on the support of~$w$. Since $\int w\chi_r=u_r$, the integral is $u_r\,r^2p_{2r^2}(\xi_i-\xi_j)+O(u_r\eps^2/r^2)$, and $u_rr^2p_{2r^2}\leq Cu_r$. This proves~\eqref{e.tp.top}, and the lemma.
+\end{proof}
+
+\subsection{Two close pairs}\label{s.contacts}
+
+In Section~\ref{s.comparison} we test $w-w_r$ against the joint density of $2n$ positions where the relative positions $z=x_1-x_2$ and $z'=x_{n+1}-x_{n+2}$ of two pairs are small. There the attraction $w(z)+w(z')$ acts, and by Section~\ref{s.strategy.step} the density should be $\chi(z)\chi(z')$ times a regular function, with $\chi$ the solution of~\eqref{e.chi} in the unit disk. We prove that the regular function is H\"older continuous, uniformly in~$\eps$; this makes the cancellation $\int(w-w_r)\chi=0$ useful.
+
+Let $y=(y_1,\dots,y_\ell)\in(\R^2)^\ell$ be $\ell\geq0$ further positions and $\nf14\leq a_j\leq\nf12$ constants; in Section~\ref{s.comparison}, $\ell=2n-2$, and the $y_j$ are the two centres of the pairs and the other positions. The operator $\sum_ja_j\Delta_{y_j}+\Delta_z+\Delta_{z'}+w(z)+w(z')$, with $w$ not summed over periods, is the generator of $\ell$ particles and of two pairs, plus the potential $w(z)+w(z')$: the midpoint of two independent particles with generator~$\nf12\Delta$ has the generator $\nf14\Delta$, their difference has~$\Delta$, and the other particles have~$\nf12\Delta$. For $y^0\in(\R^2)^\ell$ and $\varrho>0$ let
+\begin{equation*}
+\mathcal Q_\varrho=(-\varrho^2,0]\times\prod_{j=1}^\ell B_\varrho(y^0_j)\times B_\varrho(0)\times B_\varrho(0)\,,
+\end{equation*}
+the cylinder of radius~$\varrho$ that ends at time zero at $(y^0,0,0)$, where $z=z'=0$.
+
+\begin{lemma}[Two close pairs]\label{l.contacts}
+For every $\ell\geq0$ there are $u_\star,\theta>0$ and~$C$, depending only on $\ell$ and~$\rho$, such that the following holds for $u\leq u_\star$. Let $0<\delta\leq\varrho\leq\nf1{16}$, $y^0\in(\R^2)^\ell$ and $\nf14\leq a_j\leq\nf12$, and let $G(t,y,z,z')$ be a bounded classical solution of
+\begin{equation*}
+\partial_tG=\Bigl(\sum_{j=1}^\ell a_j\Delta_{y_j}+\Delta_z+\Delta_{z'}+w(z)+w(z')\Bigr)G\qquad\text{in }\mathcal Q_\varrho\,.
+\end{equation*}
+Then $U=G/(\chi(z)\chi(z'))$ satisfies $\osc_{\mathcal Q_\delta}U\leq C\,(\delta/\varrho)^\theta\osc_{\mathcal Q_\varrho}U$.
+\end{lemma}
+
+\begin{proof}
+After division by $\chi(z)\chi(z')$ the equation preserves constants, and it has the drift $2\nabla\log\chi$ in $z$ and in~$z'$, which is small in the scale-invariant sense $|z||\nabla\log\chi(z)|\leq Cu$. So the oscillation decreases by a fixed factor from one cylinder to a smaller one, as for the heat equation. A lower bound on a time slice away from $z=0$ and $z'=0$ spreads by the free heat equation, and one barrier fills in the disks around $z=0$ and $z'=0$.
+
+\emph{Rescaling.} Let $0<\varrho'\leq\varrho$. The change of variables $(t,y,z,z')\mapsto(t/\varrho'^2,(y-y^0)/\varrho',z/\varrho',z'/\varrho')$ maps $\mathcal Q_{\varrho'}$ to the unit cylinder~$\mathcal Q_1$ with $y^0=0$. Let $h(z)=\chi(\varrho'z)$, a positive function that is smooth by interior regularity~\cite[Section~6.3.1, Theorem~3]{Evans}. Since $\Delta h+\varrho'^2w(\varrho'z)h=0$, we have $\Delta(hU)+\varrho'^2w(\varrho'z)hU=h(\Delta U+2\nabla\log h\cdot\nabla U)$, and so $U$ solves $\partial_tU=\mathcal AU$ in~$\mathcal Q_1$, with
+\begin{equation*}
+\mathcal A=\sum_ja_j\Delta_{y_j}+\mathcal A_z+\mathcal A_{z'}\,,\qquad\mathcal A_z=\Delta_z+2\nabla\log h(z)\cdot\nabla_z\,.
+\end{equation*}
+By Proposition~\ref{p.disk}, $|z||\nabla\log h(z)|=|\varrho'z||\nabla\chi(\varrho'z)|/\chi(\varrho'z)\leq Cu\leq\nf14$ for $u$ small. This bound does not depend on $\varrho'$ or~$\eps$. We show that there are $\lambda\in(0,\nf12]$ and $\kappa\in(0,1)$, depending only on~$\ell$, such that every such solution satisfies
+\begin{equation*}
+\osc_{\mathcal Q_\lambda}U\leq(1-\kappa)\osc_{\mathcal Q_1}U\,.
+\end{equation*}
+Applied to the cylinders $\mathcal Q_{\lambda^j\varrho}$, $j=0,1,2,\dots$, this proves the lemma with $\theta=\log(1-\kappa)/\log\lambda$.
+
+\emph{A lower bound away from $z=0$ and $z'=0$.} Let $\omega=\osc_{\mathcal Q_1}U$ and let $A$ be the annulus $\nf14\leq|z|\leq\nf12$. At the time $-\nf34$, one of the two functions $U-\inf_{\mathcal Q_1}U$ and $\sup_{\mathcal Q_1}U-U$ is at least $\omega/2$ on at least half of the set $B_{\nf12}^\ell\times A\times A$. Call this function~$U_1$; it is nonnegative and solves the same equation. The function $h(z)h(z')U_1$ solves the rescaled equation of the lemma, and since $w\geq0$ it is a supersolution of the free equation $\partial_t=\sum_ja_j\Delta_{y_j}+\Delta_z+\Delta_{z'}$. The Dirichlet heat kernel of the free equation in $B_{\nf34}^{\ell+2}$ is bounded below by a positive constant on $B_{\nf12}^{\ell+2}$, for elapsed times between $\nf12$ and~$\nf34$. Comparing from the time $-\nf34$, we find for $-\nf14\leq t\leq0$ on~$B_{\nf12}^{\ell+2}$ that $h(z)h(z')U_1\geq c\,\omega\min_Ah^2$. Since $h$ is radial and $|z||\nabla\log h|\leq\nf14$, two values of~$h$ at radii between $a$ and~$\nf12$ differ at most by the factor $(2a)^{-\nf14}$. Hence, for $0<a\leq\nf14$,
+\begin{equation*}
+U_1\geq c(\ell,a)\,\omega\qquad\text{on }[-\tfrac14,0]\times\bigl(B_{\nf12}^{\ell+2}\cap\{|z|\geq a,\ |z'|\geq a\}\bigr)\,.
+\end{equation*}
+
+\emph{A barrier at $z=0$ and $z'=0$.} Let $0<\tau\leq\nf14$ and $t'=t+\tau\in[0,\tau]$ the time elapsed since $-\tau$. The function
+\begin{equation*}
+g(t',z)=\frac{2a}{\sqrt{a^2+t'}}\exp\Bigl(-\frac{|z|^2}{4(a^2+t')}\Bigr)\qquad\text{satisfies}\qquad(\partial_{t'}-\mathcal A_z)g=\frac{\nf12+z\cdot\nabla\log h(z)}{a^2+t'}\,g\geq0\,,
+\end{equation*}
+$g(0,z)\geq1$ on~$B_a$, and $g(t',z)\leq2a/\sqrt{t'}$. With $P=|y|^2+|z|^2+|z'|^2$ we have $\mathcal AP\leq2\ell+10$. So
+\begin{equation*}
+c(\ell,a)\,\omega\,\bigl(1-4P-4(2\ell+10)\,t'-g(t',z)-g(t',z')\bigr)
+\end{equation*}
+is a subsolution on $[-\tau,0]\times B_{\nf12}^{\ell+2}$. It is negative on the lateral boundary, where $P\geq\nf14$. At $t'=0$ it is negative where $|z|<a$ or $|z'|<a$, and elsewhere at most $c(\ell,a)\omega\leq U_1$. By the maximum principle $U_1$ is at least this subsolution. Now choose $\tau$ with $4(2\ell+10)\tau\leq\nf18$, then $a$ with $4a\sqrt{2/\tau}\leq\nf14$, and $\lambda$ with $\lambda^2\leq\nf\tau2$ and $4(\ell+2)\lambda^2\leq\nf18$. On~$\mathcal Q_\lambda$ we have $t'\geq\nf\tau2$ and $P\leq(\ell+2)\lambda^2$, so the bracket is at least~$\nf12$, and $U_1\geq\nf12c(\ell,a)\,\omega$. Hence $\osc_{\mathcal Q_\lambda}U\leq(1-\kappa)\omega$ with $\kappa=\min(\nf12,c(\ell,a)/2)$.
+\end{proof}
+
+\subsection{The energy bound}\label{s.energy}
+
+For a finite positive measure~$A$ on~$\T_L$ and $0<r\leq1$, the \emph{density of pairs} at distance about~$r$ is $\iint\rho_r(y-z)\,A(dy)\,A(dz)=\norm{\eta_r*A}_{L^2}^2$, since $\rho_r=\eta_r*\eta_r$ and $\eta$ is radial. For a probability measure it is a smoothed form of the probability that two positions drawn independently from~$A$ are within the distance~$r$, divided by~$r^2$. It is convex in~$A$, at most $\norm{\eta_r}_{L^2}^2A(\T_L)^2\leq Cr^{-2}A(\T_L)^2$, and at $r=\eps$ it is the energy divided by~$v$: $\abs A_w^2=v\norm{\eta_\eps*A}_{L^2}^2$. For the heat kernel~$p_s$ with $s\geq1$ it is bounded uniformly in~$r$; for the density~$m_s$, Proposition~\ref{p.energy} bounds it by $C\,u/u_r$ in every~$L^p$, which allows the factor~\eqref{e.chi.ratio} of the problem for two particles. We need two lemmas. The first bounds the law of the positions drawn from~$\bar m_T$ by the attracted transfer, as long as the energy accumulated along the way is small. The second compares the probability of a pair at distance~$r$ with the density of pairs.
+
+\begin{lemma}[Positions until the energy is spent]\label{l.stopped}
+Let $n\geq1$, $s\geq1$, $0<T\leq1$ and $S=s+T$, let $\bar m_t$ be as in Lemma~\ref{l.value}, and let $\mathcal E$ be the event $\int_0^T\abs{\bar m_t}_w^2\,dt<1/(n(n+1))$. For every continuous $f\geq0$ on~$\T_L^n$,
+\begin{equation*}
+\E\Bigl[\indc_{\mathcal E}\int f\,\bar m_T^{\otimes n}\,\Big|\,H_0\Bigr]\leq2\int\mathcal P^w_{s,S}f\,\bar m_0^{\otimes n}\,.
+\end{equation*}
+If $n=2k$ and $\phi$ is a continuous real function on~$\T_L^k$, then $\int\mathcal P^w_{s,S}(\phi\otimes\phi)\,\bar m_0^{\otimes n}\geq0$ and
+\begin{equation*}
+\E\Bigl[\indc_{\mathcal E}\Bigl|\int\phi\,\bar m_T^{\otimes k}\Bigr|\,\Big|\,H_0\Bigr]\leq2\Bigl(\int\mathcal P^w_{s,S}(\phi\otimes\phi)\,\bar m_0^{\otimes n}\Bigr)^{\nf12}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{e.tp.exact} the attracted transfer describes the unnormalised density $e^{\mathcal Y_T}\bar m_T$. For the normalised density we run the attracted transfer backwards from time~$T$; the normalisation adds a drift, which we compensate by a factor at least~$e^{-\nf12}$ on~$\mathcal E$. For a test that changes sign we use the Cauchy--Schwarz inequality with the weights $e^{n\mathcal Y_T}$ and~$e^{-n\mathcal Y_T}$. We may take $f$ smooth and then approximate uniformly, keeping $f\geq0$ where required, since $V$ is bounded at fixed parameters. Let $f(t)=\mathcal P^w_{s,S-t}f$ for $0\leq t\leq T$, so that $(\partial_t+\mathcal D_{S-t})f(t)=-Vf(t)$ cancels the total attraction in the insertion, and let $N_t=\int f(t)\,\bar m_t^{\otimes n}$. Then $N_T=\int f\,\bar m_T^{\otimes n}$ and $N_0=\int\mathcal P^w_{s,S}f\,\bar m_0^{\otimes n}$.
+
+If $f\geq0$, then $f(t)\geq0$. By Lemma~\ref{l.value} at $\mathsf z=0$, the drift of~$N_t$ is
+\begin{equation*}
+\int f(t,X)\Bigl(-n\sum_{i\leq n}(w*\bar m_t)(x_i)+\frac{n(n+1)}2\abs{\bar m_t}_w^2\Bigr)\bar m_t^{\otimes n}(X)\,dX\leq\frac{n(n+1)}2\abs{\bar m_t}_w^2\,N_t\,,
+\end{equation*}
+since $w*\bar m_t\geq0$. So $\exp(-n(n+1)\int_0^t\abs{\bar m_{t'}}_w^2dt'/2)\,N_t$ is a nonnegative supermartingale. On~$\mathcal E$ the exponential at time~$T$ is at least $e^{-\nf12}>\nf12$, which proves the first bound.
+
+For $f=\phi\otimes\phi$ we have $N_T=(\int\phi\,\bar m_T^{\otimes k})^2$, and~\eqref{e.tp.exact} gives
+\begin{equation*}
+\int\mathcal P^w_{s,S}(\phi\otimes\phi)\,\bar m_0^{\otimes n}=\E\Bigl[e^{n\mathcal Y_T}\Bigl(\int\phi\,\bar m_T^{\otimes k}\Bigr)^2\,\Big|\,H_0\Bigr]\geq0\,.
+\end{equation*}
+By the Cauchy--Schwarz inequality, the left side of the second bound is at most the square root of this number times $\E[\indc_{\mathcal E}e^{-n\mathcal Y_T}\,|\,H_0]^{\nf12}$. By Lemma~\ref{l.value},
+\begin{equation*}
+e^{-n\mathcal Y_T}=\exp\Bigl(\frac{n(n+1)}2\int_0^T\abs{\bar m_t}_w^2\,dt\Bigr)\exp\Bigl(-n\int_0^T\!\!\int\bar m_t\,dW_t-\frac{n^2}2\int_0^T\abs{\bar m_t}_w^2\,dt\Bigr)\,.
+\end{equation*}
+On~$\mathcal E$ the first factor is at most~$e^{\nf12}$, and the second is an exponential martingale, with conditional mean one since its bracket is at most $n^2Tw(0)$. So $\E[\indc_{\mathcal E}e^{-n\mathcal Y_T}\,|\,H_0]\leq e^{\nf12}<4$.
+\end{proof}
+
+The second part of the next lemma concerns the centres of the Gaussians in the free transfer. For a probability measure~$A$ on~$\T_L$ and $1\leq t\leq2$, let $\hat A$ be the law of the point $\tilde y/t$, projected to~$\T_L$, where $y$ is drawn from~$A$ and $\tilde y\in y+L\Z^2$ is a lift chosen with probability $p_t(\tilde y)/p_t(y)$. By the description after~\eqref{e.transfer}, $\hat A$ is the law of the centre of the Gaussian displacement in the free transfer~$\mathcal P_{1,t}$, when the position at smoothing time~$t$ is drawn from~$A$.
+
+\begin{lemma}[Pairs at distance~$r$]\label{l.grid}
+There is~$C$, depending only on~$\rho$, such that for all finite positive measures $A_1,A_2$ and every probability measure~$A$ on~$\T_L$, $0<r\leq1$ and $1\leq t\leq2$,
+\begin{gather*}
+(A_1\otimes A_2)\bigl\{(y,z):|y-z|\leq r\bigr\}\leq Cr^2\norm{\eta_r*A_1}_{L^2}\norm{\eta_r*A_2}_{L^2}\,,\\
+\iint e^{-|\hat y-\hat z|^2/(16r^2)}\,\hat A(d\hat y)\,\hat A(d\hat z)\leq Cr^2\norm{\eta_r*A}_{L^2}^2\,.
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+We compare both sides with sums of squared masses of small squares. Choose $\delta>0$, depending on~$\rho$, with $\rho\geq\rho(0)/2$ on~$B_{2\delta}$, and partition~$\T_L$ into squares~$Q$ of side between $\delta r/2$ and~$\delta r$. Two points of one square are at distance at most $2\delta r$, so $\rho_r(y-z)\geq\rho(0)/(2r^2)$ for them, and $\sum_QA_i(Q)^2\leq2r^2\norm{\eta_r*A_i}_{L^2}^2/\rho(0)$. Each square has boundedly many squares within the distance~$r$, and the Cauchy--Schwarz inequality gives the first bound.
+
+For the second, the weight $e^{-|\hat y-\hat z|^2/(16r^2)}$ is at most $Ce^{-ck^2}$ for points of two squares at a distance of $k$ squares, and at most $C(k+1)$ squares are at this distance from a given one. By Schur's test the left side is at most $C\sum_Q\hat A(Q)^2$, and it remains to show $\sum_Q\hat A(Q)^2\leq C\sum_QA(Q)^2$. For $y$ in the square $[-\nf L2,\nf L2)^2$, the lift $y+Lk$, $k\in\Z^2$, has probability at most $Ce^{-c|k|^2}$, since $L\geq1$ and $t\leq2$. For fixed~$k$, the map $y\mapsto(y+Lk)/t$ is injective modulo~$L$ on this square, and it maps each square~$Q$ to a square of side between $\delta r/4$ and~$\delta r$, which meets boundedly many of the squares, and conversely. So this lift contributes at most $Ce^{-c|k|^2}(\sum_QA(Q)^2)^{\nf12}$ to the $\ell^2$ norm of $(\hat A(Q))_Q$, and summing over~$k$ proves the claim.
+\end{proof}
+
+\begin{proposition}[Energy of~$m_s$]\label{p.energy}
+For every $1\leq p<\infty$ there are $u_\star>0$ and~$C$, depending only on $p$ and~$\rho$, such that for $u\leq u_\star$, $\eps\leq r\leq1$ and $1\leq s\leq4$,
+\begin{equation*}
+\E\Bigl[\Bigl(\iint\rho_r(y-z)\,m_s(y)\,m_s(z)\,dy\,dz\Bigr)^p\Bigr]^{\nf1p}\leq C\,\frac u{u_r}\,,\qquad \E\bigl[\abs{m_s}_w^{2p}\bigr]^{\nf1p}\leq C\,u\,.
+\end{equation*}
+If $L=1$, this holds for all $s\geq1$.
+\end{proposition}
+
+Here $H_0$ has the law~$\mu$ and $m_s=m_s(H_0,\cdot)$. As for all kernels on the torus, $\rho_r$ is summed over the periods, so that the double integral counts the pairs of positions on~$\T_L$ at distance of order~$r$. The second bound is the first at $r=\eps$: $\abs{m_s}_w^2=v\norm{\eta_\eps*m_s}_{L^2}^2$, and $v\,u/u_\eps\leq u$ since $v\leq u_\eps$ by Proposition~\ref{p.disk}. We call a smoothing time~$s$ \emph{admissible} if $1\leq s\leq4$, or if $L=1$ and $s\geq1$.
+
+\begin{proof}
+The tail bound closes on one scale, because the height is stationary (Section~\ref{s.strategy.energy}). Fix $q=p+1$ and an integer $k>q+2$, and let $n=2k$. Let $M$ be the best constant in the tail bound
+\begin{equation*}
+\P\Bigl[\norm{\eta_r*m_1}_{L^2}^2>K\,\frac u{u_r}\Bigr]\leq\frac M{K^q}\qquad(K>0\,,\ \eps\leq r\leq1)\,.
+\end{equation*}
+It is finite, since $\norm{\eta_r*m_1}_{L^2}^2\leq Cr^{-2}\leq C\eps^{-2}$, but it might depend on $\eps$, $L$ and~$v$. Let $A$ be a large number. For $K\leq A$ the left side is at most $1\leq A^qK^{-q}$. For $K>A$ we run the stationary height for the time $T=A/K$, and use that $m_1(H_T)$ has the same law as~$m_1(H_0)$. Either the energy accumulated in this time is at least $c=1/(n(n+1))$, which by the tail bound itself has a probability at most $CM(uA)^qK^{-q}$; or it is smaller, and then Lemma~\ref{l.stopped}, Proposition~\ref{p.kernel} and Chebyshev's inequality with $k$ pairs give a probability at most $CMA^{q-k}K^{-q}$. Together,
+\begin{equation*}
+M\leq\max\bigl(A^q,\,C(uA)^qM+CA^{q-k}M\bigr)\,,
+\end{equation*}
+and we choose first $A$ large and then $u$ small, so that the second term is at most~$M/2$. The constants~$C$ below depend only on $p$ and~$\rho$.
+
+\emph{Step 1: every admissible smoothing time.} We show that for admissible~$s$, $\eps\leq r\leq1$ and $K>0$,
+\begin{equation}\label{e.tp.tail}
+\P\Bigl[\norm{\eta_r*m_s}_{L^2}^2>K\,\frac u{u_r}\Bigr]\leq\frac{CM}{K^q}\,.
+\end{equation}
+If $L=1$ and $s\geq1$, then $p_s$ lies between two positive constants, so $m_s\leq Cm_1$ and~\eqref{e.tp.tail} follows from the tail bound at $s=1$. Let $1<s\leq4$, and extend~$H$ periodically. By the semigroup property, the density at smoothing time~$s$ is a mixture of the densities at smoothing time one: $m_s=\int J(x)\,m_1^x\,dx$, with the probability density $J(x)=p_{s-1}(x)\,e^{F_1(H,x)-F_s(H,0)}$ on~$\R^2$. The function $\Phi_K(m)=(\norm{\eta_r*m}_{L^2}^2\,u_r/u-K)_+$ of a density~$m$ is convex, so $\Phi_K(m_s)\leq\int J(x)\Phi_K(m_1^x)\,dx$. The weight $J(x)$ depends on the height, like~$m_1^x$, and to use stationarity we first bound it by an average over the law of~$m_1^x$. Let $\nu_x(dz)=m_1^x(x+z)\,dz$ be the law of the displacement $z=y-x$ for $y$ drawn from~$m_1^x$. Then $\int p_s(x+z)\,p_1(z)^{-1}\,\nu_x(dz)=e^{F_s(H,0)-F_1(H,x)}$, and Jensen's inequality for the function $1/\cdot$ gives
+\begin{equation*}
+J(x)\leq\int\frac{p_{s-1}(x)\,p_1(z)}{p_s(x+z)}\,\nu_x(dz)=s^2\int p_{s(s-1)}\bigl(x-(s-1)z\bigr)\,\nu_x(dz)\,,
+\end{equation*}
+by completing the square. By translation invariance, the measure $\E[\Phi_K(m_1^x)\,\nu_x(dz)]$ does not depend on~$x$. Integrating first in~$x$, we obtain $\E[\Phi_K(m_s)]\leq s^2\E[\Phi_K(m_1)]$. By the tail bound, $\E[\Phi_K(m_1)]=\int_K^\infty\P[\norm{\eta_r*m_1}^2_{L^2}u_r/u>K']\,dK'\leq MK^{1-q}$. Hence the probability that $\norm{\eta_r*m_s}_{L^2}^2>2Ku/u_r$ is at most $\E[\Phi_K(m_s)]/K\leq16MK^{-q}$, which is~\eqref{e.tp.tail} with $2K$ for~$K$.
+
+\emph{Step 2: the probability that the energy is spent.} Let $0<T\leq1$ and $S=1+T$, let $\bar m_t$ be as in Lemma~\ref{l.value} with $H_0$ distributed by~$\mu$, and let $\mathcal E$ be the event of Lemma~\ref{l.stopped} for $n$ positions. We show
+\begin{equation}\label{e.tp.spent}
+\P(\mathcal E^c)\leq CM\,(uT)^q\,.
+\end{equation}
+On~$\mathcal E^c$ we have $\int_0^T(\abs{\bar m_t}_w^2-c/(2T))\,dt\geq c/2$, with $c=1/(n(n+1))$, so $(c/2)\,\P(\mathcal E^c)\leq\int_0^T\E[(\abs{\bar m_t}_w^2-c/(2T))_+]\,dt$. Now $\bar m_t=m_{S-t}(H_t,\cdot)$ with $S-t\in[1,2]$ admissible and $H_t$ distributed by~$\mu$ modulo constants, and $\abs{\bar m_t}_w^2=v\norm{\eta_\eps*\bar m_t}_{L^2}^2\leq u\cdot\norm{\eta_\eps*\bar m_t}^2_{L^2}u_\eps/u$, since $v\leq u_\eps$. So~\eqref{e.tp.tail} at $r=\eps$ gives $\E[(\abs{\bar m_t}_w^2-a)_+]\leq u\int_{a/u}^\infty CMK^{-q}\,dK\leq CMu\,(u/a)^{q-1}$. With $a=c/(2T)$ and the integral over $0\leq t\leq T$, this proves~\eqref{e.tp.spent}.
+
+\emph{Step 3: $k$ designated pairs.} We now bound the moment of order~$k$ of the density of pairs before the energy is spent. For $\eps\leq r\leq\lambda=\sqrt T$ let $f(X)=\prod_{a=1}^k\rho_r(x_{2a-1}-x_{2a})$, so that $\int f\,m^{\otimes n}=\norm{\eta_r*m}_{L^2}^{2k}$ for every density~$m$. We show
+\begin{equation}\label{e.tp.designated}
+\E\Bigl[\int\mathcal P^w_{1,S}f\,\bar m_0^{\otimes n}\Bigr]\leq CM\Bigl(\frac{u_\lambda}{\lambda^2u_r}\Bigr)^k\Bigl(\lambda^2\,\frac u{u_\lambda}\Bigr)^q\,.
+\end{equation}
+In words: $n$ positions, moved by the attracted transfer over the time $T=\lambda^2$, end in $k$ designated pairs at distance about~$r$. Each pair contributes the density $\lambda^{-2}$ of meeting after a diffusion over the distance~$\lambda$, times the factor $u_\lambda/u_r$ by which the attraction favours the distance~$r$, by~\eqref{e.chi.ratio}. The last factor bounds the probability that the starting positions are close in pairs at the scale~$\lambda$.
+
+\emph{(a) The kernel.} Since $T\geq r^2\geq\eps^2$, Proposition~\ref{p.kernel} at the time~$T$ and~\eqref{e.transfer} give
+\begin{equation*}
+\mathcal P^w_{1,S}f(Z)\leq C\prod_{i<j}\frac{u_\lambda}{u_{|z_i-z_j|\wedge\lambda}}\int f(X)\prod_{i<j}\frac{u_\lambda}{u_{|x_i-x_j|\wedge\lambda}}\,\prod_i\mathcal P_{1,S}(z_i,x_i)\,dX\,.
+\end{equation*}
+
+\emph{(b) The end positions.} Given $Z$ and the lifts~$\tilde z_i$, the positions~$x_i$ are independent projected Gaussians with means $\hat z_i=\tilde z_i/S$ and covariance $T/S$ times the identity. Let $g_i$ be the projected Gaussian density with mean~$\hat z_i$ and twice this covariance, so that $g_i\leq C\lambda^{-2}$. For a designated pair $(i,j)=(2a-1,2a)$, on the support $|x_i-x_j|\leq\nf r4\leq\nf\lambda4$ of~$\rho_r$, the joint density of $(x_i,x_j)$ is at most $CG_a\,g_i(x_i)g_j(x_j)$, where $G_a=\exp(-|\hat z_i-\hat z_j|^2/(16\lambda^2))$. Indeed, for the displacements $\zeta_i,\zeta_j$ of two lifts of $x_i,x_j$ from their means, the triangle inequality gives $|\hat z_i-\hat z_j|^2\leq4(|\zeta_i|^2+|\zeta_j|^2)+\lambda^2/8$; so half of the Gaussian exponent is at most $C$ times~$G_a$, and the other half gives $g_ig_j$. To divide out the factor $u_\lambda/(\lambda^2u_r)$ of one designated pair, consider the measure
+\begin{equation*}
+\nu_a(dy\,dy')=\frac{\lambda^2u_r}{u_\lambda}\,g_i(y)\,g_j(y')\,\rho_r(y-y')\,\frac{u_\lambda}{u_{|y-y'|\wedge\lambda}}\,dy\,dy'\,.
+\end{equation*}
+Its marginals are at most $Cg_i$ and~$Cg_j$, since $g_j\leq C\lambda^{-2}$ and $\int\rho_r(x)\,u_\lambda/u_{|x|\wedge\lambda}\,dx\leq Cu_\lambda/u_r$; the last bound holds because $1/u_{|x|}=1/u_r+(2\pi)^{-1}\log(r/(|x|\vee\eps))$ for $|x|\leq r$, and $\rho$ integrates the logarithm. Every factor $u_\lambda/u_{|x_i-x_j|\wedge\lambda}$ of a pair that is not designated joins positions of two different designated pairs, and it has bounded moments of every order under $\bigotimes_a\nu_a$, since every fixed power of $1+\log(\lambda/|x|)$ has an integral at most $C\lambda^2$ over~$B_\lambda$. By H\"older's inequality, the integral over~$X$ in~(a) is at most $C(u_\lambda/(\lambda^2u_r))^k\prod_aG_a$.
+
+\emph{(c) The starting positions.} Given~$H_0$, the positions $z_i$ are independent with the law $\bar m_0=m_S(H_0,\cdot)$, and the centres $\hat z_i$ are independent with the law~$\hat{\bar m}_0$ of Lemma~\ref{l.grid} at $t=S$. For $\eps\leq h\leq\lambda$ let $X_h=\min(1,Ch^2\norm{\eta_h*\bar m_0}_{L^2}^2)$, with~$C$ from Lemma~\ref{l.grid}. By that lemma, given~$H_0$, the probability that $|z_i-z_j|\leq h$ is at most~$X_h$, and $\E[G_a\,|\,H_0]\leq X_\lambda$. By~\eqref{e.tp.tail} at $s=S$, $\P(X_h>\kappa)\leq CM(h^2u/(u_h\kappa))^q$ for $0<\kappa\leq1$, and since $k-1>q$,
+\begin{equation*}
+\E\bigl[X_h^{k-1}\bigr]=\int_0^1(k-1)\kappa^{k-2}\,\P(X_h>\kappa)\,d\kappa\leq CM\Bigl(h^2\,\frac u{u_h}\Bigr)^q\,.
+\end{equation*}
+It remains to bound the expectation of the product of the factors at the start and of the~$G_a$. If all distances $|z_i-z_j|$ are at least~$\lambda$, the factors at the start equal one, and by the independence of the pairs, $\E[\prod_aG_a\,|\,H_0]\leq X_\lambda^k\leq X_\lambda^{k-1}$. Otherwise let $h=2^{-j}\lambda$, $j\geq0$, be such that the smallest distance, replaced by~$\eps$ if it is smaller, lies in $(\nf h2,h]$. On this event every factor at the start is at most $u_\lambda/u_{h/2}\leq2+j$. We take a union bound over the fewer than $n^2$ pairs $(i_0,j_0)$, keep for each only the condition $|z_{i_0}-z_{j_0}|\leq h$, and drop the at most two~$G_a$ whose designated pairs contain $i_0$ or~$j_0$. This condition and the remaining~$G_a$ concern disjoint sets of positions, so the conditional expectation of their product is at most $X_hX_\lambda^{k-2}$. By H\"older's inequality with the exponents $k-1$ and $(k-1)/(k-2)$,
+\begin{equation*}
+\E\bigl[X_hX_\lambda^{k-2}\bigr]\leq\E\bigl[X_h^{k-1}\bigr]^{\frac1{k-1}}\E\bigl[X_\lambda^{k-1}\bigr]^{\frac{k-2}{k-1}}\leq CM\Bigl(\lambda^2\,\frac u{u_\lambda}\Bigr)^q\Bigl(\frac{h^2u_\lambda}{\lambda^2u_h}\Bigr)^{\frac q{k-1}}\,.
+\end{equation*}
+The last ratio is at most $(1+j)4^{-j}$. Multiplied by $n^2(2+j)^{n^2}$, these bounds have a finite sum over~$j$, and together with~(a) and~(b) this proves~\eqref{e.tp.designated}.
+
+\emph{Step 4: closing the tail bound.} Fix $\eps\leq r\leq1$ and $K\geq A\geq1$. Since $\norm{\eta_r*m_1}_{L^2}^2\leq Cr^{-2}$ and $u/u_r\geq1$, the event in the tail bound is empty unless $K<Cr^{-2}$. So for $A\geq C$ we may assume that $T=A/K$ satisfies $r^2\leq T\leq1$; let $\lambda=\sqrt T$ and $S=1+T$. By stationarity, $m_1(H_0,\cdot)$ has the same law as $\bar m_T=m_1(H_T,\cdot)$. On~$\mathcal E^c$ we use~\eqref{e.tp.spent}. On~$\mathcal E$ we use Chebyshev's inequality of order~$k$, Lemma~\ref{l.stopped} with $s=1$, and~\eqref{e.tp.designated}:
+\begin{equation*}
+\P\Bigl[\mathcal E,\ \norm{\eta_r*\bar m_T}_{L^2}^2>K\frac u{u_r}\Bigr]\leq\Bigl(\frac{u_r}{Ku}\Bigr)^k\,2\,\E\Bigl[\int\mathcal P^w_{1,S}f\,\bar m_0^{\otimes n}\Bigr]\leq CM\Bigl(K\lambda^2\frac u{u_\lambda}\Bigr)^{-k}\Bigl(\lambda^2\frac u{u_\lambda}\Bigr)^q\,.
+\end{equation*}
+We multiply by~$K^q$ and use $K\lambda^2=A$, $u/u_\lambda\geq1$ and $k>q$:
+\begin{equation*}
+K^q\,\P\Bigl[\norm{\eta_r*m_1}_{L^2}^2>K\frac u{u_r}\Bigr]\leq CM\bigl((uA)^q+A^{q-k}\bigr)\,.
+\end{equation*}
+We choose $A\geq C$ so large that $CA^{q-k}\leq\nf14$, and then $u_\star$ so small that $C(u_\star A)^q\leq\nf14$; we also take $u_\star$ below the threshold of Proposition~\ref{p.kernel} for $n$ positions. For $K<A$ the left side is at most~$A^q$. So $M\leq\max(A^q,M/2)$, and since $M$ is finite, $M\leq A^q$.
+
+By~\eqref{e.tp.tail}, $\P[\norm{\eta_r*m_s}_{L^2}^2>Ku/u_r]\leq CK^{-q}$ for every admissible~$s$, and integrating over~$K$ gives the first bound of the proposition, since $p<q$. The second is the first at $r=\eps$.
+\end{proof}
+
+\begin{corollary}[Change of the smoothed height]\label{c.height.change}
+Let $p,u_\star$ be as in Proposition~\ref{p.energy}, let $0\leq T\leq1$, $S-T\geq1$, and $S\leq4$ unless $L=1$. If $H_0$ has the law~$\mu$ and $u\leq u_\star$, then $\mathcal Y_t$ of Lemma~\ref{l.value} satisfies $\E[\sup_{0\leq t\leq T}|\mathcal Y_t|^p]^{\nf1p}\leq C\,(uT)^{\nf12}$, with $C$ depending only on $p$ and~$\rho$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{l.value}, $\mathcal Y_t$ is the martingale $\int_0^t\int\bar m_{t'}\,dW_{t'}$ minus half of its bracket, the accumulated energy $I_t=\int_0^t\abs{\bar m_{t'}}_w^2\,dt'$. Since $S-t'$ is admissible and $H_{t'}$ has the law~$\mu$ modulo constants, Minkowski's inequality and Proposition~\ref{p.energy} give $\E[I_T^p]^{\nf1p}\leq CuT$. The Burkholder--Davis--Gundy inequality and $uT\leq1$ then give
+\begin{equation*}
+\E\Bigl[\sup_{t\leq T}|\mathcal Y_t|^p\Bigr]^{\nf1p}\leq C\,\E\bigl[I_T^p\bigr]^{\nf1{2p}}+\frac12\E\bigl[I_T^p\bigr]^{\nf1p}\leq C(uT)^{\nf12}\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{The coarse-graining step}\label{s.comparison}
+
+We prove that, on positions drawn from~$m_s$, the attraction~$w$ may be replaced by the coarse-grained attraction~$w_r$ with an error $Cur^\theta$, while each of them alone gives a term of order~$u$ (Proposition~\ref{p.comparison}). The tests are continuously differentiable real functions~$f$ on~$\T_L^n$, measured by
+\begin{equation*}
+\norm f_*=\sup_{X\in\T_L^n}\Bigl(|f(X)|+\frac{|\nabla f(X)|}{1+\sum_i|x_i|}\Bigr)\,.
+\end{equation*}
+The gradient may grow linearly in the positions, as does the drift $\nabla\log p_t$ of the bridges (Lemma~\ref{l.free}).
+
+\begin{lemma}[Free kernels]\label{l.free}
+There is an absolute constant~$C$ such that the following holds. If $1\leq s\leq4$, or $L=1$ and $s\geq1$, then for $x\in\T_L$
+\begin{equation*}
+|\nabla\log p_s(x)|\leq C(1+|x|)\,,\qquad|\partial_s\log p_s(x)|\leq C(1+|x|^2)\,.
+\end{equation*}
+If $1\leq s<t\leq s+1$, and $t\leq4$ unless $L=1$, then for $z\in\T_L$
+\begin{equation*}
+\int\bigl|\nabla_z\mathcal P_{s,t}(z,y)\bigr|\,dy\leq C\bigl(1+|z|+(t-s)^{-\nf12}\bigr)\,.
+\end{equation*}
+\end{lemma}
+
+On the plane, $\log p_s(x)=-|x|^2/(2s)-\log(2\pi s)$, and the first two bounds hold exactly. The third says that moving the end point~$z$ of a bridge by~$\delta$ changes the law of its position at the earlier smoothing time~$s$ by at most $C(1+|z|+(t-s)^{-\nf12})\,\delta$ in total variation.
+
+\begin{proof}
+We differentiate the Gaussian weights of the lifts. Let $\tilde x\in x+L\Z^2$ be the lift chosen with probability $p_s(\tilde x)/p_s(x)$, where $p_s(\tilde x)$ is the planar kernel. Differentiating the planar Gaussians,
+\begin{equation*}
+\nabla\log p_s(x)=-\E\Bigl[\frac{\tilde x}s\Bigr]\,,\qquad\partial_s\log p_s(x)=\frac12\E\Bigl[\Bigl|\frac{\tilde x}s\Bigr|^2\Bigr]-\frac1s\,.
+\end{equation*}
+Let $s\leq4$, and let $x$ also denote a shortest lift, so that $|x|$ is the distance to the origin. A lift of length at least $|x|+K$ has, relative to~$x$, the weight $\exp(-(|\tilde x|^2-|x|^2)/(2s))\leq e^{-K^2/8}$. Since $|x|\leq L/\sqrt2$ and $L\geq1$, at most $C(1+K)^2$ lifts have length at most $|x|+K$. Hence $\E[|\tilde x|^2]\leq C(1+|x|)^2$, which gives the first two bounds. If $L=1$, the Fourier series $p_s(x)=\sum_{k\in\Z^2}e^{-2\pi^2|k|^2s}e^{2\pi ik\cdot x}$ shows that $p_s\geq\nf12$ and that $\nabla p_s$ and $\partial_sp_s$ are bounded, uniformly in $s\geq1$; and $|x|\leq1$.
+
+For the third bound we use the description after~\eqref{e.transfer}: $\mathcal P_{s,t}(z,\cdot)$ is the mixture over the lifts~$\tilde z$ of~$z$, with the weights $p_t(\tilde z)/p_t(z)$, of projected Gaussians with means $s\tilde z/t$ and covariance $s(t-s)/t$ times the identity. Differentiating the weights in~$z$ gives the weights times $-\tilde z/t+\E[\tilde z/t]$, with total variation at most $2\E[|\tilde z|/t]\leq C(1+|z|)$, by the formula for $\partial_t\log p_t$ and the second bound at~$t$. The means move at the speed $s/t\leq1$, and the variances are at least $(t-s)/2$, since $t\leq2s$. A Gaussian whose mean moves at unit speed changes in total variation at the rate at most $C$ divided by its standard deviation, even before projection. This gives the term $C(t-s)^{-\nf12}$.
+\end{proof}
+
+\begin{proposition}[The coarse-graining step]\label{p.comparison}
+For every $n\geq2$ and $1\leq p<\infty$ there are $\theta,u_\star>0$ and~$C$, depending only on $n$, $p$ and~$\rho$, such that for $u\leq u_\star$, $2\eps\leq r\leq\nf18$ and $1\leq s\leq2$ (all $s\geq1$ if $L=1$)
+\begin{equation*}
+\E\Bigl[\sup_f\Bigl|\int f(X)\,(w-w_r)(x_1-x_2)\prod_{i=1}^nm_s(x_i)\,dX\Bigr|^p\Bigr]^{\nf1p}\leq C\,u\,r^\theta\,,
+\end{equation*}
+where the supremum is over the continuously differentiable functions~$f$ of $X=(x_1,\dots,x_n)$ with $|f(X)|+|\nabla f(X)|/(1+\sum_i|x_i|)\leq1$.
+\end{proposition}
+
+Here $m_s=m_s(H_0,\cdot)$ with $H_0$ distributed by~$\mu$, and the supremum is over $\norm f_*\leq1$. For a test~$f$ and a probability density~$A$ on~$\T_L$ let $\Phi_f(A)=\int f(X)\,(w-w_r)(x_1-x_2)\,A^{\otimes n}(X)\,dX$, with $w-w_r$ summed over the periods. On the plane, $w-w_r$ vanishes outside~$B_{9r/8}$, and by~\eqref{e.matching}, with $\chi$ the solution of~\eqref{e.chi} in the unit disk,
+\begin{equation*}
+\int(w-w_r)\,\chi=0\,,\qquad\int|w-w_r|\,\chi\leq\int(w+w_r)\,\chi=2u\,.
+\end{equation*}
+
+\begin{proof}
+For two attracting particles, let $q(t,y,z)$ solve $\partial_tq=(\nf14\Delta_y+\Delta_z+w(z))q$ in a cylinder~$\mathcal Q_\varrho$, in the centre~$y$ and the relative position~$z$ of the two particles, and let $U=q/\chi$. The value $U(y,0)$ at the coincidence $z=0$ disappears upon integration, since $\int(w-w_r)\chi=0$ (Section~\ref{s.strategy.step}):
+\begin{equation*}
+\int(w-w_r)(z)\,q(y,z)\,dz=\int(w-w_r)(z)\,\chi(z)\bigl(U(y,z)-U(y,0)\bigr)\,dz\,.
+\end{equation*}
+Lemma~\ref{l.contacts}, applied to $q(t,y,z)\chi(z')$, bounds the oscillation of~$U$ over~$\mathcal Q_{2r}$, so this is at most $2u\osc_{|z|\leq2r}U(y,\cdot)\leq Cu\,(r/\varrho)^\theta\osc_{\mathcal Q_\varrho}U$. For positions drawn from~$m_s$ we reach this situation in three moves. We run the stationary height for a short time~$T$ and keep the event~$\mathcal E$ of Lemma~\ref{l.stopped}, on which the mean of $|\Phi_g(m_s)|$ for one test~$g$ is at most the square root of a second moment for attracting particles. This second moment has two pairs, each with a factor $w-w_r$, and we bound it by Lemma~\ref{l.contacts}. Finally we approximate the supremum over~$f$ by finitely many tests on a mesh. The constants~$C$ below depend only on $n$, $p$ and~$\rho$.
+
+\emph{Step 1: the absolute bound and the far positions.} Let $A$ be $m_s$ or~$m_{2s}$; both smoothing times are admissible in the sense of Proposition~\ref{p.energy}. Let $\Phi_*(A)=\iint|w-w_r|(y-z)\,A(y)\,A(z)\,dy\,dz$, so that $|\Phi_f(A)|\leq\Phi_*(A)$ if $|f|\leq1$. We show
+\begin{equation}\label{e.tp.absolute}
+\E\bigl[\Phi_*(A)^{2p}\bigr]^{\nf1{2p}}\leq Cu\,.
+\end{equation}
+Indeed $w_r\leq Cu_rr^{-2}$ vanishes outside~$B_{2r}$, so by the first bound of Lemma~\ref{l.grid}
+\begin{equation*}
+\Phi_*(A)\leq v\norm{\eta_\eps*A}_{L^2}^2+Cu_r\norm{\eta_{2r}*A}_{L^2}^2\,,
+\end{equation*}
+and Proposition~\ref{p.energy} at the order~$2p$ bounds the right side by $C(v\,u/u_\eps+u_r\,u/u_{2r})\leq Cu$, since $v\leq u_\eps$ and $u_r\leq u_{2r}$.
+
+Next we show that positions far from the origin contribute little: for $A=m_s$ and $R_0\geq2$,
+\begin{equation}\label{e.tp.tails}
+\E\Bigl[\int_{\{\max_i|x_i|>R_0\}}|w-w_r|(x_1-x_2)\,A^{\otimes n}(X)\,dX\Bigr]\leq\frac{Cu}{R_0}\,.
+\end{equation}
+If $L=1$, there are no positions outside~$B_{R_0}$. Otherwise $s\leq2$, and
+\begin{equation*}
+m_s=\frac1Z\,\frac{p_s}{p_{2s}}\,m_{2s}\,,\qquad Z=e^{F_s(H_0,0)-F_{2s}(H_0,0)}\,.
+\end{equation*}
+Comparing the sums over the periods term by term, $p_s/p_{2s}\leq2e^{-|y|^2/(4s)}\leq2e^{-|y|^2/8}$, and hence $Z\leq2$. By the noiseless equation $\partial_tF_t=\nf12\Delta F_t+\nf12|\nabla F_t|^2$, translation invariance, Corollary~\ref{c.velocity} and Proposition~\ref{p.energy},
+\begin{equation*}
+\E[-\log Z]=\frac12\int_s^{2s}\E\bigl[|\nabla F_t(H_0,0)|^2\bigr]\,dt\leq\frac12\int_s^{2s}\E\bigl[\abs{m_t}_w^2\bigr]\,dt\leq Cu\,.
+\end{equation*}
+By Markov's inequality for the nonnegative variable $\log(2/Z)$, the event $Z<e^{-R_0^2/64}$ has a probability at most $C/R_0^2$. Off this event, $m_s\leq2e^{-R_0^2/64}m_{2s}$ outside~$B_{R_0/2}$. If $x_1$ or~$x_2$ lies outside~$B_{R_0}$ and $|x_1-x_2|\leq\nf98r$, both lie outside~$B_{R_0/2}$; if another position lies outside~$B_{R_0}$, it contributes only its mass $\int_{\T_L\setminus B_{R_0}}m_s$. So off the event the left side of~\eqref{e.tp.tails} is at most $Ce^{-R_0^2/64}$ times the expectations in~\eqref{e.tp.absolute} for $m_s$ and~$m_{2s}$. On the event we use the Cauchy--Schwarz inequality and~\eqref{e.tp.absolute}, and obtain $C(C/R_0^2)^{\nf12}u$.
+
+\emph{Step 2: the second moment for a localised test.} Let $\theta_0\leq1$ be the exponent of Lemma~\ref{l.contacts} for $\ell=2n-2$ further positions. On cylinders of radius $\varrho=\sqrt r$ the lemma gains the factor $(r/\varrho)^{\theta_0}=r^{\theta_0/2}$. We run the height for the time $T=r^a$ and cut off the positions at $R_0=r^{-a}$, with the small exponent $a=\theta_0/(96n)$, so that the losses from the kernel, the volume and the mesh are smaller than this gain. There is $r_0>0$, depending only on $n$ and~$\rho$, such that for $r\leq r_0$ we have $\varrho\leq\nf1{16}$, $\varrho^2\leq\nf T2$, $\varrho R_0\leq1$ and $R_0\geq2$. For $r_0<r\leq\nf18$ the proposition follows from~\eqref{e.tp.absolute}, so let $r\leq r_0$.
+
+Let $g$ be a continuously differentiable function on~$\T_L^n$ that vanishes outside $B_{2R_0}^n$, with $|g|\leq1$ and $|\nabla g|\leq Cr^{-2a}$, and let $\phi(X)=g(X)\,(w-w_r)(x_1-x_2)$. Let $S=s+T$, let $\bar m_t$ be as in Lemma~\ref{l.value} with $H_0$ distributed by~$\mu$, and let $p^w_t$ be the kernel for $2n$ positions. For $0<t\leq T$ and $X\in\T_L^{2n}$ let
+\begin{equation*}
+G_t(X)=\E\Bigl[\int\frac{p^w_t(Z,X)}{p_S(Z)}\,\bar m_0^{\otimes2n}(Z)\,dZ\Bigr]\,.
+\end{equation*}
+Up to the factor $p_{S-t}(X)$, this is the density of $2n$ positions drawn from~$\bar m_0$ and moved by the attracted transfer. It solves $\partial_tG_t=(\nf12\Delta+V)G_t$ on~$\T_L^{2n}$, and by~\eqref{e.transfer} the expected second moment is an integral against $G_T\,p_s$. We show
+\begin{equation}\label{e.tp.square}
+0\leq\E\Bigl[\int\mathcal P^w_{s,S}(\phi\otimes\phi)\,\bar m_0^{\otimes2n}\Bigr]=\int(\phi\otimes\phi)(X)\,G_T(X)\,p_s(X)\,dX\leq Cu^2\,r^{\theta_0/4}\,.
+\end{equation}
+The lower bound holds by Lemma~\ref{l.stopped}.
+
+\emph{(a) An upper bound for~$G_t$.} For $\nf T2\leq t\leq T$ we show
+\begin{equation}\label{e.tp.upper}
+0\leq G_t(X)\,p_{S-t}(X)\leq CT^{-2n}\prod_{i<j}\frac u{u_{|x_i-x_j|\wedge1}}\,.
+\end{equation}
+Since $\eps^2\leq\varrho^2\leq t\leq1$, Proposition~\ref{p.kernel} applies; we use it with $u_{\sqrt t}/u_{h\wedge\sqrt t}\leq u/u_{h\wedge1}$, and write $p_t(X-Z)\,p_{S-t}(X)/p_S(Z)=\prod_i\mathcal P_{S-t,S}(z_i,x_i)$. The kernel $\mathcal P_{S-t,S}(z,\cdot)$ has a density at most $C/T$, since its Gaussians have the variance $t(S-t)/S\geq t/2\geq T/4$. It remains to show that $\E[\int\prod_{i<j}(u/u_{|z_i-z_j|\wedge1})\,\bar m_0^{\otimes2n}(Z)\,dZ]\leq C$. By Lemma~\ref{l.grid} and Proposition~\ref{p.energy} at the smoothing time~$S$, the probability that two of the positions are within the distance $h\in[\eps,1]$ is at most $Ch^2u/u_h$. With $u/u_h\leq1+j$ for $h=2^{-j}$, summing over the dyadic scales gives, for every power~$k$,
+\begin{equation*}
+\E\Bigl[\int\Bigl(\frac u{u_{|z_i-z_j|\wedge1}}\Bigr)^k\,\bar m_0^{\otimes2n}(Z)\,dZ\Bigr]\leq1+C\sum_{j\geq0}4^{-j}(2+j)^{k+1}\leq C_k\,,
+\end{equation*}
+and H\"older's inequality bounds the expectation of the product.
+
+\emph{(b) Coordinates for the two pairs.} Write $z=x_1-x_2$ and $z'=x_{n+1}-x_{n+2}$, as vectors of length at most~$2r$ on the support of $\phi\otimes\phi$. Let $Y=(Y_1,\dots,Y_\ell)$ consist of the two centres $x_2+\nf z2$ and $x_{n+2}+\nf{z'}2$ and of the $2n-4$ other positions. The change of variables $X\mapsto(Y,z,z')$ has the Jacobian one, and on the support all entries satisfy $|Y_j|\leq3R_0$. In these variables $\nf12\Delta$ becomes $\sum_ja_j\Delta_{Y_j}+\Delta_z+\Delta_{z'}$, with $a_j=\nf14$ for the two centres and $a_j=\nf12$ for the other positions, as in Lemma~\ref{l.contacts}.
+
+\emph{(c) Close entries.} Let $N$ be the set of~$Y$ with $|Y_j|\leq3R_0$ for all~$j$ and $|Y_j-Y_{j'}|\leq10\varrho$ for some $j\neq j'$. Its volume is at most $CR_0^{2\ell}\varrho^2$. In~\eqref{e.tp.upper} the factors of the two pairs are at most $\chi(z)\chi(z')$, by~\eqref{e.chi.ratio}. Every other factor is a function of a difference $Y_j-Y_{j'}$ shifted by at most~$2r$, and each fixed power of it has an integral at most $CR_0^2$ over $|Y_j|\leq3R_0$, since $\int_{B_1}(1+\log(1/|x|))^kdx<\infty$. By H\"older's inequality and the Cauchy--Schwarz inequality against the indicator of~$N$, the part of the integral~\eqref{e.tp.square} over $Y\in N$ is at most
+\begin{equation*}
+CT^{-2n}\Bigl(\int|w-w_r|\,\chi\Bigr)^2\bigl(CR_0^{2\ell}\varrho^2\bigr)^{\nf12}\bigl(CR_0^{2\ell}\bigr)^{\nf12}\leq Cu^2\,T^{-2n}R_0^{2\ell}\,\varrho\,.
+\end{equation*}
+
+\emph{(d) Separated entries.} Fix $Y\notin N$ with $|Y_j|\leq3R_0$, and let $X_0$ be the configuration with these entries and $z=z'=0$. Consider the cylinder $\mathcal Q_\varrho$ of Lemma~\ref{l.contacts} about $(Y,0,0)$, shifted in time to end at~$T$. In it the entries of~$Y$ stay at distance at least~$8\varrho$, so every pair of positions other than the two pairs is at a distance at least $7\varrho>\eps$, and $V(X)=w(z)+w(z')$. Hence $G_t$ solves the equation of Lemma~\ref{l.contacts} in this cylinder, which lies in $[\nf T2,T]$ in time since $\varrho^2\leq\nf T2$.
+
+Let $U=G_t/(\chi(z)\chi(z'))$. In the cylinder each position moves by at most $\nf{3\varrho}2$, so $|X-X_0|\leq C\varrho$, and $|S-t-s|\leq\varrho^2$; by Lemma~\ref{l.free} and $\varrho R_0\leq1$, $|\log(p_s(X_0)/p_{S-t}(X))|\leq C\varrho(1+R_0)+C\varrho^2(1+R_0)^2\leq C$. Every factor of~\eqref{e.tp.upper} other than those of the two pairs is at most $u/u_{7\varrho}\leq1+\log(1/\varrho)$. So~\eqref{e.tp.upper} gives $p_s(X_0)\,U\leq CT^{-2n}(1+|\log r|)^C$ in the cylinder. By Lemma~\ref{l.contacts} with $\delta=2r$, the oscillation of $p_s(X_0)\,U$ over~$\mathcal Q_{2r}$ is at most $C(r/\varrho)^{\theta_0}=Cr^{\theta_0/2}$ times this bound.
+
+For $|z|,|z'|\leq2r$ we have $|X-X_0|\leq2r$, and the bounds $|\nabla g|\leq Cr^{-2a}$ and $|p_s(X)/p_s(X_0)-1|\leq Cr(1+R_0)$ give
+\begin{equation*}
+\Bigl|\frac{(g\otimes g)(X)\,G_T(X)\,p_s(X)}{\chi(z)\chi(z')}-(g\otimes g)(X_0)\,p_s(X_0)\,U(T,X_0)\Bigr|\leq CT^{-2n}(1+|\log r|)^C\bigl(r^{\theta_0/2}+r^{1-2a}\bigr)\,.
+\end{equation*}
+Now $(\phi\otimes\phi)\,G_T\,p_s$ is $(w-w_r)(z)\chi(z)\,(w-w_r)(z')\chi(z')$ times the quotient on the left. The value at~$X_0$ does not depend on $z,z'$, so it contributes this value times $(\int(w-w_r)\chi)^2=0$ to the integral over $z,z'$: this is the cancellation. The rest contributes at most $4u^2$ times the right side, and the integral over the~$Y$ with $|Y_j|\leq3R_0$ adds the factor $CR_0^{2\ell}$.
+
+\emph{(e) Conclusion.} We have $T^{-2n}R_0^{2\ell}=r^{-(6n-4)a}\leq r^{-\theta_0/16}$, and $\varrho=r^{\nf12}$ and $r^{1-2a}$ are at most~$r^{\theta_0/2}$. By~(c) and~(d), the integral in~\eqref{e.tp.square} is at most $Cu^2(1+|\log r|)^Cr^{\theta_0/2-\theta_0/16}\leq Cu^2r^{\theta_0/4}$.
+
+\emph{Step 3: the supremum over the tests.} By stationarity, $m_s=m_s(H_0,\cdot)$ has the law of $\bar m_T=m_s(H_T,\cdot)$, and we take $A=\bar m_T$. Let $\mathcal E$ be the event of Lemma~\ref{l.stopped} for $2n$ positions. For a test~$g$ as in Step~2, that lemma, Jensen's inequality and~\eqref{e.tp.square} give
+\begin{equation*}
+\E\bigl[\indc_{\mathcal E}|\Phi_g(A)|\bigr]\leq2\,\E\Bigl[\int\mathcal P^w_{s,S}(\phi\otimes\phi)\,\bar m_0^{\otimes2n}\Bigr]^{\nf12}\leq Cu\,r^{\theta_0/8}\,.
+\end{equation*}
+Take a smooth partition of unity on~$\T_L$ by functions with supports of diameter at most $2r^{2a}$ and gradients at most $Cr^{-2a}$, and keep the products $\zeta(X)=\zeta_1(x_1)\cdots\zeta_n(x_n)$ of its functions whose supports meet~$B_{R_0}^n$. There are at most $C(R_0r^{-2a})^{2n}=Cr^{-6na}$ such products, and each is a test~$g$ as in Step~2. For $\norm f_*\leq1$ let $\tilde f=\sum_\zeta f(X_\zeta)\,\zeta$, with a point~$X_\zeta$ in the support of~$\zeta$. On $B_{R_0}^n$ the kept products sum to one, and $|f-\tilde f|\leq C(1+R_0)r^{2a}\leq Cr^a$; elsewhere $|f-\tilde f|\leq2$. Since $|f(X_\zeta)|\leq1$,
+\begin{equation*}
+|\Phi_f(A)|\leq\sum_\zeta|\Phi_\zeta(A)|+Cr^a\,\Phi_*(A)+2\int_{\{\max_i|x_i|>R_0\}}|w-w_r|(x_1-x_2)\,A^{\otimes n}(X)\,dX\,.
+\end{equation*}
+We take the supremum over~$f$ and then the expectation. On~$\mathcal E$ the sum has an expectation at most $Cr^{-6na}u\,r^{\theta_0/8}$, and the other two terms are at most $Cur^a$ and $Cu/R_0=Cur^a$ by~\eqref{e.tp.absolute} and~\eqref{e.tp.tails}. On~$\mathcal E^c$ we use $\sup_f|\Phi_f(A)|\leq\Phi_*(A)$, the Cauchy--Schwarz inequality, \eqref{e.tp.absolute}, and $\P(\mathcal E^c)\leq2n(2n+1)\E[\int_0^T\abs{\bar m_t}_w^2dt]\leq CuT$, by Proposition~\ref{p.energy}. Since $6na=\theta_0/16$,
+\begin{equation*}
+\E\Bigl[\sup_f|\Phi_f(A)|\Bigr]\leq Cu\bigl(r^{\theta_0/16}+r^a+T^{\nf12}\bigr)\leq Cu\,r^{\nf a2}\,.
+\end{equation*}
+The supremum may be taken over a countable dense set of tests. By~\eqref{e.tp.absolute}, $\sup_f|\Phi_f(A)|\leq\Phi_*(A)$ is at most $Cu$ in~$L^{2p}$. Interpolating between $L^1$ and~$L^{2p}$, its norm in~$L^p$ is at most $Cu\,r^\theta$ with $\theta=a/(2(2p-1))$.
+\end{proof}
+
+\subsection{One interval}\label{s.interval}
+
+We carry out the expansion of Section~\ref{s.strategy.interval} over one interval of time $T\leq1$, to every order, with each insertion coarse-grained to its own range~$r_j$ (Proposition~\ref{p.interval}).
+
+\paragraph{The algebra of the weights.} To keep the powers of~$\mathcal Y_T$ up to the degree~$k$, we compute in the algebra $\R[\mathsf z]/(\mathsf z^{k+1})$. In it $e^{\mathsf zy}=\sum_{i\leq k}(\mathsf zy)^i/i!$ has the derivatives $\mathsf z\,e^{\mathsf zy}$ and $\mathsf z^2e^{\mathsf zy}$ in~$y$, so the proof of Lemma~\ref{l.value} applies verbatim, and~\eqref{e.weighted} holds for~$\mathsf z$ in the algebra. For elements of the algebra, and for functions and measures with values in it, we sum absolute values, norms and total variations over the $k+1$ coefficients; then $|ab|\leq|a|\,|b|$ and $|e^{\mathsf zy}|\leq(1+|y|)^k$.
+
+We approximate the conditional measure $\E[e^{\mathsf z\mathcal Y_T}\,\bar m_T^{\otimes n}\,|\,H_0]$ on~$\T_L^n$, with $S=s+T$, by trial measures that depend on the height only through $\bar m_0=m_{s+T}(H_0,\cdot)$. They iterate Duhamel's formula with a coarse-grained attraction in each insertion, and the ranges decrease quickly, since the gradient produced by the earlier insertions determines how small the next range must be.
+
+\begin{definition}[Trial measure]\label{d.trial}
+Let $H_0$ be a continuous height, $s\geq1$, $0\leq T\leq1$, integers $n,k\geq0$, $J,N\geq1$, and $3\leq\alpha_0<\dots<\alpha_{J-1}$, and let $r_j=e^{-\alpha_jN}$ for $j<J$. For a test $f$ of $n$ positions let $f_0(t)=\mathcal P_{s,s+t}f$ and
+\begin{equation*}
+f_{j+1}(t)=\int_0^t\mathcal P_{s+t',s+t}\,\mathcal I^{w_{r_j}}_{n+2j,\mathsf z}\,f_j(t')\,dt'\qquad(0\leq t\leq T,\ j<J)\,.
+\end{equation*}
+The trial measures $\mathcal T_i=\mathcal T_i(H_0)$, $0\leq i\leq J$, are the measures on~$\T_L^n$ with values in $\R[\mathsf z]/(\mathsf z^{k+1})$ such that
+\begin{equation*}
+\int f\,d\mathcal T_i=\sum_{j=0}^i\int f_j(T)\,m_{s+T}(H_0,\cdot)^{\otimes(n+2j)}\,.
+\end{equation*}
+\end{definition}
+
+The function $f_j(t)$ is a test of $n+2j$ positions. It is obtained from~$f$ by the free transfer, interrupted at $j$ times by an insertion, which adds two positions by~\eqref{e.insertion}; the insertion applied to~$f_{j'}$ has the attraction~$w_{r_{j'}}$ of range~$r_{j'}$. For $i=1$, $\mathsf z=0$ and $s+T=S$,
+\begin{equation*}
+\int f\,d\mathcal T_1=\int\mathcal P_{s,S}f\,\bar m_0^{\otimes n}+\int_0^T\!\!\int\mathcal P_{s+t',S}\,\mathcal I^{w_{r_0}}_{n,0}\,\mathcal P_{s,s+t'}f\;\bar m_0^{\otimes(n+2)}\,dt'\,,
+\end{equation*}
+which is Duhamel's formula after~\eqref{e.tp.exact} with $w$ replaced by~$w_{r_0}$, and with the positions at the time $t=T-t'$ of the insertion drawn from~$\bar m_0$ and moved by the free transfer instead of drawn from~$\bar m_t$.
+
+\begin{proposition}[One interval]\label{p.interval}
+For all integers $J\geq1$ and $n,k\geq0$ and every $1\leq p<\infty$ there are $3\leq\alpha_0<\dots<\alpha_{J-1}$, $u_\star>0$ and~$C$, depending only on $J,n,k,p$ and~$\rho$, such that the following holds whenever $u\leq u_\star$. Let $N\geq1$ be an integer and $0\leq T\leq1$, and let either $s=1$, or $L=1$ and $s\geq1$. Let $\bar m_t,\mathcal Y_t$ be as in Lemma~\ref{l.value} with $S=s+T$ and $H_0$ distributed by~$\mu$, and $\mathcal T_i$ as in Definition~\ref{d.trial}. Then for $0\leq i\leq J$
+\begin{equation*}
+\E\Bigl[\Bigl\|\E\bigl[e^{\mathsf z\mathcal Y_T}\,\bar m_T^{\otimes n}\,\big|\,H_0\bigr]-\mathcal T_i\Bigr\|_{\mathrm{TV}}^p\Bigr]^{\nf1p}\leq C(1+N)^C\bigl(u^{i+1}+u\,e^{-N}\bigr)\,,
+\end{equation*}
+with $e^{\mathsf z\mathcal Y_T}$ computed in $\R[\mathsf z]/(\mathsf z^{k+1})$.
+\end{proposition}
+
+So the law of $n$ positions drawn from~$m_s(H_T,\cdot)$, weighted by the powers of~$\mathcal Y_T$ up to the degree~$k$, is given up to the order~$u^i$ by the trial measures, with an error~$u\,e^{-N}$ from the coarse-graining.
+
+\begin{proof}
+Section~\ref{s.strategy.interval} iterates Duhamel's formula after~\eqref{e.tp.exact}, and replaces~$w$ by~$w_{r_j}$ in the insertion applied to~$f_j$ by Proposition~\ref{p.comparison}. We do all steps at once, running the terms of the trial measure backwards in time along the flow. Let
+\begin{equation*}
+Q_t=e^{\mathsf z\mathcal Y_t}\sum_{j=0}^i\int f_j(T-t)\,\bar m_t^{\otimes(n+2j)}\,,\qquad 0\leq t\leq T\,.
+\end{equation*}
+Then $Q_0=\int f\,d\mathcal T_i$, and $Q_T=e^{\mathsf z\mathcal Y_T}\int f\,\bar m_T^{\otimes n}$ since $f_0(0)=f$ and $f_j(0)=0$ for $j\geq1$. By Lemma~\ref{l.value}, the source term of~$f_{j+1}$ cancels the insertion with~$w_{r_j}$ in the drift of the $j$-th term, and $dQ_t=e^{\mathsf z\mathcal Y_t}\mathcal R_t\,dt+{}$martingale, with
+\begin{equation*}
+\mathcal R_t=\sum_{j<i}\int\bigl(\mathcal I_{n+2j,\mathsf z}-\mathcal I^{w_{r_j}}_{n+2j,\mathsf z}\bigr)f_j(T-t)\,\bar m_t^{\otimes(n+2j+2)}+\int\mathcal I_{n+2i,\mathsf z}f_i(T-t)\,\bar m_t^{\otimes(n+2i+2)}\,.
+\end{equation*}
+The last term is at most $Cu^{i+1}(1+N)^i$ in~$L^p$, since $\norm{f_i}_\infty\leq Cu^i(1+N)^i$ and the energy of~$\bar m_t$ is of order~$u$. Each difference is bounded by Proposition~\ref{p.comparison}, by $\norm{f_j(T-t)}_*$ times $u\,r_j^{\theta}$, and $\norm{f_j(T-t)}_*\leq Cu^je^{A_jN}(1+(T-t)^{-\nf12})$, which is integrable in~$t$. We choose~$\alpha_j$ so large that $r_j^\theta=e^{-\theta\alpha_jN}$ beats $e^{A_jN}$.
+
+\emph{Step 1: the size of the trial tests.} For the total variation it suffices to test each coefficient against a countable family of smooth real functions~$f$ that is dense in the unit ball of the continuous functions with the supremum norm. So let $f$ be smooth with $|f|\leq1$. We show, for $0<\tau\leq T$ and $j\leq J$,
+\begin{equation}\label{e.tp.trialbounds}
+\norm{f_j(\tau)}_\infty\leq C\,u^j(1+N)^j\,,\qquad\norm{f_j(\tau)}_*\leq C\,u^je^{A_jN}\bigl(1+\tau^{-\nf12}\bigr)\,,
+\end{equation}
+where $A_0=0$ and $A_{j+1}=2\alpha_j+1$. The constants for~$f_j$ depend only on $J,n,k,\rho$ and the~$\alpha_{j'}$ with $j'<j$.
+
+By the description after~\eqref{e.transfer}, for $0\leq t'<\tau$ the kernel $\mathcal P_{s+t',s+\tau}(z,\cdot)$ has a density at most $C/(\tau-t')$, since $s+\tau\leq2(s+t')$ and $\tau-t'\leq1$. The function~$w_{r_j}$ is nonnegative, with integral at most~$u$ and maximum at most $Cu\,r_j^{-2}$; this holds also if $r_j<2\eps$, where $w_{r_j}=w$. In the insertion $\mathcal I^{w_{r_j}}_{n+2j,\mathsf z}g$, the test~$g$ is multiplied by the attraction of one pair, with coefficients that are bounded polynomials in~$\mathsf z$. The free transfer moves the two positions of the pair independently, so $\mathcal P_{s+t',s+\tau}[w_{r_j}(x_a-x_b)]\leq\min(Cu\,r_j^{-2},Cu/(\tau-t'))\leq Cu/(r_j^2+\tau-t')$, and the integral over $0\leq t'\leq\tau$ is at most $Cu\log(1+\tau/r_j^2)\leq Cu(1+\alpha_jN)$. By induction over~$j$ this proves the first bound of~\eqref{e.tp.trialbounds}.
+
+For the gradient, Lemma~\ref{l.free} gives $|\nabla\mathcal P_{s+t',s+\tau}g(Z)|\leq C\norm g_\infty(1+\sum_i|z_i|+(\tau-t')^{-\nf12})$, since $1\leq s+t'<s+\tau\leq s+t'+1$, and $s+\tau\leq2$ unless $L=1$. For $j=0$ this is the second bound. For $j+1$ we differentiate under the integral in Definition~\ref{d.trial}, and use $\norm{\mathcal I^{w_{r_j}}_{n+2j,\mathsf z}f_j(t')}_\infty\leq Cu\,r_j^{-2}\norm{f_j(t')}_\infty\leq Cu^{j+1}e^{2\alpha_jN}(1+N)^j$. Since $\int_0^\tau(1+(\tau-t')^{-\nf12})\,dt'\leq3$ and $(1+N)^j\leq C_je^N$, we obtain $\norm{f_{j+1}(\tau)}_*\leq Cu^{j+1}e^{(2\alpha_j+1)N}$, which is~\eqref{e.tp.trialbounds}.
+
+\emph{Step 2: the drift of~$Q_t$.} If $T=0$, both measures equal $m_s(H_0,\cdot)^{\otimes n}$, so let $T>0$. At fixed parameters, $f$ and all attractions are smooth, and by~\eqref{e.transfer} and Duhamel's formula the~$f_j$ are classical solutions up to the time zero of $(\partial_\tau-\mathcal D_{s+\tau})f_0=0$ and $(\partial_\tau-\mathcal D_{s+\tau})f_{j+1}=\mathcal I^{w_{r_j}}_{n+2j,\mathsf z}f_j$, with $f_0(0)=f$ and $f_{j+1}(0)=0$. By Proposition~\ref{p.field}, $H_0$ is almost surely smooth, so Lemma~\ref{l.value} applies. For the $j$-th term of~$Q_t$, with $\tau=T-t$ and $S-t=s+\tau$, we have $(\partial_t+\mathcal D_{S-t})f_j(T-t)=-(\partial_\tau-\mathcal D_{s+\tau})f_j(\tau)$. So by~\eqref{e.weighted} its drift is $e^{\mathsf z\mathcal Y_t}$ times $\int\mathcal I_{n+2j,\mathsf z}f_j(\tau)\,\bar m_t^{\otimes(n+2j+2)}$ minus, if $j\geq1$, $\int\mathcal I^{w_{r_{j-1}}}_{n+2j-2,\mathsf z}f_{j-1}(\tau)\,\bar m_t^{\otimes(n+2j)}$. Summing over $j\leq i$ gives the drift $e^{\mathsf z\mathcal Y_t}\mathcal R_t$. The martingale part has conditional mean zero: by Lemma~\ref{l.value} and~\eqref{e.tp.trialbounds}, its bracket is at most a constant, depending on the fixed parameters, times $\int_0^T(1+|\mathcal Y_t|)^{2k}dt$, and $\int_0^T\abs{\bar m_t}_w^2dt\leq Tw(0)$ gives all moments of $\sup_{t\leq T}|\mathcal Y_t|$.
+
+\emph{Step 3: the change of the attraction.} For $j<J$ let $E_j(\bar m_t)$ be the supremum in Proposition~\ref{p.comparison} for $n+2j+2$ positions, the density~$\bar m_t$ and the range~$r_j$, and $E_j=0$ if $r_j<2\eps$. Against $\bar m_t^{\otimes(n+2j+2)}$, every pair in~\eqref{e.insertion} may be moved to the first two positions by a permutation, and a test extended as a constant in two further positions keeps its norm $\norm\cdot_*$ or decreases it. Hence each difference in~$\mathcal R_t$ is at most $C\norm{f_j(T-t)}_*\,E_j(\bar m_t)$. We have $r_j\leq e^{-3}<\nf18$, and $1\leq S-t\leq2$ unless $L=1$. Since $H_t$ has the law~$\mu$ modulo constants, Proposition~\ref{p.comparison} at the order~$2p$ gives $\E[E_j(\bar m_t)^{2p}]^{\nf1{2p}}\leq Cu\,e^{-\theta_j\alpha_jN}$, with $\theta_j>0$ depending only on $n,j,p$ and~$\rho$. We choose $3\leq\alpha_0<\dots<\alpha_{J-1}$ one after the other with $\theta_j\alpha_j\geq A_j+1$; this is possible since $A_j$ depends only on the earlier~$\alpha_{j'}$. Then we choose $u_\star$ and~$C$. All depend only on $J,n,k,p$ and~$\rho$, and are fixed before $N,T,s,\eps,L$ and~$v$.
+
+\emph{Step 4: the total variation.} The last insertion in~$\mathcal R_t$ multiplies $f_i(T-t)$ by $w\geq0$, and the integral of $w(x_a-x_b)$ against two independent positions drawn from~$\bar m_t$ is $\abs{\bar m_t}_w^2$. With~\eqref{e.tp.trialbounds}, the drift of~$Q_t$ is, for every~$f$, at most
+\begin{equation*}
+B_t=C(1+|\mathcal Y_t|)^k\Bigl(\sum_{j<i}u^je^{A_jN}\bigl(1+(T-t)^{-\nf12}\bigr)E_j(\bar m_t)+u^i(1+N)^i\abs{\bar m_t}_w^2\Bigr)\,.
+\end{equation*}
+The difference of the two measures, tested against~$f$, is $\E[Q_T-Q_0\,|\,H_0]$, so its total variation, a sum over the $k+1$ coefficients, is at most $(k+1)\,\E[\int_0^TB_t\,dt\,|\,H_0]$. By Jensen's inequality for the conditional expectation it remains to bound $\int_0^TB_t\,dt$ in~$L^p$. Corollary~\ref{c.height.change} at the order~$2p(k+1)$ bounds $(1+\sup_{t\leq T}|\mathcal Y_t|)^k$ in~$L^{2p}$, and Step~3 and Proposition~\ref{p.energy} bound the other factors in~$L^{2p}$. By H\"older's and Minkowski's inequalities and $\int_0^T(1+(T-t)^{-\nf12})\,dt\leq3$,
+\begin{equation*}
+\E\Bigl[\Bigl(\int_0^TB_t\,dt\Bigr)^p\Bigr]^{\nf1p}\leq C\sum_{j<i}u^{j+1}e^{(A_j-\theta_j\alpha_j)N}+Cu^{i+1}(1+N)^i\leq C(1+N)^J\bigl(u\,e^{-N}+u^{i+1}\bigr)\,.\qedhere
+\end{equation*}
+\end{proof}

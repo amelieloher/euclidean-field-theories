@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.Bridge.Challenge",
+  "solution_module": "Comparator.Bridge.Solution",
+  "theorem_names": [
+    "YMFlowChallenge.bridge"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

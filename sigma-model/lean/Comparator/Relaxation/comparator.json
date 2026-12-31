@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.Relaxation.Challenge",
+  "solution_module": "Comparator.Relaxation.Solution",
+  "theorem_names": [
+    "SigmaModelComparator.Relaxation.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

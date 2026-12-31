@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.M4.Challenge",
+  "solution_module": "Comparator.M4.Solution",
+  "theorem_names": [
+    "YMFlowChallenge.rootM4"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

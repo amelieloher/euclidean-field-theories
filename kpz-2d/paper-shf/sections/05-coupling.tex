@@ -1,0 +1,131 @@
+\section{The coupling on the stationary measure}\label{s.coupling}
+
+We prove Theorem~\ref{t.B}. The measurements of Definition~\ref{d.meas} are means of functions of the stationary measure and of its two futures. We show that they are the limits of the measurements of~\cite{ALweak,ALstrong} for the stationary height of the mollified equation, and then pass the theorems of the two companion papers to the limit. Two points need an argument. The effective noise is an integral of a covariance over the plane, and we need a bound on the covariance that is uniform in the smoothing length and integrable. The running coupling of~\cite{ALweak} must be computed to second order in~$v$, since in the critical window its inverse differs from~$1/v$ by a constant that enters the limit.
+
+By the reduction at the beginning of Section~\ref{s.stat.setting}, and since the measurements do not change with the unit of length, we may assume $\theta=\theta_*$, so that $R_*=1$ and $\bar R=e^{I_\rho}$. Throughout the section $(\eps_k,v_k,L_k)$ is a sequence as in~\eqref{e.seq}, $(k_j)$ is a subsequence as in Proposition~\ref{p.stationary}, and $\nu_0$, $Z^i$ and $\nu^i_t$ are the limits of Corollary~\ref{c.two}. Constants depend only on~$\rho$.
+
+\subsection{The running coupling in the critical window}\label{s.coup.u}
+
+The running coupling~$u_R$ of~\cite[(1.14), (2.11)]{ALweak} for the parameters $(\eps,v)$ is defined by the problem for two particles: $\chi$ solves $\Delta\chi+w\chi=0$ in the disk~$B_R$ with $\chi=1$ on its boundary, and $u_R=\int w\chi$. It satisfies
+\begin{equation}\label{e.u.W}
+\frac1{u_R}=\frac1{u_\eps}-\frac1{2\pi}\log\frac R\eps\,,
+\end{equation}
+where $u_\eps$ depends only on $v$ and~$\rho$.
+
+\begin{lemma}[The running coupling in the window]\label{l.u}
+Let $I_\rho$ be the number of~\eqref{e.intro.tsai}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item As $v\to0$, $u_\eps=v-(I_\rho/2\pi)\,v^2+O(v^3)$.
+\item For the sequence~\eqref{e.seq} and $0<R<e^{I_\rho}$, the running coupling~$u^{(k)}_R$ for the parameters $(\eps_k,v_k)$ is defined and positive for large~$k$, and
+\begin{equation*}
+u^{(k)}_R\longrightarrow u_R=\frac{2\pi}{\log(e^{I_\rho}/R)}\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By scaling let $\eps=1$. Then $\chi$ solves $\Delta\chi+v\rho\chi=0$ in the unit disk with $\chi=1$ on the boundary, and $u_1=v\int\rho\chi$. Let $\mathcal G$ be the inverse of~$-\Delta$ on the unit disk with zero boundary values, so that $\chi=1+v\,\mathcal G(\rho\chi)$. By~\cite[Proposition~5.4]{ALweak} with $R=\eps$, $1\leq\chi\leq1+Cv$ for small~$v$. Hence $\chi=1+v\,\mathcal G\rho+O(v^2)$ uniformly, and $u_1=v+v^2\int\rho\,\mathcal G\rho+O(v^3)$.
+
+The kernel of~$\mathcal G$ is $(2\pi)^{-1}(-\log|x-y|+\log(|y|\,|x-y^*|))$ with $y^*=y/|y|^2$. For fixed~$y$ the second term is harmonic in~$x$ in the unit disk, and $\rho$ is radial with integral one, so by the mean value property its integral against~$\rho(x)\,dx$ is $(2\pi)^{-1}\log(|y|\,|y^*|)=0$. So $\int\rho\,\mathcal G\rho=-I_\rho/(2\pi)$.
+
+(ii) Here $1/v_k=(2\pi)^{-1}\log(\nf1{\eps_k})$. By~(i), $1/u_{\eps_k}-1/v_k\to I_\rho/(2\pi)$, and by~\eqref{e.u.W}
+\begin{equation*}
+\frac1{u^{(k)}_R}=\Bigl(\frac1{u_{\eps_k}}-\frac1{v_k}\Bigr)+\frac1{2\pi}\log\frac1R\longrightarrow\frac1{2\pi}\bigl(I_\rho-\log R\bigr)\,.
+\end{equation*}
+The limit is positive for $R<e^{I_\rho}$, so for large~$k$ the conditions of~\cite[Proposition~5.4]{ALweak}, that $v_k$ is small and $u_{\eps_k}\log(R/\eps_k)<2\pi$, hold.
+\end{proof}
+
+\subsection{The covariance at every radius}\label{s.coup.dom}
+
+For the stationary solution on a torus, with its two futures $H^1,H^2$ as in Corollary~\ref{c.two}, let $T=R^2$ and, as in~\cite[Section~7.4]{ALstrong},
+\begin{equation}\label{e.kappa.k}
+\kappa_T(y)=\E\bigl[\Cov[F_T(H_T,0),F_T(H_T,y)\,|\,H_0]\bigr]=\frac12\,\E\bigl[U(0)\,U(y)\bigr]\,,\quad U(y)=F_T(H^1_T,y)-F_T(H^2_T,y)\,.
+\end{equation}
+The second equality is~\cite[(7.17)]{ALstrong}: given~$H_0$ the two futures are independent with the same law. The next lemma is the domination that the effective noise needs. Its bounds are uniform in the smoothing length at every radius, because they use only the one-sided condition~\eqref{e.window.one}.
+
+\begin{lemma}[The covariance at every radius]\label{l.dom}
+In units of~$R_*$, let $0<v\leq1$, $R\geq\eps$ and $L\geq8R$, and let $T=R^2$. There is~$C(R)$, depending only on~$\rho$ and on $\log_+R$, such that for $y\in[-\nf L2,\nf L2)^2$
+\begin{equation}\label{e.dom}
+1\leq\NN_R\leq C(R)\,,\qquad0\leq\kappa_T(y)\leq C(R)\Bigl(1+\frac{|y|}R\Bigr)^{-3}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At the radius one, $U(0)$ and~$U(y)$ depend, up to an error $C(p)|y|^{-p}$ in~$L^2$, only on the noise within the distance~$\nf{|y|}4$ of $0$ and of~$y$, because the paths of $F_1(H_1,0)$ and $F_1(H_1,y)$ leave these disks with probability at most $C(p)|y|^{-4p}$; the two regions are disjoint. This is the argument of the first step of the proof of~\cite[Lemma~7.11]{ALstrong}, which uses only~\eqref{e.window.one}; we repeat it.
+
+We take~$R$ as the unit of length. The measurements and the covariance do not change~\cite[proof of Corollary~1.3]{ALstrong}, $\kappa_T(y)$ becomes $\kappa_1(y/R)$, the smoothing length becomes $\eps/R\leq1$, the side $L/R\geq8$, and~\eqref{e.window.one} holds with $V'=1+(2\pi)^{-1}\log_+R$, since $1/v-(2\pi)^{-1}\log(R/\eps)=(2\pi)^{-1}\log(\nf1R)$. So let $R=T=1$. By~\cite[Lemma~4.7]{ALstrong}, for $0\leq t\leq2$, $1\leq b\leq2$, $x\in\R^2$ and $z\geq1$,
+\begin{equation}\label{e.input2}
+\|F_b(H_t,x)-F_1(H_0,x)\|_p\leq C(p)\,,\qquad\P_*\Bigl[\sup_{0\leq u\leq t+b}|Y_u-x|>z\Bigr]\leq C(p)\,z^{-p}\,,
+\end{equation}
+where $Y$ is the path of $F_b(H_t,x)$. With $t=0$ and $b\in\{1,2\}$, the identity $\NN_1=1+\E[F_2(H_0,0)-F_1(H_0,0)]/\log2\geq1$ of~\cite[(7.23)]{ALstrong} gives $1\leq\NN_1\leq C$.
+
+By~\eqref{e.input2}, $\|U(y)\|_4\leq C$. Given~$H_0$, each $F_1(H^i_1,y)-F_1(H_0,y)$ is a nondecreasing function of the noise~$W^i$, and $U(y)$ is the difference of these functions for $i=1,2$, so $\kappa_1\geq0$ by~\cite[Lemma~4.10(ii)]{ALstrong}. If $|y|<4$, then $2\kappa_1(y)\leq\|U(0)\|_2\|U(y)\|_2\leq C$.
+
+Let $|y|\geq4$. As for~\cite[(7.19)]{ALstrong}, for $x\in\{0,y\}$ let $\tilde U(x)$ be $U(x)$ computed after the white noises have been replaced by independent copies outside the points of space-time, up to the time one, within the distance~$\nf\eps8$ of the disk $B_{|y|/4}(x)$. These two sets are disjoint, so $\tilde U(0)$ and~$\tilde U(y)$ are independent and centred given~$H_0$. By~\cite[Lemma~4.9]{ALstrong}, whose two inputs are $\|U(x)\|_4\leq C$ and the probability that the path of $F_1(H^i_1,x)$ leaves $B_{|y|/4}(x)$, which is at most $C(p)|y|^{-4p}$ by~\eqref{e.input2}, we have $\|U(x)-\tilde U(x)\|_2\leq C(p)|y|^{-p}$. Hence
+\begin{equation*}
+2\kappa_1(y)=\E\bigl[(U(0)-\tilde U(0))\,U(y)\bigr]+\E\bigl[\tilde U(0)\,(U(y)-\tilde U(y))\bigr]\leq C\,|y|^{-3}\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{The measurements of the limit}\label{s.coup.conv}
+
+We write $\NN^{(k)}_R$, $\VV^{(k)}_R$, $\QQ^{(k)}_R$, $g^{(k)}_R$ for the measurements of~\cite[Definition~1.1]{ALweak}, which are those of~\cite[Definition~1.2]{ALstrong}, for the stationary solution with the parameters $(\eps_k,v_k,L_k)$, and $\kappa^{(k)}_T$ for its covariance~\eqref{e.kappa.k}.
+
+\begin{proposition}[Convergence of the measurements]\label{p.meas}
+For every $R>0$ the numbers of Definition~\ref{d.meas} are well defined and finite, and with $T=R^2$
+\begin{align}
+&\NN_R=1+\frac{\E\bigl[F_{2T}(\nu_0,0)-F_T(\nu_0,0)\bigr]}{\log2}\geq1\,,\label{e.N.id}\\
+&\kappa_T(y)=\E\bigl[\Cov[F_T(\nu_T,0),F_T(\nu_T,y)\,|\,\nu_0]\bigr]\,,\qquad0\leq\kappa_T(y)\leq C(R)\Bigl(1+\frac{|y|}R\Bigr)^{-3}\,,\label{e.kappa.id}
+\end{align}
+with $C(R)=C$ for $R\leq1$. Along~$(k_j)$, for every $R>0$ and $y\in\R^2$,
+\begin{equation*}
+\NN^{(k)}_R\to\NN_R\,,\qquad\kappa^{(k)}_T(y)\to\kappa_T(y)\,,\qquad\VV^{(k)}_R\to\VV_R\,,\qquad\QQ^{(k)}_R\to\QQ_R\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Let $k$ be so large that $\eps_k\leq R$ and $L_k\geq8R$.
+
+\emph{Step 1.} $\NN^{(k)}_R\to\NN_R$, and~\eqref{e.N.id} holds. By~\cite[(7.23)]{ALstrong} and~\eqref{e.dict}, $\NN^{(k)}_R=1+\E[F_{2T}(\nu^{(k)}_0,0)-F_T(\nu^{(k)}_0,0)]/\log2\geq1$. By Proposition~\ref{p.stationary}\ref{a3} the difference converges in law to $F_{2T}(\nu_0,0)-F_T(\nu_0,0)$, and by~\eqref{e.unif.M} it is bounded in~$L^2$, so the means converge. For the limit, $\partial_sp_s(y)=(|y|^2/(2s^2)-1/s)\,p_s(y)$ and $|\partial_sp_s|\leq C(s)\,p_{2s}$, with $\int p_{2s}\,d\nu_0<\infty$. So we may differentiate under the integral, and $\int(|y|^2/2s)\,m^0_s(\nu_0;dy)=1+s\,\partial_sF_s(\nu_0,0)$. Integrating against~$ds/s$ over $[T,2T]$ and taking the mean gives~\eqref{e.N.id}.
+
+\emph{Step 2.} $\kappa^{(k)}_T(y)\to\kappa_T(y)$, and the identity in~\eqref{e.kappa.id} holds. Let $U^{(k)}(y)=F_T(\nu^{(k),1}_T,y)-F_T(\nu^{(k),2}_T,y)$, which is the variable~$U(y)$ of~\eqref{e.kappa.k}, and $U(y)=F_T(\nu^1_T,y)-F_T(\nu^2_T,y)$. By Corollary~\ref{c.two}, with the tests $p_T$ and $p_T(y-\cdot)$ at the time~$T$ for both futures, and since the limits are positive, $(U^{(k)}(0),U^{(k)}(y))$ converges in law to $(U(0),U(y))$. By~\eqref{e.unif.M} these variables are bounded in~$L^4$, uniformly in~$k$. So the products are uniformly integrable, and $\kappa^{(k)}_T(y)\to\nf12\E[U(0)U(y)]$, which is~$\kappa_T(y)$ by Definition~\ref{d.meas}. By Corollary~\ref{c.two}, given~$\nu_0$ the pairs $(F_T(\nu^i_T,0),F_T(\nu^i_T,y))$, $i=1,2$, are independent with the same law, and they are square integrable. So $\nf12\E[U(0)U(y)\,|\,\nu_0]$ is the conditional covariance, as for~\eqref{e.kappa.k}.
+
+\emph{Step 3.} $\VV^{(k)}_R\to\VV_R$ and $\QQ^{(k)}_R\to\QQ_R<\infty$. The denominator of~$\VV^{(k)}_R$ in~\cite[(1.11)]{ALweak} is $\int_T^{2T}(\rho_{\eps_k}*p_{2s})(0)\,ds$ with the heat kernel of the torus, and it converges to $\int_T^{2T}ds/(4\pi s)=\log2/(4\pi)$. With Step~2 at $y=0$, $\VV^{(k)}_R\to\VV_R$. By~\cite[(3.2)]{ALweak},
+\begin{equation*}
+\QQ^{(k)}_R=\frac1T\int_{[-L_k/2,L_k/2)^2}\kappa^{(k)}_T(y)\,dy\,.
+\end{equation*}
+By~\eqref{e.dom}, $0\leq\kappa^{(k)}_T(y)\leq C(R)(1+|y|/R)^{-3}$ on the square, uniformly in~$k$. So the limit satisfies the bound in~\eqref{e.kappa.id}, and dominated convergence gives the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.B}}\label{s.coup.proof}
+
+Part~(i) is Proposition~\ref{p.meas}, together with $g_R>0$, which is shown at the end.
+
+For the threshold, let $C\geq1$ be the constant and $\fc_0,\fc_1$ the numbers of~\cite[Proposition~6.16]{ALweak}. We choose $u_\star>0$ so small that $2u_\star$ is at most the threshold of that proposition and that $u_\star(1+|\fc_0|+|\fc_1|+C)\leq1$; this~$C$ is the constant of~\eqref{e.B.second}. Let $R_e=e^{I_\rho}e^{-2\pi/u_\star}$, so that $u_R\leq u_\star$ if and only if $R\leq R_e$. For $0<R\leq R_e$ and large~$k$ we have $\eps_k\leq R\leq L_k$ and $0<u^{(k)}_R\leq2u_\star$, by Lemma~\ref{l.u}, so the proposition applies to the parameters $(\eps_k,v_k,L_k)$ at the radius~$R$.
+
+\emph{Part~\textup{(ii)}.} By~\cite[Proposition~6.16]{ALweak}, for large~$k$ and with a rate $c>0$,
+\begin{gather*}
+|\NN^{(k)}_R-1|\leq C\,u^{(k)}_R\,,\qquad|\VV^{(k)}_R-u^{(k)}_R|+|\QQ^{(k)}_R-u^{(k)}_R|\leq C\,\bigl(u^{(k)}_R\bigr)^2\,,\\
+\Bigl|\frac1{g^{(k)}_R}-\frac1{u^{(k)}_R}-\fc_0-\fc_1u^{(k)}_R\Bigr|\leq C\,\Bigl(\bigl(u^{(k)}_R\bigr)^2+\Bigl(\frac{\eps_k}R\Bigr)^c+\Bigl(\frac R{L_k}\Bigr)^c\Bigr)\,.
+\end{gather*}
+Letting $k\to\infty$ with Proposition~\ref{p.meas} and Lemma~\ref{l.u} gives~\eqref{e.B.meas} and~\eqref{e.B.second}: the errors in $\eps_k/R$ and $R/L_k$ vanish in the limit. In particular $g_R>0$ for $R\leq R_e$.
+
+For the sum~\eqref{e.B.flow} let $u_n=u_{2^nR_0}$ and $g_n=g_{2^nR_0}$ for $i\leq n\leq j$, so that $u_n\leq u_j\leq u_\star$, and let $e_n=1/g_n-1/u_n-\fc_0-\fc_1u_n$, so that $|e_n|\leq Cu_n^2$. Since $1/u_n-1/u_{n+1}=\log2/(2\pi)$,
+\begin{equation*}
+\frac1{g_{n+1}}-\frac1{g_n}+\frac{\log2}{2\pi}=\fc_1\,(u_{n+1}-u_n)+e_{n+1}-e_n\,,\qquad u_n\,u_{n+1}=\frac{2\pi}{\log2}\,(u_{n+1}-u_n)\,.
+\end{equation*}
+The first terms add up to at most $|\fc_1|u_j$, each $|e_n|$ occurs at most twice, and $\sum_{n=i}^ju_n^2\leq u_j^2+\sum_{n<j}u_nu_{n+1}\leq Cu_j$. So the sum in~\eqref{e.B.flow} is at most~$Cu_j$. Finally $1/g_j\leq1/u_j+|\fc_0|+|\fc_1|+C\leq2/u_j$ by the choice of~$u_\star$, so $u_j\leq2g_j$. This is the argument of~\cite[Proposition~6.17]{ALweak}. Here it needs no relation between~$R_0$ and the smoothing length, because~\eqref{e.B.second} holds at every radius.
+
+\emph{Part~\textup{(iii)}.} Let $R\geq1$. By~\cite[Theorem~A]{ALstrong}, $\rr_{v_k}(R^2)\leq CR^{\nf32}$, so for large~$k$ the condition $L_k\geq C\rr_{v_k}(R^2)$ of~\cite[Theorem~B]{ALstrong} holds, and the four numbers $\NN^{(k)}_R/A_{v_k}(R^2)$, $\VV^{(k)}_R/A_{v_k}(R^2)^2$, $\QQ^{(k)}_R/A_{v_k}(R^2)^3$ and~$g^{(k)}_R$ lie between $C^{-1}$ and~$C$. By Proposition~\ref{p.meas} and Proposition~\ref{p.transfer}(i), so do their limits, with $A_*(R^2)$.
+
+For $R_e\leq R\leq1$ we have $A_*(R^2)=1$, and we take~$R$ as the unit of length. Then the smoothing length is $\eps_k/R\leq1$, and $|1/v_k-(2\pi)^{-1}\log(R/\eps_k)|=(2\pi)^{-1}\log(\nf1R)\leq(2\pi)^{-1}\log(\nf1{R_e})$, so~\eqref{e.window} holds with a constant~$V'$ that depends only on~$\rho$. By~\cite[Lemma~7.11]{ALstrong} at the radius one in these units, $1\leq\NN^{(k)}_R\leq C$, $c\leq\VV^{(k)}_R\leq C$ and $c\leq\QQ^{(k)}_R\leq C$ for large~$k$, and the limits satisfy the same bounds.
+
+\emph{Part~\textup{(iv)}.} In units of~$R_*$, \cite[Corollary~1.3]{ALstrong} for the parameters $(\eps_k,v_k,L_k)$ reads
+\begin{equation*}
+\Bigl|\frac1{g^{(k)}_R}-\Bigl(\frac1{2\pi}\log\frac1R\Bigr)_+\Bigr|\leq C\qquad(R\geq\eps_k)\,,
+\end{equation*}
+provided that $L_k\geq CR$ if $R\leq1$ and $L_k\geq C\rr_{v_k}(R^2)$ if $R\geq1$, which holds for large~$k$. So $g^{(k)}_R$ is bounded below for large~$k$, hence $g_R>0$, and the limit $k\to\infty$ gives the same bound for~$g_R$. Replacing $\log(\nf1R)$ by $\log(\bar R/R)=\log(\nf1R)+I_\rho$ changes the positive part by at most $|I_\rho|/(2\pi)$, which gives~\eqref{e.B.all}. \qed
+
+\begin{remark}[The coupling read from the dynamics]\label{r.dyn}
+The second coupling~$\tilde g_R$ of~\cite[Section~3.2]{ALweak} is read from the evolution of three local observables over the time~$\tau R^2$ for a fixed~$\tau$. We expect that it can be defined on~$(\nu_t)$ for $R\leq R_e$, with a smaller~$u_\star$ if necessary, by~\cite[(3.4)--(3.8)]{ALweak} with $\eps=0$ and $L=\infty$, and that it satisfies~\eqref{e.B.second} and~\eqref{e.B.flow} with other numbers in place of $\fc_0$, $\fc_1$ and~$C$, so that the measured nonlinearity is $1+O(u_R)$. We do not prove this. The observables are integrals of functions of compact support against a probability density, hence bounded, and they are functions of the measures at two times, which converge by Proposition~\ref{p.stationary}\ref{a3}. But the expansions~\cite[Lemma~7.3, Proposition~7.5]{ALweak} are proved for $\eps>0$ and $L<\infty$, with numbers defined at fixed $\eps$ and~$L$, and we do not show that they pass to the limit $\eps\to0$, $L\to\infty$. No result of this paper uses the remark.
+\end{remark}

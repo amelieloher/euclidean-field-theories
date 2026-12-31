@@ -1,0 +1,288 @@
+\section{Introduction}\label{s.introduction}
+
+\subsection{The equation and its coupling}
+
+The Kardar--Parisi--Zhang equation~\cite{KPZ86}
+\begin{equation}\label{e.KPZ.phys}
+\partial_th=\nu\Delta h+\frac\lambda2|\nabla h|^2+\sqrt D\,\xi
+\end{equation}
+describes the height $h(t,x)$ at time~$t$ above the point $x\in\R^2$ of an interface that grows by random deposition. The Laplacian smooths the interface, the quadratic term makes tilted parts of it grow faster, and the space-time white noise~$\xi$ is the deposition. In the variables $H=\lambda h/(2\nu)$ and $2\nu t$ in place of~$t$, the three constants $\nu,\lambda,D$ combine into one:
+\begin{equation}\label{e.KPZ.one}
+\partial_tH=\frac12\Delta H+\frac12|\nabla H|^2+\sqrt v\,\xi\,,\qquad\qquad v=\frac{\lambda^2D}{8\nu^3}\,.
+\end{equation}
+We call $v>0$ the \emph{strength} of the noise. It is the only parameter, and in two space dimensions it is not removed by rescaling: for every $R>0$ the function $H(R^2t,Rx)$ solves~\eqref{e.KPZ.one} with the same~$v$ and the noise $R^2\xi(R^2t,Rx)$, which is again a white noise. The equation looks the same on all scales, and dimension two is critical.
+
+White noise is too rough for~\eqref{e.KPZ.one} to make sense in two dimensions. We therefore smooth it over a small length~$\eps$ and subtract a constant. Fix a smooth, radial, nonnegative function~$\eta$ on~$\R^2$ with integral one, supported in the disk of radius~$\nf18$ about the origin, and let $\rho=\eta*\eta$ and $\rho_\eps(x)=\eps^{-2}\rho(x/\eps)$. We study the equation
+\begin{equation}\label{e.KPZ}
+dH=\frac12\bigl(\Delta H+|\nabla H|^2-w(0)\bigr)\,dt+dW\,,\qquad \E\bigl[dW(x)\,dW(y)\bigr]=w(x-y)\,dt\,,\qquad w=v\rho_\eps\,,
+\end{equation}
+on a torus $\T_L=\R^2/L\Z^2$ of side $L\geq\eps$. The noise is $W=\sqrt v\,\eta_\eps*\int\xi\,dt$. Its covariance~$w$ is a bump of width~$\eps$ and integral~$v$, which will play a second role below, as an attraction between two particles. The constant $w(0)$ is the one for which $e^H$ solves $d\,e^H=\nf12\Delta e^H\,dt+e^H\,dW$.
+
+Now the equation has a smallest scale~$\eps$, and we may ask what it looks like at a larger scale~$R$. Without the quadratic term the answer is simple. Let $p_t$ be the heat kernel of~$\nf12\Delta$. The stationary height is then a Gaussian field, up to an additive constant, with
+\begin{equation}\label{e.EW.variance}
+\E\bigl[(H(x)-H(y))^2\bigr]=2\int_0^\infty\bigl((w*p_{2t})(0)-(w*p_{2t})(x-y)\bigr)\,dt=\frac v\pi\log\frac{|x-y|}\eps+O(v)
+\end{equation}
+for $\eps\leq|x-y|\leq\nf L4$. The logarithm comes from the times $\eps^2\leq t\leq|x-y|^2$, at which the integrand is about $(w*p_{2t})(0)\approx v/(4\pi t)$. Each factor~$e$ in the distance contributes the same amount~$v/\pi$, and the strength of the noise is~$v$ on every scale. The quadratic term changes the strength a little on each scale. Perturbation theory predicts that the strength~$u_R$ at scale~$R$ solves
+\begin{equation}\label{e.beta}
+R\,\frac{du_R}{dR}=\frac{u_R^2}{2\pi}\,,\qquad\text{that is,}\qquad \frac1{u_R}=\frac1{u_\eps}-\frac1{2\pi}\log\frac R\eps\,,\qquad u_\eps=v+O(v^2)\,.
+\end{equation}
+The change is of second order in~$u_R$, so it is invisible on any single scale when $v$ is small. But it always has the same sign, and after about~$1/v$ scales the strength has doubled, and doubled again, until
+\begin{equation}\label{e.Rstar}
+u_R\approx\frac{2\pi}{\log(R_*/R)}\qquad\text{with}\qquad R_*=\eps\,e^{2\pi/v}
+\end{equation}
+is no longer small; since $1/u_\eps-1/v$ is bounded, $v$ or~$u_\eps$ in the exponent changes~$R_*$ only by a constant factor. The length~$R_*$ is not a parameter of the equation. The flow~\eqref{e.beta} creates it out of the number~$v$, a phenomenon called dimensional transmutation in field theory. For $v=\nf1{10}$ it is about $2\cdot10^{27}$ times the length~$\eps$.
+
+This paper proves the second formula in~\eqref{e.beta} for a coupling~$g_R$ that is measured on the height itself, with an error in $1/g_R$ that stays bounded over all scales, up to the scale at which the coupling is no longer small, or up to the size of the system.
+
+\subsection{Weak and strong coupling}
+
+The words \emph{weak} and \emph{strong} describe the effective coupling at the radius~$R$ at which we look at the height. They do not describe the equation: the number~$v$ is small throughout. Let $u_R$ be the solution of~\eqref{e.beta}. Fix a small number $u_\star>0$, and for $u_\eps\leq u_\star$ let the \emph{exit radius}~$R_e$ be the radius at which $u_R$ reaches it,
+\begin{equation}\label{e.Re}
+u_{R_e}=u_\star\,,\qquad\text{so that}\qquad R_e=\eps\exp\Bigl\{\frac{2\pi}{u_\eps}-\frac{2\pi}{u_\star}\Bigr\}\approx e^{-2\pi/u_\star}R_*\,.
+\end{equation}
+Then, as Figure~\ref{f.coupling} shows,
+\begin{itemize}
+\item \emph{weak coupling} means radii $\eps\leq R\leq R_e$. There $u_R\leq u_\star$ is small, and expansions in powers of~$u_R$ make sense;
+\item \emph{strong coupling} means radii $R\geq R_e$. There, on a torus that is large enough, the coupling is of order one, perturbation theory says nothing, and \eqref{e.beta} is false: its solution~$u_R$ is infinite at $\eps e^{2\pi/u_\eps}$, which is~$R_*$ up to a constant factor, and the measured coupling is not.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.70cm,y=1.05cm,>=stealth]
+\begin{scope}
+\fill[blue!8] (0,0) rectangle (4.9,4);
+\fill[orange!12] (4.9,0) rectangle (9.3,4);
+\fill[orange!40] (4.9,0.62) rectangle (9.3,1.6);
+\draw[->] (0,0) -- (9.7,0) node[below] {$\log R$};
+\draw[->] (0,0) -- (0,4.3) node[above] {$g_R$};
+\draw[very thick,blue!60!black,domain=0:4.9,samples=80] plot (\x,{1.45/(6.35-\x)});
+\node[blue!60!black,above] at (3.3,0.5) {$u_R$};
+\draw[thick,dashed,blue!60!black,domain=4.9:5.97,samples=60] plot (\x,{1.45/(6.35-\x)});
+\draw[densely dotted] (4.9,0) -- (4.9,4);
+\draw[densely dotted] (6.35,0) -- (6.35,4);
+\draw[densely dotted] (0,1) -- (4.9,1);
+\node[left] at (0,0.23) {$v$}; \node[left] at (0,1) {$u_\star$};
+\node[below] at (0,0) {$\log\eps$}; \node[below] at (4.8,0) {$\log R_e$}; \node[below] at (6.5,0) {$\log R_*$};
+\node[blue!50!black,align=center] at (2.3,3.2) {weak coupling\\[2pt] $u_R\leq u_\star$};
+\node[orange!45!black,align=center] at (7.9,3.2) {strong\\coupling};
+\node[orange!45!black] at (7.9,1.1) {$g_R\asymp1$};
+\node at (4.6,-1.0) {(a) the coupling};
+\end{scope}
+\begin{scope}[xshift=8.1cm]
+\fill[blue!8] (0,0) rectangle (4.9,4);
+\fill[orange!12] (4.9,0) rectangle (9.3,4);
+\fill[orange!40] (4.9,0.35) rectangle (9.3,1.3);
+\draw[->] (0,0) -- (9.7,0) node[below] {$\log R$};
+\draw[->] (0,0) -- (0,4.3) node[above] {$1/g_R$};
+\draw[very thick,blue!60!black] (0,3.7) -- (4.9,0.845);
+\node[blue!60!black,below left] at (1.6,2.77) {$1/u_R$};
+\draw[thick,dashed,blue!60!black] (4.9,0.845) -- (6.35,0);
+\draw[densely dotted] (4.9,0) -- (4.9,4);
+\draw[densely dotted] (0,0.845) -- (4.9,0.845);
+\node[left] at (0,3.7) {$\frac1v$}; \node[left] at (0,0.845) {$\frac1{u_\star}$};
+\node[below] at (0,0) {$\log\eps$}; \node[below] at (4.8,0) {$\log R_e$}; \node[below] at (6.5,0) {$\log R_*$};
+\node[blue!50!black] at (3.2,3.1) {slope $-\frac1{2\pi}$};
+\node at (4.6,-1.0) {(b) its inverse};
+\end{scope}
+\end{tikzpicture}
+\caption{The flow of the coupling, for a small strength~$v$ (not to scale). The solid line is the solution~$u_R$ of~\eqref{e.beta}. It starts at $u_\eps\approx v$, stays small over an enormous range of scales, and reaches~$u_\star$ at the exit radius~$R_e$. In~(b) it is a straight line of slope~$-1/(2\pi)$. Theorem~\ref{t.A} says that at weak coupling the measured coupling follows it: $1/g_R-1/u_R$ is bounded, uniformly in~$v$. The dashed line is the continuation of~$u_R$ beyond~$R_e$, which becomes infinite near~$R_*$. The measured coupling does not follow it. At strong coupling, on a torus that is large enough, $g_R$ lies between two positive constants that do not depend on~$v$, in the dark band~\cite{ALstrong}.}\label{f.coupling}
+\end{figure}
+
+This paper is about weak coupling. The companion paper~\cite{ALstrong} starts where it ends and treats the radii beyond~$R_e$, by different methods. It shows that, on a torus that is large enough, $g_R$ stays between two positive constants that do not depend on~$v$, and that the fluctuations of the height grow at least like a power of the radius.
+
+\subsection{The main result}
+
+To measure the coupling at radius~$R$ we look at the height through a window of size~$R$, for a time~$R^2$. We smooth the height by running the equation without noise. With the heat kernel $p_s(y)=(2\pi s)^{-1}e^{-|y|^2/(2s)}$, for a height~$H$, extended periodically to~$\R^2$, and $s>0$, let
+\begin{equation}\label{e.F}
+F_s(H,x)=\log\int_{\R^2}p_s(x-y)\,e^{H(y)}\,dy\,.
+\end{equation}
+This is the solution at time~$s$ of $\partial_sF=\nf12(\Delta F+|\nabla F|^2)$ with $F_0=H$. We call $F_s(H,\cdot)$ the \emph{smoothed height}. It is the height seen at the length~$\sqrt s$. Its derivative with respect to the height~$H(y)$ at a point~$y$ is
+\begin{equation}\label{e.m}
+m_s(y)=\dd{F_s(H,0)}{H(y)}=\frac{p_s(y)\,e^{H(y)}}{\int_{\R^2}p_s(y')\,e^{H(y')}\,dy'}\,.
+\end{equation}
+It says how much the smoothed height at the origin feels the height at~$y$. It is a probability density on~$\R^2$, and it is random, since it depends on the height~$H$. For a constant height, or if we smooth linearly and take $\int p_s(y)H(y)\,dy$ for $F_s(H,0)$, it is $m_s=p_s$. The density~$m_s$ and its evolution are the main objects of this paper.
+
+Let $H_0$ be the stationary height, and let $H_t$ solve~\eqref{e.KPZ} from~$H_0$. The stationary law exists and is unique, modulo the addition of constants to the height (Section~\ref{s.setting}). We write $\langle F\rangle$ for the average of a function $F$ over the torus. When a kernel such as $p_s$ or~$w$ acts on functions on the torus, it is summed over the periods, without a change of letter.
+
+\begin{definition}[Measurements at radius~$R$]\label{d.measurements}
+Let $\eps\leq R\leq L$. The \emph{effective diffusivity}, the \emph{variance} and the \emph{effective noise} at radius~$R$ are
+\begin{align}
+\NN_R&=\frac1{\log2}\int_{R^2}^{2R^2}\E\Bigl[\int_{\R^2}\frac{|y|^2}{2s}\,m_s(y)\,dy\Bigr]\,\frac{ds}s\qquad\text{with $m_s$ for the height }H_0\,,\label{e.N}\\
+\VV_R&=\E\bigl[\Var[F_{R^2}(H_{R^2},0)\,|\,H_0]\bigr]\Big/\int_{R^2}^{2R^2}(\rho_\eps*p_{2s})(0)\,ds\,,\label{e.V}\\
+\QQ_R&=\frac{L^2}{R^2}\,\E\Bigl[\Var\bigl[\langle F_{R^2}(H_{R^2},\cdot)\rangle\,\big|\,H_0\bigr]\Bigr]\,.\label{e.Q}
+\end{align}
+The \emph{effective coupling} at radius~$R$ is
+\begin{equation}\label{e.g}
+g_R=\frac{\QQ_R}{\NN_R^3}\,.
+\end{equation}
+\end{definition}
+
+These numbers are normalised by the linear equation $dH=\nf12\Delta H\,dt+dW$, observed through the heat flow $\int p_s(x-y)H(y)\,dy$ in place of~\eqref{e.F}. For it the conditional variance in~\eqref{e.V} is $\int_{R^2}^{2R^2}(w*p_{2s})(0)\,ds$, so that
+\begin{equation*}
+\NN_R=1\,,\qquad \VV_R=\QQ_R=g_R=v\,.
+\end{equation*}
+In general, the three numbers have the following meaning.
+\begin{itemize}
+\item $\NN_R$ compares the spread of the density~$m_s$ with that of the heat kernel, whose mean square is $\int|y|^2p_s(y)\,dy=2s$. It is the factor by which the diffusivity of the heat kernel must be multiplied to give the spread of~$m_s$. Differentiating~\eqref{e.F} in~$s$ one finds
+\begin{equation*}
+\int\frac{|y|^2}{2s}\,m_s(y)\,dy=1+s\,\partial_sF_s(H,0)\,,\qquad\text{so that}\qquad \NN_R=1+\frac{\E[F_{2R^2}(H_0,0)-F_{R^2}(H_0,0)]}{\log2}\,.
+\end{equation*}
+The average over $R^2\leq s\leq2R^2$ thus measures how much the mean smoothed height increases when the smoothing time doubles.
+\item $\VV_R$ is the size of the fluctuations that the noise creates in the smoothed height at one point during the time~$R^2$.
+\item $\QQ_R$ is the same for the spatial average of the smoothed height. An average over the torus only sees the largest scales. For the linear equation $\langle H_t\rangle-\langle H_0\rangle$ is a Brownian motion of variance~$v/L^2$ per unit time. So $\QQ_R$ is the strength of the noise as it appears on large scales, at time~$R^2$.
+\end{itemize}
+In the variables of~\eqref{e.KPZ.phys}, the diffusivity seen at radius~$R$ is $\nu\NN_R$, the noise is $D\,\QQ_R/v$, and $g_R=\lambda^2(D\QQ_R/v)/(8(\nu\NN_R)^3)$ is the formula for~$v$ in~\eqref{e.KPZ.one} with these effective coefficients. The coefficient~$\lambda$ keeps its bare value here. In Theorem~\ref{t.B} we measure an effective nonlinearity as well.
+
+Let $u_R$ be the running coupling,
+\begin{equation}\label{e.u}
+\frac1{u_R}=\frac1{u_\eps}-\frac1{2\pi}\log\frac R\eps\,,\qquad u_\eps=v+O(v^2)\,,
+\end{equation}
+where $u_\eps$ is an explicit function of~$v$, defined for small~$v$ in Section~\ref{s.disk} by a problem for two particles. We use~$u_R$ only as long as the right side is positive. A condition $0<u_R\leq u_\star$ includes this, and it implies $v\leq u_\eps\leq u_R\leq u_\star$, since $u_R$ increases with~$R$ and $u_\eps\geq v$ (Section~\ref{s.disk}).
+
+\begin{theoremA}[The flow at weak coupling]\label{t.A}
+There are $u_\star,\theta\in(0,1)$ and $C<\infty$, depending only on~$\rho$, with the following properties for all $v>0$ and $0<\eps\leq R\leq L$ such that $0<u_R\leq u_\star$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{The measurements.} $\displaystyle\abs{\NN_R-1}\leq Cu_R\,,\qquad \abs{\VV_R-u_R}\leq Cu_R^2\,,\qquad \abs{\QQ_R-u_R}\leq Cu_R^2\,.$
+\item \emph{The coupling.}
+\begin{equation}\label{e.coupling}
+\Bigl|\frac1{g_R}-\Bigl(\frac1v-\frac1{2\pi}\log\frac R\eps\Bigr)\Bigr|\leq C\,.
+\end{equation}
+\item \emph{The flow.} Let $R_k=2^k\eps$. For all $0\leq i<j$ with $R_j\leq R$,
+\begin{equation}\label{e.flow}
+\sum_{k=i}^{j-1}\Bigl|\frac1{g_{R_{k+1}}}-\frac1{g_{R_k}}+\frac{\log2}{2\pi}\Bigr|\leq C\Bigl(g_{R_j}+\Bigl(\frac\eps{R_i}\Bigr)^\theta+\Bigl(\frac{R_j}L\Bigr)^\theta\Bigr)\,.
+\end{equation}
+\end{enumerate}
+\end{theoremA}
+
+By~\eqref{e.flow}, doubling the radius lowers $1/g_R$ by $\log2/(2\pi)$ up to an error, and the errors of all the steps together are bounded. If $L\geq R_e$, there are about $(2\pi/\log2)(1/v-1/u_\star)$ steps up to~$R_e$, and the bound does not grow with their number. The three terms on the right have a meaning each: the first is the size of the coupling at the last scale, the second is the memory of the shape of~$\rho$ at the smallest scales, and the third is the influence of the finite torus.
+
+If $u_\eps\leq u_\star$ and $L\geq R_e$, Theorem~\ref{t.A} holds up to $R=R_e$, where $g_{R_e}=u_\star+O(u_\star^2)$ by~\eqref{e.Re} although $g_\eps=v+O(v^2)$. So it carries the coupling of one equation, with $v$ and~$\eps$ fixed, from an arbitrarily small value to a fixed one.
+
+In Theorem~\ref{t.A} the coupling is read from the spread of~$m_s$ and from variances. In Section~\ref{s.results} we read a second coupling~$\tilde g_R$ from the dynamics of the stationary height: from the mean squared increments of a function of the height over a short time, its rate of decorrelation, and the asymmetry between past and future, which gives an effective nonlinearity. Theorem~\ref{t.B} shows that $\tilde g_R$ satisfies~\eqref{e.flow} as well.
+
+\subsection{The method: coarse-graining the Helffer--Sj\"ostrand equation}\label{s.method}
+
+Let $\Phi$ be a function of the height, for instance $\Phi(H)=F_s(H,0)$. Its mean after time~$t$ is a function of the initial height~$h$, and we differentiate it with respect to~$h(y)$:
+\begin{equation}\label{e.n.intro}
+G_t(h)=\E\bigl[\Phi(H_t)\,\big|\,H_0=h\bigr]\,,\qquad n_t(h,y)=\dd{G_t(h)}{h(y)}\,.
+\end{equation}
+So $n_t(h,y)$ says how much the mean of~$\Phi$ at time~$t$ feels the initial height at the point~$y$. For smooth functions~$\Phi$ of finitely many Fourier coefficients of the height it solves the \emph{Helffer--Sj\"ostrand equation}
+\begin{equation}\label{e.HS.intro}
+\partial_tn=\fL n+\frac12\Delta_yn-\nabla_y\cdot(n\nabla h)\,,
+\end{equation}
+where $\fL$ is the generator of the height, which acts on the variable~$h$. In the variable~$y$ this is the equation of a particle that diffuses in the random drift~$\nabla h$. Variances are energies of~$n$, in particular for $\Phi(H)=F_s(H,0)$: for the height started from~$H_0$,
+\begin{equation*}
+\Var\bigl[\Phi(H_t)\,\big|\,H_0\bigr]=\int_0^t\E\Bigl[\iint w(y-z)\,n_{t-r}(H_r,y)\,n_{t-r}(H_r,z)\,dy\,dz\,\Big|\,H_0\Bigr]\,dr\,.
+\end{equation*}
+We derive both formulas in Section~\ref{s.setting}. For $\Phi(H)=F_s(H,0)$, raising the initial height by a constant raises~$\Phi$ by the same constant, and the evolution preserves the order of heights. So $n_t$ is a probability density, and it starts from $n_0=m_s$, the density~\eqref{e.m}. The two formulas reduce $\VV_R$ and~$\QQ_R$ to the following question: \emph{how often are two particles, drawn independently from the densities~$n$ of two observation points, at a distance less than~$\eps$ from each other?} For~$\VV_R$ the two points coincide.
+
+For the linear equation $n_t=p_{s+t}$, and $\VV_R=v$. By Theorem~\ref{t.A}(i), $\VV_R=u_R(1+O(u_R))$. So the answer is: more often than for independent Brownian particles, on average by the factor~$u_R/v$. The reason is an attraction. In the smoothing time~$s$, the density~$m_s$ solves~\eqref{e.HS.intro} with one more term, $m_s(w*m_s-\abs{m_s}_w^2)$, whose integral of absolute value is at most $2\abs{m_s}_w^2$. After averaging over the height, two particles drawn from~$m_s$ attract each other, through the covariance of the noise. In the equation for the joint density of their positions, the leading part acts on the relative position~$z$ by
+\begin{equation}\label{e.pair.intro}
+\Delta_z+w(z)\,:
+\end{equation}
+the two particles diffuse, and a pair gains weight while it is at distance less than~$\eps$. The attraction~$w$ has range~$\eps$ and strength $\int w=v$. Let $\chi$ solve $\Delta\chi+w\chi=0$ in the disk~$B_R$ with $\chi=1$ on its boundary. Then
+\begin{equation*}
+u_R=\int w\,\chi
+\end{equation*}
+is the effective strength of the attraction for two particles at distance of order~$R$. At distances $|z|\geq\eps$ the radial function~$\chi$ is harmonic, and its flux through each circle is~$-u_R$, so
+\begin{equation*}
+\chi(z)=1+\frac{u_R}{2\pi}\log\frac R{|z|}=\frac{u_R}{u_{|z|}}\,.
+\end{equation*}
+This is~\eqref{e.u} (see Section~\ref{s.disk}).
+
+The renormalisation step replaces the attraction~$w$ between two particles by the attraction
+\begin{equation*}
+w_r=u_r\rho^\circ_r
+\end{equation*}
+of range $r\gg\eps$. Here $\rho^\circ_r(z)=r^{-2}\rho^\circ(z/r)$, and $\rho^\circ$ is the convolution of~$\rho_{\nf12}$ with the uniform probability measure on the unit circle. Since $\log|y+z|$ averages to $\log r$ over the circle $|z|=r$ if $|y|<r$, the average of~$\chi$ against~$\rho^\circ_r$ is its value $u_R/u_r$ at distance~$r$. The strength of~$w_r$ is the running coupling~$u_r$ at radius~$r$, and this is the choice for which $\int w_r\chi=u_R=\int w\chi$. We prove that for particles drawn from~$m_s$ with $s\approx R^2$, and for smooth tests, the error of this replacement, in units of length~$R$, is at most $Cu_R(r/R)^\theta$ (see Proposition~\ref{p.comparison}). In this sense the Helffer--Sj\"ostrand evolution at scale~$R$ does not see the noise at scale~$\eps$, but only the coupling at a scale~$r$ slightly below~$R$. We then expand in powers of~$u_R$. An expansion in powers of~$v$ would not do. Its leading logarithms, the terms with the highest power of $\log(R/\eps)$ at each order, are
+\begin{equation*}
+u_R=v+\frac{v^2}{2\pi}\log\frac R\eps+\frac{v^3}{4\pi^2}\log^2\frac R\eps+\dots\,,
+\end{equation*}
+and the coefficients grow with the number of scales. An expansion in powers of~$u_R$ has bounded coefficients, and this is what makes the bounds uniform up to~$R_e$. We describe the proof in Section~\ref{s.strategy}.
+
+\subsection{What was known}\label{s.known}
+
+\paragraph{Physics.} Kardar, Parisi and Zhang~\cite{KPZ86} and Medina, Hwa, Kardar and Zhang~\cite{MHKZ89} derived the flow~\eqref{e.beta} by a one-loop computation: in two dimensions the coupling is marginally relevant. Starting from a small value~$v$, it stays small up to a length $\eps e^{c/v}$~\cite{NattermannTang}. The next term on the right side of~\eqref{e.beta} would be of order~$u_R^3$. Its coefficient does not depend on the way in which the coupling is defined, and it vanishes~\cite{FreyTauber,Wiese97}. L\"assig~\cite{Lassig95} and Wiese~\cite{Wiese98} argued that, for a coupling defined through the four-point function of~$e^H$ in a suitable scheme, \eqref{e.beta} holds to all orders of perturbation theory. Beyond the length~$R_*$ perturbation theory makes no prediction. What is known there comes mainly from simulations, in which the height fluctuates by about~$t^{0.24}$ over a time~$t$~\cite{KellingOdor} and its increments at distance~$r$ are about~$r^{0.39}$~\cite{PagnaniParisi}; see also the survey~\cite{HalpinHealyZhang}.
+
+\paragraph{The tuned limit.} Rigorous results start from the Hopf--Cole transform $Z=e^H$, which solves the linear equation $dZ=\nf12\Delta Z\,dt+Z\,dW$, the stochastic heat equation, and is the partition function of a directed polymer in a random environment. They fix the radius~$R$ of observation and let $\eps\to0$. Then the strength of the noise must go to zero as well, since for fixed~$v$ the length $R_*=\eps e^{2\pi/v}$ would fall below~$R$, and the natural choice is
+\begin{equation}\label{e.tuned}
+v=\frac{2\pi\hat\beta^2}{\log(R/\eps)}\qquad\text{with $\hat\beta>0$ fixed.}
+\end{equation}
+Bertini and Cancrini~\cite{BertiniCancrini} introduced this scaling, and computed the limit of the covariance of~$Z$ at $\hat\beta=1$, more precisely for $\hat\beta^2-1$ of order $1/\log(\nf1\eps)$. Caravenna, Sun and Zygouras~\cite{CSZ17} found a transition at $\hat\beta=1$. At one point $(t,x)$ with $t>0$, and for the flat initial height $H=0$ on the plane,
+\begin{equation}\label{e.lognormal}
+Z(t,x)\longrightarrow
+\begin{cases}
+\exp\bigl(\sigma\mathcal N-\nf{\sigma^2}2\bigr)\,,\quad \sigma^2=\log\dfrac1{1-\hat\beta^2}&\text{if }\hat\beta<1\,,\\[4pt]
+0&\text{if }\hat\beta\geq1\,,
+\end{cases}
+\end{equation}
+in law, where $\mathcal N$ is a standard Gaussian variable.
+
+In our language \eqref{e.tuned} is a choice of position on the horizontal axis of Figure~\ref{f.coupling}. Inserting it in~\eqref{e.u} gives
+\begin{equation}\label{e.dictionary}
+\frac1{u_R}=\frac{1-\hat\beta^2}v+\Bigl(\frac1{u_\eps}-\frac1v\Bigr)=\frac{1-\hat\beta^2}v+O(1)\,.
+\end{equation}
+So $\hat\beta<1$ fixed means $u_R\to0$ at the same rate as~$v$. For $\hat\beta\geq1$ the formula is only formal: at $\hat\beta=1$ its right side is negative, since $u_\eps>v$. Formally, $\hat\beta=1$ is the radius~$R_*$, which is, up to a constant factor, the radius at which the solution of~\eqref{e.beta} becomes infinite.
+
+\paragraph{Edwards--Wilkinson limits.} For fixed $\hat\beta<1$ the averages $\int\varphi(x)H(t,x)\,dx$ of the height against a smooth function~$\varphi$ on scale~$R$ have small fluctuations, of order~$\sqrt v$, that is, of order $(\log(1/\eps))^{-\nf12}$. Divided by~$\sqrt v$, they have a Gaussian limit. Chatterjee and Dunlap~\cite{ChatterjeeDunlap} proved tightness of the rescaled height on the torus for small~$\hat\beta$, and that its limits differ from the solution of the equation without the quadratic term. Gu~\cite{Gu20} identified the limit for small~$\hat\beta$, and Caravenna, Sun and Zygouras~\cite{CSZ20} for all $\hat\beta<1$: for a flat initial height, and in the sense of distributions in space,
+\begin{equation}\label{e.EW}
+\frac{H-\E[H]}{\sqrt v}\longrightarrow U\,,\qquad \partial_tU=\frac12\Delta U+\frac1{\sqrt{1-\hat\beta^2}}\,\xi\,.
+\end{equation}
+The limit is the linear equation, named after Edwards and Wilkinson. Nothing is left of the quadratic term but the constant $1/(1-\hat\beta^2)>1$, which multiplies the variance of the noise. By~\eqref{e.dictionary} this constant is the limit of~$u_R/v$: to leading order, the noise of strength~$v$ has the effective strength~$u_R$.
+
+Theorem~\ref{t.A}(i) contains the same picture, scale by scale: $\NN_R=1$ and $\VV_R=\QQ_R=u_R$ up to a relative error of order~$u_R$, and these are the values for the linear equation with $v$ replaced by~$u_R$. The flow also explains the logarithm in~\eqref{e.lognormal}. By~\eqref{e.EW.variance} a scale~$r$ at which the strength is~$u_r$ contributes $(u_r/\pi)\,dr/r$ to the variance of the difference of two distant heights, hence half of this to the variance of the height at one point. With $x=(v/2\pi)\log(r/\eps)$ we have $u_r\approx v/(1-x)$ by~\eqref{e.beta}, so all scales together contribute
+\begin{equation*}
+\int_\eps^R\frac{u_r}{2\pi}\,\frac{dr}r\approx\int_0^{\hat\beta^2}\frac{dx}{1-x}=\log\frac1{1-\hat\beta^2}\,,
+\end{equation*}
+which is the variance~$\sigma^2$ in~\eqref{e.lognormal}. This is a heuristic remark, and we do not use it.
+
+For heat equations with noise $\sigma(Z)\,dW$ and a nonlinear function~$\sigma$, where $W$ has the strength $2\pi/\log(R/\eps)$, so that $\sigma(Z)=\hat\beta Z$ is~\eqref{e.tuned}, Dunlap and Gu~\cite{DunlapGu} and Dunlap and Graham~\cite{DunlapGraham} described the limit at one point by an effective nonlinearity that depends on the scale, and the second paper treats it as a renormalisation flow. In the linear case this recovers~\eqref{e.lognormal}.
+
+\paragraph{The critical window.} Suppose that $\hat\beta\to1$ from below, but more slowly than $\abs{\log\eps}^{-1}$, so that $v\ll u_R\ll1$. For directed polymers on the lattice, Caravenna, Cottini and Rossi~\cite{CaravennaCottiniRossi} proved that the spatial averages of the partition function~$Z$ still have Gaussian limits. In our language their fluctuations are of order $(v/(1-\hat\beta^2))^{\nf12}\approx\sqrt{u_R}$. For $\log Z$, that is, for the height, they state this as an open problem. The critical window is $\hat\beta^2=1+O(1)/\log(1/\eps)$, that is, formally, $1/u_R=O(1)$. There the spatial averages of~$Z$ have limits that are not Gaussian. Their third moment was computed in~\cite{CSZ19} and all moments in~\cite{GuQuastelTsai}. The limit of~$Z$ is a random measure on~$\R^2$, the critical stochastic heat flow. It was constructed for polymers in~\cite{CSZ23}, and characterised by axioms and obtained as the limit of the equation in~\cite{Tsai24}. A measure has no logarithm, but one may first smooth it with the heat kernel at a small scale~$r$. The logarithm of the smoothed field, centred, has a limit as a random distribution as $r\to0$, the critical KPZ process, whose integrals against nonzero, nonnegative smooth functions are not Gaussian for a flat initial height~\cite{CriticalKPZ}. At one point the fluctuations of this logarithm grow: divided by $(\log\log(1/r))^{\nf12}$ and centred they are asymptotically Gaussian~\cite{GuTsai}. This agrees with the integral above, since by~\eqref{e.beta} the strength at the scale~$r$ is then $u_r\approx2\pi/\log(1/r)$, and $\int_r^{\nf12}(r'\log(1/r'))^{-1}dr'\approx\log\log(1/r)$.
+
+All these results start from a given initial height, mostly the flat one, look at it after a fixed time, and let $\eps\to0$. They do not concern the stationary height, and they do not say what happens for a fixed~$v$.
+
+\paragraph{Without tuning.} For directed polymers on the lattice in dimension $1+2$, at a fixed inverse temperature $\beta>0$, let $Z_n$ be the partition function over $n$ steps, normalised by $\E[Z_n]=1$. Lacoin~\cite{Lacoin10} proved that $\lim_nn^{-1}\log Z_n<0$ for every $\beta>0$. Berger and Lacoin~\cite{BergerLacoin17} showed that
+\begin{equation*}
+\log\Bigl|\lim_{n\to\infty}\frac1n\log Z_n\Bigr|\sim-\frac\pi{\beta^2}\qquad\text{as }\beta\to0\,,
+\end{equation*}
+and the limit itself is now known up to a constant factor~\cite{BergerCaravennaTurchi,BergerNakajima}. Two independent simple random walks on~$\Z^2$ meet at time~$k$ with probability about~$1/(\pi k)$, so for small~$\beta$ the leading term of the variance of $\log Z_n$ is $(\beta^2/\pi)\log n$. Without the quadratic term, the height started flat has at time~$R^2$ the variance $\int_0^{R^2}(w*p_{2t})(0)\,dt=(v/2\pi)\log(R/\eps)+O(v)$ at one point. With $n=(R/\eps)^2$ the two agree for $\beta^2=\nf v4$, and then $e^{\pi/\beta^2}=(\nf{R_*}\eps)^2$. So the reciprocal $|\lim_nn^{-1}\log Z_n|^{-1}$ of the free energy is, to leading logarithmic order, the number $(R_*/\eps)^2$ of steps that corresponds to the time~$R_*^2$. These results see the length~$R_*$ from the other side. They do not say how the coupling gets there.
+
+\paragraph{Related equations.} In dimension three and higher a small coupling is irrelevant, and Magnen and Unterberger~\cite{MagnenUnterberger} proved by renormalisation that the limit is the linear equation with effective coefficients. In two dimensions, with $(\partial_1h)^2-(\partial_2h)^2$ in place of $|\nabla h|^2$, perturbation theory predicts a coupling that decreases~\cite{Wolf91}, and Cannizzaro, Erhard and Toninelli proved that the diffusivity grows like~$\sqrt{\log t}$, up to $\log\log t$ corrections and in a Tauberian sense, and found its weak coupling limit~\cite{CannizzaroErhardToninelliLog,CannizzaroErhardToninelliWeak}; see also~\cite{CannizzaroErhardSchonbauer}. For the stochastic Burgers equation in dimension two the diffusivity in the direction of the nonlinearity grows like $(\log t)^{\nf23}$, with a Gaussian limit~\cite{CannizzaroMoulardToninelli}. In these examples the coupling tends to zero at large scales; for~\eqref{e.KPZ} it grows.
+
+\paragraph{The Helffer--Sj\"ostrand equation and coarse-graining.} Helffer and Sj\"ostrand~\cite{HelfferSjostrand} and Naddaf and Spencer~\cite{NaddafSpencer} wrote covariances of gradient fields as energies of an equation like~\eqref{e.HS.intro}. Its dynamic form is a random walk in an evolving environment~\cite{DeuschelGiacominIoffe,GiacominOllaSpohn}, and Armstrong and Wu~\cite{ArmstrongWu} applied quantitative homogenisation to it. In homogenisation one coarse-grains the coefficients of an elliptic operator, scale by scale~\cite{AKM,ArmstrongKuusiHC,ArmstrongKuusi}. Armstrong, Bou-Rabee and Kuusi used such a renormalisation group for a Brownian particle in a critically correlated divergence-free drift~\cite{ABKclt}, a problem for which the growth of the diffusivity was studied in~\cite{TothValko,CannizzaroHaunschmidToninelli,ChatzigeorgiouMorfeOttoWang}, and, in a perturbative regime, for drifts with power-law correlations~\cite{ABK}. Equation~\eqref{e.HS.intro} is also that of a particle in a random drift, but the drift is the gradient of the KPZ height itself, which evolves with the particle and is not reversible. In dimension one, on a torus, the same particle describes the end point of a directed polymer, and Gu and Komorowski homogenised it~\cite{GuKomorowskiDiff}. For the heat equation with a nonlinear function~$\sigma$, the induction over the scales in~\cite{DunlapGraham} is for the solution itself, not for its derivative.
+
+\subsection{What is new}\label{s.new}
+
+\paragraph{One equation on all scales, up to a coupling of order one.} The limit theorems~\eqref{e.lognormal} and~\eqref{e.EW} look at one radius~$R$, and the noise is tuned to zero as $\eps\to0$ so that this radius has a prescribed value of~$\hat\beta<1$. Then $u_R\to0$. In Theorem~\ref{t.A} nothing is tuned and nothing tends to a limit. The numbers $v,\eps,L$ are fixed, the estimates are uniform in them, and they hold at every radius with $u_R\leq u_\star$. In the language of~\eqref{e.dictionary}, they hold for all $1-\hat\beta^2\geq(v/u_\star)(1+O(u_\star))$: the subcritical range, the range between it and the critical window, and the edge of the window. At this edge the mean conditional variance of the smoothed height is comparable to~$u_\star$, and no longer tends to zero with~$v$.
+
+\paragraph{The flow itself.} What~\eqref{e.EW} says about the strength of the noise has a stationary counterpart, $\QQ_R/u_R\to1$ as $u_R\to0$, which is a statement about a variance. We use a Gaussian approximation of the height only at fixed $\eps$ and~$L$ as $v\to0$, for Theorem~\ref{t.B} (Lemma~\ref{l.linear}). It is first-order information, and it does not give the flow~\eqref{e.flow}. Suppose we knew only that $1/g_R=1/u_R+\mathfrak c_0+O(u_R)$. Then each step of~\eqref{e.flow} could have an error of order~$u_{R_k}$, and by~\eqref{e.beta} these errors add up to
+\begin{equation*}
+\sum_{k<j}u_{R_k}\approx\frac{2\pi}{\log2}\log\frac{u_{R_j}}{u_\eps}\,,
+\end{equation*}
+which tends to infinity as $v\to0$ if $R_j$ is the exit radius. We prove the expansion to the next order,
+\begin{equation}\label{e.second.order}
+\frac1{g_R}=\frac1{u_R}+\mathfrak c_0+\mathfrak c_1u_R+O\Bigl(u_R^2+\Bigl(\frac\eps R\Bigr)^\theta+\Bigl(\frac RL\Bigr)^\theta\Bigr)\,,
+\end{equation}
+with numbers $\mathfrak c_0,\mathfrak c_1$ that depend only on~$\rho$ (Proposition~\ref{p.weak}). Then the error of a step is $\mathfrak c_1(u_{R_{k+1}}-u_{R_k})+O(u_{R_k}^2)$, up to the two boundary terms, whose sums are geometric. The sums of $u_{R_{k+1}}-u_{R_k}$ and of~$u_{R_k}^2$ are bounded, since $u_{R_k}^2\leq(2\pi/\log2)(u_{R_{k+1}}-u_{R_k})$ by~\eqref{e.beta}. If the measured coupling obeyed a law $R\,dg_R/dR=g_R^2/(2\pi)+c\,g_R^3$ with $c\neq0$, each doubling would change $1/g_R$ by $-\log2/(2\pi)-c\log2\,g_R+O(g_R^2)$, and the errors would add up to about $2\pi\abs c\log(g_{R_j}/g_{R_i})$. So~\eqref{e.flow} excludes a cubic term in such a law, in agreement with the computations in~\cite{FreyTauber,Wiese97}. A term of order~$g_R^4$ would change each step by an amount of order~$g_R^2$, which~\eqref{e.flow} does not see.
+
+To leading order the flow~\eqref{e.beta} was known in the tuned limit. It is contained in the constant $1/(1-\hat\beta^2)$ of~\eqref{e.EW}, and Dunlap and Graham~\cite{DunlapGraham} show that the solution of the heat equation with noise $\sigma(Z)\,dW$, averaged at a larger scale, approximately solves the same equation with an effective nonlinearity. In both cases the error tends to zero as $\eps\to0$ for fixed $\hat\beta<1$, but it cannot be summed over the scales up to~$R_e$. To our knowledge Theorem~\ref{t.A} is the first proof of~\eqref{e.beta} for a coupling of the two-dimensional KPZ equation measured on its stationary height, with $v,\eps,L$ fixed and with errors that can be summed over all scales up to~$R_e$.
+
+\paragraph{The height, not its exponential.} The proofs in the tuned limit start from~$Z=e^H$, whose moments solve closed linear equations. As the coupling grows, the moments of~$Z$ cease to describe its typical size: at $\hat\beta=1$, $Z\to0$ in probability by~\eqref{e.lognormal}, although $\E[Z]=1$. We work with the stationary height and with the density~$m_s$. The bound from which everything starts,
+\begin{equation*}
+\E\Bigl[\Bigl(R^2\iint w(y-z)\,m_s(y)\,m_s(z)\,dy\,dz\Bigr)^p\Bigr]^{\nf1p}\leq C(p)\,u_R\qquad(s=R^2,\ u_R\leq u_\star(p))\,,
+\end{equation*}
+is proved on a single scale, from stationarity, without an induction over the scales (Section~\ref{s.strategy.energy}).
+
+\paragraph{The method.} We are not aware of an earlier use of coarse-graining for the Helffer--Sj\"ostrand equation of a dynamics that is neither reversible nor linear. What is renormalised is the attraction in~\eqref{e.pair.intro}, the generator~$\fL$ of the height is never changed, and no effective dynamics is constructed. The flow of Theorem~\ref{t.A} is thus a flow of observed quantities.
+
+\subsection{Organisation}
+
+Section~\ref{s.setting} derives the Helffer--Sj\"ostrand equation, its energy identity, the equation for~$m_s$ and the attraction of two positions, and solves the problem for two particles. Section~\ref{s.results} explains the three measurements and states Theorem~\ref{t.B}. Section~\ref{s.strategy} describes the proof. The coarse-graining step is proved in Section~\ref{s.twopoint}, the expansion in powers of~$u_R$ and Theorem~\ref{t.A} in Section~\ref{s.expansion}, and Theorem~\ref{t.B} in Section~\ref{s.matrix}. Appendix~\ref{s.products} proves the decay of a covariance at large distances. It is the only place in the paper where we use positive and inverse moments of the masses of paths weighted by the noise, to localise in space.
+
+\subsection{The use of artificial intelligence}
+
+This work began in April 2025. The ideas of the proof, in particular the coarse-graining of the Helffer--Sj\"ostrand operator, are due to the authors. We used AI agents to work out the technical details, to write the text, and to formalize the results in Lean. The theorems, with the propositions and lemmas on which they rest, have been proved in the Lean~4 proof assistant. The formal proofs, and a guide to this paper and its two companions, are available at
+\begin{center}
+\url{https://github.com/amelieloher/euclidean-field-theories/tree/main/kpz-2d}\,.
+\end{center}

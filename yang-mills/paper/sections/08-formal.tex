@@ -1,0 +1,424 @@
+\section{The formal series}
+\label{s.formal}
+
+This section gives the perturbative part of the coarse-grained matrix as a formal series. By Corollary~\ref{c.matrix}(ii), the coarse-grained matrix at the flat field is $\sum_{h\le q}\beta_m^{1-h}D^2W_{m,h}(1)$ up to an error of order~$\beta_m^{-q}$, where $W_{m,h}$ are the actions of Proposition~\ref{p.perturbative}, which we prove here. One step of the formal series~\eqref{e.series} is computed by Laplace's method around the Gaussian step: its leading term is the coarse-grained matrix~$K'$ of the Gaussian step, and the corrections are sums over connected graphs whose lines are the covariance~$\Gamma$ of the field~$Z$ and the link~$J$. The average over~$Z$ lowers the degree of a form, so the second derivatives at the next scale depend on derivatives of higher order at this scale, and we follow the derivatives of all orders.
+
+We first justify the definition of the block average of a formal series, on a torus and then on~$\Z^4$, and bound its coefficients. Then we study the recursion in~$m$. Lemma~\ref{l.flowseries} at the end collects what is used in Sections \ref{s.onestep} and~\ref{s.coefficients}. The constants $c$, $C$ and the rates~$\nu$ depend only on~$N$ unless a further dependence is written.
+
+\subsection{Families of derivatives}
+\label{s.families}
+
+Let $W$ be a local action. Its derivative of order $l\ge1$ at the flat field is the symmetric form $D^lW(1)$ of degree~$l$ with
+\begin{equation*}
+D^lW(1)[A,\ldots,A]=\frac{\mathrm d^l}{\mathrm dt^l}\,W(\exp(tA))\Big|_{t=0}
+\end{equation*}
+for every field~$A$ with finite support. Here $W(\exp(tA))$ is an absolutely convergent sum, because the functions~$a_X$ vanish at the flat field. The form is invariant under translations, the symmetries of~$\Z^4$ and conjugation by constants. In particular $D^1W(1)=0$, since no nonzero element of the Lie algebra is invariant under conjugation.
+
+The function~$a_X$ contributes to $D^lW(1)$ only at families of $l$ links of~$X$, and $X$ has at most $4(2d(X)+1)^4$ elements. If one of the links in~\eqref{e.formnorm} is fixed, the sum over the translations in the definition of~$W$ turns into a sum over the links of~$X$ in this position. So for every $\nu>0$
+\begin{equation}
+\label{e.derivnorm}
+\|D^lW(1)\|_{\nu/2}\le C(l,\nu)\sum_X\exp\big(\nu\,d(X)\big)\,\|a_X\|_{C^l}\,.
+\end{equation}
+
+Gauge invariance relates the derivatives of different orders. Let $A$ be a field and $\phi$ a function on the points, both small, with finite support and with values in the Lie algebra. Let $A^\phi$ be the small field with
+\begin{equation*}
+\exp\big((A^\phi)_{(x,i)}\big)=\exp(\phi(x))\exp(A_{(x,i)})\exp(-\phi(x+e_i))\,,
+\end{equation*}
+so that $\exp(A^\phi)$ is the gauge transform of $\exp(A)$ by~$\exp(\phi)$. Each component of~$A^\phi$ is a convergent power series in one component of~$A$ and two values of~$\phi$, and the linear part of~$A^\phi$ is $A-\nabla\phi$.
+
+Let $n\ge1$. We call symmetric forms $F_1,\ldots,F_n$, where $F_l$ has the degree~$l$, \emph{gauge invariant up to order~$n$} if for all $A$ and~$\phi$ with finite support the power series
+\begin{equation}
+\label{e.invariant}
+\sum_{l=1}^n\frac1{l!}\Big(F_l(A^\phi,\ldots,A^\phi)-F_l(A,\ldots,A)\Big)
+\end{equation}
+in $(A,\phi)$ has no terms of degree at most~$n$. The derivatives of a local action have this property for every~$n$, because $W(\exp(A^\phi))=W(\exp(A))$.
+
+For $l\ge3$ the form $D^lW(1)$ in general does not vanish on gradients, if derivatives of lower order are present. The following observation replaces this. Let $F_1,\ldots,F_n$ and $\tilde F_1,\ldots,\tilde F_n$ be gauge invariant up to order~$n$, with $F_l=\tilde F_l$ for $l<n$. \emph{Then $F_n-\tilde F_n$ vanishes on gradients.} Indeed, let $F=F_n-\tilde F_n$. In the difference of the two series~\eqref{e.invariant} only $F$ occurs, and its terms of degree~$n$ are
+\begin{equation*}
+\frac1{n!}\Big(F(A-\nabla\phi,\ldots,A-\nabla\phi)-F(A,\ldots,A)\Big)=0\,.
+\end{equation*}
+The part which is linear in~$\phi$ gives $F(\nabla\phi,A,\ldots,A)=0$ for all~$A$, and the claim follows by polarisation.
+
+\begin{lemma}[Several given derivatives]
+\label{l.actions}
+Let $n\ge2$ and $\nu>0$. For $2\le l\le n$ let $F_l$ be a symmetric form of degree~$l$ with $\|F_l\|_\nu<\infty$ which is invariant under translations, the symmetries of~$\Z^4$ and conjugation by constants. Suppose that the forms $0,F_2,\ldots,F_n$ are gauge invariant up to order~$n$.
+
+Then there is a local action~$W$, depending linearly on $(F_2,\ldots,F_n)$, with $D^lW(1)=F_l$ for $2\le l\le n$. Its functions~$a_X$ can be chosen such that for some $\nu'=\nu'(N,n,\nu)>0$ and every~$j$
+\begin{equation*}
+\sum_X\exp\big(\nu'd(X)\big)\,\|a_X\|_{C^j}\le C(N,n,\nu,j)\max_{2\le l\le n}\|F_l\|_\nu\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let $W^{<2}=0$. Suppose that for some $l\le n$ a local action $W^{<l}$ has been constructed whose derivatives of the orders $2,\ldots,l-1$ are $F_2,\ldots,F_{l-1}$. The given forms and the derivatives of~$W^{<l}$ are two families which are gauge invariant up to order~$l$ and agree below~$l$. By the observation above, $F_l-D^lW^{<l}(1)$ vanishes on gradients. It has the symmetries in the hypothesis, and a finite norm by~\eqref{e.derivnorm}.
+
+Let $W^{(l)}$ be the local action which Lemma~\ref{l.completion} assigns to this form. Its derivatives of order less than~$l$ vanish. So $W^{<l+1}=W^{<l}+W^{(l)}$ has the same derivatives of order less than~$l$ as~$W^{<l}$, and its derivative of order~$l$ is~$F_l$. After $n-1$ steps we obtain $W=W^{<n+1}$. Each step is linear, and by \eqref{e.derivnorm} and Lemma~\ref{l.completion} it preserves bounds of the form in the statement, with a smaller rate.
+\end{proof}
+
+\subsection{The expansion on a torus}
+\label{s.torus}
+
+Let $W_0,\ldots,W_q$ be local actions such that $K=D^2W_0(1)$ satisfies the bounds in part~(ii) of Definition~\ref{d.admissible}. By~\eqref{e.derivnorm} it satisfies~\eqref{e.class} for some $\eta$ and~$\nu$, and Lemma~\ref{l.fluctuation} applies.
+
+Let $\Lambda$ be a torus whose side~$L$ is a multiple of~$b$. The fields on~$\Lambda$ are called fine and those on the coarse torus coarse. For a fine field~$U$ and a coarse field~$V$ let
+\begin{equation*}
+\Phi(U,V)\coloneqq W_0(U)+\sum_e\rho\big(V_eQ_e(U)^{-1}\big)\,,
+\end{equation*}
+where $Q_e$ is the function in part~(iii) of Axiom~\ref{a.average}. Then~\eqref{e.laplace} is $\exp(-\beta\Phi-\sum_{h\ge1}\beta^{1-h}W_h)$. Where part~(iii) of the axiom applies, $Q_e$ does not depend on~$\omega$, and $\beta$ times the sum over~$e$ is the transition energy~$\tre$ of Section~\ref{s.hs}, with $\beta$ in place of~$\beta_m$.
+
+\emph{Periodic kernels.} Let $F$ be a form on~$\Z^4$ which is invariant under the translations by~$b\Z^4$ and has a finite norm. We denote by~$F^\Lambda$ the form on~$\Lambda$ with the coefficients
+\begin{equation*}
+F^\Lambda(e_1,\ldots,e_l)=\sum_{e_2',\ldots,e_l'}F(e_1',e_2',\ldots,e_l')\,.
+\end{equation*}
+Here $e_1'$ is a fixed link of~$\Z^4$ above~$e_1$, and the sum is over all links of~$\Z^4$ above $e_2,\ldots,e_l$. By the invariance of~$F$, it does not matter which link above~$e_1$ is chosen, or which of the $l$ links is fixed. For kernels of operators we use the same notation.
+
+The derivative of $W_h$ on~$\Lambda$ with respect to a link is the derivative of the formal sum on~$\Z^4$ with respect to one link above it, at the periodic field. Hence the derivative of order~$l$ of $W_h$ on~$\Lambda$ at the flat field is $(D^lW_h(1))^\Lambda$. Moreover $W_h$ on~$\Lambda$ is invariant under the symmetries of~$\Lambda$. Indeed, its first derivatives are, it vanishes at the flat field, and the set of fields is connected.
+
+By Lemma~\ref{l.fluctuation}(vi), the covariance~$\Gamma$, the link~$J$ and the coarse-grained matrix~$K'$ of the Gaussian step for the torus are $\Gamma^\Lambda$, $J^\Lambda$ and~$(K')^\Lambda$, and~\eqref{e.square} holds on~$\Lambda$. By Schur's test $\Gamma^\Lambda\le C$ with a constant which does not depend on~$\Lambda$.
+
+The quadratic form $\ip A{KA}+\|\bar TA\|^2$ of~$\Gamma^{-1}$ on~$\Lambda$ is nonnegative, because $\hat K(k)\ge0$ for every~$k$. So on the fields which vanish on~$\mathcal T$ it is at least $\|A\|^2/C$.
+
+In this subsection we omit the index~$\Lambda$, and $Z$ is the Gaussian field on~$\Lambda$ with covariance~$\Gamma$. For a field~$A$ we write $|A|$ for the largest of the norms~$|A_e|$.
+
+\emph{The polynomials.} Let $\upsilon$ be the density of Haar measure in the coordinates $A_e\mapsto\exp(A_e)$, normalised by $\upsilon(0)=1$. For $s>0$, for a coarse field~$B$ and for a fine field~$A$ which vanishes on~$\mathcal T$ let
+\begin{equation}
+\label{e.ys}
+Y^s(A,B)\coloneqq s^{-2}\Phi\big(\exp(sA),\exp(sB)\big)+\sum_{h=1}^qs^{2h-2}W_h(\exp(sA))-\sum_{e\notin\mathcal T}\log\upsilon(sA_e)\,.
+\end{equation}
+For $s=\beta^{-\nf12}$ this is minus the logarithm of~\eqref{e.laplace}, with the density of Haar measure. Let $Y_j(A,B)$ be the coefficient of~$s^j$ in the Taylor expansion at $s=0$.
+
+By part~(iv) of Axiom~\ref{a.average} the logarithm of $\exp(sB_e)Q_e(\exp(sA))^{-1}$ is $s(B-\bar TA)_e+O(s^2)$, and $\rho(\exp(X))=\nf12|X|^2+O(|X|^4)$ for $X$ in the Lie algebra. Therefore $Y_0(A,B)$ is the expression in braces in~\eqref{e.linearstep}. For $j\ge1$
+\begin{equation}
+\label{e.vertices}
+Y_j(A,B)=\mathring Y_j(A,B)+\sum_{0\le h\le\min\{q,\nf j2\}}\frac1{l!}\,D^lW_h(1)[A,\ldots,A]\Big|_{l=j+2-2h}\,,
+\end{equation}
+where $\mathring Y_j$ comes from $Q_e$, $\rho$ and~$\upsilon$. It does not depend on the actions, and it is the sum of the translates by~$b\Z^4$ of a polynomial in finitely many components of $A$ and~$B$. The degree of every term of~$Y_j$ is at most $j+2$ and has the parity of~$j$.
+
+We write $\mathrm{cum}$ for the joint cumulant of random variables, and for $j\ge1$ we let
+\begin{equation}
+\label{e.cumulants}
+P_j(B)\coloneqq\sum_{v\ge1}\frac{(-1)^{v-1}}{v!}\sum_{j_1+\cdots+j_v=j}\mathrm{cum}\big[Y_{j_1}(JB+Z,B),\ldots,Y_{j_v}(JB+Z,B)\big]\,,
+\end{equation}
+where $j_i\ge1$, minus the value of the same expression at $B=0$. This is the coefficient of~$s^j$ in the formal series $-\log\E[\exp(-\sum_{j\ge1}s^jY_j(JB+Z,B))]$, without its constant term.
+
+By Wick's formula~\cite{peccati-taqqu2011}, the cumulant of $v$ polynomials in~$Z$ is the sum over all pairings of their factors~$Z$ for which the graph with $v$ vertices, whose edges are the pairs, is connected. Such a graph has at least $v-1$ edges, and the degrees of $v$ polynomials in~\eqref{e.cumulants} add up to at most $j+2v$. So $P_j$ has degree at most $j+2$, and only terms whose degree has the parity of~$j$. We define symmetric forms $G'_{h,l}$ on the coarse lattice, for $h\ge0$, $l\ge1$ and $l-2+2h\ge1$, by
+\begin{equation}
+\label{e.output}
+P_j(B)=\sum_{h\ge0}\frac1{l!}\,G'_{h,l}(B,\ldots,B)\Big|_{l=j+2-2h}\,,\qquad j\ge1\,,
+\end{equation}
+and we let $G'_{0,2}=K'$ and $G'_{0,1}=0$. Then~\eqref{e.series} is the formal series
+\begin{equation}
+\label{e.regrouped}
+\sum_{h\ge0}\beta^{1-h}\sum_{l\ge1}\frac1{l!}\,G'_{h,l}\big(\beta^{-\nf12}B,\ldots,\beta^{-\nf12}B\big)\,.
+\end{equation}
+So the forms~$G'_{h,l}$ play the role of the derivatives of an action with the index~$h$.
+
+\emph{The region of integration.} For every fine field~$U$ there is exactly one gauge transformation which is one at the points of the coarse torus and transforms $U$ into a field, denoted by~$U^{\mathcal T}$, which is one on~$\mathcal T$. For $0<\eps\le\delta_0/4$, with the number~$\delta_0$ of Axiom~\ref{a.average}, let $\mathcal V_\eps$ be the set of fields~$U$ with $|(U^{\mathcal T})_e|\le\eps$ for every link~$e$. On this set $|U(p)|\le\delta_0$ for every plaquette~$p$. Let
+\begin{equation*}
+I_\eps(V)\coloneqq\int_{\mathcal V_\eps}\exp\bigg(-\beta\Phi(U,V)-\sum_{h=1}^q\beta^{1-h}W_h(U)\bigg)\prod_e\dd U_e\,.
+\end{equation*}
+The integrand is invariant under the gauge transformations which are one on the coarse torus. Given the links of~$U$ on~$\mathcal T$, the transformation to~$U^{\mathcal T}$ multiplies the other links from the left and from the right by fixed elements of~$\SU$. Since Haar measure is invariant, $I_\eps(V)$ is the integral in the definition of Section~\ref{s.perturbative}: $U=1$ on~$\mathcal T$, and the integral is over the other links with $|U_e|\le\eps$.
+
+\Needspace{9\baselineskip}
+\begin{lemma}[Laplace's method]
+\label{l.laplace}
+There is $\eps_0>0$, which does not depend on~$\Lambda$, such that the following holds for $0<\eps\le\eps_0$, $n\ge1$ and $r_0<\infty$. The constants in the error terms may depend on $\Lambda$, the actions, $n$, $r_0$, $\eps$ and~$\eps'$.
+
+\begin{enumerate}[label=(\roman*)]
+\item As $\beta\to\infty$, uniformly for coarse fields~$B$ with $|B|\le r_0$,
+\begin{equation*}
+-\log\frac{I_\eps(\exp(\beta^{-\nf12}B))}{I_\eps(1)}=\frac12\ip B{K'B}+\sum_{j=1}^n\beta^{-\nf j2}P_j(B)+O\big(\beta^{-\nf{(n+1)}2}\big)\,.
+\end{equation*}
+
+\item Let $\mathcal V$ be a measurable set of fields with $\mathcal V_{\eps'}\subset\mathcal V\subset\mathcal V_\eps$ for some $\eps'>0$, which is invariant under the gauge transformations that are one on the coarse torus. If $\mathcal V_\eps$ is replaced by~$\mathcal V$ in the definition of $I_\eps(\exp(\beta^{-\nf12}B))$, the integral is multiplied by $1+O(\exp(-c\beta))$ for some $c>0$, uniformly for $|B|\le r_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We write $s=\beta^{-\nf12}$ and expand $\exp(-Y^s)$ in powers of~$s$, with a Gaussian bound for the remainder. The constants $c>0$ and~$C$ in this proof may depend on the same quantities as the constants in the error terms.
+
+\emph{Step 1.} The first derivatives of~$\Phi$ vanish at the pair of flat fields, and the second derivative in~$A$ of $\Phi(\exp(A),\exp(B))$ is $\Gamma^{-1}$ there. If one of the three links in a third derivative is fixed, the sum over the two others is bounded near this pair by a constant which does not depend on~$\Lambda$, by the bounds for~$W_0$ in part~(i) of Definition~\ref{d.admissible} and by part~(iii) of Axiom~\ref{a.average}. By Schur's test there is $\eps_0>0$, independent of~$\Lambda$, such that the second derivative in~$A$ is at least $\nf12\Gamma^{-1}$ if $|A|\le2\eps_0$ and $|B|\le2\eps_0$.
+
+We take $\eps_0\le\delta_0/4$ so small that moreover every $V\in\SU$ with $|V|\le\eps_0$ has exactly one logarithm of norm at most~$2\eps_0$. The region of integration in the coordinates~$A$ is the set~$\mathcal A_s$ of the fields which vanish on~$\mathcal T$ and satisfy $|sA_e|\le2\eps_0$ and $|\exp(sA_e)|\le\eps$ for every link~$e$.
+
+We have $\Phi(1,\exp(B))\ge0$, and the first derivative of $\Phi(\exp(A),\exp(B))$ in~$A$ at $A=0$ is at most $C|B|$. Hence for $|A|,|B|\le2\eps_0$
+\begin{equation*}
+\Phi(\exp(A),\exp(B))\ge\frac14\ip A{\Gamma^{-1}A}-C|B|\,\|A\|\,.
+\end{equation*}
+For $B=0$ this shows that the flat field is the only minimum of $\Phi(\cdot,1)$ in the region of integration. The other terms in~\eqref{e.ys} are bounded if $|sA|\le2\eps_0$. So there is $s_0>0$ such that for $0<s\le s_0$
+\begin{equation}
+\label{e.gaussbound}
+Y^s(A,B)\ge c\,\|A\|^2-C\qquad\text{if $|sA|\le2\eps_0$ and $|B|\le r_0$.}
+\end{equation}
+
+\emph{Step 2.} By Taylor's formula $Y^s(A,B)$ is a smooth function of~$s$, also at $s=0$, with the Taylor coefficients~$Y_j(A,B)$. On the fixed torus~$\Lambda$ and with~\eqref{e.gaussbound}, the first claim is Laplace's method for an integral in finitely many variables with a nondegenerate minimum, uniformly in parameters~\cite[Section~7.7]{hormander1983}. We identify the coefficients. By~\eqref{e.square},
+\begin{equation*}
+Y_0(A,B)=\frac12\ip{A-JB}{\Gamma^{-1}(A-JB)}+\frac12\ip B{K'B}\,.
+\end{equation*}
+We expand $\exp(-\sum_{j\ge1}s^jY_j(A,B))$ in powers of~$s$ up to the order~$n$. After this expansion, the region~$\mathcal A_s$ may be replaced in each Gaussian integral by the space of all fields which vanish on~$\mathcal T$, with an error $O(\exp(-c\beta))$. Hence there is a factor~$z_s>0$, which does not depend on~$B$, such that $I_\eps(\exp(sB))$ is
+\begin{equation*}
+z_s\exp\Big(-\frac12\ip B{K'B}\Big)\bigg(\E\Big[\exp\Big(-\sum_{j\ge1}s^jY_j(JB+Z,B)\Big)\Big]+O(s^{n+1})\bigg)\,,
+\end{equation*}
+where the exponential is expanded in powers of~$s$ up to the order~$n$. We take the logarithm. By the remark after~\eqref{e.cumulants} this proves~(i).
+
+\emph{Step 3.} Let $U\in\mathcal V_\eps\setminus\mathcal V_{\eps'}$ and $U^{\mathcal T}=\exp(sA)$ with $A\in\mathcal A_s$. Some link satisfies $|\exp(sA_e)|>\eps'$, so $\|A\|\ge\eps'/s$, since $|\exp(X)|\le|X|$ for $X$ in the Lie algebra. By~\eqref{e.gaussbound} the contribution of these fields to $I_\eps(\exp(sB))$ is at most $z_s\,C\exp(-c\beta)$, whereas the whole integral is at least $cz_s$ for small~$s$ by Step~2. This proves~(ii).
+\end{proof}
+
+\subsection{Graph sums}
+\label{s.graphs}
+
+Let $K$ be a translation invariant quadratic form which satisfies~\eqref{e.class}. For $0\le h\le q$ and $l\ge2$ with $l-2+2h\ge1$ let $G_{h,l}$ be a symmetric translation invariant form of degree~$l$ with $\|G_{h,l}\|_\nu<\infty$. The number $l-2+2h$ is called the \emph{weight} of the form~$G_{h,l}$ or of the pair~$(h,l)$. In the application $G_{h,l}=D^lW_h(1)$, but it will be useful to change single forms. Let $Y_j$ be the polynomial~\eqref{e.vertices} with $G_{h,l}$ in place of $D^lW_h(1)$.
+
+The arguments of a form may now be of two kinds, fine fields which vanish on~$\mathcal T$ and coarse fields. A link~$(y,i)$ of the coarse lattice has the position~$by$, and with these positions the norm~\eqref{e.formnorm} is defined as before. For forms in coarse fields only, it is the norm~\eqref{e.formnorm} with the rate~$b\nu$, which is at least the one with the rate~$\nu$. By~\eqref{e.vertices} the homogeneous parts of $Y_j$ are forms with a finite norm, which are invariant under the translations by~$b\Z^4$.
+
+Let $j_1+\cdots+j_v=j$. Suppose that one term of each of the polynomials $Y_{j_1},\ldots,Y_{j_v}$ is chosen, that every argument~$A$ is replaced either by $JB$ or by~$Z$, and that the arguments~$Z$ are paired. Suppose also that the graph with the $v$ terms as vertices and the pairs as edges is connected, and that at least one argument~$B$ is left. The \emph{graph sum} of this choice is the form in~$B$ in which each pair is replaced by the covariance~$\Gamma$ and the links of all arguments other than~$B$ are summed.
+
+On a torus, \eqref{e.cumulants} is a finite sum of graph sums, with the combinatorial factors given there. On~$\Z^4$ we \emph{define} $P_j$ and~$G'_{h,l}$ by the same sum of graph sums.
+
+\begin{lemma}[Graph sums]
+\label{l.graphs}
+Let $n\ge1$, $0<\eta\le1$ and $\nu>0$. Suppose that $K$ satisfies~\eqref{e.class} and that $\|G_{h,l}\|_\nu\le\eta^{-1}$ for all forms of weight at most~$n$.
+
+There are $c,\nu'>0$ and~$C$, depending only on $N$, $n$, $\eta$ and~$\nu$, such that the following holds for every pair $(h,l)$ with $h\ge0$, $l\ge1$ whose weight~$j$ lies between $1$ and~$n$.
+
+\begin{enumerate}[label=(\roman*)]
+\item The polynomial $P_j$ is a finite sum of absolutely convergent graph sums. It depends only on~$K$ and on the forms $G_{h',l'}$ of weight at most~$j$, and $\|G'_{h,l}\|_{\nu'}\le C$.
+
+\item If $\tilde K$ and $\tilde G_{h',l'}$ satisfy the same hypotheses and $\tilde G'_{h,l}$ is defined by them, then
+\begin{equation*}
+\|G'_{h,l}-\tilde G'_{h,l}\|_{\nu'}\le C\max\Big\{\|K-\tilde K\|_\nu\,,\ \max_{l'-2+2h'\le j}\|G_{h',l'}-\tilde G_{h',l'}\|_\nu\Big\}\,.
+\end{equation*}
+
+\item Of the forms $G_{h',l'}$ of weight~$j$, only those with $l'\ge l$ enter in~$G'_{h,l}$. If $h\le q$ and $l\ge2$, then $G'_{h,l}$ is the sum of the form
+\begin{equation*}
+J^*G_{h,l}:(B_1,\ldots,B_l)\mapsto G_{h,l}(JB_1,\ldots,JB_l)
+\end{equation*}
+and of a form which does not depend on~$G_{h,l}$.
+
+\item Let $\Lambda$ be a torus whose side~$L$ is a multiple of~$b$, and let the polynomials~\eqref{e.cumulants} be formed on~$\Lambda$ with $\Gamma^\Lambda$, $J^\Lambda$ and the forms $G_{h',l'}^\Lambda$. Then the coefficients of the forms $G'_{h,l}$ on~$\Lambda$ and on~$\Z^4$, at $l$ links in a cube of the coarse lattice with side at most $L/(2b)$, differ by at most $C\exp(-cL)$.
+\end{enumerate}
+\end{lemma}
+
+Let $G_{h,l}=D^lW_h(1)$. By~(iv), and for the quadratic form~$K'$ by Lemma~\ref{l.fluctuation}(vi), the coefficients of~\eqref{e.series} on tori converge as the side tends to infinity. This was claimed in Section~\ref{s.perturbative}. The limits are $K'$ and the coefficients of the polynomials $P_j$ on~$\Z^4$.
+
+\begin{proof}
+We sum each graph along a spanning tree which is rooted at one free argument. The same sum serves on the torus. A graph which winds around the torus, or a free argument which is lifted to a distant copy of the cube in~(iv), makes the total length of the graph large, and this gives~(iv). Let $\nu$ be so small that by Lemma~\ref{l.fluctuation} $|\Gamma(e,e')|\le C\exp(-2\nu|e-e'|)$ and $|J(e,e')|\le C\exp(-2\nu|e-be'|)$; norms with a smaller rate are smaller.
+
+\emph{Step 1.} We expand a graph sum into \emph{summands}: a summand is one choice of a link for every slot of every vertex and for every free argument. Its value is the product of the coefficients of the vertices and of the kernels of the lines at these links. The \emph{diameter of a vertex} is the diameter of the set of the links of its slots. The length of a line~$\Gamma$ from~$e$ to~$e'$ is $|e-e'|$, and that of a line~$J$ from a fine link~$e$ to a free coarse link~$f$ is $|e-bf|$. Let $d$ be the sum of the diameters of the vertices and of the lengths of the lines. The graph is connected, so $d$ bounds the diameter of the set of the free links, with the positions of this subsection.
+
+We claim that for some $c>0$ the sum of $e^{cd}$ times the absolute values of the summands in which one given free argument is at a given link is at most~$C$. Indeed, we choose a spanning tree of the graph, rooted at the vertex of this argument. If the argument is attached to its vertex by a line~$J$, we first sum over the fine end of this line, with the weighted column sums of~$J$. At the root one slot is now fixed, and the sum over the links of its other slots, with the weight of the diameter, is bounded by the norm~\eqref{e.formnorm}. Then we pass along each line of the tree from a slot whose link is fixed to the next vertex, sum over the link at the other end with the weighted row sums of~$\Gamma$, and continue in the same way. The lines~$J$ to the other free arguments are summed with the weighted row sums of~$J$. When we reach a line outside the tree, both of its ends are fixed, and we use the supremum of $e^{c|e-e'|}|\Gamma(e,e')|$. All these sums and suprema are bounded if $c\le\nu$, by Lemma~\ref{l.fluctuation}(i) and because the homogeneous parts of the~$Y_j$ have norms at most~$C$. The numbers of vertices, slots and graphs are bounded in terms of~$n$, and the claim follows.
+
+The claim gives $\|G'_{h,l}\|_c\le C$, and the graph sums converge absolutely. Since $j_i\le j$, only forms of weight at most~$j$ occur. This proves~(i). A graph sum is linear in each of its vertices and lines. If we change these one at a time, (ii) follows from the same bounds and from Lemma~\ref{l.fluctuation}(v).
+
+\emph{Step 2.} In~\eqref{e.cumulants} with $v\ge2$ all~$j_i$ are less than~$j$. So the forms of weight~$j$ enter only in the term with $v=1$, and there through the parts
+\begin{equation*}
+\frac1{l'!}\,\E\big[G_{h',l'}(JB+Z,\ldots,JB+Z)\big]\,,\qquad l'-2+2h'=j\,.
+\end{equation*}
+The part of degree~$l$ in~$B$ vanishes if $l'<l$. For $l'=l$ it is $G_{h,l}(JB,\ldots,JB)/l!$, which proves~(iii).
+
+\emph{Step 3.} We prove~(iv). On~$\Lambda$ the vertices are the homogeneous parts of~$Y_j$ with the upper index~$\Lambda$, and the lines are $\Gamma^\Lambda$ and~$J^\Lambda$. Let $f_1,\ldots,f_l$ be links of the coarse torus, and let $\tilde f_1,\ldots,\tilde f_l$ be links of the coarse lattice above them which lie in a cube with side at most $L/(2b)$.
+
+On the torus we fix the lift~$\tilde f_1$ of the first free link and expand each periodic kernel as in Subsection~\ref{s.torus}, into a sum over the links of~$\Z^4$ above the links of~$\Lambda$. We follow the spanning tree of Step~1 from~$\tilde f_1$. At each vertex we use, as the fixed link in the definition of the periodic form, the lift of the slot through which we reach the vertex, and on each line of the tree the lift of the end from which we come. Then the sums over the links of~$\Lambda$ and over their lifts combine to sums over the links of~$\Z^4$, and every slot and every free argument receives a lift.
+
+On a line outside the tree, with the lifts $\tilde e$ and~$\tilde e'$ of its ends, the kernel on~$\Lambda$ is the sum over $z\in L\Z^4$ of $\Gamma(\tilde e,\tilde e'+z)$, where $\tilde e'+z$ is the translate of~$\tilde e'$ by~$z$. So a summand on~$\Lambda$ consists of a choice of lifts as above and of one translate~$z$ for each line outside the tree.
+
+For such a summand we define~$d$ as in Step~1, except that a line outside the tree with the translate~$z$ has the length $|\tilde e-\tilde e'-z|$, the distance of the two links at which its kernel is evaluated. The lifts $\tilde e$ and~$\tilde e'$ may coincide, for instance if the line joins two slots of one vertex at the same link of~$\Lambda$; then only this length records that the line winds around~$\Lambda$.
+
+The summands with $z=0$ on all lines outside the tree, in which the free links are lifted to $\tilde f_1,\ldots,\tilde f_l$, are exactly the summands on~$\Z^4$ of the coefficient at $(\tilde f_1,\ldots,\tilde f_l)$, with the same~$d$. In every other summand $d\ge L/2$. Indeed, let a line outside the tree have the translate $z\ne0$, so that $|z|\ge L$ in the maximum norm. The path in the tree between its ends consists of a single vertex if both ends are slots of this vertex, and it does not contain the line. By the triangle inequality, $|\tilde e-\tilde e'|$ is at most the sum of the diameters of the vertices and of the lengths of the lines on this path, and the line itself contributes $|\tilde e-\tilde e'-z|$ to~$d$. Hence
+\begin{equation*}
+L\le|z|\le|\tilde e-\tilde e'|+|\tilde e-\tilde e'-z|\le d\,,
+\end{equation*}
+so $d\ge L$ if some line winds around~$\Lambda$.
+
+If a free link is lifted to a link~$\tilde f'$ above~$f_i$ other than~$\tilde f_i$, then the positions $b\tilde f'$ and~$b\tilde f_i$ differ by a nonzero vector of~$L\Z^4$, and $|b\tilde f_i-b\tilde f_1|\le L/2$. So $|b\tilde f'-b\tilde f_1|\ge L/2$. The spanning tree and the lines~$J$ join the free arguments at $\tilde f_1$ and at~$\tilde f'$, and by the triangle inequality the distance of their positions is at most~$d$. So again $d\ge L/2$.
+
+The weighted sum of Step~1, with this~$d$, is still at most~$C$ on~$\Lambda$. Indeed, on each line outside the tree the links $\tilde e'+z$ with $z\in L\Z^4$ are distinct, so the sum over~$z$ of $e^{c|\tilde e-\tilde e'-z|}|\Gamma(\tilde e,\tilde e'+z)|$ is at most the weighted row sum of~$\Gamma$, which replaces the supremum used for this line in Step~1. Hence the summands with $d\ge L/2$ contribute at most $Ce^{-cL/2}$ to each coefficient, and~(iv) follows.
+\end{proof}
+
+The choice of the tree and of the region of integration is not invariant under gauge transformations and symmetries. The series is, as the following lemma shows.
+
+\begin{lemma}[Invariance of the output]
+\label{l.output}
+Let $W_0,\ldots,W_q$ be local actions as in Subsection~\ref{s.torus}, and let $G'_{h,l}$ be the forms on~$\Z^4$ defined by $K=D^2W_0(1)$ and $G_{h,l}=D^lW_h(1)$.
+\begin{enumerate}[label=(\roman*)]
+\item The forms $G'_{h,l}$ do not depend on the choice of the tree in the definition of~$\mathcal T$. They are invariant under translations, the symmetries of~$\Z^4$ and conjugation by constants, and $G'_{h,1}=0$.
+\item For all $h\ge0$ and $n\ge1$ the forms $G'_{h,1},\ldots,G'_{h,n}$ are gauge invariant up to order~$n$. In particular $G'_{h,2}$ vanishes on gradients.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On a torus~$\Lambda$ we compare the region of integration with a region which does not depend on the tree and is invariant under the gauge transformations and the symmetries, by Lemma~\ref{l.laplace}. Then we let $L\to\infty$. We use that $|VV'|\le|V|+|V'|$, $|V^{-1}|=|V|$ and $|V'VV'^{-1}|=|V|$ in~$\SU$.
+
+\emph{Step 1.} For a coarse field~$V$ let $\tilde{\mathcal V}_\eps(V)$ be the set of the fine fields~$U$ for which there is a fine gauge transformation~$g$ such that all links of~$gU$, and all links $g(by)V_{(y,i)}g(by+be_i)^{-1}$ of the transform of~$V$ by the restriction of~$g$ to the coarse points, have norm at most~$\eps$. This set is compact, since the group of gauge transformations is compact, and it is invariant under the gauge transformations which are one on the coarse torus.
+
+Let $\eps>0$ be so small that Lemma~\ref{l.laplace} applies with $(2b^4+3)\eps$ in place of~$\eps$, for every tree in the cell. Then $\eps$ does not depend on~$\Lambda$. We claim that, if $|V_e|\le\eps$ for every coarse link~$e$, then for every tree in the cell
+\begin{equation*}
+\mathcal V_\eps\subseteq\tilde{\mathcal V}_\eps(V)\subseteq\mathcal V_{(2b^4+3)\eps}\,.
+\end{equation*}
+
+For the first inclusion let $U\in\mathcal V_\eps$. The gauge transformation which takes $U$ to~$U^{\mathcal T}$ is one at the coarse points, so it does not change~$V$, and the links of~$U^{\mathcal T}$ have norm at most~$\eps$.
+
+For the second, let $U\in\tilde{\mathcal V}_\eps(V)$, and let $g$ be a fine gauge transformation such that all links of~$gU$, and of~$V$ transformed by the restriction of~$g$ to the coarse points, have norm at most~$\eps$.
+
+The gauge transformation which takes $gU$ to~$(gU)^{\mathcal T}$ is, at a point~$x$ of the cell of~$by$, the product of the links of~$gU$, or of their inverses, along the path of the tree from~$by$ to~$x$. This is a product of fewer than~$b^4$ elements of norm at most~$\eps$. So every link of~$(gU)^{\mathcal T}$ has norm at most $(2b^4+1)\eps$.
+
+Let $\bar g$ be the gauge transformation which equals $g(by)$ on the cell of~$by$, for every~$y$. The field $\bar gU^{\mathcal T}$ is one on~$\mathcal T$, since $\bar g$ is constant on the cells, and so is $(gU)^{\mathcal T}$. Both are gauge transforms of~$U$ by transformations which agree with~$g$ at the coarse points, so they are gauge transforms of each other by a transformation which is one at the coarse points. By the uniqueness of this transformation in the definition of~$U^{\mathcal T}$, they coincide. Hence $U^{\mathcal T}=\bar g^{-1}(gU)^{\mathcal T}$.
+
+A link of~$U^{\mathcal T}$ inside a cell is a conjugate of the link of~$(gU)^{\mathcal T}$, with the same norm. A link~$e$ from the cell of~$by$ to that of~$by'$, where $y'=y+e_i$, is $g(by)^{-1}((gU)^{\mathcal T})_eg(by')$, whose norm is at most $|((gU)^{\mathcal T})_e|+|g(by)g(by')^{-1}|$, and
+\begin{equation*}
+\big|g(by)g(by')^{-1}\big|\le\big|g(by)V_{(y,i)}g(by')^{-1}\big|+\big|V_{(y,i)}\big|\le2\eps\,.
+\end{equation*}
+So all links of~$U^{\mathcal T}$ have norm at most $(2b^4+3)\eps$, which proves the claim.
+
+\emph{Step 2.} Let $\tilde I_\eps(V)$ be the integral in the definition of~$I_\eps(V)$ with~$\mathcal V_\eps$ replaced by~$\tilde{\mathcal V}_\eps(V)$. Let $s=\beta^{-\nf12}$, let $B$ be bounded and $V=\exp(sB)$, so that $|V_e|\le\eps$ if $s$ is small. By the inclusions, Lemma~\ref{l.laplace}(ii), with $(2b^4+3)\eps$ in place of~$\eps$, applies both to~$\mathcal V_\eps$ and to~$\tilde{\mathcal V}_\eps(V)$; its constants do not depend on the set. So, uniformly for bounded~$B$ and for every tree in the cell,
+\begin{equation*}
+I_\eps(V)=\tilde I_\eps(V)\big(1+O(\exp(-c\beta))\big)\,.
+\end{equation*}
+
+The integral $\tilde I_\eps(V)$ does not depend on the tree, and it does not change if $V$ is replaced by its image under a gauge transformation or a symmetry of the coarse torus. Indeed, every symmetry of the coarse torus, including the translations, is induced by a symmetry of~$\Lambda$ which maps the coarse points to themselves, and a coarse gauge transformation~$\gamma$ is the restriction to the coarse points of the fine one which equals $\gamma(y)$ on the cell of~$by$. The change of variables by such a fine transformation preserves Haar measure and maps $\tilde{\mathcal V}_\eps(V)$ onto the set~$\tilde{\mathcal V}_\eps$ of the image of~$V$. By parts (ii) and~(iii) of Axiom~\ref{a.average} it preserves the integrand, if $V$ is replaced by its image.
+
+By Lemma~\ref{l.laplace}(i) and the last display, $-\log(\tilde I_\eps(\exp(sB))/\tilde I_\eps(1))$ has the expansion of Lemma~\ref{l.laplace}(i), with $K'$ and~$P_j$ formed with any tree in the cell, up to an error which is smaller than every power of~$s$. Asymptotic expansions are unique, so $K'$ and the~$P_j$ do not depend on the tree, and they take the same values at~$B$ and at the image of~$B$ under a symmetry of the coarse torus or under a constant gauge transformation. This proves~(i) on~$\Lambda$, except for the last claim, which follows in Step~4.
+
+\emph{Step 3.} Let $\phi$ be a function on the coarse torus with values in the Lie algebra, let $g=\exp(s\phi)$ and $V=\exp(sB)$. By the definition in Subsection~\ref{s.families}, $gV=\exp((sB)^{s\phi})$, and the field $s^{-1}(sB)^{s\phi}=B-\nabla\phi+O(s)$ is bounded, uniformly for bounded $B$ and~$\phi$. By Step~2 at $B$ and at this field, and since $\tilde I_\eps(gV)=\tilde I_\eps(V)$,
+\begin{equation*}
+I_\eps(gV)=I_\eps(V)\big(1+O(\exp(-c\beta))\big)\,.
+\end{equation*}
+
+We apply Lemma~\ref{l.laplace}(i) at the field $s^{-1}(sB)^{s\phi}$ and at~$B$ and subtract. With~\eqref{e.regrouped} we obtain, for every~$n$,
+\begin{equation*}
+\sum_{h\ge0}s^{2h-2}\sum_{l\,:\,l-2+2h\le n}\frac1{l!}\Big(G'_{h,l}\big((sB)^{s\phi},\ldots,(sB)^{s\phi}\big)-G'_{h,l}(sB,\ldots,sB)\Big)=O(s^{n+1})\,.
+\end{equation*}
+
+For given~$h$, the sum over~$l$ is the value at $(sB,s\phi)$ of the power series~\eqref{e.invariant} for the forms $G'_{h,1},\ldots,G'_{h,n+2-2h}$. Let $f_{h,d}(B,\phi)$ be its part of degree~$d$ in $(B,\phi)$. The coefficient of~$s^j$ in the last display is the sum over~$h$ of $f_{h,j+2-2h}(B,\phi)$, so this sum vanishes for every $j\le n$.
+
+If we replace $(B,\phi)$ by $(\lambda B,\lambda\phi)$, the term with the index~$h$ is multiplied by $\lambda^{j+2-2h}$, and these powers are different for different~$h$. So every term vanishes: $f_{h,d}=0$ for $d\le n+2-2h$. Since $n$ is arbitrary, (ii) holds on~$\Lambda$.
+
+\emph{Step 4.} For fields $B$ and functions~$\phi$ with finite support, the identities of Steps 2 and~3 are, in each degree, relations between finitely many coefficients of the forms~$G'_{h,l}$. These converge to the coefficients on~$\Z^4$ as $L\to\infty$, by Lemma~\ref{l.graphs}(iv) and, for $G'_{0,2}=K'$, by Lemma~\ref{l.fluctuation}(vi). So the identities hold on~$\Z^4$. The linear form $G'_{h,1}$ is invariant under conjugation, so it vanishes. The last claim in~(ii) follows from the observation before Lemma~\ref{l.actions}, applied to the families $0,G'_{h,2}$ and $0,0$.
+\end{proof}
+
+\subsection{The recursion}
+\label{s.recursion}
+
+\begin{proof}[Proof of Proposition~\ref{p.perturbative}]
+We rewrite part~(iii) as a recursion for the derivatives at the flat field, which gives existence and uniqueness. For the bounds we treat the derivatives one after the other. Each one satisfies a linear recursion in~$m$, which contracts by Lemma~\ref{l.scaling} and whose inhomogeneous term contains only derivatives treated before.
+
+Let $G_{m,h,l}=D^lW_{m,h}(1)$, and let $G'_{m,h,l}$ be the forms~\eqref{e.output} for the actions $W_{m,0},\ldots,W_{m,q}$. We consider pairs $(h,l)$ with $h\ge0$, $l\ge2$ and weight $l-2+2h\le2q+1$. Then $h\le q$. The forms $G_{m,h,1}$ and~$G'_{m,h,1}$ vanish.
+
+\emph{Step 1.} For given numbers $a_{m,1},\ldots,a_{m,q}$ we define $a_{m,i}^{(h)}$, for $h,i\ge0$, by
+\begin{equation*}
+\Big(1+\sum_{i=1}^qa_{m,i}\,x^i\Big)^{1-h}=\sum_{i\ge0}a^{(h)}_{m,i}\,x^i\,.
+\end{equation*}
+Then $a^{(h)}_{m,0}=1$, $a^{(0)}_{m,i}=a_{m,i}$ for $1\le i\le q$, and $a^{(h)}_{m,i}$ is a polynomial in $a_{m,1},\ldots,a_{m,i}$ for $i\le q$. Since $\beta'=\beta(1+\sum_ia_{m,i}\beta^{-i})$, we have
+\begin{equation*}
+(\beta')^{1-h}=\beta^{1-h}\sum_{i\ge0}a^{(h)}_{m,i}\,\beta^{-i}\,.
+\end{equation*}
+
+We insert this and the Taylor expansions of the actions into the sum in part~(iii). In this sum and in~\eqref{e.regrouped}, the part of degree~$l$ in~$B$ with the coefficient $\beta^{1-h-\nf l2}$ has the order $\beta^{-\nf j2}$ with $j=l-2+2h$. So part~(iii) holds if and only if
+\begin{equation}
+\label{e.change}
+G'_{m,h,l}=\sum_{i=0}^ha^{(h-i)}_{m,i}\,G_{m+1,h-i,l}\qquad\text{for all pairs $(h,l)$ of weight at most $2q+1$.}
+\end{equation}
+The term $i=0$ is $G_{m+1,h,l}$, and for $h\ge1$ the term $i=h$ is $a_{m,h}G_{m+1,0,l}$. The other terms contain only the numbers~$a_{m,i}$ with $i<h$ and the forms $G_{m+1,h',l}$ with $1\le h'<h$.
+
+\emph{Step 2.} We construct the actions by induction on~$m$. For $m=0$ they are given by~(i), and (ii) holds since $K_0=\curl^*\curl$. Suppose that $W_{m,0},\ldots,W_{m,q}$ are local actions with the properties in~(ii). By Lemma~\ref{l.km} the form~$K_m$ satisfies~\eqref{e.class}, so the forms~$G'_{m,h,l}$ are defined, and they have the properties in Lemma~\ref{l.output}. For $1\le h\le q$ we define
+\begin{equation}
+\label{e.amh}
+a_{m,h}\coloneqq\pi\big(G'_{m,h,2}\big)\,,
+\end{equation}
+the Maxwell coefficient of the quadratic form~$G'_{m,h,2}$, which exists by Lemma~\ref{l.quadratic}.
+
+Then we solve~\eqref{e.change} for the forms $G_{m+1,h,l}$, one after the other for $h=0,1,\ldots,q$, where for each~$h$ the degree runs over $2\le l\le2q+3-2h$. The coefficients in~\eqref{e.change} do not depend on~$l$. So for each~$h$ the forms $0,G_{m+1,h,2},\ldots,G_{m+1,h,2q+3-2h}$ are linear combinations of families which are gauge invariant up to the order $2q+3-2h\ge3$, and this family has the same property. The forms also have the other invariances and, by Lemma~\ref{l.graphs}(i), finite norms.
+
+Let $W_{m+1,h}$ be the local action which Lemma~\ref{l.actions} assigns to this family. Then (iii) holds by Step~1. For $h=0$, \eqref{e.change} gives $D^2W_{m+1,0}(1)=G'_{m,0,2}=(K_m)'=K_{m+1}$, whose Maxwell coefficient is one by Lemma~\ref{l.km}. For $h\ge1$ we take the Maxwell coefficients in~\eqref{e.change} with $l=2$. By induction on~$h$ those of $G_{m+1,h',2}$ vanish for $1\le h'<h$, so
+\begin{equation*}
+\pi\big(G_{m+1,h,2}\big)=\pi\big(G'_{m,h,2}\big)-a_{m,h}\,\pi(K_{m+1})=0\,.
+\end{equation*}
+This proves~(ii) for $m+1$.
+
+\emph{Step 3.} We prove uniqueness. Part~(iii) is equivalent to~\eqref{e.change}, and the computation at the end of Step~2 shows that (ii) and~\eqref{e.change} imply~\eqref{e.amh}. So the forms $G_{m,h,l}$ of weight at most $2q+1$ determine the numbers~$a_{m,h}$ and then the forms $G_{m+1,h,l}$ of these weights, and by induction the initial values determine all of them. By Lemma~\ref{l.graphs}(i) the equations~\eqref{e.change} for these weights are the same for $q$ and for $q+1$. So $a_{m,h}$ does not depend on~$q$, nor on the tree, by Lemma~\ref{l.output}.
+
+\emph{Step 4.} It remains to prove~(iv). In the rest of the proof the constants and rates depend on $N$ and~$q$. We call a sequence of forms~$F_m$ of the same degree \emph{convergent} if there are $c,\nu>0$, $C$ and a form~$F_\infty$ with
+\begin{equation*}
+\|F_m\|_\nu\le C\,,\qquad\|F_m-F_\infty\|_\nu\le C\exp(-cm)\qquad\text{for all $m\ge0$,}
+\end{equation*}
+and we use the same word for numbers. \emph{Claim: the sequence $(G_{m,h,l})_{m\ge0}$ is convergent for every pair $(h,l)$ of weight at most $2q+1$, and so is $(a_{m,h})_{m\ge0}$ for $1\le h\le q$.}
+
+We prove the claim for one pair after the other, in the order of increasing weight, and for equal weight in the order of decreasing~$l$. The number~$a_{m,h}$ is treated together with the pair~$(h,2)$. The only pair of weight zero is $(0,2)$, and $G_{m,0,2}=K_m$ is convergent by Lemma~\ref{l.km}. Let $(h,l)$ be a pair of positive weight, and suppose that the claim holds for all earlier pairs.
+
+Let $\bar G_m$ be the derivative of order~$l$ at the flat field of the action which Lemma~\ref{l.actions} assigns to $G_{m,h,2},\ldots,G_{m,h,l-1}$, and $\bar G_m=0$ if $l=2$. These forms have lower weight, so they converge. Their limits are gauge invariant up to the order $l-1$ as well, because this property is a set of relations between finitely many coefficients for each choice of $A$ and~$\phi$. Since the action depends linearly on the forms, with the bounds of Lemma~\ref{l.actions}, the sequence~$(\bar G_m)$ is convergent by~\eqref{e.derivnorm}. Let
+\begin{equation*}
+F_m\coloneqq G_{m,h,l}-\bar G_m\,.
+\end{equation*}
+The derivatives of $W_{m,h}$ and those of the action just used agree below the order~$l$, so $F_m$ vanishes on gradients by the observation before Lemma~\ref{l.actions}.
+
+\emph{Step 5.} We derive a linear recursion for~$F_m$. By Lemma~\ref{l.graphs}(iii),
+\begin{equation*}
+G'_{m,h,l}=J_m^*F_m+\bar G'_m\,,
+\end{equation*}
+where $\bar G'_m$ is the form which one obtains in place of $G'_{m,h,l}$ if $G_{m,h,l}$ is replaced by~$\bar G_m$ and all other forms are kept. It depends only on~$K_m$, on~$\bar G_m$, and on the forms $G_{m,h',l'}$ of lower weight and those of the same weight with $l'>l$. At each~$m$ the forms have finite norms at a common positive rate, so part~(iii) of Lemma~\ref{l.graphs} applies with an~$\eta$ which may depend on~$m$. It shows that $\bar G'_m$ is unchanged when the forms of weight~$j$ with $l'<l$ are replaced by zero. With this replacement and $n=j$, the inputs and their limits satisfy the hypotheses of the lemma with a common~$\eta$ and~$\nu$ independent of~$m$, by convergence of the forms and Lemma~\ref{l.km} for~$K_m$ and~$K_\infty$. Thus $(\bar G'_m)$ is convergent by parts (i) and~(ii) of Lemma~\ref{l.graphs}. The forms with $l'>l$ enter because the expectation over~$Z_m$ lowers the degree, and this is why they are treated first.
+
+Let $l=2$; then $h\ge1$, since the weight is positive, and $F_m=G_{m,h,2}$ has the Maxwell coefficient zero by~(ii). By Lemma~\ref{l.scaling}(ii) the same is true for~$J_m^*F_m$. The forms $G'_{m,h,2}$ and $J_m^*F_m$ vanish on gradients and have the symmetries in Lemma~\ref{l.quadratic}, hence so does~$\bar G'_m$, and
+\begin{equation*}
+a_{m,h}=\pi\big(G'_{m,h,2}\big)=\pi\big(\bar G'_m\big)\,.
+\end{equation*}
+So $(a_{m,h})$ is convergent by Lemma~\ref{l.quadratic}. The unknown form~$F_m$ does not enter here. If $l>2$, then the numbers $a_{m,i}$ with $i\le h$ belong to the pairs~$(i,2)$, whose weight $2i$ is less than that of~$(h,l)$.
+
+We insert this into~\eqref{e.change} and obtain
+\begin{equation}
+\label{e.linrec}
+F_{m+1}=J_m^*F_m+\tilde F_m\,,\qquad\tilde F_m\coloneqq\bar G'_m-\sum_{i=1}^ha^{(h-i)}_{m,i}\,G_{m+1,h-i,l}-\bar G_{m+1}\,.
+\end{equation}
+The forms in the sum have lower weight than $(h,l)$, so $(\tilde F_m)$ is convergent. Moreover $\tilde F_m=F_{m+1}-J_m^*F_m$ vanishes on gradients, because $F_m$ and~$F_{m+1}$ do and $J_m$ maps gradients to gradients by Lemma~\ref{l.fluctuation}(iv). If $l=2$, it has the symmetries in Lemma~\ref{l.scaling}(ii) and the Maxwell coefficient zero.
+
+\emph{Step 6.} We solve the recursion. By~\eqref{e.linrec},
+\begin{equation*}
+F_m=J_{0,m}^*F_0+\sum_{i=0}^{m-1}J_{i+1,m-1-i}^*\tilde F_i\,.
+\end{equation*}
+By Lemma~\ref{l.scaling}(i) for $l\ge3$ and~(ii) for $l=2$, applied to each term, there is a rate~$\nu'>0$ with
+\begin{equation}
+\label{e.unrolled}
+\|F_m\|_{\nu'}\le C\exp(-cm)\,\|F_0\|_\nu+C\sum_{i=0}^{m-1}\exp(-c(m-1-i))\,\|\tilde F_i\|_\nu\le C\,.
+\end{equation}
+The constants in Lemma~\ref{l.scaling} do not depend on the number of steps, so the rate~$\nu$ is reduced only once.
+
+For $m\ge1$ let $\Delta_m=F_m-F_{m-1}$. Subtracting two instances of~\eqref{e.linrec} gives
+\begin{equation*}
+\Delta_{m+1}=J_m^*\Delta_m+(J_m^*-J_{m-1}^*)F_{m-1}+\tilde F_m-\tilde F_{m-1}\,.
+\end{equation*}
+By~\eqref{e.unrolled}, Lemma~\ref{l.scaling}(iv), and convergence of~$\tilde F_m$, the norm of the sum of the last three terms is at most $Ce^{-cm}$, with a smaller rate of the norm which does not depend on~$m$. They vanish on gradients and, for $l=2$, have Maxwell coefficient zero. As in~\eqref{e.unrolled}, again with a smaller rate, this recursion gives $\|\Delta_m\|\le C(1+m)e^{-cm}$. So $F_m$ converges exponentially fast to a form~$F_\infty$, and so does $G_{m,h,l}=F_m+\bar G_m$. This proves the claim, because there are only finitely many pairs.
+
+\emph{Step 7.} For $m\ge1$ the action~$W_{m,h}$ is the one which Lemma~\ref{l.actions} assigns to the forms $G_{m,h,l}$ with $2\le l\le2q+3-2h$. By the claim and Lemma~\ref{l.actions}, the bounds in part~(i) of Definition~\ref{d.admissible} hold with constants which do not depend on~$m$. For $m=0$ they hold for Wilson's action. The bounds in part~(ii) of the definition hold for~$K_m$ by Lemma~\ref{l.km}.
+
+The limits $G_{\infty,h,l}$ of the forms $G_{m,h,l}$ satisfy the hypotheses of Lemma~\ref{l.actions}, as in Step~4. Let $W_{\infty,h}$ be the local action assigned to them. Since the assignment is linear, the functions~$a_X$ of $W_{m,h}-W_{\infty,h}$ satisfy the bound in Lemma~\ref{l.actions} with the right side $C(N,q,j)\exp(-cm)$. With~\eqref{e.derivnorm} there are $c,\nu>0$ such that for every $l\ge1$ and $m\ge0$
+\begin{equation}
+\label{e.alllimits}
+\big\|D^lW_{m,h}(1)-D^lW_{\infty,h}(1)\big\|_\nu\le C(N,q,l)\exp(-cm)\,;
+\end{equation}
+for $m=0$ this holds if the constant is large. So the derivatives of every order converge exponentially fast, and the numbers~$a_{m,h}$ do so by the claim.
+\end{proof}
+
+The following lemma is stated for the actions $W_{m,h}$ and~$W_{\infty,h}$ constructed in this proof. Let $a_{\infty,h}$ be the limit of~$a_{m,h}$ as $m\to\infty$.
+
+\begin{lemma}[The series along the flow]
+\label{l.flowseries}
+Let $q\ge1$. There are $c,\nu>0$, depending only on $N$ and~$q$, with the following properties.
+
+\begin{enumerate}[label=(\roman*)]
+\item For all $m\in\{0,1,\ldots,\infty\}$ and $h\le q$, the actions $W_{m,h}$ satisfy the bounds in part~(i) of Definition~\ref{d.admissible} with constants which depend only on $N$, $q$ and the order of the derivative. The bound~\eqref{e.alllimits} holds, and $|a_{m,h}-a_{\infty,h}|\le C(N,q)\exp(-cm)$ for $h\ge1$.
+
+\item For $m\in\{0,1,\ldots,\infty\}$ and $j\ge1$ let $Y_j$ and~$P_j$ be the polynomials in~\eqref{e.vertices} and~\eqref{e.series} for the actions $W_{m,0},\ldots,W_{m,q}$. Their homogeneous parts are forms with $\|\cdot\|_{\nu'}\le C$, where $\nu'>0$ and~$C$ depend only on $N$, $q$ and~$j$.
+
+\item Let $h\ge0$ and $l\ge2$ be integers for which $j=l-2+2h$ lies between $1$ and $2q+1$. The part of degree~$l$ of~$P_j$ in~(ii) is the right side of~\eqref{e.change}, evaluated at $(B,\ldots,B)$ and divided by~$l!$, where for $m=\infty$ the index $m+1$ is replaced by~$\infty$. The parts of~$P_j$ of all other degrees vanish.
+
+\item The second derivative of $W_{\infty,0}$ at the flat field is~$K_\infty$. The Maxwell coefficient of $W_{\infty,0}$ is one, and those of $W_{\infty,1},\ldots,W_{\infty,q}$ vanish. Up to the order $\beta^{-q-\nf12}$, the block average with parameter~$\beta$ of the formal energy $\sum_{h=0}^q\beta^{1-h}W_{\infty,h}$ has the coefficients of the expansion of
+\begin{equation*}
+\sum_{h=0}^q\Big(\beta+\sum_{i=1}^qa_{\infty,i}\,\beta^{1-i}\Big)^{1-h}\,W_{\infty,h}\big(\exp(\beta^{-\nf12}B)\big)\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) was shown in Step~7 of the preceding proof. By Lemma~\ref{l.km} the forms $K_m$, $m\le\infty$, satisfy~\eqref{e.class} with the same $\eta$ and~$\nu$, and by~(i) and~\eqref{e.derivnorm} the derivatives of the actions are bounded uniformly in~$m$. So~(ii) follows from~\eqref{e.vertices} and from Lemma~\ref{l.graphs}(i) with $n=j$. For $m<\infty$, (iii) is~\eqref{e.change} and Lemma~\ref{l.output}(i).
+
+By~\eqref{e.alllimits}, Lemma~\ref{l.km} and Lemma~\ref{l.quadratic}, the limiting actions have the stated second derivative and Maxwell coefficients. We let $m\to\infty$ in~\eqref{e.change}, with Lemma~\ref{l.graphs}(ii) for the left side and~(i) for the right side, and obtain~(iii) for $m=\infty$. The final assertion of~(iv) is its equivalent form from Step~1 of the preceding proof.
+\end{proof}

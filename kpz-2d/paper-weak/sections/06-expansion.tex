@@ -1,0 +1,722 @@
+\section{The expansion in powers of the running coupling}\label{s.expansion}
+
+The effective diffusivity~$\NN_R$, the variance~$\VV_R$ and the effective noise~$\QQ_R$ of Definition~\ref{d.measurements} are expectations of functions of the density~$m_s$ of~\eqref{e.m}, at smoothing times~$s$ of order~$R^2$. In this section we expand them in powers of the running coupling~$u_R$, and we prove Theorem~\ref{t.A}.
+
+By scaling we take $R$ as the unit of length, as in Section~\ref{s.strategy}. So $R=1$, the smoothing length of the noise is $\eps\leq1$, the torus has side $L\geq1$, and $u=u_1$. We prove that $\NN$, $\VV/u$ and~$\QQ/u$ are $1+\sum_{j\leq k}\mathcal O_j(\eps,L)u^j+O(u^{k+1})$ for every~$k$, with coefficients that do not depend on~$v$ and converge at a rate as $\eps\to0$ and $L\to\infty$; this is~\eqref{e.expansion.sketch} in units of length~$R$. Dividing the expansions of order two gives
+\begin{equation*}
+\frac1g=\frac{\NN^3}{\QQ}=\frac1u+\mathfrak c_0+\mathfrak c_1u+O\bigl(u^2+\eps^\theta+L^{-\theta}\bigr)\,,
+\end{equation*}
+and summing the errors over the radii $R_k=2^k\eps$ gives the flow~\eqref{e.flow}.
+
+\paragraph{Constants and units.} The numbers $u_\star>0$, $\theta>0$ and~$C$ depend only on~$\rho$ and on the integers named in each statement: an order~$k$ of expansion and a number~$n$ of positions. In the proofs, $u_\star$ and~$\theta$ may decrease and $C$ may increase from line to line. A condition $u\leq u_\star$ includes $u>0$, and that $v$ and~$\eps$ are in the range of Proposition~\ref{p.disk}.
+
+We change units often. For $1\leq\lambda\leq L$ the height $H'_t(x)=H_{\lambda^2t}(\lambda x)$ solves~\eqref{e.KPZ} with smoothing length~$\eps/\lambda$, torus side~$L/\lambda$ and the same~$v$, and the stationary law is carried to the stationary law, since it is unique. Its densities are $m'_{s/\lambda^2}(x)=\lambda^2m_s(\lambda x)$. If $u\log\lambda<2\pi$, the running coupling at radius one becomes the coupling~$u_\lambda$ at radius~$\lambda$, and by~\eqref{e.u.flow}
+\begin{equation}\label{e.ex.units}
+\frac1{u_\lambda}=\frac1u-\frac1{2\pi}\log\lambda\,,\qquad\text{so that}\qquad u_\lambda\leq2u\quad\text{if}\quad u\log\lambda\leq\pi\,.
+\end{equation}
+We say that we work \emph{in units of length~$\lambda$}.
+
+\paragraph{Plan.} Section~\ref{s.ex.spread} writes~$\NN$ as a difference of smoothed heights. Section~\ref{s.ex.def} says what an expansion is. Sections~\ref{s.recursion} and~\ref{s.ex.products} expand the law of positions drawn from~$m_s$, by the recursion over smoothing times of Section~\ref{s.strategy.recursion}. For the conditional variances in $\VV$ and~$\QQ$, Section~\ref{s.ex.futures} runs two copies of the equation from the same height over one unit of time. Section~\ref{s.ex.logs} expands logarithms, Section~\ref{s.ex.measurements} the three measurements, and Section~\ref{s.weak.proof} proves Theorem~\ref{t.A}.
+
+\subsection{The diffusivity as a difference of smoothed heights}\label{s.ex.spread}
+
+Let $H_0$ be the stationary height. In units $R=1$ the effective diffusivity~$\NN$ of~\eqref{e.N} is the mean spread $\int_{\R^2}(|y|^2/2s)\,m_s(y)\,dy$ of the density $m_s(y)=p_s(y)e^{H_0(y)-F_s(H_0,0)}$ on~$\R^2$, averaged over $1\leq s\leq2$ against $ds/(s\log2)$. For the heat kernel, $\int|y|^2p_s(y)\,dy=2s$, so $\NN=1$ for the linear equation. As in Section~\ref{s.formulas}, differentiating $F_s(H,0)=\log\int p_s\,e^H$ in~$s$, and using that $e^{F_s(H,\cdot)}=p_s*e^H$ solves the heat equation, gives
+\begin{equation}\label{e.ex.ds}
+\int\frac{|y|^2}{2s}\,m_s(y)\,dy=1+s\,\partial_sF_s(H,0)\,,\qquad\partial_sF_s=\frac12\bigl(\Delta F_s+|\nabla F_s|^2\bigr)\,.
+\end{equation}
+Recall from Section~\ref{s.field} the density $m_s^x(H,y)=p_s(x-y)e^{H(y)-F_s(H,x)}$ centred at~$x$, so that $m_s=m_s^0$.
+
+\begin{lemma}[The diffusivity as a difference of smoothed heights]\label{l.spread.id}
+Formula~\eqref{e.spread.id} holds for all $v>0$ and $0<\eps\leq R\leq L$. In units $R=1$ it reads
+\begin{equation*}
+\NN=1+\frac{\E\bigl[F_2(H_0,0)-F_1(H_0,0)\bigr]}{\log2}=1+\frac1{2\log2}\int_1^2\E\bigl[|\nabla F_s(H_0,0)|^2\bigr]\,ds\,,
+\end{equation*}
+and in particular $\NN\geq1$.
+\end{lemma}
+
+\begin{proof}
+By scaling it suffices to take $R=1$. The spread is $1+s\partial_sF_s$, by~\eqref{e.ex.ds}, and the mean of $\partial_sF_s$ has no Laplacian part. We take expectations in~\eqref{e.ex.ds}, divide by~$s$ and integrate over $1\leq s\leq2$:
+\begin{equation*}
+\NN=\frac1{\log2}\int_1^2\Bigl(\frac1s+\E\bigl[\partial_sF_s(H_0,0)\bigr]\Bigr)\,ds=1+\frac{\E\bigl[F_2(H_0,0)-F_1(H_0,0)\bigr]}{\log2}\,.
+\end{equation*}
+This is the first identity. For the second, the stationary law is invariant under translations, so
+\begin{equation*}
+\E\bigl[\Delta F_s(H_0,0)\bigr]=\E\bigl[\langle\Delta F_s(H_0,\cdot)\rangle\bigr]=0\,,
+\end{equation*}
+since the average of a Laplacian over the torus vanishes. Hence $\E[\partial_sF_s(H_0,0)]=\nf12\E[|\nabla F_s(H_0,0)|^2]$. The exchanges of expectations with derivatives and integrals are justified by the moments of Proposition~\ref{p.field}: differentiating $e^{F_s}=p_s*e^H$ in~$x$ gives $\nabla F_s(H,x)=\int\nabla H\,m_s^x$, so $|\nabla F_s|\leq\norm{\nabla H}_\infty$ and $|\nabla^2F_s|\leq\norm{\nabla^2H}_\infty+2\norm{\nabla H}_\infty^2$.
+\end{proof}
+
+The same computation bounds the second moment of~$m_s$, which we need in Section~\ref{s.ex.products}. By~\eqref{e.ex.ds}, $\E[\Delta F_s(H_0,0)]=0$ and Corollary~\ref{c.velocity},
+\begin{equation}\label{e.ex.spread}
+\E\Bigl[\int_{\R^2}|y|^2\,m_s(y)\,dy\Bigr]=2s+s^2\,\E\bigl[|\nabla F_s(H_0,0)|^2\bigr]\leq2s+s^2\,\E\bigl[\abs{m_s}_w^2\bigr]\,.
+\end{equation}
+For $1\leq s\leq2$ the right side is at most $2s+Cu$, by Proposition~\ref{p.energy}.
+
+\subsection{Expansions in powers of the running coupling}\label{s.ex.def}
+
+We expand two kinds of quantities: numbers, such as~$\NN$, and laws of positions, such as the law $\E[m_1^{\otimes n}]$ of $n$~positions drawn independently from the density~$m_1$, after averaging over the height. A law of positions is a measure on~$\T_L^n$. The coefficients of its expansion converge, as $\eps\to0$ and $L\to\infty$, to measures on~$(\R^2)^n$, and we compare these with measures on the torus by reducing every position modulo~$L$. So let $\pi_L$ be the projection of~$(\R^2)^n$ onto~$\T_L^n$, and for a measure~$\nu$ on~$(\R^2)^n$ let $\pi_L\nu$ be its image. We write $\norm\cdot$ for the absolute value of a number and for the total variation of a signed measure, and $\pi_L$ is the identity on numbers.
+
+\begin{definition}[Expansion of order~$k$]\label{d.expansion}
+Let $k\geq0$ be an integer, $\theta>0$ and $C<\infty$. Let $\mathcal X$ be a number, or a signed measure on~$\T_L^n$, defined whenever $\eps\leq1\leq L$, $v>0$ and $0<u\leq u_\star$. We say that $\mathcal X$ has an \emph{expansion of order~$k$}, with constant~$C$ and rate~$\theta$, if there are numbers, or signed measures on~$\T_L^n$, $\mathcal X_0(\eps,L),\dots,\mathcal X_k(\eps,L)$ that do not depend on~$v$, and numbers, or signed measures on~$(\R^2)^n$, $\mathcal X_0(0,\infty),\dots,\mathcal X_k(0,\infty)$, such that for $0\leq j\leq k$
+\begin{equation*}
+\Bigl\|\mathcal X-\sum_{i=0}^ku^i\,\mathcal X_i(\eps,L)\Bigr\|\leq Cu^{k+1}\,,\qquad
+\norm{\mathcal X_j(\eps,L)}\leq C\,,\qquad
+\norm{\mathcal X_j(\eps,L)-\pi_L\mathcal X_j(0,\infty)}\leq C\bigl(\eps^\theta+L^{-\theta}\bigr)\,.
+\end{equation*}
+We call $\mathcal X_j(\eps,L)$ the \emph{coefficient of order~$j$} and $\mathcal X_j(0,\infty)$ its \emph{limit}. If $\mathcal X$ depends on further parameters, these bounds are required uniformly in them.
+\end{definition}
+
+The coefficients are bounded uniformly in $\eps$ and~$L$: the number of scales between $\eps$ and the radius of observation is contained in~$u$ alone. In powers of~$v$ this fails for $u$ itself: $u=v+v^2\bigl(\log(1/\eps)/(2\pi)+O(1)\bigr)+\dots$ by~\eqref{e.u} and Proposition~\ref{p.disk}.
+
+\paragraph{Example: two positions.} The simplest law of positions is that of two positions drawn independently from~$m_1$. It has an expansion of every order (Proposition~\ref{p.densities} below). Its coefficient of order zero is $p_1\otimes p_1$, the law for the linear equation. The limit of its coefficient of order one has the density $p_1(y)p_1(z)\,a(y,z)$, where
+\begin{equation}\label{e.ex.a}
+a(y,z)=\int_1^\infty\Bigl(p_{2(\sigma-1)}(y-z)-2p_{2\sigma-1}(y)-2p_{2\sigma-1}(z)+3p_{2\sigma}(0)\Bigr)\,d\sigma\,.
+\end{equation}
+So, with the right side projected onto the torus, and up to an error of order $u^2+u(\eps^\theta+L^{-\theta})$ in total variation,
+\begin{equation*}
+\E\bigl[m_1(y)\,m_1(z)\bigr]=p_1(y)\,p_1(z)\,\bigl(1+u\,a(y,z)\bigr)\,.
+\end{equation*}
+The formula is the pair equation~\eqref{e.pair} to first order in~$u$, followed from the smoothing time $\sigma=\infty$ down to $\sigma=1$, with heat kernels for the densities and, in the limit, a Dirac mass for~$w/u$ (Remark~\ref{r.twopoints}). The first term of~\eqref{e.ex.a} is the attraction $w(x_1-x_2)$: two Brownian paths at $y$ and~$z$ at the smoothing time one meet at the smoothing time~$\sigma$ with density $p_{2(\sigma-1)}(y-z)$. The other three come from the last line of~\eqref{e.pair}, which keeps the mass equal to one: each of the two positions meets a third one, with the weight~$-2$, and a third meets a fourth, with the weight~$3$. Each of the four kernels integrates against $p_1(y)p_1(z)$ to $p_{2\sigma}(0)$, and $1-2-2+3=0$, so $\int a\,p_1\otimes p_1=0$; each is $1/(4\pi\sigma)+O(\sigma^{-2}(1+|y|^2+|z|^2))$, so the integral converges. Near the diagonal $a(y,z)=(2\pi)^{-1}\log(1/|y-z|)+O(1)$ for $|y|,|z|\leq1$, which is the logarithm in the term of order~$u$ of~$\chi(y-z)$, by~\eqref{e.chi.log}: to first order, two positions drawn from~$m_1$ attract each other as the two particles of Section~\ref{s.disk} do.
+
+\paragraph{Uniqueness and operations.} The coefficients are unique. At fixed~$\eps$ the running coupling~$u$ is a continuous increasing function of~$v$ that tends to zero with~$v$, by~\eqref{e.u}, \eqref{e.disk} and Proposition~\ref{p.disk}, so every $0<u\leq u_\star$ occurs. Hence, at fixed $\eps$ and~$L$, the coefficients are determined successively by
+\begin{equation*}
+\mathcal X_j(\eps,L)=\lim_{u\to0}u^{-j}\Bigl(\mathcal X-\sum_{i<j}u^i\mathcal X_i(\eps,L)\Bigr)\,.
+\end{equation*}
+The limits are unique since $\norm{\pi_L\nu}\to\norm\nu$ as $L\to\infty$ for every finite signed measure~$\nu$ on~$(\R^2)^n$, as one sees by restricting~$\nu$ to the cube $[-\nf L2,\nf L2)^{2n}$.
+
+Sums, products with numbers and tensor products of quantities with expansions of order~$k$ have expansions of order~$k$, and so does a quotient $\mathcal X/\mathcal X'$ by a number~$\mathcal X'$ with $|\mathcal X'_0(\eps,L)|\geq1/C$. Indeed, after decreasing~$u_\star$ the denominator stays above $1/(2C)$ in absolute value, and Taylor's formula gives the coefficients and their limits by the same polynomial formulas, with the same rate.
+
+We will also compute expansions in units of a length $\lambda\in[1,L]$, that is, in powers of~$u_\lambda$. If $u\log\lambda\leq1$, then $u\log\lambda/(2\pi)\leq\nf16$, and the binomial series for $u_\lambda^j=u^j(1-u\log\lambda/(2\pi))^{-j}$ gives for $1\leq j\leq k$
+\begin{equation}\label{e.ex.reexpand}
+u_\lambda^j=\sum_{i=j}^k\binom{i-1}{j-1}\Bigl(\frac{\log\lambda}{2\pi}\Bigr)^{i-j}u^i+O\bigl((1+\log\lambda)^ku^{k+1}\bigr)\,,
+\end{equation}
+with a constant depending only on~$k$. So a series in powers of~$u_\lambda$ is a series in powers of~$u$ whose coefficients are polynomials in $\log\lambda$.
+
+\subsection{One step of the recursion}\label{s.recursion}
+
+This subsection makes~\eqref{e.recursion.sketch} precise. Over one step, from the smoothing time~$s_{i+1}$ to~$s_i$, we show that
+\begin{equation*}
+\mathcal M_i\approx\mathcal M_{i+1}\mathsf T_{i,0}+u\,\mathcal M_{i+1}\mathsf T_{i,1}+\dots+u^J\mathcal M_{i+1}\mathsf T_{i,J}\,,
+\end{equation*}
+where $\mathcal M_i$ is the law of $\ell$~positions drawn from~$m_{s_i}$, and $\mathcal M_{i+1}$ that of $\ell+2a$ positions in the term with~$\mathsf T_{i,a}$. The map $\mathsf T_{i,0}$ is the free evolution of the positions, and the others produce measures of total mass zero (Lemma~\ref{l.onestep}). Then we show that the free evolution contracts measures of total mass zero (Lemma~\ref{l.contraction}).
+
+Fix a smoothing time $1\leq s_0\leq2$ and let $s_{i+1}=s_i+\min(s_i,L^2)$ for $i\geq0$. The smoothing time doubles until it reaches~$L^2$, when the heat kernel has spread over the torus, and from then on it grows by~$L^2$ at each step, which suffices for mixing. On the plane $s_i=2^is_0$. In all cases $s_{i+1}\leq2s_i$ and $s_i\leq2^{i+1}$.
+
+Positions drawn from~$m_s$ are points of the torus: on~$\T_L$ the density~$m_s$ is $p_se^H/\int p_se^H$ with the kernel summed over the periods, the image of~\eqref{e.m} under the projection. For $x\in\T_L$, $|x|$ is the distance from~$x$ to the origin. For an integer $\ell\geq0$ let
+\begin{equation*}
+\mathcal M_i=\E\bigl[m_{s_i}^{\otimes\ell}\bigr]\,,\qquad \mathcal M_i^0=p_{s_i}^{\otimes\ell}\,.
+\end{equation*}
+The \emph{law}~$\mathcal M_i$ is the joint law of $\ell$~positions drawn independently from~$m_{s_i}$, averaged over the stationary height, as in Section~\ref{s.strategy.recursion}; the \emph{free law}~$\mathcal M_i^0$ is the same for the heat kernel. Both are measures on~$\T_L^\ell$, equal to one if $\ell=0$, and $\mathcal M_i=\mathcal M_i^0$ for the linear equation. We do not write~$\ell$: a statement about $\mathcal M_i$ or~$\mathcal M_i^0$ holds for every number of positions under consideration. We measure signed measures~$\alpha$ on~$\T_L^\ell$ in the norm
+\begin{equation*}
+\norm\alpha_i=\int\Bigl(1+\frac1{\sqrt{s_i}}\sum_{a=1}^\ell|x_a|\Bigr)\,|\alpha|(dx)\,,
+\end{equation*}
+the total variation plus the first moments in units of the length~$\sqrt{s_i}$. For instance $\norm{\mathcal M_i^0}_i\leq1+\ell\sqrt{\pi/2}$, the value for Gaussian positions on the plane.
+
+\paragraph{The free transfer.} A \emph{test} is a bounded measurable function of positions. We use two operations of Section~\ref{s.twopoint} on tests. The first is the free transfer~\eqref{e.transfer}: for $0<r\leq t$ and a test~$f$ of $\ell$~positions,
+\begin{equation*}
+\mathcal P_{r,t}f(z)=\int f(x)\prod_{a=1}^\ell\frac{p_{t-r}(x_a-z_a)\,p_r(x_a)}{p_t(z_a)}\,dx\,.
+\end{equation*}
+If independent Brownian motions started at the origin are at the points~$z_a$ at time~$t$, then $\mathcal P_{r,t}f(z)$ is the mean of~$f$ at their positions at the earlier time~$r$: each position follows a Brownian bridge from~$z_a$ to the origin. On the plane these positions are independent Gaussian points with means $rz_a/t$ and covariance $r(1-r/t)$ times the identity. On the torus one first lifts~$z_a$ to a point~$\tilde z_a$ of $z_a+L\Z^2$, chosen with probability proportional to $p_t(\tilde z_a)$ on the plane, and projects at the end. If $t\leq2L^2$, then
+\begin{equation}\label{e.ex.lift}
+\E\bigl[|\tilde z_a|\bigr]\leq|z_a|+C\sqrt t\,.
+\end{equation}
+Indeed, for integers $b\geq0$ at most $C(1+b)^2$ lifts have $|\tilde z_a|-|z_a|\in[b\sqrt t,(b+1)\sqrt t)$, since the lifts are spaced by $L\geq\sqrt{t/2}$ and $|z_a|\leq L$. Each of them has probability at most $e^{-b^2/2}$ relative to a shortest lift, since $|\tilde z_a|^2-|z_a|^2\geq b^2t$.
+
+We let maps act on measures from the right: $\int f\,d(\alpha\mathcal P_{r,t})=\int\mathcal P_{r,t}f\,d\alpha$. Then $\alpha\mathcal P_{r,t}$ is the law at the smoothing time~$r$ of positions with law~$\alpha$ at the smoothing time~$t$, and $\mathcal M_j^0\mathcal P_{s_i,s_j}=\mathcal M_i^0$: for the linear equation the free transfer is the whole evolution.
+
+\paragraph{The insertion.} For the KPZ equation the positions also attract each other. The insertion~$\mathcal I_{\ell,\mathsf z}$ of~\eqref{e.insertion} takes a test~$f$ of $\ell$~positions to the test of $\ell+2$ positions obtained by symmetrising
+\begin{equation*}
+f(x_1,\dots,x_\ell)\Bigl(\sum_{a<b\leq\ell}w(x_a-x_b)+(\mathsf z-\ell)\sum_{a\leq\ell}w(x_a-x_{\ell+1})+\frac{(\mathsf z-\ell)(\mathsf z-\ell-1)}2\,w(x_{\ell+1}-x_{\ell+2})\Bigr)
+\end{equation*}
+over the permutations of the $\ell+2$ positions. The first sum is the attraction between the $\ell$~positions; the other two terms come from the normalisation of the density, as in the last line of~\eqref{e.pair}. The parameter~$\mathsf z$ is used only in Section~\ref{s.ex.futures}; until then $\mathsf z=0$. We write $\mathcal I^{w_r}_{\ell,\mathsf z}$ for the insertion with the coarse-grained attraction $w_r=u_r\rho^\circ_r$ of~\eqref{e.wD} in place of~$w$, where $w_r=w$ if $r<2\eps$. Call a measure \emph{symmetric} if it is invariant under permutations of the positions. At $\mathsf z=0$ the insertion annihilates constants: if $\alpha$ is a symmetric measure on~$\T_L^{\ell+2}$, every pair contributes the same amount to $\int\mathcal I_{\ell,0}1\,d\alpha$, and the weights add up to
+\begin{equation}\label{e.ex.zero}
+\frac{\ell(\ell-1)}2-\ell^2+\frac{\ell(\ell+1)}2=0\,.
+\end{equation}
+
+\paragraph{One interval.} Proposition~\ref{p.interval} expands, by Duhamel's formula, the law of positions over a time interval~$[0,T]$, $T\leq1$, during which the height evolves from~$H_0$ and the smoothing time decreases from~$s+T$ to~$s$. Its terms contain at most $i$~insertions, and the $j$-th insertion uses the coarse-grained attraction of range $r_j=e^{-\alpha_jN}$, for exponents $3\leq\alpha_0<\alpha_1<\dots$ and an integer $N\geq1$; in the recursion $N$ will be the number of steps. For a test~$f$ of $\ell$~positions let
+\begin{equation*}
+f_0(t)=\mathcal P_{s,s+t}f\,,\qquad f_{j+1}(t)=\int_0^t\mathcal P_{s+\sigma,s+t}\,\mathcal I^{w_{r_j}}_{\ell+2j,\mathsf z}f_j(\sigma)\,d\sigma\qquad(0\leq t\leq T)\,.
+\end{equation*}
+The trial measure~$\mathcal T_i$ of Definition~\ref{d.trial} is the measure on~$\T_L^\ell$ with
+\begin{equation*}
+\int f\,d\mathcal T_i=\sum_{j=0}^i\int f_j(T)\,m_{s+T}(H_0)^{\otimes(\ell+2j)}\,,
+\end{equation*}
+the expansion with at most $i$~insertions, started from positions drawn from the density at the beginning of the interval. At $\mathsf z=0$, Proposition~\ref{p.interval} states: for all integers $I\geq1$ and $\ell\geq0$ and every $1\leq p<\infty$ there are exponents $\alpha_0,\dots,\alpha_{I-1}$, a threshold~$u_\star$ and a constant~$C$ such that, if $H_0$ has the law~$\mu$, $u\leq u_\star$, $0\leq T\leq1$, and either $s=1$, or $L=1$ and $s\geq1$, then for $0\leq i\leq I$
+\begin{equation}\label{e.ex.interval}
+\E\Bigl[\Bigl\|\E\bigl[m_s(H_T)^{\otimes\ell}\,\big|\,H_0\bigr]-\mathcal T_i\Bigr\|_{\mathrm{TV}}^p\Bigr]^{\nf1p}\leq C\,N^C\bigl(u^{i+1}+u\,e^{-N}\bigr)\,.
+\end{equation}
+The first error is the attraction left out after $i$~insertions: its energy is of order~$u$ by Proposition~\ref{p.energy}, and it acts on a test of size at most $C(uN)^i$. The second is the replacement of~$w$ by~$w_{r_j}$. Proposition~\ref{p.comparison} bounds it by $Cu\,r_j^\theta$ times a bound on the test and its derivative; the free transfers make $f_j(\sigma)$ differentiable, with derivative at most $e^{A_jN}(1+\sigma^{-1/2})$, where $A_j$ depends only on $\alpha_0,\dots,\alpha_{j-1}$, and the exponents are chosen successively with $\theta\alpha_j\geq A_j+1$.
+
+\begin{lemma}[One step]\label{l.onestep}
+For all integers $k,n\geq0$ there are $u_\star,c>0$ and~$C$, depending only on $k$, $n$ and~$\rho$, with the following property. Let $u\leq u_\star$, let $N\geq1$ be an integer with $uN\leq c$, and let $0\leq i<N$. There are linear maps $\mathsf T_{i,0},\dots,\mathsf T_{i,k}$, not depending on~$v$, where $\mathsf T_{i,a}$ takes signed measures on~$\T_L^{\ell+2a}$ to signed measures on~$\T_L^\ell$ for every $\ell\leq n$, such that for $0\leq J\leq k$
+\begin{equation*}
+\Bigl\|\mathcal M_i-\sum_{a=0}^Ju^a\,\mathcal M_{i+1}\mathsf T_{i,a}\Bigr\|\leq C\,N^C\bigl(u^{J+1}+u\,e^{-N}\bigr)\,.
+\end{equation*}
+Moreover $\mathsf T_{i,0}=\mathcal P_{s_i,s_{i+1}}$; for $a\geq1$ the map $\mathsf T_{i,a}$ takes symmetric measures to symmetric measures of total mass zero; and every $\mathsf T_{i,a}$ has norm at most $CN^C$, both in total variation and from $\norm\cdot_{i+1}$ to $\norm\cdot_i$.
+\end{lemma}
+
+So $\mathsf T_{i,a}$ removes $2a$ positions. In the simplest case $a=1$ and $\ell=2$, it contains one insertion of the coarse-grained attraction between two of four positions, as in the example of Section~\ref{s.ex.def}.
+
+\begin{proof}
+Let $t_i=s_{i+1}-s_i=\min(s_i,L^2)$. The stationary height at time zero is the stationary height of an earlier time, run for the time~$t_i$, and along this run the smoothing time decreases from~$s_{i+1}$ to~$s_i$. So positions drawn from~$m_{s_i}(H_0)$ have the law of positions drawn from~$m_{s_i}(H_{t_i})$, where $H$ starts from the stationary~$H_0$, and Proposition~\ref{p.interval} writes~$\mathcal M_i$ through positions drawn from~$m_{s_{i+1}}(H_0)$, that is, through~$\mathcal M_{i+1}$:
+\begin{equation*}
+\int f\,d\mathcal M_i=\E\Bigl[\int f\,m_{s_i}(H_{t_i})^{\otimes\ell}\Bigr]\approx\sum_{q\leq J}\E\Bigl[\int f_q(t_i)\,m_{s_{i+1}}(H_0)^{\otimes(\ell+2q)}\Bigr]\,.
+\end{equation*}
+Each insertion in~$f_q$ is a profile of mass one times a strength. We bound the terms with the profiles alone, and expand only the strengths in powers of~$u$.
+
+\emph{Step~1.} We show that
+\begin{equation}\label{e.ex.step1}
+\bigl\|\mathcal M_i-\E[\mathcal T_J]\bigr\|\leq CN^C\bigl(u^{J+1}+u\,e^{-N}\bigr)\,,
+\end{equation}
+where $\mathcal T_J$ is the trial measure of Proposition~\ref{p.interval} in units of length~$\sqrt{t_i}$, with $\ell$~positions, $p=1$, $T=1$ and at most $I=k+1$ insertions; this fixes the exponents $\alpha_0,\dots,\alpha_k$ once and for all. In these units the smoothing length is $\eps/\sqrt{t_i}\leq1$, the torus has side $L/\sqrt{t_i}\geq1$, and the smoothing time decreases from $s_{i+1}/t_i$ to~$s_i/t_i$, where either $s_i/t_i=1$, or $t_i=L^2$ and the torus has side one. The coupling at the new unit is $u_{\sqrt{t_i}}\leq2u$ by~\eqref{e.ex.units}, since $t_i\leq2^N$ and $uN\leq c\leq\pi$, and we take $u_\star$ so small that $2u_\star$ is below the threshold of Proposition~\ref{p.interval}. So Proposition~\ref{p.interval} applies. By stationarity and the convexity of the total variation, \eqref{e.ex.interval} gives~\eqref{e.ex.step1}.
+
+\emph{Step~2.} We stay in the units of Step~1. The attraction of range~$r_q$ is $w_{r_q}=\gamma_q\zeta_q$, a strength~$\gamma_q$ times a profile~$\zeta_q$ of mass one:
+\begin{equation*}
+(\gamma_q,\zeta_q)=
+\begin{cases}
+\bigl(u_{r_q\sqrt{t_i}}\,,\,\rho^\circ_{r_q}\bigr)&\text{if }r_q\sqrt{t_i}\geq2\eps\,,\\[2pt]
+\bigl(v\,,\,\rho_{\eps/\sqrt{t_i}}\bigr)&\text{otherwise}.
+\end{cases}
+\end{equation*}
+with $u_{r_q\sqrt{t_i}}$ the running coupling at the radius $r_q\sqrt{t_i}$ in the original units. The insertion is linear in the attraction, so $f_q(1)=\gamma_0\cdots\gamma_{q-1}\,g_q$, where $g_q$ is built like~$f_q(1)$ with~$\zeta_j$ in place of~$w_{r_j}$. We show that
+\begin{equation}\label{e.ex.G}
+\sup|g_q|\leq CN^q\sup|f|\,,\qquad\text{and}\qquad |g_q(z)|\leq CN^q\Bigl(1+\sum_a|z_a|\Bigr)\quad\text{if}\quad|f(x)|\leq1+\sum_a|x_a|\,.
+\end{equation}
+Each attraction contributes at most a factor~$CN$. After a free transfer over a time $\tau-\sigma\in(0,1]$ a position has a density at most $C/(\tau-\sigma)$, since its Gaussian law has a covariance at least $(\tau-\sigma)/2$ and the torus has side at least one. A profile~$\zeta_j$ has supremum at most~$Cr_j^{-2}$; in the second case because $\eps/\sqrt{t_i}>r_j/2$. So, after a free transfer, integrating a pair factor $\zeta_j(x_a-x_b)$ in one of its two positions gives at most
+\begin{equation*}
+\min\Bigl(\frac C{r_j^2},\frac C{\tau-\sigma}\Bigr)\leq\frac C{r_j^2+\tau-\sigma}\,,\qquad\text{and}\qquad
+\int_0^\tau\frac{C\,d\sigma}{r_j^2+\tau-\sigma}\leq C\log\Bigl(1+\frac1{r_j^2}\Bigr)\leq CN\,.
+\end{equation*}
+The coefficients of the insertion are bounded, since there are at most $n+2k+2$ positions and $\mathsf z=0$. By induction on~$q$ this gives the first bound in~\eqref{e.ex.G}. For the second, in each term we integrate the pair factor in a position other than the one whose distance appears in the weight; a free transfer increases the mean distance from the origin by at most a constant, by the Gaussian description and~\eqref{e.ex.lift}.
+
+Back in the original units, define $\mathsf G_q$ from measures on~$\T_L^{\ell+2q}$ to measures on~$\T_L^\ell$ by $\int f\,d(\alpha\mathsf G_q)=\int g_q\,d\alpha$. Then $\E[\mathcal T_J]=\sum_{q\leq J}\gamma_0\cdots\gamma_{q-1}\,\mathcal M_{i+1}\mathsf G_q$, and by~\eqref{e.ex.G} the map~$\mathsf G_q$ has norm at most $CN^q$ in total variation and from $\norm\cdot_{i+1}$ to~$\norm\cdot_i$. Indeed, if $s_i\leq L^2$, the weights in~\eqref{e.ex.G} are those of $\norm\cdot_i$ and, up to the factor~$\sqrt2$, of $\norm\cdot_{i+1}$; if $s_i>L^2$, all the weights lie between $1$ and $1+n+2k$, since $|x_a|\leq L\leq\sqrt{s_i}$.
+
+\emph{Step~3.} Each~$\gamma_q$ is an analytic function of~$u$ on the complex disc $|u|\leq2c/N$, with $|\gamma_q|\leq C|u|$ there. In the first case of Step~2, \eqref{e.u.flow} gives
+\begin{equation*}
+\frac1{\gamma_q}=\frac1u+\frac1{2\pi}\log\frac1{r_q\sqrt{t_i}}=\frac1u+\frac{\alpha_qN}{2\pi}-\frac{\log t_i}{4\pi}\,.
+\end{equation*}
+Since $0\leq\log t_i\leq N$, the last two terms are at most $\alpha_kN$ in absolute value, so $|\gamma_q|\leq2|u|$ on the disc if $c\leq1/(4\alpha_k)$. In the second case $\gamma_q=v$ and $r_q\sqrt{t_i}<2\eps$, so $\log(1/\eps)<\alpha_qN+1$. By~\eqref{e.u}, $u_\eps=u/(1+u\log(1/\eps)/(2\pi))$, which is analytic on the disc and at most $2|u|$ there. By Proposition~\ref{p.disk}, $u_\eps$ is a real analytic function of~$v$ near zero with $u_\eps=v+O(v^2)$, so $v$ is an analytic function of~$u_\eps$ near zero with $|v|\leq2|u_\eps|$. For $c$ small this proves the claim.
+
+Hence $\gamma_0\cdots\gamma_{q-1}$ is analytic on the disc and at most $(C|u|)^q$ there. By Cauchy's estimates, its coefficient of~$u^a$ vanishes for $a<q$ and is at most~$CN^a$ for $a\geq q$, and for real $0<u\leq c/N$ its remainder after the terms of degree at most~$J$ is at most $CN^{J+1}u^{J+1}$.
+
+\emph{Step~4.} The expansion holds with the maps
+\begin{equation*}
+\mathsf T_{i,a}=\sum_{q=0}^a\bigl([u^a]\,\gamma_0\cdots\gamma_{q-1}\bigr)\,\mathsf G_q\qquad(a\leq k)\,,
+\end{equation*}
+where $[u^a]$ is the coefficient of~$u^a$, and $\mathsf G_q$ acts on the marginal on the first $\ell+2q$ positions. Integrating out a position contributes $\int m_{s_{i+1}}=1$, so this marginal of~$\mathcal M_{i+1}$ is~$\mathcal M_{i+1}$ on $\ell+2q$ positions. So $\E[\mathcal T_J]-\sum_{a\leq J}u^a\mathcal M_{i+1}\mathsf T_{i,a}$ is a sum over $q\leq J$ of the Taylor remainders of Step~3 times $\mathcal M_{i+1}\mathsf G_q$, at most $CN^Cu^{J+1}$ by Steps~2 and~3; with Step~1 this proves the expansion. The norm bounds follow from Steps~2 and~3. Neither the strengths, as functions of~$u$, nor the profiles and transfers depend on~$v$.
+
+For $a=0$ only $q=0$ contributes, and $g_0$ is the free transfer, so $\mathsf T_{i,0}=\mathcal P_{s_i,s_{i+1}}$. For $a\geq1$ only $q\geq1$ contributes. Acting on measures, $\mathsf G_q$ alternates free transfers and adjoint insertions $\alpha'\mapsto\alpha'\mathcal I^*$, defined by $\int h\,d(\alpha'\mathcal I^*)=\int\mathcal Ih\,d\alpha'$, and ends with a free transfer. A free transfer acts in the same way on every position, so it preserves symmetry and mass. If $\alpha'$ is symmetric, so is $\alpha'\mathcal I^*$, since the factor multiplying~$f$ in~\eqref{e.insertion} is symmetric in the $\ell$ retained positions, and its mass $\int\mathcal I1\,d\alpha'$ vanishes by~\eqref{e.ex.zero}. So $\mathsf G_q$ for $q\geq1$, and $\mathsf T_{i,a}$ for $a\geq1$, take symmetric measures to symmetric measures of mass zero.
+\end{proof}
+
+\begin{lemma}[Contraction of mass zero]\label{l.contraction}
+For every integer $\ell\geq1$ there is~$C$, depending only on~$\ell$, and there is an absolute $c>0$, such that for $0\leq i\leq j$ and every finite signed measure~$\alpha$ on~$\T_L^\ell$
+\begin{equation*}
+\norm{\alpha\mathcal P_{s_i,s_j}}_i\leq C\norm\alpha_j\,,\qquad\text{and}\qquad
+\norm{\alpha\mathcal P_{s_i,s_j}}_i\leq Ce^{-c(j-i)}\norm\alpha_j\quad\text{if }\alpha(\T_L^\ell)=0\,.
+\end{equation*}
+\end{lemma}
+
+The simplest case is one position at~$z$ against one position at~$z'$, $\alpha=\delta_z-\delta_{z'}$ on the plane: transferred from~$s_j$ to~$s_i=2^{i-j}s_j$, the two Gaussian laws have means $2^{i-j}z$ and~$2^{i-j}z'$ and the same covariance, and their distance in units of~$\sqrt{s_i}$ is of order $2^{(i-j)/2}|z-z'|/\sqrt{s_j}$.
+
+\begin{proof}
+We subtract the free law. If $\alpha$ has mass zero, then $\int\mathcal M_i^0\,\alpha(dz)=0$, so
+\begin{equation*}
+\alpha\mathcal P_{s_i,s_j}=\int\bigl(\delta_z\mathcal P_{s_i,s_j}-\mathcal M_i^0\bigr)\,\alpha(dz)\,,
+\end{equation*}
+and it suffices to show that the positions transferred from~$z$ forget~$z$:
+\begin{equation}\label{e.ex.forget}
+\bigl\|\delta_z\mathcal P_{s_i,s_j}-\mathcal M_i^0\bigr\|_i\leq Ce^{-c(j-i)}\norm{\delta_z}_j\,,\qquad \norm{\delta_z}_j=1+\frac1{\sqrt{s_j}}\sum_a|z_a|\,.
+\end{equation}
+Before the smoothing time reaches~$L^2$ this is Gaussian scaling, and afterwards it is mixing on the torus. Let $I$ be the first index with $s_I\geq L^2$, possibly $I=0$. Then $s_{i+1}=2s_i$ for $i<I$, $s_I\leq2L^2$, and $s_{i+1}=s_i+L^2$ for $i\geq I$.
+
+\emph{Step~1.} If $i<j\leq I$, then \eqref{e.ex.forget} holds with $c=\nf12\log 2$. Let $\omega=s_i/s_j=2^{i-j}$. In units of~$\sqrt{s_i}$, and given the lifts~$\tilde z_a$, the transferred positions are the projections of independent Gaussian points with means $M_a=\sqrt\omega\,\tilde z_a/\sqrt{s_j}$ and covariance $(1-\omega)$ times the identity, while $\mathcal M_i^0$ is the projection of the standard Gaussian law. On~$\R^{2\ell}$ these two Gaussian laws differ, in total variation weighted by $1+\sum_a|y_a|$, by at most $C(|M|+\omega)$, where $|M|=\sum_a|M_a|$: for $|M|\leq1$ by differentiating the density in the mean and in the variance, since $1-\omega\geq\nf12$, and for $|M|>1$ by adding the two weighted masses. Projection does not increase distances to the origin, hence not the weighted variation. Averaging over the lifts with~\eqref{e.ex.lift}, which applies since $s_j\leq2L^2$,
+\begin{equation*}
+\bigl\|\delta_z\mathcal P_{s_i,s_j}-\mathcal M_i^0\bigr\|_i\leq C\sqrt\omega\Bigl(1+\sum_a\frac{\E|\tilde z_a|}{\sqrt{s_j}}\Bigr)+C\omega\leq C\,2^{-(j-i)/2}\norm{\delta_z}_j\,.
+\end{equation*}
+
+\emph{Step~2.} If $I\leq i<j$, then \eqref{e.ex.forget} holds. Here $s_j-s_i=(j-i)L^2$ and $s_i\geq L^2$. By the Fourier series of the heat kernel on~$\T_L$,
+\begin{equation*}
+L^2p_t(x)=\sum_{k\in\Z^2}e^{-2\pi^2|k|^2t/L^2}e^{2\pi ik\cdot x/L}=1+O\bigl(e^{-2\pi^2t/L^2}\bigr)\qquad(t\geq L^2)\,,
+\end{equation*}
+uniformly in~$x$. So $L^2p_t$ lies between two positive constants for $t\geq L^2$, and
+\begin{equation*}
+\frac{p_{s_j-s_i}(x-z)}{p_{s_j}(z)}=1+O\bigl(e^{-c(j-i)}\bigr)
+\end{equation*}
+uniformly in $x,z\in\T_L$. By~\eqref{e.transfer} the density of $\delta_z\mathcal P_{s_i,s_j}$ with respect to~$\mathcal M_i^0$ is the product of these ratios over the $\ell$~positions. The weight is at most $1+\ell$, since $|x_a|\leq L\leq\sqrt{s_i}$. So the left side of~\eqref{e.ex.forget} is at most $Ce^{-c(j-i)}$.
+
+\emph{Step~3.} The bound~\eqref{e.ex.forget} holds for all $i\leq j$. For $i<I<j$ we write $\delta_z\mathcal P_{s_i,s_j}-\mathcal M_i^0=(\delta_z\mathcal P_{s_I,s_j}-\mathcal M_I^0)\mathcal P_{s_i,s_I}$, a measure of mass zero transferred over the doubling phase, and use Step~2 and then Step~1 in the form just proved for measures of mass zero. For $i=j$, \eqref{e.ex.forget} holds since $\norm{\mathcal M_i^0}_i\leq C$. This proves~\eqref{e.ex.forget}, hence the second claim. For a general~$\alpha$, \eqref{e.ex.forget} and $\norm{\mathcal M_i^0}_i\leq C$ give
+\begin{equation*}
+\norm{\alpha\mathcal P_{s_i,s_j}}_i\leq\int\Bigl(\bigl\|\delta_z\mathcal P_{s_i,s_j}-\mathcal M_i^0\bigr\|_i+\norm{\mathcal M_i^0}_i\Bigr)\,|\alpha|(dz)\leq C\norm\alpha_j\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{Products of densities}\label{s.ex.products}
+
+Let $1\leq s\leq2$ and let $\ell\geq0$ be an integer. We expand the law $\E[m_s^{\otimes\ell}]$ of $\ell$~positions drawn independently from~$m_s$. Start the recursion of Section~\ref{s.recursion} at $s_0=s$, so that $\mathcal M_0=\E[m_s^{\otimes\ell}]$. Applying Lemma~\ref{l.onestep} $N$~times and replacing $\mathcal M_N$ by the free law~$\mathcal M_N^0$ gives a polynomial in~$u$,
+\begin{equation*}
+\mathcal M_0\approx P_N(u)=\sum_{a_0+\dots+a_{N-1}\leq k+1}u^{a_0+\dots+a_{N-1}}\,\mathcal M_N^0\mathsf T_{N-1,a_{N-1}}\cdots\mathsf T_{0,a_0}\,.
+\end{equation*}
+Its coefficient of degree zero is $\mathcal M_N^0\mathcal P_{s_0,s_N}=\mathcal M_0^0$, the free law. Its other coefficients depend on~$N$, and the error is at most $CN^C(u^{k+2}+e^{-cN})$. This is small only if $N$ grows like $\log(1/u)$, and then $N^Cu^{k+2}\leq Cu^{k+1}$; this is why the polynomial has degree $k+1$. The next lemma turns such a family of polynomials into an expansion of order~$k$.
+
+\begin{lemma}[From polynomials to an expansion]\label{l.coefficients}
+Let $k\geq0$ be an integer, $c>0$ and $C_0\geq1$. Let $\mathcal X$ be a number, or a signed measure on~$\T_L^n$, as in Definition~\ref{d.expansion}. Suppose that for every integer $N\geq1$ there are numbers, or signed measures on~$\T_L^n$, $\mathcal X_{N,0},\dots,\mathcal X_{N,k+1}$, not depending on~$v$, and numbers, or signed measures on~$(\R^2)^n$, $\mathcal X^\infty_{N,0},\dots,\mathcal X^\infty_{N,k+1}$, not depending on $v$, $\eps$ and~$L$, such that for $0\leq a\leq k+1$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\bigl\|\mathcal X-\sum_{b=0}^{k+1}u^b\mathcal X_{N,b}\bigr\|\leq C_0N^{C_0}\bigl(u^{k+2}+e^{-cN}\bigr)$ if $u\leq u_\star$ and $uN\leq c$;
+\item $\norm{\mathcal X_{N,a}}+\norm{\mathcal X^\infty_{N,a}}\leq C_0e^{C_0N}$;
+\item $\norm{\mathcal X_{N,a}-\pi_L\mathcal X^\infty_{N,a}}\leq C_0e^{-N}$ if $\eps\leq e^{-C_0N}$ and $L\geq e^{C_0N}$.
+\end{enumerate}
+Then $\mathcal X$ has an expansion of order~$k$, after decreasing~$u_\star$, with $C$ and~$\theta$ depending only on $k$, $c$, $C_0$ and~$u_\star$. Its coefficients and their limits are $\mathcal X_a(\eps,L)=\lim_N\mathcal X_{N,a}$ and $\mathcal X_a(0,\infty)=\lim_N\mathcal X^\infty_{N,a}$. If moreover $|\mathcal X_{N,a}|$ and~$|\mathcal X^\infty_{N,a}|$ give mass at most $C_0e^{C_0N-r^2/C_0}$ to the set $\{|y|>r\}$ for all $r>0$, where $|y|=\max_b|y_b|$, then the coefficients and their limits satisfy $\int e^{|y|^2/C}\,d|\mathcal X_a|(y)\leq C$.
+\end{lemma}
+
+\begin{proof}
+We compare the polynomials for $N$ and~$N+1$ on the interval $0<u\leq h_N$, where $h_N=e^{-cN/(k+2)}$. There $u^{k+2}\leq e^{-cN}$, so both polynomials approximate~$\mathcal X$ up to $CN^{C_0}e^{-cN}$, and their difference~$Q$, a polynomial of degree at most $k+1$, satisfies $\sup_{0<u\leq h_N}\norm{Q(u)}\leq CN^{C_0}e^{-cN}$. Its coefficients are then small by Lagrange interpolation at the points $bh/(k+2)$, $1\leq b\leq k+2$: for every polynomial~$Q$ of degree at most~$k+1$, with values numbers or signed measures, and every $h>0$,
+\begin{equation*}
+\bigl\|[u^a]Q\bigr\|\leq C\,h^{-a}\sup_{0<u\leq h}\norm{Q(u)}\,,
+\end{equation*}
+where $[u^a]$ is the coefficient of~$u^a$. Every $0<u\leq u_\star$ occurs at fixed $\eps$ and~$L$ (Section~\ref{s.ex.def}), so the interpolation is legitimate.
+
+\emph{Step~1.} For $N\geq N_0$ and $0\leq a\leq k+1$,
+\begin{equation}\label{e.ex.cauchy}
+\norm{\mathcal X_{N+1,a}-\mathcal X_{N,a}}\leq Ce^{-\theta N}\,,\qquad\theta=\min\Bigl(1,\frac c{2(k+2)}\Bigr)\,,
+\end{equation}
+where $N_0$ is the least integer such that $h_N\leq u_\star$ and $(N+1)h_N\leq c$ for all $N\geq N_0$. For such~$N$ and $0<u\leq h_N$, hypothesis~(a) applies to $N$ and to~$N+1$, and the difference $Q$ of the two polynomials satisfies $\norm{Q(u)}\leq4C_0(N+1)^{C_0}e^{-cN}$. Interpolation gives
+\begin{equation*}
+\norm{\mathcal X_{N+1,a}-\mathcal X_{N,a}}\leq Ch_N^{-a}N^{C_0}e^{-cN}\leq CN^{C_0}e^{-cN/(k+2)}\leq Ce^{-\theta N}\,,
+\end{equation*}
+since $h_N^{-a}\leq h_N^{-k-1}=e^{c(k+1)N/(k+2)}$. Hence, as $N\to\infty$, $\mathcal X_{N,a}$ has a limit~$\mathcal X_a(\eps,L)$, and for $N\geq N_0$ we have $\norm{\mathcal X_a(\eps,L)-\mathcal X_{N,a}}\leq Ce^{-\theta N}$. In particular $\norm{\mathcal X_a(\eps,L)}\leq C_0e^{C_0N_0}+C$, and $\mathcal X_a(\eps,L)$ does not depend on~$v$.
+
+\emph{Step~2.} The remainder satisfies $\norm{\mathcal X-\sum_{a\leq k}u^a\mathcal X_a(\eps,L)}\leq Cu^{k+1}$. Let $N=\lceil(k+1)\log(1/u)/\theta\rceil$. For $u$ small, $N\geq N_0$ and $uN\leq c$. Then $e^{-\theta N}\leq u^{k+1}$, and $N^{C_0}(u^{k+2}+e^{-cN})\leq Cu^{k+1}$ since $c\geq4\theta$. By~(a) and Step~1,
+\begin{equation*}
+\Bigl\|\mathcal X-\sum_{a=0}^ku^a\mathcal X_a(\eps,L)\Bigr\|\leq\Bigl\|\mathcal X-\sum_{a=0}^{k+1}u^a\mathcal X_{N,a}\Bigr\|+\sum_{a=0}^ku^a\norm{\mathcal X_{N,a}-\mathcal X_a(\eps,L)}+u^{k+1}\norm{\mathcal X_{N,k+1}}\leq Cu^{k+1}\,.
+\end{equation*}
+
+\emph{Step~3.} The limits satisfy $\norm{\mathcal X_a(\eps,L)-\pi_L\mathcal X_a(0,\infty)}\leq C(\eps^{\theta/C_0}+L^{-\theta/C_0})$. The bound~\eqref{e.ex.cauchy} holds for all $\eps$ and~$L$ with the same~$C$. If $\eps\leq e^{-C_0(N+1)}$ and $L\geq e^{C_0(N+1)}$, then~(c) applies to $N$ and to~$N+1$, and, since $\theta\leq1$,
+\begin{equation*}
+\bigl\|\pi_L\bigl(\mathcal X^\infty_{N+1,a}-\mathcal X^\infty_{N,a}\bigr)\bigr\|\leq Ce^{-\theta N}+2C_0e^{-N}\leq Ce^{-\theta N}\,.
+\end{equation*}
+Letting $L\to\infty$ and using $\norm{\pi_L\nu}\to\norm\nu$, we get the same bound on the plane. So $\mathcal X^\infty_{N,a}$ converges to a limit~$\mathcal X_a(0,\infty)$, with $\norm{\mathcal X_a(0,\infty)-\mathcal X^\infty_{N,a}}\leq Ce^{-\theta N}$ for $N\geq N_0$. Now, given $\eps$ and~$L$, let $N$ be the largest integer with $\eps\leq e^{-C_0N}$ and $L\geq e^{C_0N}$. If $N\geq N_0$, then
+\begin{equation*}
+\norm{\mathcal X_a(\eps,L)-\pi_L\mathcal X_a(0,\infty)}\leq\norm{\mathcal X_a(\eps,L)-\mathcal X_{N,a}}+\norm{\mathcal X_{N,a}-\pi_L\mathcal X^\infty_{N,a}}+\norm{\mathcal X^\infty_{N,a}-\mathcal X_a(0,\infty)}\leq Ce^{-\theta N}\,,
+\end{equation*}
+and $e^{-\theta N}\leq e^\theta(\eps^{\theta/C_0}+L^{-\theta/C_0})$ since $N+1$ fails one of the two conditions. If $N<N_0$, then $\eps>e^{-C_0N_0}$ or $L<e^{C_0N_0}$, and the bound follows from $\norm{\mathcal X_a(\eps,L)}+\norm{\mathcal X_a(0,\infty)}\leq C$, which holds as in Step~1.
+
+\emph{Step~4.} Under the additional hypothesis, Steps~1 and~3 give for $N\geq N_0$ and $r>0$
+\begin{equation*}
+|\mathcal X_a|\bigl(\{|y|>r\}\bigr)\leq Ce^{-\theta N}+C_0e^{C_0N-r^2/C_0}\,,
+\end{equation*}
+for the coefficients and for their limits. For $r^2\geq2C_0^2N_0$ we take $N=\lfloor r^2/(2C_0^2)\rfloor$, and both terms are at most $Ce^{-r^2/C}$. This Gaussian tail gives $\int e^{|y|^2/C}\,d|\mathcal X_a|\leq C$ after increasing~$C$.
+\end{proof}
+
+A test~$f$ of one position is \emph{centred} for~$p_s$ if $\int f\,p_s=0$, with the integral over~$\T_L$ or over~$\R^2$.
+
+\begin{proposition}[Products of densities]\label{p.densities}
+For all integers $k,n\geq0$ there are $u_\star,\theta>0$ and~$C$, depending only on $k$, $n$ and~$\rho$, such that for $1\leq s\leq2$ and $\ell\leq n$ the law $\E[m_s^{\otimes\ell}]$ has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item It has an expansion of order~$k$ with constant~$C$ and rate~$\theta$, and its coefficient of order zero is~$p_s^{\otimes\ell}$.
+\item Each coefficient~$\mathcal X_j$ and its limit satisfy $\int e^{|y|^2/C}\,d|\mathcal X_j|(y)\leq C$, where $|y|=\max_a|y_a|$.
+\item Let $f_1,\dots,f_\ell$ be tests of one position bounded by one. If more than~$2j$ of them are centred for~$p_s$, on~$\T_L$, then $\int f_1\otimes\dots\otimes f_\ell\,d\mathcal X_j=0$. The same holds for the limit, with centring on~$\R^2$.
+\end{enumerate}
+\end{proposition}
+
+So the law of the positions is the free law $p_s^{\otimes\ell}$ plus corrections of order $u,u^2,\dots$, with Gaussian tails, and the correction of order~$j$ correlates at most $2j$ positions. For instance, with three positions the coefficient of order one vanishes against $f_1\otimes f_2\otimes f_3$ if the three tests are centred: to first order one attraction acts, and it acts on a pair of positions, as in the example of Section~\ref{s.ex.def}.
+
+\begin{proof}
+The error made by replacing~$\mathcal M_N$ by the free law has mass zero, and a run of $m$ consecutive free transfers contracts it by a factor $Ce^{-cm}$ (Lemma~\ref{l.contraction}). At order at most~$k+1$ in~$u$ at most $k+1$ insertions interrupt the contraction, so there are at most $k+2$ runs, of total length at least $N-k-1$, and
+\begin{equation*}
+\bigl\|(\mathcal M_N-\mathcal M_N^0)\mathsf T_{N-1,a_{N-1}}\cdots\mathsf T_{0,a_0}\bigr\|\leq CN^Ce^{-cN}\qquad\text{if}\quad a_0+\dots+a_{N-1}\leq k+1\,.
+\end{equation*}
+We then apply Lemma~\ref{l.coefficients} to the polynomials~$P_N$. Let $K=k+1$. We use Lemma~\ref{l.onestep} with order~$K$ and $n+2K$ positions, which fixes its exponents $\alpha_0,\dots,\alpha_K$, and Lemma~\ref{l.contraction} with at most $n+2K$ positions. Let $c>0$ be at most the constants~$c$ of both lemmas and at most one, and let $u\leq u_\star$ and $uN\leq c$.
+
+\emph{Step~1.} At the last smoothing time, $\norm{\mathcal M_N-\mathcal M_N^0}_N\leq C$. If $s_N\geq L^2$, the weight in $\norm\cdot_N$ is at most $1+\ell$, since $|x_a|\leq L$, and both laws have mass one. Otherwise we work in units of length~$\sqrt{s_N}$, in which the smoothing time is one and, by~\eqref{e.ex.units} and $s_N\leq2^{N+1}$, the running coupling is at most~$2u$; we take $u_\star$ so small that $2u_\star$ is below the threshold of Proposition~\ref{p.energy}. By~\eqref{e.ex.spread} with $s=1$ in these units, and since the projection onto the torus does not increase distances to the origin,
+\begin{equation*}
+\E\Bigl[\int|x|^2\,m_{s_N}(x)\,dx\Bigr]\leq s_N\,(2+Cu)\,.
+\end{equation*}
+Each position has the law $\E[m_{s_N}]$ under~$\mathcal M_N$, so the Cauchy--Schwarz inequality gives $\norm{\mathcal M_N}_N\leq1+\ell\sqrt{2+Cu}$. Also $\norm{\mathcal M_N^0}_N\leq C$.
+
+\emph{Step~2.} The polynomial~$P_N$ satisfies
+\begin{equation}\label{e.ex.PN}
+\norm{\mathcal M_0-P_N(u)}\leq CN^C\bigl(u^{K+1}+e^{-cN}\bigr)\,.
+\end{equation}
+For a sequence $\mathbf a=(a_0,\dots,a_{i-1})$ of nonnegative integers write $|\mathbf a|=a_0+\dots+a_{i-1}$ and $\mathsf T^{\mathbf a}=\mathsf T_{i-1,a_{i-1}}\cdots\mathsf T_{0,a_0}$, and for $0\leq i\leq N$ let
+\begin{equation*}
+Q_i=\sum_{|\mathbf a|\leq K}u^{|\mathbf a|}\,\mathcal M_i\mathsf T^{\mathbf a}\,,
+\end{equation*}
+the sum over the sequences of length~$i$, where $\mathcal M_i$ has $\ell+2|\mathbf a|$ positions. Then $Q_0=\mathcal M_0$, and $Q_N$ is $P_N(u)$ with $\mathcal M_N$ in place of~$\mathcal M_N^0$. For each length $i\leq N$ there are at most $(N+1)^K$ sequences with $|\mathbf a|\leq K$. Every map $\mathsf T_{h,0}$ is a free transfer, of norm one in total variation, and at most $K$ of the maps in~$\mathsf T^{\mathbf a}$ are not of this form; they have norm at most~$CN^C$ by Lemma~\ref{l.onestep}. First,
+\begin{equation*}
+Q_i-Q_{i+1}=\sum_{|\mathbf a|\leq K}u^{|\mathbf a|}\Bigl(\mathcal M_i-\sum_{b\leq K-|\mathbf a|}u^b\,\mathcal M_{i+1}\mathsf T_{i,b}\Bigr)\mathsf T^{\mathbf a}\,,
+\end{equation*}
+and Lemma~\ref{l.onestep} with $J=K-|\mathbf a|$ bounds the parenthesis by $CN^C(u^{K-|\mathbf a|+1}+u\,e^{-N})$. So $\norm{Q_i-Q_{i+1}}\leq CN^C(u^{K+1}+u\,e^{-N})$. Second, $Q_N-P_N(u)$ is the sum of the terms $u^{|\mathbf a|}(\mathcal M_N-\mathcal M_N^0)\mathsf T^{\mathbf a}$, each of norm at most $CN^Ce^{-cN}$. If there are no positions, then $\mathcal M_N-\mathcal M_N^0=1-1=0$. Otherwise $\mathcal M_N-\mathcal M_N^0$ is a symmetric measure of mass zero, and by Lemma~\ref{l.onestep} each map in~$\mathsf T^{\mathbf a}$ keeps these two properties. The free transfers in~$\mathsf T^{\mathbf a}$ form at most $K+1$ runs of consecutive indices, of total length at least $N-K$, and a run from~$j$ down to~$i$ is $\mathcal P_{s_i,s_j}$. Lemma~\ref{l.contraction} gives the factor $Ce^{-c(j-i)}$ for each run, from $\norm\cdot_j$ to~$\norm\cdot_i$, and $C^{K+1}e^{-c(N-K)}$ for all of them; the other maps have norm at most~$CN^C$ in the same norms, and $\norm\cdot_0$ dominates the total variation. With Step~1, $\norm{Q_N-P_N(u)}\leq CN^Ce^{-cN}$. Summing the $N$ differences $Q_i-Q_{i+1}$ proves~\eqref{e.ex.PN}.
+
+\emph{Step~3.} Hypotheses~(b) and~(c) of Lemma~\ref{l.coefficients} hold for $\mathcal X_{N,a}=[u^a]P_N$ and the measures~$\mathcal X^\infty_{N,a}$ on the plane defined below. We first describe~$\mathcal X_{N,a}$ with Brownian paths. By the definitions of~$\mathsf T_{i,a}$ and of~$\mathsf G_q$ in the proof of Lemma~\ref{l.onestep}, $\int f\,d\mathcal X_{N,a}$ is a finite sum of terms of the following form. Take independent Brownian motions $B^1,\dots,B^{\ell+2a}$ on~$\R^2$ started at the origin, and project them onto~$\T_L$. A Brownian motion seen backwards from time~$t$ is a Brownian bridge to the origin, so the free transfers move the positions backwards along these paths, from time~$s_N$ down to time~$s_0$. An insertion at time~$\sigma$ multiplies by a bounded coefficient and by a profile~$\zeta_q(x-x')$, in the original units, evaluated at the positions at time~$\sigma$ of two of the paths; after it two paths are no longer followed, and taking a marginal also stops following paths. The term is the expectation of the product of these factors and of~$f$ at the positions at time~$s_0$ of the $\ell$ paths followed to the end, integrated over the times of the insertions, and multiplied by one coefficient $[u^{a_i}](\gamma_0\cdots\gamma_{q-1})$ of Step~4 of that proof for each map~$\mathsf T_{i,a_i}$, where $q$ is the number of insertions in the step~$i$. A profile in the original units is at most $Cr_q^{-2}/t_i$ and is integrated over a time interval of length~$t_i$. So $\norm{\mathcal X_{N,a}}\leq Ce^{CN}$.
+
+Let $\mathcal X^\infty_{N,a}$ be defined by the same terms with the Brownian motions on~$\R^2$, not projected, with the smoothing times $s_i=2^is_0$ and $t_i=s_i$, and with the profiles~$\rho^\circ_{r_q\sqrt{s_i}}$ and the strengths~$u_{r_q\sqrt{s_i}}$ of the first case of Step~2 of that proof in every insertion. It does not depend on $v$, $\eps$ and~$L$, and $\norm{\mathcal X^\infty_{N,a}}\leq Ce^{CN}$. Remark~\ref{r.twopoints} below writes out the terms with one insertion. Let $C_0$ be large in terms of the exponents~$\alpha_q$, and suppose that $\eps\leq e^{-C_0N}$ and $L\geq e^{C_0N}$. Then $2\eps\leq r_q\leq r_q\sqrt{t_i}$, so every insertion is in the first case; and $L\geq2^{N+4}$, so $s_i=2^is_0$ for $i\leq N$. Hence the two descriptions use the same times, profiles and coefficients, and they differ only by the projection. The profiles are supported in discs of radius $2\sqrt{s_N}\leq L/4$. On the event that all paths stay in the disc of radius~$L/4$ up to time~$s_N\leq2^{N+1}$, the differences of positions are at most~$L/2$, and the projection changes no factor. The probability of the complementary event is at most $Ce^{-L^2/(C2^N)}$. So
+\begin{equation*}
+\norm{\mathcal X_{N,a}-\pi_L\mathcal X^\infty_{N,a}}\leq Ce^{CN-L^2/(C2^N)}\leq C_0e^{-N}
+\end{equation*}
+after increasing~$C_0$.
+
+\emph{Step~4.} The measures $|\mathcal X_{N,a}|$ and $|\mathcal X^\infty_{N,a}|$ give mass at most $Ce^{CN-r^2/4}$ to $\{|y|>r\}$, and $\mathcal X_{N,a}$ and~$\mathcal X^\infty_{N,a}$ vanish against $f_1\otimes\dots\otimes f_\ell$ if more than~$2a$ of the tests are centred. Indeed, before the factors are applied, the positions at time~$s_0\leq2$ are Gaussian with variance at most two, possibly projected, and the factors are bounded by $Ce^{CN}$ in total. For the cancellations, let $f=f_1\otimes\dots\otimes f_\ell$. In a term of~$\mathcal X_{N,a}$, a path followed to the end that enters no profile is independent of all the other factors, and so it contributes the factor $\int f_b\,p_{s_0}$, which vanishes if $f_b$ is centred. Each term of the insertion~$\mathcal I_{\ell,0}$ in Section~\ref{s.recursion} involves one pair of positions, so each insertion enters at most two of the paths followed to the end. The coefficient $[u^{a_i}](\gamma_0\cdots\gamma_{q-1})$ vanishes if $q>a_i$, so a term of~$\mathcal X_{N,a}$ has at most $a_0+\dots+a_{N-1}=a$ insertions and at most $2a$ paths followed to the end enter a profile. The same holds on the plane.
+
+\emph{Conclusion.} By~\eqref{e.ex.PN} and Steps~3 and~4, Lemma~\ref{l.coefficients} applies, with its additional hypothesis. It gives~(i) and~(ii). The coefficients of order zero are $\mathcal X_{N,0}=\mathcal M_N^0\mathcal P_{s_0,s_N}=p_s^{\otimes\ell}$ for every~$N$. Part~(iii) passes to the limits $\mathcal X_j(\eps,L)=\lim_N\mathcal X_{N,j}$ and $\mathcal X_j(0,\infty)=\lim_N\mathcal X^\infty_{N,j}$, which hold in total variation.
+\end{proof}
+
+\begin{remark}[Two positions]\label{r.twopoints}
+We prove the formula~\eqref{e.ex.a} of the example in Section~\ref{s.ex.def}: the limit of the coefficient of order one of $\E[m_1^{\otimes2}]$ has the density $p_1(y)p_1(z)a(y,z)$. Take $s_0=1$ and $\ell=2$. On the plane the strengths are $\gamma_q=u+O(u^2)$, so $\mathcal X^\infty_{N,1}$ is the sum over~$i<N$ of the terms of Step~3 of the proof with one insertion, in the step~$i$, of the profile $\zeta=\rho^\circ_{r_0\sqrt{s_i}}$, used for $s_i\leq\sigma<s_{i+1}$. By~\eqref{e.insertion} with $\ell=2$ and $\mathsf z=0$ there are four:
+\begin{equation*}
+\int_{s_i}^{s_{i+1}}\E\Bigl[f(B^1_1,B^2_1)\,\zeta(B^1_\sigma-B^2_\sigma)\Bigr]\,d\sigma\,,
+\end{equation*}
+and the same with $-2\zeta(B^1_\sigma-B^3_\sigma)$, $-2\zeta(B^2_\sigma-B^3_\sigma)$ and $3\zeta(B^3_\sigma-B^4_\sigma)$ in place of $\zeta(B^1_\sigma-B^2_\sigma)$. The increment $B^a_\sigma-B^a_1$ has the density~$p_{\sigma-1}$ and is independent of~$B^a_1$, and $B^3_\sigma$, $B^4_\sigma$ have the density~$p_\sigma$. So $\mathcal X^\infty_{N,1}$ has the density $p_1(y)p_1(z)a_N(y,z)$, where
+\begin{equation*}
+a_N(y,z)=\int_1^{s_N}\Bigl(\zeta*p_{2(\sigma-1)}(y-z)-2\zeta*p_{2\sigma-1}(y)-2\zeta*p_{2\sigma-1}(z)+3\zeta*p_{2\sigma}(0)\Bigr)\,d\sigma\,.
+\end{equation*}
+The radius of~$\zeta$ is at most $2e^{-\alpha_0N}\sqrt{s_N}\leq e^{-N}$, and $\zeta$ is radial with mass one, so $|\zeta*p_t-p_t|\leq Ce^{-2N}t^{-2}$. For $1\leq\sigma\leq2$ only the first term is singular, and $\zeta*G\to G$ in~$L^1_{\mathrm{loc}}$ for $G(x)=\int_1^2p_{2(\sigma-1)}(x)\,d\sigma$, a function with a logarithmic singularity at the origin. For $\sigma\geq2$ the integrand of~\eqref{e.ex.a} is at most $C\sigma^{-2}(1+|y|^2+|z|^2)$, as explained in Section~\ref{s.ex.def}. So $a_N\to a$ in $L^1(p_1\otimes p_1)$, and $\mathcal X_1(0,\infty)=\lim_N\mathcal X^\infty_{N,1}$ has the density $p_1(y)p_1(z)a(y,z)$.
+\end{remark}
+
+\subsection{Observations with two futures}\label{s.ex.futures}
+
+The variance~$\VV$ and the noise~$\QQ$ are conditional variances given the initial height. Let $X$ be a function of the height at a time $T\leq1$. Let $H^1$ and~$H^2$ solve~\eqref{e.KPZ} on $[0,T]$ from the same stationary height~$H_0$, with independent noises, and let $X^i$ be the value of~$X$ for~$H^i_T$. Given~$H_0$ the two values are independent, each with the conditional law of~$X$, so
+\begin{equation*}
+\E\bigl[\Var[X\,|\,H_0]\bigr]=\E\bigl[X^1X^1-X^1X^2\bigr]\,.
+\end{equation*}
+Subtracting a function of~$H_0$ from~$X$ does not change its conditional variance. For $X=F_1(H_T,0)$ we subtract $F_{1+T}(H_0,0)$, and we are left with the change of the smoothed height along each future.
+
+\begin{definition}[Observations]\label{d.observation}
+Let $0\leq T\leq1$, let $H_0$ have the law~$\mu$, and given~$H_0$ let $H^1$ and~$H^2$ solve~\eqref{e.KPZ} on~$[0,T]$ from~$H_0$ with independent noises. For $i=1,2$ let
+\begin{equation*}
+\mathcal Y^i=F_1(H^i_T,0)-F_{1+T}(H_0,0)\,.
+\end{equation*}
+Let $\ell,r_1,r_2\geq0$ be integers, and for $1\leq a\leq\ell$ let $m^{(a)}$ be one of the four densities $m_{1+T}(H_0)$, $m_1(H_0)$, $m_1(H^1_T)$ and~$m_1(H^2_T)$. The \emph{observation}
+\begin{equation*}
+\mathcal O=\E\Bigl[(\mathcal Y^1)^{r_1}(\mathcal Y^2)^{r_2}\,m^{(1)}\otimes\dots\otimes m^{(\ell)}\Bigr]
+\end{equation*}
+is a signed measure on~$\T_L^\ell$, or a number if $\ell=0$. Its \emph{size} is $\ell+r_1+r_2$. Its \emph{free value}~$\mathcal O^0$ is obtained by replacing $m_{1+T}(H_0)$ by~$p_{1+T}$, the three other densities by~$p_1$, and $\mathcal Y^1,\mathcal Y^2$ by zero, with $0^0=1$. A test~$f$ of one position is \emph{centred for~$m^{(a)}$} if it is centred for the free value $p_{1+T}$ or~$p_1$ of~$m^{(a)}$.
+\end{definition}
+
+So $\mathcal Y^i$ is the change of the smoothed height at the origin along the future~$i$, while the smoothing time decreases from $1+T$ to~$1$, as in Lemma~\ref{l.value} with $S=1+T$. The free value is the observation at zero noise from a constant height: $p_{1+T}^{\otimes\ell}$ if all densities are $m_{1+T}(H_0)$ and $r_1=r_2=0$, and zero if $r_1+r_2>0$. For $T=0$ and $r_1=r_2=0$ the observations are the laws of Section~\ref{s.ex.products} with $s=1$. The conditional variance above is the difference of the two observations $\E[(\mathcal Y^1)^2]$ and $\E[\mathcal Y^1\mathcal Y^2]$ of size two.
+
+\begin{theorem}[Expansion of observations]\label{t.expansion}
+For all integers $k,n\geq0$ there are $u_\star,\theta>0$ and~$C$, depending only on $k$, $n$ and~$\rho$, such that every observation of size at most~$n$ satisfies the following, uniformly in $0\leq T\leq1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathcal O$ has an expansion of order~$k$ with constant~$C$ and rate~$\theta$, and its coefficient of order zero is~$\mathcal O^0$.
+\item Each coefficient~$\mathcal O_j$ and its limit satisfy $\int e^{|y|^2/C}\,d|\mathcal O_j|(y)\leq C$, where $|y|=\max_a|y_a|$, and $|y|=0$ if $\ell=0$.
+\item Let $f_1,\dots,f_\ell$ be tests of one position bounded by one. The integral of $f_1\otimes\dots\otimes f_\ell$ against~$\mathcal O_j$ vanishes if the number of tests~$f_a$ centred for~$m^{(a)}$, plus $r_1+r_2$, exceeds~$2j$, or if $j$ is less than the number of~$i$ with $r_i\geq1$. The same holds for the limit, with centring on~$\R^2$.
+\end{enumerate}
+\end{theorem}
+
+Part~(iii) counts what an attraction can do. To order~$j$ at most $j$~attractions act. Each acts on a pair of positions; and each power of~$\mathcal Y^i$ uses up one of the two positions of an attraction in the future~$i$. For instance $\E[\mathcal Y^1]$ and $\E[(\mathcal Y^1)^2]$ start at order one, and $\E[\mathcal Y^1\mathcal Y^2]=\E[\E[\mathcal Y^1|H_0]^2]$ starts at order two. So, to first order, the conditional variance of the smoothed height is $\E[(\mathcal Y^1)^2]$.
+
+\paragraph{Tests on the torus and on the plane.} The coefficients live on the torus and their limits on the plane, and we compare tests on both. For $1\leq s\leq2$ and a bounded measurable function~$f$ on~$\R^2$, let $g=fp_s$; the plane test~$f$ gives the torus test
+\begin{equation*}
+f^{(L)}(x)=\frac{\sum_{b\in\Z^2}g(x+Lb)}{\sum_{b\in\Z^2}p_s(x+Lb)}\,,
+\end{equation*}
+a weighted average of~$f$ over the lifts of~$x$. So $\norm{f^{(L)}}_\infty\leq\norm f_\infty$, and $\int_{\T_L}f^{(L)}p_s=\int_{\R^2}g=\int_{\R^2}fp_s$: if $f$ is centred for~$p_s$ on the plane, then $f^{(L)}$ is centred on the torus. For $|x|\leq L/4$ and $b\neq0$ we have $|x+Lb|^2-|x|^2\geq L^2|b|^2/2$, so
+\begin{equation}\label{e.ex.lifts}
+\bigl|f^{(L)}(\pi_Lx)-f(x)\bigr|\leq2\norm f_\infty\sum_{b\neq0}\frac{p_s(x+Lb)}{p_s(x)}\leq C\norm f_\infty e^{-L^2/C}\,.
+\end{equation}
+If $\nu$ is a signed measure on~$(\R^2)^\ell$ with $\int e^{|y|^2/C}\,d|\nu|\leq C$, we split the integral at $|y|=L/4$ and find that $\int f_1^{(L)}\otimes\dots\otimes f_\ell^{(L)}\,d(\pi_L\nu)$ and $\int f_1\otimes\dots\otimes f_\ell\,d\nu$ differ by at most $Ce^{-L^2/C}\norm{f_1}_\infty\cdots\norm{f_\ell}_\infty$.
+
+\paragraph{The futures.} The two futures run over one interval of time, and Proposition~\ref{p.interval} expands them given~$H_0$. The result is a sum of laws of positions drawn from~$m_{1+T}(H_0)$, to which the recursion of Section~\ref{s.recursion} applies with $s_0=1+T$ and $\mathcal M_0=\E[m_{1+T}^{\otimes\ell}]$.
+
+\begin{lemma}[The futures]\label{l.output}
+For all integers $k,n\geq0$ there are $u_\star,c>0$ and~$C$, depending only on $k$, $n$ and~$\rho$, with the following property. Let $u\leq u_\star$, let $N\geq1$ be an integer with $uN\leq c$, and let $\mathcal O$ be an observation of size at most~$n$, with $\ell$~positions, none of them drawn from~$m_1(H_0)$. There are linear maps $\mathsf O_0,\dots,\mathsf O_k$, not depending on~$v$, where $\mathsf O_a$ takes signed measures on~$\T_L^{\ell+2a}$ to signed measures on~$\T_L^\ell$ and has norm at most~$CN^C$ in total variation, such that
+\begin{equation*}
+\Bigl\|\mathcal O-\sum_{a=0}^ku^a\,\mathcal M_0\mathsf O_a\Bigr\|\leq CN^C\bigl(u^{k+1}+u\,e^{-N}\bigr)\,.
+\end{equation*}
+Moreover $p_{1+T}^{\otimes\ell}\mathsf O_0=\mathcal O^0$.
+\end{lemma}
+
+\begin{proof}
+Given~$H_0$ the two futures are independent, and Proposition~\ref{p.interval} expands each of them; the parameter~$\mathsf z$ carries the powers of~$\mathcal Y^i$, through $r!\,[\mathsf z^r]\,e^{\mathsf z\mathcal Y^i}=(\mathcal Y^i)^r$. After a permutation of the positions,
+\begin{equation*}
+\E\Bigl[(\mathcal Y^1)^{r_1}(\mathcal Y^2)^{r_2}\,m^{(1)}\otimes\dots\otimes m^{(\ell)}\,\Big|\,H_0\Bigr]=m_{1+T}(H_0)^{\otimes n_0}\otimes\bigotimes_{i=1,2}\E\Bigl[(\mathcal Y^i)^{r_i}\,m_1(H^i_T)^{\otimes n_i}\,\Big|\,H_0\Bigr]\,,
+\end{equation*}
+where $n_0$ positions are drawn from~$m_{1+T}(H_0)$ and $n_i$ from~$m_1(H^i_T)$.
+
+\emph{Step~1.} With trial measures~$\mathcal T^{(i)}$ defined below,
+\begin{equation*}
+\Bigl\|\mathcal O-\E\bigl[m_{1+T}(H_0)^{\otimes n_0}\otimes\mathcal T^{(1)}\otimes\mathcal T^{(2)}\bigr]\Bigr\|\leq CN^C\bigl(u^{k+1}+u\,e^{-N}\bigr)\,.
+\end{equation*}
+In full, Proposition~\ref{p.interval} has the weight $e^{\mathsf z\mathcal Y_T}=\sum_{b\leq r}(\mathsf z\mathcal Y_T)^b/b!$ of $\R[\mathsf z]/(\mathsf z^{r+1})$ inside the conditional expectation in~\eqref{e.ex.interval}, with $\mathcal Y_T=F_s(H_T,0)-F_{s+T}(H_0,0)$ as in Lemma~\ref{l.value} with $S=s+T$, and the insertions $\mathcal I_{\cdot,\mathsf z}$ in~$\mathcal T_i$; one adds the total variations of the coefficients. Let $\mathcal T^{(i)}=r_i!\,[\mathsf z^{r_i}]\,\mathcal T_k$ for the future~$i$, with $s=1$, $n_i$ positions, $r=r_i$, $I=k+1$ and $p=2$. Then $\mathcal Y_T=\mathcal Y^i$, and $r_i!\,[\mathsf z^{r_i}]$ of the weight is $(\mathcal Y^i)^{r_i}$, so
+\begin{equation*}
+\E\Bigl[\Bigl\|\E\bigl[(\mathcal Y^i)^{r_i}\,m_1(H^i_T)^{\otimes n_i}\,\big|\,H_0\bigr]-\mathcal T^{(i)}\Bigr\|_{\mathrm{TV}}^2\Bigr]^{\nf12}\leq CN^C\bigl(u^{k+1}+u\,e^{-N}\bigr)\,.
+\end{equation*}
+By Corollary~\ref{c.height.change} the conditional expectation has squared total variation of mean at most $\E[(\mathcal Y^i)^{2r_i}]\leq C$, so also $\E[\norm{\mathcal T^{(i)}}_{\mathrm{TV}}^2]\leq CN^C$. We replace the two factors one after the other, using $\norm{\alpha\otimes\alpha'}=\norm\alpha\,\norm{\alpha'}$ and the Cauchy--Schwarz inequality.
+
+\emph{Step~2.} The expectation in Step~1 equals $\sum_{a\leq k}u^a\mathcal M_0\mathsf O_a$ up to $CN^Cu^{k+1}$, for maps~$\mathsf O_a$ with the stated properties. By Definition~\ref{d.trial}, $\mathcal T^{(i)}$ is a sum over $q_i\leq k$ of integrals against $m_{1+T}(H_0)^{\otimes(n_i+2q_i)}$ of tests with $q_i$~insertions. So the expectation in Step~1 is a sum of linear images of~$\mathcal M_0$ on $\ell+2(q_1+q_2)$ positions. Each insertion is a strength~$\gamma_j$ times a profile, as in Step~2 of the proof of Lemma~\ref{l.onestep}, now in the original units, and the coefficients of~$\mathsf z^{r_i}$ in the insertions are bounded. Expanding the products of strengths in powers of~$u$ and collecting the terms of degree~$a$ as in Steps~2--4 of that proof gives the maps~$\mathsf O_a$, their norms and the error. For $a=0$ there are no insertions. If $r_1+r_2>0$, the coefficient of~$\mathsf z^{r_i}$ then vanishes, and $\mathsf O_0=0$. Otherwise $\mathsf O_0$ keeps the first $n_0$ positions and applies the free transfer~$\mathcal P_{1,1+T}$ to the others, and $p_{1+T}\mathcal P_{1,1+T}=p_1$ gives $p_{1+T}^{\otimes\ell}\mathsf O_0=\mathcal O^0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.expansion}]
+Given~$H_0$ the futures are expanded separately by Lemma~\ref{l.output}. This leaves positions drawn from~$m_{1+T}(H_0)$, to which the recursion applies (Case~A). The density~$m_1(H_0)$ is brought to the smoothing time~$1+T$ by expanding its normalisation (Case~B).
+
+\emph{Case~A: no density is $m_1(H_0)$.} We follow the proof of Proposition~\ref{p.densities}, with the maps of Lemma~\ref{l.output} at the end. Let $K=k+1$ and $s_0=1+T$, and let
+\begin{equation*}
+P_N(u)=\sum_{a+|\mathbf a|\leq K}u^{a+|\mathbf a|}\,\mathcal M_N^0\mathsf T^{\mathbf a}\,\mathsf O_a\,,
+\end{equation*}
+the sum over the integers $a\geq0$ and the sequences~$\mathbf a$ of length~$N$, with $\mathsf T^{\mathbf a}$ as in Step~2 of that proof. We check the hypotheses of Lemma~\ref{l.coefficients} for $\mathcal X_{N,b}=[u^b]P_N$. Lemma~\ref{l.output} with order~$K$ gives
+\begin{equation*}
+\Bigl\|\mathcal O-\sum_{a\leq K}u^a\,\mathcal M_0\mathsf O_a\Bigr\|\leq CN^C\bigl(u^{K+1}+u\,e^{-N}\bigr)\,.
+\end{equation*}
+For each~$a$, the proof of~\eqref{e.ex.PN}, with $K-a$ in place of~$K$ and $n+2K$ in place of~$n$, gives $\norm{\mathcal M_0-\sum_{|\mathbf a|\leq K-a}u^{|\mathbf a|}\mathcal M_N^0\mathsf T^{\mathbf a}}\leq CN^C(u^{K-a+1}+e^{-cN})$. Since $\norm{\mathsf O_a}\leq CN^C$, hypothesis~(a) follows. The maps~$\mathsf O_a$ are built, like the maps~$\mathsf T_{i,a}$, from free transfers, now over smoothing times between $1$ and~$1+T$, and from insertions of profiles, so Step~3 of that proof describes~$\mathcal X_{N,b}$ with Brownian paths and gives hypotheses~(b) and~(c). The paths of the positions drawn from~$m_{1+T}(H_0)$ end at time~$1+T$, and those of the futures at time~$1$. Step~4 gives the tails. The coefficients of order zero are $\mathcal M_N^0\mathcal P_{s_0,s_N}\mathsf O_0=p_{1+T}^{\otimes\ell}\mathsf O_0=\mathcal O^0$. So Lemma~\ref{l.coefficients} gives~(i) and~(ii).
+
+For~(iii) we count as in Step~4 of the proof of Proposition~\ref{p.densities}. A path followed to the end that enters no profile contributes the factor $\int f_a\,p_{1+T}$ or $\int f_a\,p_1$, which vanishes if $f_a$ is centred for~$m^{(a)}$. A term of degree~$b$ in~$\mathsf z$ of the insertion~\eqref{e.insertion} involves at most $2-b$ of the positions that are kept: the terms with the factor $\mathsf z-\ell$ involve one of them, and those with $(\mathsf z-\ell)(\mathsf z-\ell-1)$ none. The powers of~$\mathsf z$ arise only from the insertions in the futures, and those in the future~$i$ have total degree~$r_i$. A term of order~$j$ in~$u$ has at most $j$~insertions, so at most $2j-r_1-r_2$ paths followed to the end enter a profile; and if $r_i\geq1$, it has at least one insertion in the future~$i$. This proves~(iii) for the polynomials, hence for their limits.
+
+\emph{Case~B: $q\geq1$ densities are $m_1(H_0)$.} The density $m_1(H_0)$ is $m_{1+T}(H_0)$ multiplied by a bounded function and normalised, and the normalisation is close to one. Let $m=m_{1+T}(H_0)$ and $\varrho=p_1/p_{1+T}$, with the kernels on the torus. Then
+\begin{equation*}
+m_1(H_0)=\frac{\varrho\,m}{Z}\,,\qquad Z=\int\varrho\,dm\,.
+\end{equation*}
+On the plane $\varrho(y)=(1+T)e^{-T|y|^2/(2+2T)}\leq2$, and on the torus $\varrho$ is obtained from this function by the periodisation above, with $f=p_1/p_{1+T}$ and $s=1+T$. So $0<\varrho\leq2$ and $0<Z\leq2$. Also $\int\varrho\,p_{1+T}=1$, so $\varrho-1$ is centred for~$m$. Let $\Pi_q$ be the Taylor polynomial of $z^{-q}$ at $z=1$ of degree $2k+1$. Then $1-z^q\Pi_q(z)$ is a polynomial with a zero of order $2k+2$ at $z=1$, and since $\norm{(\varrho m)^{\otimes q}}=Z^q$,
+\begin{equation*}
+\bigl\|m_1(H_0)^{\otimes q}-\Pi_q(Z)\,(\varrho m)^{\otimes q}\bigr\|=\bigl|1-Z^q\Pi_q(Z)\bigr|\leq C|Z-1|^{2k+2}\,.
+\end{equation*}
+Now $\E[(Z-1)^{4k+4}]$ is the integral of $(\varrho-1)^{\otimes(4k+4)}$ against an observation of Case~A, and by Case~A, at order $2k+1$ with $4k+4$ centred tests,
+\begin{equation*}
+\E\bigl[(Z-1)^{4k+4}\bigr]\leq Cu^{2k+2}\,.
+\end{equation*}
+With H\"older's inequality and Corollary~\ref{c.height.change} for the powers of~$\mathcal Y^1,\mathcal Y^2$, the replacement of $m_1(H_0)^{\otimes q}$ by $\Pi_q(Z)(\varrho m)^{\otimes q}$ changes~$\mathcal O$ by at most~$Cu^{k+1}$.
+
+After the replacement, we expand $\Pi_q(Z)$ in powers of $Z-1=\int(\varrho-1)\,dm$. Each power $(Z-1)^b$ adds $b$~positions drawn from~$m$ and tested by $\varrho-1$, and the $q$~positions are drawn from~$m$ and multiplied by~$\varrho$. So the modified observation is a sum of images of observations of Case~A, of size at most $n+2k+1$, under maps that multiply by bounded functions and integrate out positions. These maps preserve~(ii). On the plane we use the same maps with the plane function~$\varrho$, and~\eqref{e.ex.lifts} and~(ii) of Case~A give the rate in~(i). A test~$f$ centred for~$p_1$ gives the test $f\varrho$ centred for~$p_{1+T}$, since $\varrho\,p_{1+T}=p_1$, and the tests $\varrho-1$ are centred; so~(iii) follows from Case~A. At order zero only the term with $b=0$ remains, with $\Pi_q(1)=1$ and $(\varrho\,p_{1+T})^{\otimes q}=p_1^{\otimes q}$, which is the free value. We use Case~A up to order $2k+1$ and size $\max(4k+4,n+2k+1)$.
+\end{proof}
+
+\subsection{Logarithms}\label{s.ex.logs}
+
+The smoothed height at a point $y\neq0$ is a logarithm of an integral against~$m_1$: by~\eqref{e.F},
+\begin{equation*}
+F_1(H,y)-F_1(H,0)=\log\int\frac{p_1(y-x)}{p_1(x)}\,m_1(x)\,dx\,.
+\end{equation*}
+The test $f=p_1(y-\cdot)/p_1$ has free mean $\int fp_1=1$. So the argument $Z=\int f\,m_1$ of the logarithm is close to one, and $Z-1=\int(f-1)\,m_1$ is the integral of a centred test. If the test is bounded, then $\E[(Z-1)^{2b}]$ is of order~$u^b$, by Theorem~\ref{t.expansion}(iii). Where $|Z-1|\leq\nf12$ we replace the logarithm by its Taylor polynomial at~$1$. Elsewhere $Z$ may come close to zero, and we use a moment of the logarithm itself. The next lemma does this for functions of several such integrals. On the plane the test is $f(x)=e^{x\cdot y-|y|^2/2}$, which is not bounded; Lemma~\ref{l.kappa} therefore smooths at a length comparable with~$|y|$.
+
+\begin{lemma}[Functions of integrals against the densities]\label{l.functions}
+For all integers $k\geq0$ and $n\geq1$ there are $u_\star>0$ and~$C$, depending only on $k$, $n$ and~$\rho$, with the following property. Let $0\leq T\leq1$, $U\geq1$ and $r_1+r_2\leq n$, and let $\mathcal Y^1,\mathcal Y^2$ be as in Definition~\ref{d.observation}. For $1\leq b\leq n$ let $Z_b=\int f_b\,dm^{(b)}$, where $m^{(b)}$ is one of the four densities of Definition~\ref{d.observation} and $f_b$ is a test with $0\leq f_b\leq U$ and free mean one, $\int f_b\,dp^{(b)}=1$ for the free value~$p^{(b)}$ of~$m^{(b)}$. Let $\Upsilon$ be a measurable function on~$\R^n$ with $\E[\Upsilon(Z)^4]\leq U^4$, and let $\Upsilon_k$ be a polynomial of degree at most $2k+1$ with coefficients bounded by~$U$, such that
+\begin{equation*}
+|\Upsilon(z)-\Upsilon_k(z)|\leq U\max_b|z_b-1|^{2k+2}\qquad\text{if}\quad\max_b|z_b-1|\leq\tfrac12\,.
+\end{equation*}
+Then
+\begin{equation*}
+\Bigl|\E\Bigl[\bigl(\Upsilon(Z)-\Upsilon_k(Z)\bigr)(\mathcal Y^1)^{r_1}(\mathcal Y^2)^{r_2}\Bigr]\Bigr|\leq CU^Cu^{k+1}\,.
+\end{equation*}
+\end{lemma}
+
+A monomial $Z_1^{e_1}\cdots Z_n^{e_n}$ is the integral of $f_1^{\otimes e_1}\otimes\dots\otimes f_n^{\otimes e_n}$ against products of the densities. So $\E[\Upsilon_k(Z)(\mathcal Y^1)^{r_1}(\mathcal Y^2)^{r_2}]$ is a combination of integrals of tests against observations of size at most $n+2k+1$, and Theorem~\ref{t.expansion} expands it at fixed tests and~$\Upsilon_k$. Its coefficients converge as $\eps\to0$ and $L\to\infty$ only if the tests and~$\Upsilon_k$ are compatible in $\eps$ and~$L$; the applications in Section~\ref{s.ex.measurements} supply this. By the lemma, $\E[\Upsilon(Z)(\mathcal Y^1)^{r_1}(\mathcal Y^2)^{r_2}]$ equals this combination up to~$CU^Cu^{k+1}$.
+
+\begin{proof}
+We use one moment of $Z_*=\max_b|Z_b-1|$, both where $Z_*$ is small and where it is not:
+\begin{equation*}
+\E\bigl[Z_*^{4k+4}\bigr]\leq\sum_{b=1}^n\E\bigl[(Z_b-1)^{4k+4}\bigr]\leq CU^{4k+4}u^{2k+2}\,.
+\end{equation*}
+Indeed, $(Z_b-1)^{4k+4}$ is the integral of $(f_b-1)^{\otimes(4k+4)}$ against $(m^{(b)})^{\otimes(4k+4)}$. The test $f_b-1$ is centred for~$m^{(b)}$ and bounded by~$U$, so by Theorem~\ref{t.expansion}(i) at order $2k+1$ and~(iii) the coefficients of order at most $2k+1$ vanish, and the remainder is at most $CU^{4k+4}u^{2k+2}$.
+
+Next, we show that everywhere
+\begin{equation*}
+|\Upsilon(Z)-\Upsilon_k(Z)|\leq C\bigl(U^{2k+2}+|\Upsilon(Z)|\bigr)Z_*^{2k+2}\,.
+\end{equation*}
+For $Z_*\leq\nf12$ this is the hypothesis. Since $0\leq Z_b\leq U$, we have $|\Upsilon_k(Z)|\leq CU^{2k+2}$, and for $Z_*>\nf12$ we multiply the bound $|\Upsilon(Z)|+CU^{2k+2}$ by $(2Z_*)^{2k+2}\geq1$.
+
+By H\"older's inequality and Corollary~\ref{c.height.change} at the order $4(r_1+r_2)$, $\E[|\mathcal Y^1|^{4r_1}|\mathcal Y^2|^{4r_2}]\leq C$; for $r_1=r_2=0$ it is one. H\"older's inequality with the exponents $4,4,2$, for the powers of~$\mathcal Y^1,\mathcal Y^2$, for $U^{2k+2}+|\Upsilon(Z)|$ and for $Z_*^{2k+2}$, gives the bound $C\cdot CU^{2k+2}\cdot CU^{2k+2}u^{k+1}$.
+\end{proof}
+
+\subsection{The measurements}\label{s.ex.measurements}
+
+We now expand $\NN$, $\VV$ and~$\QQ$. For $y\in\T_L$ let
+\begin{equation*}
+\kappa(y)=\E\Bigl[\Cov\bigl(F_1(H_1,0),F_1(H_1,y)\,\big|\,H_0\bigr)\Bigr]\,,\qquad K_1(y)=\int_0^1\bigl(\rho_\eps*p_{2(1+r)}\bigr)(y)\,dr\,.
+\end{equation*}
+So $\kappa(y)$ is the mean of the covariance, given the initial height, of the smoothed heights at $0$ and~$y$ after one unit of time. For the linear equation, observed through the heat flow, $\kappa(y)=vK_1(y)$. Indeed, the smoothed height $\int p_1(y-x)H_1(x)\,dx$ is $\int p_2(y-x)H_0(x)\,dx+\int_0^1\!\int p_{2-t}(y-x)\,dW_t(x)$, and the conditional covariance of the stochastic integrals at $0$ and~$y$ is $\int_0^1(w*p_{2(2-t)})(y)\,dt$, with $w=v\rho_\eps$. Since $\int_{\T_L}\rho_\eps*p_s=1$, we have $\int_{\T_L}K_1=1$; and for $\eps\ll1\ll L$, $K_1(0)\approx\int_0^1(4\pi(1+r))^{-1}\,dr=(\log2)/(4\pi)$. In units $R=1$, by Section~\ref{s.formulas} and~\eqref{e.Q.cov},
+\begin{equation*}
+\VV=\frac{\kappa(0)}{K_1(0)}\,,\qquad\QQ=\int_{\T_L}\kappa(y)\,dy\,.
+\end{equation*}
+
+\begin{lemma}[First order]\label{l.first}
+Let $\eps\leq1\leq L$ and $y\in\T_L$ be fixed. Then $\kappa(y)/u\to K_1(y)$ as $v\to0$.
+\end{lemma}
+
+\begin{proof}
+At first order only the cross variation of the two noise integrals contributes, and its two densities may be replaced by heat kernels. Here $\eps$ and~$L$ are fixed, and constants may depend on them. For $z\in\T_L$, by Lemma~\ref{l.value} with $S=2$ (the stationary~$H_0$ is smooth by Proposition~\ref{p.field}), translated to~$z$, and with the density~$m^z_s$ centred at~$z$ of Section~\ref{s.ex.spread},
+\begin{equation*}
+F_1(H_1,z)-F_2(H_0,z)=M_z-\tfrac12\langle M_z\rangle\,,\qquad M_z=\int_0^1\!\!\int m^z_{2-t}(H_t)\,dW_t\,,
+\end{equation*}
+where the quadratic variation $\langle M_z\rangle$ is at most $\norm w_\infty=O(v)$. So $M_z$ has conditional mean zero and second moment~$O(v)$, the quadratic variations contribute $O(v^{3/2})$ to the conditional covariance, and $\kappa(y)$ is the mean of the cross variation $\langle M_0,M_y\rangle$ up to $O(v^{3/2})$. Since the height is stationary modulo constants, and $m^z_s$ does not change if a constant is added to the height,
+\begin{equation*}
+\kappa(y)=v\int_1^2\E\Bigl[\iint\rho_\eps(a-b)\,m^0_s(H_0,a)\,m^y_s(H_0,b)\,da\,db\Bigr]\,ds+O\bigl(v^{3/2}\bigr)\,.
+\end{equation*}
+Let $H_0$ have mean zero over the torus. By Corollary~\ref{c.velocity}, $\E[\langle|\nabla H_0|^2\rangle]\leq w(0)=O(v)$, so by Poincar\'e's inequality $\E[\norm{H_0}_{L^2(\T_L)}^2]=O(v)$. Normalising the density $p_s(z-\cdot)e^{H_0}$ changes it, in total variation, by at most the deviation of its mass from one, so
+\begin{equation*}
+\bigl\|m^z_s(H_0)-p_s(z-\cdot)\bigr\|_{\mathrm{TV}}\leq2\int p_s(z-x)\,\bigl|e^{H_0(x)}-1\bigr|\,dx\leq Ce^{\osc H_0}\norm{H_0}_{L^2(\T_L)}\,,
+\end{equation*}
+whose mean is $O(\sqrt v)$ by Proposition~\ref{p.field}. Replacing both densities by heat kernels in the double integral gives $(\rho_\eps*p_{2s})(y)$, and $\int_1^2(\rho_\eps*p_{2s})(y)\,ds=K_1(y)$. So $\kappa(y)/v\to K_1(y)$. Finally $u/v\to1$ as $v\to0$, by~\eqref{e.u} and Proposition~\ref{p.disk}.
+\end{proof}
+
+To integrate~$\kappa$ over the torus we need its expansion with a remainder that grows at most polynomially in~$|y|$, and coefficients that decay. We identify $y\in\T_L$ with its representative in $[-\nf L2,\nf L2)^2$, so that $|y|$ is its distance to the origin.
+
+\begin{lemma}[The covariance at one distance]\label{l.kappa}
+For every integer $k\geq1$ there are $u_\star,\theta>0$ and~$C$, depending only on $k$ and~$\rho$, and for every $q>0$ a constant~$C_q$, depending only on $k$, $q$ and~$\rho$, with the following property. There are numbers $K_j(y)=K_j(y;\eps,L)$ for $2\leq j\leq k$ and $y\in\T_L$, measurable in~$y$ and not depending on~$v$, such that, with $K_1$ as above,
+\begin{equation}\label{e.ex.local}
+\Bigl|\kappa(y)-\sum_{j=1}^ku^jK_j(y)\Bigr|\leq C(1+|y|)^Cu^{k+1}\qquad\text{if}\quad u\leq u_\star\text{ and }u\log(2+|y|)\leq1\,,
+\end{equation}
+and $|K_j(y)|\leq C_q(1+|y|)^{-q}$. There are numbers $K_j(y;0,\infty)$ for $y\in\R^2$ with $|K_j(y;0,\infty)|\leq C_q(1+|y|)^{-q}$ and $|K_j(y;\eps,L)-K_j(y;0,\infty)|\leq C(1+|y|)^C(\eps^\theta+L^{-\theta})$.
+\end{lemma}
+
+\begin{proof}
+We smooth at a length~$\lambda$ comparable with~$|y|$, from which both points $0$ and~$y$ are seen from the origin. For $\lambda\geq1$ and $z\in\T_L$, \eqref{e.F} gives the two-centre formula
+\begin{equation*}
+F_1(H,z)=F_{\lambda^2}(H,0)+\log\int f_z\,dm_{\lambda^2}(H)\,,\qquad f_z=\frac{p_1(z-\cdot)}{p_{\lambda^2}}\,.
+\end{equation*}
+In units of length~$\lambda$ this is an integral against~$m_1$, with a test of free mean one bounded polynomially in~$|y|$. Then Theorem~\ref{t.expansion} and Lemma~\ref{l.functions} apply, and the decay of~$\kappa$ (Lemma~\ref{l.decay}: the smoothed heights at $0$ and~$y$ depend on the noise in two distant regions) passes to the coefficients by interpolation in~$u$.
+
+\emph{Step~1.} For $z=0,y$ the test~$f_z$ has free mean one and $f_z\leq C\lambda^2$, where $\lambda=\max(\sqrt2,|y|)$ if $L\geq\sqrt2$, and $\lambda=1$ otherwise. Then $1\leq\lambda\leq L$ and $\lambda\leq2+|y|$. The free mean is $\int f_z\,p_{\lambda^2}=\int p_1(z-\cdot)=1$. On the plane, completing the square,
+\begin{equation*}
+f_z(x)=\lambda^2\exp\Bigl(-\frac{|z-x|^2}2+\frac{|x|^2}{2\lambda^2}\Bigr)\leq\lambda^2\exp\Bigl(\frac{|z|^2}{2(\lambda^2-1)}\Bigr)\leq e\lambda^2\,,
+\end{equation*}
+since $|z|\leq\lambda$ and $\lambda^2\geq2$. On the torus, numerator and denominator are sums over the lifts, and the ratio of two sums is at most the largest ratio of corresponding terms. If $L<\sqrt2$, then $p_1$ lies between two positive constants on~$\T_L$, and $f_z\leq C$.
+
+Let $H^1,H^2$ be the two futures of Definition~\ref{d.observation} with $T=1$, run from~$H_0$. Since they are independent given~$H_0$ and have the same conditional law,
+\begin{equation*}
+2\kappa(y)=\E\Bigl[\bigl(F_1(H^1_1,0)-F_1(H^2_1,0)\bigr)\bigl(F_1(H^1_1,y)-F_1(H^2_1,y)\bigr)\Bigr]\,.
+\end{equation*}
+Now let $u\leq u_\star$ and $u\log(2+|y|)\leq1$, so that $u\log\lambda\leq1$, and work in units of length~$\lambda$, where the coupling is $u_\lambda\leq2u$ by~\eqref{e.ex.units}; we take $u_\star$ so small that $2u_\star$ is below the thresholds of Corollary~\ref{c.height.change}, Lemma~\ref{l.functions} and Theorem~\ref{t.expansion}, which we use in these units, and $u_\star$ below that of Lemma~\ref{l.decay}. In these units the time~$1$ becomes $T=\lambda^{-2}$ and the smoothing time~$\lambda^2$ becomes~$1$. In the two-centre formula for $H^1_1$ and~$H^2_1$ the terms $F_{\lambda^2}$ differ by $\mathcal Y^1-\mathcal Y^2$, since $F_{\lambda^2+1}(H_0,0)$ cancels. So, with $\mathcal Y^i$ in units of length~$\lambda$,
+\begin{equation*}
+F_1(H^1_1,z)-F_1(H^2_1,z)=\mathcal Y^1-\mathcal Y^2+\log\frac{Z_{1,z}}{Z_{2,z}}\,,\qquad Z_{i,z}=\int f_z(\lambda x)\,m_1(H^i_T)(dx)\,.
+\end{equation*}
+
+\emph{Step~2.} The expansion~\eqref{e.ex.local} holds with $|K_j(y)|\leq C(1+|y|)^C$. Multiplied out, the product in~$2\kappa(y)$ is $(\mathcal Y^1-\mathcal Y^2)^2$, a sum of observations of size two, plus functions~$\Upsilon$ of the four numbers~$Z_{i,z}$, times $\mathcal Y^1$, $\mathcal Y^2$ or one. By Corollary~\ref{c.height.change}, applied at~$z$ in the original units to $F_1(H^i_1,z)-F_2(H_0,z)$, and at~$0$ in the units of length~$\lambda$ to~$\mathcal Y^i$, the differences $F_1(H^1_1,z)-F_1(H^2_1,z)$ and the changes~$\mathcal Y^i$ have bounded eighth moments. Hence so has $\log(Z_{1,z}/Z_{2,z})$, and $\E[\Upsilon(Z)^4]\leq C$. The logarithm has bounded derivatives on~$[\nf12,\nf32]$, so Lemma~\ref{l.functions} applies with $U=C(1+|y|)^2$ and the Taylor polynomials~$\Upsilon_k$ at $(1,1,1,1)$ of degree $2k+1$. The polynomial parts are integrals of tests bounded by~$U^{2k+1}$ against observations, and Theorem~\ref{t.expansion} expands them. At the free values $\mathcal Y^i=0$ and every $Z_{i,z}$ is one, so the coefficient of order zero vanishes. Hence
+\begin{equation*}
+\Bigl|\kappa(y)-\sum_{j=1}^ku_\lambda^j\,K'_j\Bigr|\leq C(1+|y|)^Cu_\lambda^{k+1}\,,\qquad|K'_j|\leq C(1+|y|)^C\,,
+\end{equation*}
+with numbers~$K'_j$ that do not depend on~$v$. Substituting~\eqref{e.ex.reexpand} for the powers of~$u_\lambda$ gives~\eqref{e.ex.local}, with coefficients $K_j(y)$ that are polynomials in $\log\lambda$ with coefficients $K'_1,\dots,K'_j$. By Lemma~\ref{l.first}, the first one is the function~$K_1$ defined above. At fixed $\eps$ and~$L$, each $K_j(y)$ is the limit of $u^{-j}(\kappa(y)-\sum_{i<j}u^iK_i(y))$ along a fixed sequence $u\to0$, hence measurable in~$y$.
+
+\emph{Step~3.} For every $q>0$, $|K_j(y)|\leq C_q(1+|y|)^{-q}$. Let $h=u_\star(1+|y|)^{-C-q}$, with the constant~$C$ of Step~2. At fixed $\eps$ and~$L$, every $0<u\leq h$ occurs and satisfies $u\log(2+|y|)\leq1$, and by Lemma~\ref{l.decay}, with an exponent~$p$ chosen below, $|\kappa(y)|\leq C_p(1+|y|)^{-p}$. So the polynomial $\sum_{j\leq k}u^jK_j(y)$ is at most $C_p(1+|y|)^{-p}+C(1+|y|)^Ch^{k+1}$ for $0<u\leq h$. Interpolation, as in the proof of Lemma~\ref{l.coefficients}, with $p=k(C+q)+q$, gives
+\begin{equation*}
+|K_j(y)|\leq Ch^{-k}\Bigl(C_p(1+|y|)^{-p}+C(1+|y|)^Ch^{k+1}\Bigr)\leq C_q(1+|y|)^{-q}\,.
+\end{equation*}
+
+\emph{Step~4.} The limits $K_j(y;0,\infty)$ exist with the stated bounds. Let them be defined by the same formulas on the plane: with $\lambda=\max(\sqrt2,|y|)$, the plane tests $f_z(\lambda\,\cdot)$ and the limits of the coefficients of Theorem~\ref{t.expansion}. If $L\geq\sqrt2$, the torus test $f_z(\lambda\,\cdot)$ is obtained from the plane test by the periodisation of Section~\ref{s.ex.futures}, on the torus of side~$L/\lambda$. So Theorem~\ref{t.expansion}(i) and~(ii) and~\eqref{e.ex.lifts}, in units of length~$\lambda$, give
+\begin{equation*}
+|K_j(y;\eps,L)-K_j(y;0,\infty)|\leq C(1+|y|)^C\Bigl(\Bigl(\frac\eps\lambda\Bigr)^\theta+\Bigl(\frac\lambda L\Bigr)^\theta+e^{-L^2/(C\lambda^2)}\Bigr)\leq C(1+|y|)^C\bigl(\eps^\theta+L^{-\theta}\bigr)\,,
+\end{equation*}
+since $\lambda\leq2+|y|$. If $L<\sqrt2$, both numbers are bounded. In particular $K_j(y;0,\infty)$ is the limit of $K_j(y;\eps,L)$ as $\eps\to0$ and $L\to\infty$, and it inherits the decay of Step~3.
+\end{proof}
+
+\paragraph{The velocity.} For~$\NN$ we use the mean velocity of the height,
+\begin{equation*}
+\gamma=\E\bigl[\langle H_1-H_0\rangle\bigr]\,,
+\end{equation*}
+where $\langle\cdot\rangle$ is the average over the torus. Averaging~\eqref{e.KPZ} over the torus, and using stationarity, gives $\E[\langle H_t-H_0\rangle]=t\gamma$ with $2\gamma=\E[\langle|\nabla H_0|^2\rangle]-w(0)$. By Corollary~\ref{c.velocity} and Proposition~\ref{p.energy},
+\begin{equation*}
+-Cu\leq-\E\bigl[\abs{m_1}_w^2\bigr]\leq2\gamma\leq0\,.
+\end{equation*}
+In units of length~$\lambda$ the velocity is~$\lambda^2\gamma$, since the unit of time is~$\lambda^2$. The functions $F_s(H,0)-\langle H\rangle$ do not change if a constant is added to~$H$, so they are stationary. By Lemma~\ref{l.spread.id}, with the change~$\mathcal Y^1$ of Definition~\ref{d.observation} at $T=1$,
+\begin{equation}\label{e.ex.velocity}
+(\NN-1)\log2=\E\bigl[F_2(H_0,0)-F_1(H_1,0)\bigr]+\E\bigl[F_1(H_1,0)-F_1(H_0,0)\bigr]=-\E[\mathcal Y^1]+\gamma\,.
+\end{equation}
+For the linear equation both terms vanish.
+
+\begin{proposition}[Expansion of the measurements]\label{p.measurements}
+For every integer $k\geq0$ there are $u_\star,\theta>0$ and~$C$, depending only on $k$ and~$\rho$, such that each of $\NN_R$, $\VV_R/u_R$ and $\QQ_R/u_R$ has an expansion of order~$k$ with constant~$C$ and rate~$\theta$, with coefficient of order zero equal to one.
+\end{proposition}
+
+\begin{proof}
+By scaling, $R=1$. For~$\NN$ we use $(\NN-1)\log2=\gamma-\E[\mathcal Y^1]$, by~\eqref{e.ex.velocity}, where the velocity~$\gamma$ is small on large tori, since it scales as~$L^{-2}$. For $\VV$ and~$\QQ$ the idea is to integrate the expansion of Lemma~\ref{l.kappa}, with a remainder that is integrable in~$y$:
+\begin{equation*}
+\Bigl|\kappa(y)-\sum_{j=1}^{k+1}u^jK_j(y)\Bigr|\leq Cu^{k+2}(1+|y|)^{-3}\qquad(y\in\T_L)\,.
+\end{equation*}
+
+\emph{Step~1.} We prove the integrable remainder with Lemma~\ref{l.kappa} at order $k+2$. For every $q>0$, the left side with the sum up to $k+2$ is at most
+\begin{equation*}
+C_q\min\bigl\{(1+|y|)^Cu^{k+3},(1+|y|)^{-q}\bigr\}\leq C_q(1+|y|)^{\frac{C(k+2)-q}{k+3}}u^{k+2}\,.
+\end{equation*}
+The second bound in the minimum follows from Lemma~\ref{l.decay} and the decay of the coefficients. The first is~\eqref{e.ex.local} if $u\log(2+|y|)\leq1$; otherwise $2+|y|>e^{1/u}$, and it follows from the second, since $(1+|y|)^Cu^{k+3}\geq1$ for $u$ small. The inequality is the geometric mean with the weights $(k+2)/(k+3)$ and~$1/(k+3)$. With $q=C(k+2)+3(k+3)$, and since $|u^{k+2}K_{k+2}(y)|\leq Cu^{k+2}(1+|y|)^{-3}$, this proves the claim.
+
+\emph{Step~2.} The expansions of $\VV/u$ and~$\QQ/u$ hold. At $y=0$ and after integration over~$\T_L$, Step~1 gives
+\begin{equation*}
+\frac\VV u=\sum_{j=0}^k\frac{K_{j+1}(0)}{K_1(0)}\,u^j+O\bigl(u^{k+1}\bigr)\,,\qquad
+\frac\QQ u=\sum_{j=0}^k\Bigl(\int_{\T_L}K_{j+1}\Bigr)u^j+O\bigl(u^{k+1}\bigr)\,,
+\end{equation*}
+since $K_1(0)\geq1/C$: the kernels~$p_s$ with $2\leq s\leq4$ are bounded below on the support of~$\rho_\eps$, and periodisation only increases them. The coefficients of order zero are one, since $\int_{\T_L}K_1=1$. The limits are $K_{j+1}(0;0,\infty)/K_1(0;0,\infty)$ and $\int_{\R^2}K_{j+1}(y;0,\infty)\,dy$. For the rate at $y=0$ we use Lemma~\ref{l.kappa}. For the integrals, the geometric mean of the two bounds $C(1+|y|)^C(\eps^\theta+L^{-\theta})$ and $C_q(1+|y|)^{-q}$ on $|K_j(y;\eps,L)-K_j(y;0,\infty)|$ is at most $C(1+|y|)^{-3}(\eps^{\theta/2}+L^{-\theta/2})$ for suitable~$q$, and outside the square $[-\nf L2,\nf L2)^2$ the decay of $K_j(y;0,\infty)$ gives at most~$CL^{-1}$.
+
+\emph{Step~3.} The expansion of~$\NN$ holds. By~\eqref{e.ex.velocity} it suffices to expand $\E[\mathcal Y^1]$ and~$\gamma$, with coefficients of order zero equal to zero. For $\E[\mathcal Y^1]$ this is Theorem~\ref{t.expansion}. For~$\gamma$ we work in units of length~$L$, on the torus of side one, where we mark the quantities with a prime. There $p_1/p_2$ has free mean one with respect to~$p_2$, and lies between two positive constants. By~\eqref{e.ex.velocity} in these units, and since $F_1(H,0)-F_2(H,0)=\log\int(p_1/p_2)\,dm_2$ by~\eqref{e.F},
+\begin{equation*}
+L^2\gamma=\gamma'=\E[\mathcal Y'^1]-\E\Bigl[\log\int\frac{p_1}{p_2}\,dm_2(H_0)\Bigr]\,.
+\end{equation*}
+Lemma~\ref{l.functions} with $\Upsilon=\log$ and Theorem~\ref{t.expansion} give $\gamma'=\sum_{j=1}^kG_ju_L^j+O(u_L^{k+1})$ if $u_L\leq u_\star$, with bounded coefficients $G_j=G_j(\eps/L)$ defined for all $\eps$ and~$L$; we use the remainder only for $L\leq u^{-k-1}$. Guided by~\eqref{e.ex.reexpand}, let
+\begin{equation*}
+\gamma_m=L^{-2}\sum_{j=1}^m\binom{m-1}{j-1}\Bigl(\frac{\log L}{2\pi}\Bigr)^{m-j}G_j\qquad(1\leq m\leq k)\,,
+\end{equation*}
+so that $|\gamma_m|\leq CL^{-2}(1+\log L)^k\leq CL^{-1}$. We take $u$ so small that $(k+1)\,u\log(1/u)\leq1$, and $2u$ below the thresholds of this expansion and of Proposition~\ref{p.energy}. If $L\leq u^{-k-1}$, then $u\log L\leq1$, and~\eqref{e.ex.reexpand} gives $|\gamma-\sum_{m\leq k}\gamma_mu^m|\leq CL^{-2}(1+\log L)^ku^{k+1}\leq Cu^{k+1}$. If $L>u^{-k-1}$, then $|\gamma_m|\leq Cu^{k+1}$, and the bound on the velocity in units of length $\lambda=u^{-k-1}$, where the coupling is at most~$2u$, gives $|\gamma|\leq Cu\lambda^{-2}\leq Cu^{k+1}$. So $\gamma$ has an expansion of order~$k$ with the coefficients~$\gamma_m$, and their limits are zero.
+\end{proof}
+
+\begin{lemma}[Expansion for the second coupling]\label{l.matrix.expansion}
+For every integer $k\geq0$ and $\tau\in(0,1]$ there are $u_\star,\theta>0$ and~$C$, depending only on $k$, $\tau$ and~$\rho$, such that, with $X_i,Y$ from~\eqref{e.tests} and $\mathcal A$ from~\eqref{e.skew}, each of
+\begin{equation*}
+\frac{\E\bigl[(X_1(H_\tau)-X_1(H_0))^2\bigr]}u\,,\qquad\frac{\Var[X_1(H_0)]}u\,,\qquad\frac{\mathcal A}{u^2}
+\end{equation*}
+has an expansion of order~$k$ with constant~$C$ and rate~$\theta$.
+\end{lemma}
+
+\begin{proof}
+We count centred tests with Theorem~\ref{t.expansion}(iii). By~\eqref{e.tests}, $X_i=\int g_i\,dm_1$ and $Y=\int g\,dm_1$, with $f=-\Delta\rho_{\nf14}$, $g_i=\partial_i(\rho_\eps*f)/p_1$ and $g=f/p_1$, the numerators periodised. The tests are centred for~$p_1$, since $\int_{\T_L}\partial_i(\rho_\eps*f)=0$ and $\int f=0$, and bounded, since $p_1\geq1/C$ on the support of the numerators. By reflection invariance (Proposition~\ref{p.field}), $\E[X_1(H_0)]=0$. So, with $T=\tau$, $\Var[X_1(H_0)]=\E[X_1(H_0)^2]$ and
+\begin{align*}
+\E\bigl[(X_1(H_\tau)-X_1(H_0))^2\bigr]&=\E\bigl[X_1(H^1_T)^2-2X_1(H^1_T)X_1(H_0)+X_1(H_0)^2\bigr]\,,\\
+\mathcal A&=\sum_{i=1}^2\E\Bigl[X_i(H_0)^2\,Y(H^1_T)-X_i(H^1_T)^2\,Y(H_0)\Bigr]
+\end{align*}
+are integrals of products of two, respectively three, centred tests against observations of size two, respectively three, with $r_1=r_2=0$. By Theorem~\ref{t.expansion}, at order $k+1$ and $k+2$, their coefficients of order zero vanish, respectively those of orders zero and one, and the quotients have expansions of order~$k$. For the limits, replacing a coefficient by the projection of its limit changes the integral by at most $C(\eps^\theta+L^{-\theta})$, since the tests are bounded. By~\eqref{e.ex.lifts} and Theorem~\ref{t.expansion}(ii) we may then use the plane tests, with an error~$Ce^{-L^2/C}$. Since $\rho$ is even, $|\partial_i(\rho_\eps*f)-\partial_if|\leq C\eps^2$, so the limits are taken with the tests $\partial_if/p_1$ and $f/p_1$, and the rate is $\min(\theta,2)$.
+\end{proof}
+
+\subsection{Second order and the flow}\label{s.weak.proof}
+
+We return to the original units. The expansions of order two give the inverse coupling up to errors of order~$u_R^2$, and these errors can be summed over the radii $R_k=2^k\eps$.
+
+\begin{proposition}[Second order]\label{p.weak}
+There are $u_\star,\theta>0$, $C<\infty$ and $\mathfrak c_0,\mathfrak c_1\in\R$, depending only on~$\rho$, such that for $v>0$ and $0<\eps\leq R\leq L$ with $0<u_R\leq u_\star$
+\begin{equation*}
+\abs{\NN_R-1}\leq Cu_R\,,\qquad \abs{\VV_R-u_R}+\abs{\QQ_R-u_R}\leq Cu_R^2\,,
+\end{equation*}
+and~\eqref{e.second.order} holds, with constant~$C$.
+\end{proposition}
+
+\begin{proof}
+By scaling, $R=1$, $u=u_1$, and $\eps,L$ stand for $\eps/R$, $L/R$. Proposition~\ref{p.measurements} at order zero gives the first two bounds. At order two, $\NN^3$ and $\QQ/u$ have expansions of order two with coefficient of order zero equal to one, so their quotient has one, by Section~\ref{s.ex.def}:
+\begin{equation*}
+\frac ug=\frac{\NN^3}{\QQ/u}=1+b_1(\eps,L)\,u+b_2(\eps,L)\,u^2+O\bigl(u^3\bigr)\,,\qquad|b_j(\eps,L)-b_j(0,\infty)|\leq C\bigl(\eps^\theta+L^{-\theta}\bigr)\,.
+\end{equation*}
+Dividing by~$u$, and with $\mathfrak c_0=b_1(0,\infty)$ and $\mathfrak c_1=b_2(0,\infty)$, we get $|1/g-1/u-\mathfrak c_0-\mathfrak c_1u|\leq C(u^2+\eps^\theta+L^{-\theta})$, which is~\eqref{e.second.order} in units $R=1$.
+\end{proof}
+
+\begin{proposition}[Summation over the scales]\label{p.step}
+Let $\theta>0$, $C_0\geq0$ and $\mathfrak c_0,\mathfrak c_1\in\R$. There are $u_\star>0$ and~$C$, depending only on these numbers and~$\rho$, with the following property. Let $0<\eps\leq L$, $v>0$, $R_k=2^k\eps$ and $u_k=u_{R_k}$, and let $0\leq i<j$ with $0<u_j\leq u_\star$ and $R_j\leq L$. If the numbers $g_i,\dots,g_j>0$ satisfy
+\begin{equation*}
+\Bigl|\frac1{g_k}-\frac1{u_k}-\mathfrak c_0-\mathfrak c_1u_k\Bigr|\leq C_0\Bigl(u_k^2+2^{-k\theta}+\Bigl(\frac{R_k}L\Bigr)^\theta\Bigr)\qquad(i\leq k\leq j)\,,
+\end{equation*}
+then
+\begin{equation*}
+\sum_{k=i}^{j-1}\Bigl|\frac1{g_{k+1}}-\frac1{g_k}+\frac{\log2}{2\pi}\Bigr|\leq C\Bigl(g_j+2^{-i\theta}+\Bigl(\frac{R_j}L\Bigr)^\theta\Bigr)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+The constant~$\mathfrak c_0$ cancels in the differences, the term $\mathfrak c_1u_k$ telescopes, and the squares~$u_k^2$ are bounded by increments of~$u_k$. By~\eqref{e.u},
+\begin{equation*}
+\frac1{u_k}-\frac1{u_{k+1}}=\frac{\log2}{2\pi}\,,\qquad\text{so that}\qquad u_ku_{k+1}=\frac{2\pi}{\log2}\,(u_{k+1}-u_k)\,.
+\end{equation*}
+So $u_k$ increases with~$k$, and $u_k\leq u_j\leq u_\star$ for $i\leq k\leq j$. Let $u_\star=(1+|\mathfrak c_0|+|\mathfrak c_1|+3C_0)^{-1}$, and let $e_k$ be the signed remainder, $1/g_k=1/u_k+\mathfrak c_0+\mathfrak c_1u_k+e_k$. Then
+\begin{equation*}
+\frac1{g_{k+1}}-\frac1{g_k}+\frac{\log2}{2\pi}=\mathfrak c_1(u_{k+1}-u_k)+e_{k+1}-e_k\,.
+\end{equation*}
+The first terms add up to at most $|\mathfrak c_1|u_j$, and each $|e_k|$ occurs at most twice. Since $u_k^2\leq u_ku_{k+1}$,
+\begin{equation*}
+\sum_{k=i}^ju_k^2\leq u_j^2+\sum_{k=i}^{j-1}u_ku_{k+1}=u_j^2+\frac{2\pi}{\log2}\,(u_j-u_i)\leq Cu_j\,.
+\end{equation*}
+The sums of $2^{-k\theta}$ over $k\geq i$ and of $(R_k/L)^\theta=2^{-(j-k)\theta}(R_j/L)^\theta$ over $k\leq j$ are geometric, so the left side of the claim is at most $C(u_j+2^{-i\theta}+(R_j/L)^\theta)$. Finally, the hypothesis at $k=j$ gives $1/g_j\leq1/u_j+|\mathfrak c_0|+|\mathfrak c_1|+3C_0\leq2/u_j$, so $u_j\leq2g_j$.
+\end{proof}
+
+\begin{remark}\label{r.step}
+The constant~$C$ of Proposition~\ref{p.step} stays valid if $u_\star$ is decreased. A bound on the inverse coupling to first order alone would not give a bounded sum. The bound $|1/g_k-1/u_k-\mathfrak c_0|\leq C_0u_k$, with $C_0>0$, allows $1/g_k=1/u_k+\mathfrak c_0+(-1)^kC_0u_k$, for which each step errs by $C_0(u_k+u_{k+1})\approx2C_0u_k$. Since $1/u_k$ decreases linearly in~$k$, the sum of the~$u_k$ over $i\leq k<j$ is about $(2\pi/\log2)\log(u_j/u_i)$, which is unbounded as $u_i\to0$ with~$u_j$ fixed.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{t.A}]
+Proposition~\ref{p.weak} gives the measurements and the inverse coupling~$1/g_R$ to second order. Comparing $u_\eps$ with~$v$ gives~(ii), and summing over the scales with Proposition~\ref{p.step} gives~(iii). Let $u_\star$ be at most the thresholds of Propositions~\ref{p.weak} and~\ref{p.step}, the latter with $\theta$, $\mathfrak c_0$, $\mathfrak c_1$ from Proposition~\ref{p.weak} and $C_0$ its constant~$C$. Let $0<\eps\leq R\leq L$ with $0<u_R\leq u_\star$.
+
+(i) This is the first part of Proposition~\ref{p.weak}.
+
+(ii) By Proposition~\ref{p.weak}, $|1/g_R-1/u_R|\leq|\mathfrak c_0|+|\mathfrak c_1|+3C\leq C$. By~\eqref{e.u}, $1/u_R=1/u_\eps-(2\pi)^{-1}\log(R/\eps)$, so $u_\eps\leq u_R$ and $v\leq u_\eps\leq u_\star$. By Proposition~\ref{p.disk}, $v\leq u_\eps\leq v+Cv^2$, hence $|1/u_\eps-1/v|\leq C$. Together these give~\eqref{e.coupling}.
+
+(iii) Let $0\leq i<j$ with $R_j\leq R$. For $i\leq k\leq j$ we have $\eps\leq R_k\leq R\leq L$ and $u_{R_k}\leq u_R\leq u_\star$, since $u_r$ increases with~$r$. So Proposition~\ref{p.weak} at the radius~$R_k$, where $(\eps/R_k)^\theta=2^{-k\theta}$, gives the hypothesis of Proposition~\ref{p.step} for $g_k=g_{R_k}$. Its conclusion, with $2^{-i\theta}=(\eps/R_i)^\theta$, is~\eqref{e.flow}.
+\end{proof}

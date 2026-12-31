@@ -1,0 +1,33 @@
+name: φ⁴ in dimension four
+
+# Builds and checks the Lean code in phi44/ (see lean.yml).
+# It runs when this Lean code changes, and by hand.
+"on":
+  push:
+    branches: [main]
+    paths:
+      - "phi44/lean/**"
+      - "!**/*.md"
+  pull_request:
+    paths:
+      - "phi44/lean/**"
+      - "!**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A build in progress is never cancelled: what it saves is where the next run
+# starts.
+concurrency:
+  group: phi44-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    uses: ./.github/workflows/lean.yml
+    with:
+      theory: phi44
+      lake: phi44/lean
+      targets: Phi44 Comparator
+      keys: '["Dynamics", "Static"]'

@@ -1,0 +1,8 @@
+{
+  "challenge_module": "KPZChallenges.Weak.Challenge",
+  "solution_module": "KPZChallenges.Weak.Solution",
+  "theorem_names": ["KPZChallenges.Weak.theoremA", "KPZChallenges.Weak.theoremB"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

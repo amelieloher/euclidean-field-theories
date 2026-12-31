@@ -1,0 +1,754 @@
+\section{Products of kernels}\label{s.products}
+
+This section proves the estimates on the random kernels on which the rest of the paper rests. The objects are those of Section~\ref{s.setting}: the kernel $K^I_{s,t}(x,y)$ of~\eqref{e.K}, in which the noise acts during the set of times~$I$; the gain $G^I_{s,t}[\omega]$ of~\eqref{e.G.omega} for a law~$\omega$ of the two ends; the gain $G_{s,t}(x,y)$ of~\eqref{e.G}, which is $G^I_{s,t}[\delta_{(x,y)}]$ with $I=[s+1,t-1]$; and the path~$Y$ of~\eqref{e.Y}, with the joint law~$\P_*$ of the noise and the path. Section~\ref{s.strategy.products} explained why three facts carry the paper. With $A=1+\Var[G_{s,t}(x,y)]^{\nf12}$ they read
+\begin{align*}
+\P\bigl[|G_{s,t}(x,y)-\E[G_{s,t}(x,y)]|>z\,A\bigr]&\leq Ce^{-cz}&&\text{(Lemma~\ref{l.tails})}\,,\\
+\P_*\Bigl[\sup_{s\leq r\leq t}\Bigl|Y_r-x-\frac{r-s}{t-s}(y-x)\Bigr|>z\sqrt{(t-s)A}\Bigr]&\leq Ce^{-cz^2}&&\text{(Lemma~\ref{l.paths})}\,,\\
+\E\bigl[\Xi^2\bigr]+\E\bigl[\Xi^{-p}\bigr]&\leq C(p)&&\text{(Lemma~\ref{l.removal})}\,,
+\end{align*}
+where $\Xi$ is the quotient of a kernel by the same kernel without the noise during a short time. The first two bounds need no condition on the parameters. The third assumes the one-sided condition~\eqref{e.window.one}, $v\leq V'$ and $1/v\geq(2\pi)^{-1}\log(1/\eps)-V'$. It rests on bounds for moments over a bounded time (Lemma~\ref{l.moments}), and it gives rough bounds on the gain (Lemma~\ref{l.rough}), the comparison of a kernel with the products of its pieces (Lemma~\ref{l.cuts}), and bounds on the stationary height over bounded times (Lemma~\ref{l.input}).
+
+\paragraph{Conventions.} We work on the plane or on a torus~$\T_L$ with $L\geq8$ and $\eps\leq L$. On the torus the noise is periodic, while paths and their ends live in the plane, and $|x|$ is always the Euclidean norm. For estimates on the periodic potential we write $|x|_L$ for the distance from~$x$ to the lattice $L\Z^2$, and $|x|_L=|x|$ on the plane. On the torus $\eta_\eps$, $\rho_\eps$ and~$w$ stand for their sums over the periods. Since $\rho_\eps$ is supported in the disk of radius~$\nf\eps4$, at most one period contributes at each point, so $0\leq w\leq w(0)$, because $\rho(x)=\int\eta(z)\eta(z-x)\,dz\leq\int\eta^2=\rho(0)$.
+
+Lemmas~\ref{l.moments} to~\ref{l.input} assume~\eqref{e.window.one} with a constant $V'\geq1$, and their constants depend only on~$V'$, on~$\rho$ and on the parameters named; the other lemmas need no condition on $\eps$ and~$v$, and their constants do not depend on~$L$. In units of~$R_*$ the condition holds with $V'=\max(V,1)$. We state these lemmas under~\eqref{e.window.one} because later sections use them with other units of length, and because the proof of Lemma~\ref{l.moments} itself changes the unit of length. We write $\|X\|_p=\E[|X|^p]^{\nf1p}$.
+
+\subsection{The weight of a path}\label{s.products.weight}
+
+Let $X$ be a continuous path in~$\R^2$, and let $I$ be a finite union of bounded intervals of time. The \emph{weight} of~$X$ during~$I$ is
+\begin{equation}\label{e.weight}
+\mathcal W_I(X)=\exp\Bigl(\int_IdW_r(X_r)-\frac{w(0)}2\,|I|\Bigr)\,.
+\end{equation}
+It is the exponential of the noise that the path collects during~$I$, normalised to have mean one. Indeed, for a fixed path the integral is the Wiener integral $\xi(\varphi_X)$ of the function $\varphi_X(r,z)=\sqrt v\,\indc_I(r)\,\eta_\eps(X_r-z)$ against the white noise~$\xi$ of Section~\ref{s.introduction}. It is a Gaussian variable with variance $\|\varphi_X\|^2_{L^2}=v\,|I|\int\eta_\eps^2=w(0)|I|$, since $\eta$ is radial. Without noise, that is for $|I|=0$, the weight is one. In this notation~\eqref{e.FK} and~\eqref{e.G.omega} say
+\begin{equation}\label{e.products.weight}
+e^{G^I_{s,t}[\omega]}=\iint\E^{x,y}_{s,t}\bigl[\mathcal W_{I\cap[s,t]}(X)\bigr]\,\omega(dx,dy)\,,
+\end{equation}
+an average of weights over the bridges and their ends. Given the noise, and~$\omega$ if it is random, and if $e^{G^I_{s,t}[\omega]}<\infty$, the \emph{path for the law~$\omega$ of the ends} is the path~$X$ under the probability measure
+\begin{equation}\label{e.products.pathlaw}
+e^{-G^I_{s,t}[\omega]}\,\mathcal W_{I\cap[s,t]}(X)\,\P^{x,y}_{s,t}(dX)\,\omega(dx,dy)\,,
+\end{equation}
+in which both the bridge and its ends are reweighted. For $\omega=\delta_{(x,y)}$ it is the path~\eqref{e.Y}, and without noise it is the bridge between ends drawn from~$\omega$. Freezing the path at the left ends of the intervals of a dyadic subdivision of~$I$ gives approximations of $\xi(\varphi_X)$ that converge in~$L^2$, since $\eta_\eps$ is smooth. For H\"older continuous paths, such as those of the bridges, the errors decrease geometrically, and the approximations converge almost surely. The exponential of the limit minus $w(0)|I|/2$ is a version of the weight that is jointly measurable in the noise and the path, and we use it throughout.
+
+\paragraph{Moments.} Let $X^1,\dots,X^n$ be paths. Since $\eta_\eps*\eta_\eps=\rho_\eps$, the sum $\sum_i\xi(\varphi_{X^i})$ is Gaussian with the variance $\sum_{i,j}\int_Iw(X^i_r-X^j_r)\,dr$. The diagonal terms $i=j$ cancel the constants subtracted in~\eqref{e.weight}, and
+\begin{equation}\label{e.moments}
+\E\Bigl[\prod_{i=1}^n\mathcal W_I(X^i)\Bigr]=\exp\Bigl(\sum_{1\leq i<j\leq n}\int_Iw(X^i_r-X^j_r)\,dr\Bigr)\,.
+\end{equation}
+Paths that see the same noise attract each other, with the potential~$w$. Averaging~\eqref{e.moments} over independent bridges gives the moments of the kernel. For $n=1$ the mean of $K^I_{s,t}(x,y)/p_{t-s}(y-x)$ is one, and for $n=2$ the identity is~\eqref{e.second.moment}.
+
+\paragraph{Convexity in the ends.} Let $t-s\geq2$. The functions
+\begin{equation}\label{e.convex}
+(x,y)\mapsto H_{s,t}(x,y)+\frac{|x|^2+|y|^2}2\qquad\text{and}\qquad(x,y)\mapsto G_{s,t}(x,y)+\frac{|x|^2+|y|^2}2
+\end{equation}
+are convex on $\R^2\times\R^2$. Indeed, the noise is switched off during the first and the last unit of time, so by composition
+\begin{equation*}
+K_{s,t}(x,y)=\iint p_1(x'-x)\,K^{[s+1,t-1]}_{s+1,t-1}(x',y')\,p_1(y-y')\,dx'\,dy'\,,
+\end{equation*}
+with $\delta_{x'}(y')$ in place of the middle kernel if $t-s=2$. Since $p_1(x'-x)\,e^{\nf{|x|^2}2}=(2\pi)^{-1}e^{x\cdot x'-\nf{|x'|^2}2}$, the function $K_{s,t}(x,y)\,e^{(|x|^2+|y|^2)/2}$ is an integral of exponentials of linear functions of~$(x,y)$ against a positive measure. Its logarithm is convex by H\"older's inequality. The second function in~\eqref{e.convex} is the first one plus $-\log p_{t-s}(y-x)=|x-y|^2/(2(t-s))+\log(2\pi(t-s))$, which is convex. Since $K_{s,t}>0$ has a finite mean, it is almost surely finite on a countable dense set of pairs $(x,y)$, hence everywhere by convexity. We use this continuous version.
+
+\paragraph{Symmetries.} Write $G^I_{s,t}(x,y)$ for $G^I_{s,t}[\delta_{(x,y)}]$. Translating the noise at the time~$r$ by $z+r\alpha$ in space, shifting time by~$s_0$, and reversing time preserve the law of the white noise, and they carry the bridge from $(s,x)$ to~$(t,y)$ to the bridge between the transformed ends. So for $z,\alpha\in\R^2$ and $s_0\in\R$, jointly in all $s<t$ and $x,y\in\R^2$, the families
+\begin{equation}\label{e.invariance}
+\bigl(G^I_{s,t}(x+z+s\alpha,\,y+z+t\alpha)\bigr)\,,\qquad\bigl(G^{I+s_0}_{s+s_0,t+s_0}(x,y)\bigr)\,,\qquad\bigl(G^{-I}_{-t,-s}(y,x)\bigr)
+\end{equation}
+have the law of $\bigl(G^I_{s,t}(x,y)\bigr)$. The first is the tilt of Section~\ref{s.setting}, now for all pairs of times at once. The same holds for the joint law of the noise and the path~\eqref{e.products.pathlaw}, if the law of the ends is deterministic and transformed in the same way; under a tilt the path is shifted by $z+r\alpha$ at the time~$r$. In particular the law of $G_{s,t}(x,y)$ depends only on $t-s$.
+
+\paragraph{Monotonicity and locality.} Let $B\subset\R^2$ be closed, and restrict the expectation in~\eqref{e.FK} to the paths that stay in~$B$ during $I\cap[s,t]$. The result is a nondecreasing function of the noise, since adding a nonnegative function to~$\xi$ increases every weight, as $\eta\geq0$. It depends only on the noise during~$I$ within distance $\nf\eps8$ of~$B$ (on the torus, of $B+L\Z^2$), since $\eta_\eps$ is supported in the disk of radius~$\nf\eps8$. For $B=\R^2$ this says that $K^I_{s,t}(x,y)$ is a nondecreasing function of the noise.
+
+\paragraph{The height of the equation.} Let $H_0$ be a continuous height on the torus, independent of the noise after time zero. For $t\geq0$, $b>0$ and $y\in\R^2$ let
+\begin{equation*}
+\omega(dx,dy')=\frac{p_{t+b}(y-x)\,e^{H_0(x)}}{\int p_{t+b}(y-x'')\,e^{H_0(x'')}\,dx''}\,dx\;\delta_y(dy')\,,
+\end{equation*}
+the law of a starting point with the density~$m_{t+b}$ of~\eqref{e.F}, centred at~$y$, and the end~$y$. By~\eqref{e.HC} and~\eqref{e.F},
+\begin{equation}\label{e.products.gainF}
+G^{[0,t]}_{0,t+b}[\omega]=F_b(H_t,y)-F_{t+b}(H_0,y)\,,
+\end{equation}
+and the path~\eqref{e.products.pathlaw} for this law of the ends, with $I=[0,t]$, is the path of $F_b(H_t,y)$ of Section~\ref{s.setting}: its starting point has the density~\eqref{e.derivative}. So the change of the smoothed height during the time~$t$, compared with the evolution without noise, is a gain. Without noise it is zero.
+
+We prove~\eqref{e.HC}, which Section~\ref{s.setting} derived formally. We condition on~$H_0$, so that $e^{H_0}$ is a fixed bounded continuous function. The solution theory at fixed parameters of~\cite[Proposition~5.1]{ALweak}, applied in units of~$\eps$ with side $L/\eps\geq1$ if $\eps>1$, provides the regularity used here. By composition with the kernel $p_b$ of the time~$b$ without noise, it suffices to show that $u_t(y)=\int K^{[0,t]}_{0,t}(x,y)\,e^{H_0(x)}\,dx$ equals $e^{H_t(y)}$ for almost every~$y$. We show that both functions solve
+\begin{equation*}
+f_t=e^{t\Delta/2}e^{H_0}+\int_0^te^{(t-r)\Delta/2}\bigl(f_r\,dW_r\bigr)\,.
+\end{equation*}
+For $e^H$ this is It\^o's formula in~\eqref{e.KPZ}, $de^H=\nf12\Delta e^H\,dt+e^H\,dW$, with the integrals stopped at the first time~$\tau_N$ at which $\sup e^H$ reaches a level $N>\|e^{H_0}\|_\infty$, so that the integrand is bounded. For~$u$ we integrate the identity $\mathcal W_{[0,t]}(X)=1+\int_0^t\mathcal W_{[0,r]}(X)\,dW_r(X_r)$ against the finite measure $p_t(y-x)\,e^{H_0(x)}\,dx\,\P^{x,y}_{0,t}(dX)$. The integrand has the second moment $e^{w(0)r}$ for every path, so the stochastic Fubini theorem~\cite[Theorem~4.33]{DaPratoZabczyk} applies, and splitting the bridge at time~$r$ turns the integral of $\mathcal W_{[0,r]}(X)\,dW_r(X_r)$ into $\int p_{t-r}(y-z)\,u_r(z)\,dW_r(z)\,dz$. By Jensen's inequality $\E[u_r(y)^2]\leq e^{w(0)r}\|e^{H_0}\|_\infty^2$. On the event $\{t\leq\tau_N\}$ the difference $h=u-e^H$ equals $\int_0^te^{(t-r)\Delta/2}(\indc_{\{r\leq\tau_N\}}h_r\,dW_r)$. By It\^o's isometry, $w\leq w(0)$ and Jensen's inequality,
+\begin{equation*}
+\E\bigl[\indc_{\{t\leq\tau_N\}}\|h_t\|_{L^2(\T_L)}^2\bigr]\leq w(0)\int_0^t\E\bigl[\indc_{\{r\leq\tau_N\}}\|h_r\|_{L^2(\T_L)}^2\bigr]\,dr\,,
+\end{equation*}
+and the right side is finite. Gronwall's lemma gives $h_t=0$ on $\{t\leq\tau_N\}$, and $\tau_N\to\infty$ as $N\to\infty$. Both sides of~\eqref{e.HC} are continuous in~$H_0$ for the supremum norm: the right side is a positive linear functional of $e^{H_0}$, and the left side by the comparison principle in the proof of~\cite[Proposition~5.1]{ALweak}. So~\eqref{e.HC} holds for all continuous initial heights at once.
+
+\subsection{Tails of the gain}\label{s.products.tails}
+
+Let $G=G_{s,t}(x,y)$ be the gain of~\eqref{e.G}, with $t-s>2$, on the plane or on a torus, and let $A=1+\Var[G]^{\nf12}$. On the torus this is one plus the standard deviation of the gain of the torus, not the size $A(t-s)$ of the plane. We show that $|G-\E[G]|/A$ has an exponential moment bounded by an absolute constant,
+\begin{equation*}
+\E\bigl[e^{c|G-\E[G]|/A}\bigr]\leq C\,.
+\end{equation*}
+
+\paragraph{The idea.} By~\eqref{e.products.weight},
+\begin{equation*}
+G=\log\E^{x,y}_{s,t}\Bigl[\exp\Bigl(\xi(\varphi_X)-\tfrac12\|\varphi_X\|^2_{L^2}\Bigr)\Bigr]
+\end{equation*}
+is the logarithm of an average of exponentials of linear functions of the Gaussian noise~$\xi$. By H\"older's inequality it is a convex function of~$\xi$. Let $\mathcal N(z)=(2\pi)^{-\nf12}\int_{-\infty}^ze^{-\nf{u^2}2}\,du$ be the distribution function of the standard normal law. The Ehrhard--Borell inequality~\cite{Ehrhard,Borell} says that a convex function of a Gaussian vector satisfies
+\begin{equation*}
+\P[G\leq z]=\mathcal N\bigl(q(z)\bigr)\qquad\text{with a \emph{concave} function }q\,.
+\end{equation*}
+We call $q(z)=\mathcal N^{-1}(\P[G\leq z])$ the \emph{normal score} of~$G$ at the level~$z$. For a Gaussian variable with mean~$m$ and standard deviation~$\sigma$ it is the affine function $(z-m)/\sigma$. A concave score lies below a supporting line at the median~$\bar z$, where $q(\bar z)=0$: $q(z)\leq(z-\bar z)/\sigma$ with some $\sigma>0$. So for $u\geq0$
+\begin{equation*}
+\P[G\leq\bar z-u]\leq\mathcal N(-u/\sigma)\,,\qquad \P[G>\bar z+u]\geq1-\mathcal N(u/\sigma)\,.
+\end{equation*}
+The lower tail is at most Gaussian, with the width~$\sigma$. The upper tail is at least Gaussian, but concavity bounds it only from below: the convex function $e^Z$ of a standard normal variable~$Z$ has a heavy upper tail. For the upper tail we use a second convexity. Let $E$ be an exponential variable with mean one, independent of the noise. Since $\P[E\geq u]=\min(1,e^{-u})$,
+\begin{equation*}
+\P[G+E\geq z]=\E\bigl[\min(1,e^{G-z})\bigr]=\E\Bigl[\frac{e^G}{\max(e^z,e^G)}\Bigr]\,.
+\end{equation*}
+We expand the numerator~$e^G$ as an average of weights over the positions~$a$ of the bridge, which have a Gaussian density~$\kappa$, and we translate the noise by~$a$. Then $\kappa$ appears only in the denominator, through $e^z/\kappa(a)$, whose logarithm is convex in $(z,a)$, and through the quotients $\kappa(a+u)/\kappa(a)$, whose logarithms are affine in~$a$. So the denominator has a convex logarithm, and $z\mapsto\log\P[G+E\geq z]$ is concave. With two concave logarithms, $\log\P[G+E\leq z]$ and $\log\P[G+E\geq z]$, both tails of $G+E$ are exponential, at the scale of its standard deviation, which is comparable with~$A$.
+
+Liu and Xie applied the first concavity property to the partition functions of polymers in a Gaussian environment and to the smoothed stochastic heat equation~\cite[(1.1) and Lemma~6.5]{LiuXie}. Their comparison of moments~\cite[Theorem~1.1]{LiuXie} gives the sharper exponent $p(p+1)/2$ for the inverse moments in Lemma~\ref{l.moments} below; see also~\cite{ChenConvexity} and~\cite[Lemma~3.2]{CriticalKPZ}. We include short proofs in the form needed here.
+
+\begin{lemma}[Tails of the gain]\label{l.tails}
+For $1\leq i\leq n$ let $\alpha_i\in\R$, let $s_i<t_i$, let $I_i$ be a finite union of intervals with $|I_i\cap[s_i,t_i]|>0$, and let $\omega_i$ be a deterministic law of ends. Then
+\begin{equation*}
+M=\max_{1\leq i\leq n}\bigl(G^{I_i}_{s_i,t_i}[\omega_i]+\alpha_i\bigr)
+\end{equation*}
+is integrable, its median is at most its mean, and $\P[M\leq z]=\mathcal N(q(z))$ for $z\in\R$ with a concave function $q:\R\to\R$. Let $G=G_{s,t}(x,y)$ with $t-s\geq2$, on the plane or on a torus, let $A=1+\Var[G]^{\nf12}$, and let $E$ be an exponential variable with mean one, independent of the noise. Then $z\mapsto\log\P[G+E\geq z]$ is concave, and with absolute constants $C,c>0$
+\begin{equation*}
+\E\bigl[e^{c|G-\E[G]|/A}\bigr]\leq C\,,\qquad A\leq C\bigl(1+\E\bigl[|G-\E[G]|\bigr]\bigr)\,,\qquad \P[G\in J]\leq\frac{C(1+|J|)}A\,,
+\end{equation*}
+the last for every interval~$J$.
+\end{lemma}
+
+The first part uses only that the weights are positive, that $\xi(\varphi_X)$ is linear in the noise, and that $\varphi_X\geq0$ is not zero. It holds with the same proof if the bridges in~\eqref{e.products.weight} are replaced by any deterministic law of H\"older continuous paths.
+
+\begin{proof}
+The proof shows that the two functions
+\begin{equation*}
+z\mapsto\log\P[G\leq z]\qquad\text{and}\qquad z\mapsto\log\P[G+E\geq z]
+\end{equation*}
+are concave. Convolution with the law of~$E$ carries the first to $z\mapsto\log\P[G+E\leq z]$, and we read the bounds off the tangents of the two log-concave tails of $G+E$ at its median.
+
+\emph{Step 1: the law of~$M$ has no atoms.} We show that the distribution function of~$M$ is continuous and increases strictly from $0$ to~$1$. Let $(e_j)_{j\geq1}$ be an orthonormal basis of $L^2(\R\times\R^2)$, on the torus of $L^2(\R\times\T_L)$, with $e_1>0$ almost everywhere. The coordinates $\zeta_j=\xi(e_j)$ are independent standard normal variables. For a path~$X$ let $h_j(X)=\langle\varphi_X,e_j\rangle$, with~$\varphi_X$ for the times $I=I_i\cap[s_i,t_i]$. Then
+\begin{equation*}
+\mathcal W_I(X)=e^{\zeta_1h_1(X)}\exp\Bigl(\sum_{j\geq2}\zeta_jh_j(X)-\frac{w(0)}2|I|\Bigr)\,.
+\end{equation*}
+The coefficient $h_1(X)$ is positive, since $\varphi_X\geq0$ is not zero and $e_1>0$, and it is at most $\|\varphi_X\|=(w(0)|I|)^{\nf12}$. The second factor has mean at most one, so its average over the paths is finite almost surely. Given $\zeta_2,\zeta_3,\dots$, each gain $G^{I_i}_{s_i,t_i}[\omega_i]$ is therefore a continuous and strictly increasing function of~$\zeta_1$, which tends to $-\infty$ as $\zeta_1\to-\infty$ by dominated convergence, and to $+\infty$ as $\zeta_1\to\infty$ by monotone convergence. So is~$M$. Since $\zeta_1$ is a standard normal variable independent of the others, the claim follows.
+
+\emph{Step 2: the normal score is concave.} Let $N\geq1$. Given the first $N$ coordinates,
+\begin{equation*}
+\E\bigl[\mathcal W_I(X)\,\big|\,\zeta_1,\dots,\zeta_N\bigr]=\exp\Bigl(\sum_{j\leq N}\bigl(\zeta_jh_j(X)-\tfrac12h_j(X)^2\bigr)\Bigr)\,.
+\end{equation*}
+So $\E[e^{G^{I_i}_{s_i,t_i}[\omega_i]}\,|\,\zeta_1,\dots,\zeta_N]$ is an average of exponentials of affine functions of $(\zeta_1,\dots,\zeta_N)$. It is finite everywhere, since $|h_j(X)|\leq(w(0)|I|)^{\nf12}$, and its logarithm is convex on~$\R^N$ by H\"older's inequality. Hence
+\begin{equation*}
+M_N=\max_i\Bigl(\log\E\bigl[e^{G^{I_i}_{s_i,t_i}[\omega_i]}\,\big|\,\zeta_1,\dots,\zeta_N\bigr]+\alpha_i\Bigr)
+\end{equation*}
+is a convex function of the standard Gaussian vector $(\zeta_1,\dots,\zeta_N)$. Its sublevel sets are closed and convex, and for $0\leq\lambda\leq1$
+\begin{equation*}
+\lambda\{M_N\leq a\}+(1-\lambda)\{M_N\leq b\}\subset\{M_N\leq\lambda a+(1-\lambda)b\}\,.
+\end{equation*}
+The Ehrhard--Borell inequality~\cite[Theorem~1.1]{ShenfeldVanHandel} for the standard Gaussian measure~$\gamma_N$ on~$\R^N$ and closed convex sets $U,U'$ says that $\mathcal N^{-1}(\gamma_N(\lambda U+(1-\lambda)U'))\geq\lambda\,\mathcal N^{-1}(\gamma_N(U))+(1-\lambda)\,\mathcal N^{-1}(\gamma_N(U'))$. Hence $q_N(z)=\mathcal N^{-1}(\P[M_N\leq z])$ is concave where it is finite. By martingale convergence the conditional expectations converge to $e^{G^{I_i}_{s_i,t_i}[\omega_i]}$ almost surely, so $M_N\to M$ almost surely. By Step~1, $\P[M\leq z]\in(0,1)$ and $M$ has no atoms, so $q_N(z)\to q(z)$ for every~$z$, and the limit~$q$ is finite and concave. By Step~1 it is continuous, strictly increasing, and tends to $\pm\infty$ at~$\pm\infty$.
+
+Each gain is integrable: $\E[e^{G^{I}_{s,t}[\omega]}]=1$, and Jensen's inequality for the average over paths and ends gives $\E[e^{-G^{I}_{s,t}[\omega]}]\leq\E[\mathcal W_I(X)^{-1}]=e^{w(0)|I|}$. Since $|\log u|\leq u+u^{-1}$, $M$ is integrable. It has the law of $q^{-1}(Z)$ for a standard normal variable~$Z$, and $q^{-1}$ is convex and increasing. By Jensen's inequality $\E[M]\geq q^{-1}(\E[Z])=q^{-1}(0)$, which is the median of~$M$.
+
+\emph{Step 3: the function $S(z)=\P[G+E\geq z]$ is log-concave.} If $t-s=2$, then $G=0$, $A=1$ and $\log S(z)=\min(0,-z)$, and all assertions of the lemma hold. Let $t-s>2$ and $I=[s+1,t-1]$. We first replace the bridge by finitely many positions. Divide~$I$ into $m$ intervals of equal length, with left ends $\tau_1<\dots<\tau_m$. For $a=(a_1,\dots,a_m)\in(\R^2)^m$ let $\mathcal W(a)$ be the weight $\mathcal W_I$ of the step path that equals~$a_k$ on the $k$-th interval, and let $\kappa$ be the density of $(X_{\tau_1},\dots,X_{\tau_m})$ under the bridge~$\P^{x,y}_{s,t}$. It is a nondegenerate Gaussian density, since $s<\tau_1$ and $\tau_m<t$. As $m\to\infty$ through the powers of two,
+\begin{equation*}
+\int\kappa(a)\,\mathcal W(a)\,da\longrightarrow e^G\qquad\text{in }L^1\,.
+\end{equation*}
+Indeed, for each path the Wiener integrals of the step paths converge in~$L^2$, since $\eta_\eps$ is smooth and the path is continuous, the weights have the second moment $e^{w(0)|I|}$, so they converge in~$L^1$, and we average over the bridge. Since $|\min(1,e^{-z}u)-\min(1,e^{-z}u')|\leq e^{-z}|u-u'|$, it suffices to show that
+\begin{equation*}
+S_m(z)=\E\Bigl[\min\Bigl(1,e^{-z}\!\int\kappa(u)\,\mathcal W(u)\,du\Bigr)\Bigr]=\int\kappa(a)\,\E\Bigl[\frac{\mathcal W(a)}{\max\bigl(e^z,\int\kappa(u)\,\mathcal W(u)\,du\bigr)}\Bigr]\,da
+\end{equation*}
+is log-concave in~$z$, since a pointwise limit of log-concave functions is log-concave. We used $\min(1,e^{-z}Z)=Z/\max(e^z,Z)$ and expanded the numerator.
+
+Fix~$a$. Translating the noise during the $k$-th interval in space by~$a_k$ preserves its law, so
+\begin{equation*}
+\bigl(\mathcal W(a),(\mathcal W(u))_u\bigr)\quad\text{has the law of}\quad\bigl(\mathcal W(0),(\mathcal W(u-a))_u\bigr)\,,
+\end{equation*}
+and after the change of variables $u\mapsto a+u$ and division by~$\kappa(a)$,
+\begin{equation*}
+S_m(z)=\int\E\Bigl[\frac{\mathcal W(0)}{\max\Bigl(\dfrac{e^z}{\kappa(a)},\displaystyle\int\frac{\kappa(a+u)}{\kappa(a)}\,\mathcal W(u)\,du\Bigr)}\Bigr]\,da\,.
+\end{equation*}
+Since $\kappa$ is a Gaussian density, with some mean~$m$ and covariance~$\Sigma$, $-\log\kappa$ is convex, and for fixed~$u$
+\begin{equation*}
+\log\frac{\kappa(a+u)}{\kappa(a)}=-u\cdot\Sigma^{-1}(a-m)-\tfrac12\,u\cdot\Sigma^{-1}u
+\end{equation*}
+is affine in~$a$. Replace each weight by its conditional expectation $\mathcal W_N(u)=\E[\mathcal W(u)\,|\,\zeta_1,\dots,\zeta_N]$, which is the exponential of an affine function of $(\zeta_1,\dots,\zeta_N)$ by Step~2, and let $D_N(z,a)$ be the denominator with $\mathcal W_N$ in place of~$\mathcal W$. It is the maximum of $\exp(z-\log\kappa(a))$ and of an integral of exponentials of affine functions of $(a,\zeta_1,\dots,\zeta_N)$, and both have convex logarithms, the second by H\"older's inequality. So $\mathcal W_N(0)/D_N(z,a)$, times the Gaussian density of $(\zeta_1,\dots,\zeta_N)$, is a log-concave function of $(z,a,\zeta_1,\dots,\zeta_N)$. By Pr\'ekopa's theorem~\cite[Theorem~3.3]{SaumardWellner}, the integral of an integrable log-concave function over some of its variables is log-concave in the others. We apply it with~$z$ restricted to a bounded interval, where the function is integrable, since $D_N(z,a)\geq e^z/\kappa(a)$ and $\E[\mathcal W_N(0)]=1$. Hence
+\begin{equation*}
+z\mapsto\int\E\Bigl[\frac{\mathcal W_N(0)}{D_N(z,a)}\Bigr]\,da=\int\E\Bigl[\frac{\mathcal W(0)}{D_N(z,a)}\Bigr]\,da
+\end{equation*}
+is log-concave, where the equality holds because $D_N$ is a function of $\zeta_1,\dots,\zeta_N$. Let $N\to\infty$. The integral in $D_N(z,a)$ is the conditional expectation of $\int\kappa(a+u)\,\mathcal W(u)\,du/\kappa(a)$, whose mean is $1/\kappa(a)$, so it converges almost surely. The integrand is at most $\mathcal W(0)\,\kappa(a)\,e^{-z}$, whose integral over the noise and over~$a$ is $e^{-z}$. By dominated convergence the left side converges to $S_m(z)$, which is therefore log-concave.
+
+\emph{Step 4: the bounds.} By the first part of the lemma, $\P[G\leq z]=\mathcal N(q(z))$ with $q$ concave. Since $\mathcal N$ is nondecreasing and log-concave, $z\mapsto\log\P[G\leq z]$ is concave. Then so is $z\mapsto\log\P[G+E\leq z]=\log\int_0^\infty\P[G\leq z-u]\,e^{-u}\,du$, by Pr\'ekopa's theorem, again on bounded intervals of~$z$. So the distribution function $1-S$ and the survival function~$S$ of $G+E$ are both log-concave. The density $f(z)=e^{-z}\E[e^G\indc_{G\leq z}]$ of $G+E$ is continuous, since $G$ has no atoms. Let $\bar z$ be the median of $G+E$, so that $S(\bar z)=\nf12$. The derivatives of $\log(1-S)$ and $\log S$ at~$\bar z$ are $2f(\bar z)$ and $-2f(\bar z)$, and the two tangents give, for $u\geq0$,
+\begin{equation*}
+\P\bigl[|G+E-\bar z|>u\bigr]\leq e^{-2f(\bar z)\,u}\,.
+\end{equation*}
+They also bound the density by $\sup_zf\leq2f(\bar z)$. Indeed $f=(1-S)\,(\log(1-S))'$, and for $z\geq\bar z$ the second factor is at most its value $2f(\bar z)$ at~$\bar z$, since it is nonincreasing; for $z\leq\bar z$ we use $f=-S\,(\log S)'$ in the same way. The tail bound gives $\E[(G+E-\bar z)^2]\leq\int_0^\infty2u\,e^{-2f(\bar z)u}\,du=1/(2f(\bar z)^2)$. The bound on the density says that an interval of length $1/(4f(\bar z))$ has probability at most~$\nf12$, so $|G+E-\E[G+E]|\geq1/(8f(\bar z))$ with probability at least~$\nf12$. Since $\Var[G+E]=\Var[G]+1$ lies between $\nf{A^2}2$ and~$A^2$, we obtain the chain
+\begin{equation*}
+\frac1{16f(\bar z)}\leq\E\bigl[|G+E-\E[G+E]|\bigr]\leq\Var[G+E]^{\nf12}\leq\frac1{\sqrt2\,f(\bar z)}\,,\qquad\text{so}\qquad\frac1{16A}\leq f(\bar z)\leq\frac1A\,.
+\end{equation*}
+The three bounds follow.
+\begin{itemize}
+\item By the tail bound, $\P[|G+E-\bar z|>uA]\leq e^{-u/8}$, and $|\E[G+E]-\bar z|\leq1/(\sqrt2f(\bar z))\leq12A$. So $|G+E-\E[G+E]|/A$ has an exponential moment, and since $G-\E[G]=(G+E-\E[G+E])-(E-1)$ and $A\geq1$, the Cauchy--Schwarz inequality gives $\E[e^{c|G-\E[G]|/A}]\leq C$.
+\item By the chain, $A\leq1/f(\bar z)\leq16\,\E[|G+E-\E[G+E]|]\leq16\,(\E[|G-\E[G]|]+\E[|E-1|])$, and $\E[|E-1|]\leq1$.
+\item By independence and the bound on the density, $(1-e^{-1})\,\P[G\in J]\leq\P[G+E\in J+[0,1]]\leq2f(\bar z)\,(|J|+1)\leq2(1+|J|)/A$.\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Displacement of the path}\label{s.products.paths}
+
+Let $t-s\geq2$ and $x,y\in\R^2$, and let $Y$ be the path of $H_{s,t}(x,y)$: given the noise, the bridge from $(s,x)$ to~$(t,y)$ reweighted by $\mathcal W_I$ with $I=[s+1,t-1]$, as in~\eqref{e.Y}. Without noise it is the Brownian bridge, which stays at a distance of order $\sqrt{t-s}$ from the straight line $x+(y-x)(r-s)/(t-s)$. Let $A=1+\Var[G_{s,t}(x,y)]^{\nf12}$, with the gain of the torus if we work on a torus. We show that the path stays at a distance of order $\sqrt{(t-s)A}$ from the straight line. For $s=0$, $t=T$ on the plane this is the distance~$\rr(T)$ of~\eqref{e.r}.
+
+\paragraph{A change of variables.} Let $f$ be an affine function of finitely many positions $X_{r_1},\dots,X_{r_k}$, with mean zero and variance one under the bridge~$\P^{x,y}_{s,t}$. For instance, a coordinate of $X_{(s+t)/2}-(x+y)/2$ divided by its standard deviation $\sqrt{t-s}/2$. Under the bridge $f(X)$ is a standard normal variable, jointly Gaussian with the positions, and its covariance with the position at time~$r$ is the vector
+\begin{equation*}
+\kappa_r=\E^{x,y}_{s,t}\bigl[X_r\,f(X)\bigr]\,,\qquad\kappa_s=\kappa_t=0\,.
+\end{equation*}
+For $\alpha\in\R$, weighting a Gaussian vector by $e^{\alpha f-\nf{\alpha^2}2}$ shifts its mean by $\alpha$ times its covariance with~$f$. So the bridge weighted by $e^{\alpha f(X)-\nf{\alpha^2}2}$ is the bridge shifted by the deterministic path~$\alpha\kappa$:
+\begin{equation*}
+\E^{x,y}_{s,t}\bigl[e^{\alpha f(X)-\nf{\alpha^2}2}\,\mathcal W_I(X)\bigr]=\E^{x,y}_{s,t}\bigl[\mathcal W_I(X+\alpha\kappa)\bigr]\,.
+\end{equation*}
+The weight of the shifted path is the weight of~$X$ for the white noise $\xi'(r,z)=\xi(r,z+\alpha\kappa_r)$, which is translated in space by~$\alpha\kappa_r$ at the time~$r$. The map $(r,z)\mapsto(r,z+\alpha\kappa_r)$ preserves the Lebesgue measure of space-time, so $\xi'$ has the law of~$\xi$. Let $G=G_{s,t}(x,y)$, and let $G'$ be the same gain for the noise~$\xi'$, which has the law of~$G$. Dividing by $\E^{x,y}_{s,t}[\mathcal W_I(X)]=e^G$, we find by~\eqref{e.Y}
+\begin{equation*}
+\E_*\bigl[e^{\alpha f(Y)}\,\big|\,W\bigr]=\exp\Bigl(\frac{\alpha^2}2+G'-G\Bigr)\,.
+\end{equation*}
+Without noise $G=G'=0$, and this is the exponential moment of a standard normal variable. With noise, $G$ and~$G'$ have the same law, which has exponential tails on the scale~$A$ by Lemma~\ref{l.tails}, so $G'-G\leq\nf{z^2A}4$ except on an event of probability at most $Ce^{-cz^2}$. The choice $\alpha=z\sqrt A$ then shows that $f(Y)$ is of order~$\sqrt A$. This adapts an argument of Mejane for Gaussian polymers~\cite{Mejane}; see also~\cite{CarmonaHu04}.
+
+\begin{lemma}[Displacement of the path]\label{l.paths}
+Let $t-s\geq2$, let $Y$ be the path of $H_{s,t}(x,y)$ on the plane or on a torus, and let $A=1+\Var[G_{s,t}(x,y)]^{\nf12}$. If $f$ is an affine function of finitely many positions with mean zero and variance one under the bridge from $(s,x)$ to~$(t,y)$, then with absolute constants $C,c>0$, which on a torus do not depend on its side, for $z\geq0$,
+\begin{equation*}
+\P_*\bigl[|f(Y)|>z\sqrt A\bigr]\leq Ce^{-cz^2}\,,\qquad \P_*\Bigl[\sup_{s\leq r\leq t}\Bigl|Y_r-x-\frac{r-s}{t-s}(y-x)\Bigr|>z\sqrt{(t-s)A}\Bigr]\leq Ce^{-cz^2}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: one affine function.} We show $\P_*[f(Y)>z\sqrt A]\leq e^{-\nf{z^2}4}+Ce^{-cz^2}$. By Markov's inequality given the noise, and the identity above with $\alpha=z\sqrt A$,
+\begin{equation*}
+\P_*\bigl[f(Y)>z\sqrt A\,\big|\,W\bigr]\leq e^{-z^2A}\,\E_*\bigl[e^{z\sqrt Af(Y)}\,\big|\,W\bigr]=\exp\Bigl(-\frac{z^2A}2+G'-G\Bigr)\,.
+\end{equation*}
+On the event $G'-G\leq\nf{z^2A}4$ the right side is at most $e^{-\nf{z^2A}4}\leq e^{-\nf{z^2}4}$. The other event is contained in the union of $\{G'-\E[G]>\nf{z^2A}8\}$ and $\{\E[G]-G>\nf{z^2A}8\}$, and by Lemma~\ref{l.tails}, applied to~$G$ and to~$G'$, each has probability at most $Ce^{-cz^2/8}$. The same bound holds for~$-f$.
+
+\emph{Step 2: the whole path.} By~\eqref{e.invariance}, applied to the joint law of the noise and the path, we may assume $s=0$ and $x=y=0$, so that the straight line is zero. Let $r_{j,k}=k\,2^{-j}t$ for $j\geq1$ and $0\leq k\leq2^j$. A dyadic time~$r$ is reached from~$0$ by at most one step of length $2^{-j}t$ at each level~$j$, so $Y_r$ is a sum of increments of~$Y$ over dyadic intervals, at most one of each level. By continuity
+\begin{equation*}
+\sup_{0\leq r\leq t}|Y_r|\leq\sum_{j\geq1}\max_{1\leq k\leq2^j}\bigl|Y_{r_{j,k}}-Y_{r_{j,k-1}}\bigr|\,.
+\end{equation*}
+Under the bridge each coordinate of an increment of level~$j$ is centred, with variance $\sigma_j^2=2^{-j}t\,(1-2^{-j})$, which is positive and at most $2^{-j}t$. Step~1, applied to the coordinate divided by~$\sigma_j$, gives $\P_*[|\text{coordinate}|>\lambda]\leq Ce^{-c\lambda^2/(2^{-j}tA)}$. Since $\sum_j2^{-\nf j4}<\infty$, if the supremum exceeds $z\sqrt{tA}$, then for some~$j$ one of the $2^j$ increments of level~$j$ has a coordinate larger than $c\,2^{-\nf j4}z\sqrt{tA}$. So for $z\geq1$
+\begin{equation*}
+\P_*\Bigl[\sup_{0\leq r\leq t}|Y_r|>z\sqrt{tA}\Bigr]\leq\sum_{j\geq1}2^{j+1}\,C\exp\Bigl(-c\,\frac{2^{-\nf j2}z^2tA}{2^{-j}tA}\Bigr)=\sum_{j\geq1}2^{j+1}C\,e^{-c2^{\nf j2}z^2}\leq Ce^{-cz^2}\,.
+\end{equation*}
+For $z<1$ the bound holds after increasing~$C$.
+\end{proof}
+
+\subsection{Moments over a bounded time}\label{s.products.moments}
+
+By~\eqref{e.second.moment}, the second moment of a kernel is an average over two independent bridges $X,X'$ from $(s,x)$ to~$(t,y)$:
+\begin{equation*}
+\frac{\E\bigl[K^I_{s,t}(x,y)^2\bigr]}{p_{t-s}(y-x)^2}=\E\Bigl[\exp\Bigl(\int_{I\cap[s,t]}w(X_r-X'_r)\,dr\Bigr)\Bigr]\,.
+\end{equation*}
+The difference $X-X'$ is a bridge of the Brownian motion with generator~$\Delta$. By the Feynman--Kac formula the second moment is therefore governed by the semigroup $e^{t(\Delta+w)}$, and the third moment by the semigroup of three particles with the generator $\nf12\sum_i\Delta_{x_i}+\sum_{i<j}w(x_i-x_j)$. This subsection shows that over times $t\leq4$ these semigroups are bounded uniformly in~$v$, and that the kernel~$k_t$ of $e^{t(\Delta+w)}$ satisfies
+\begin{equation*}
+\|k_t(x,\cdot)\|_{L^1}\leq C\Bigl(1+\log_+\frac{\sqrt t}{\eps+|x|_L}\Bigr)\,.
+\end{equation*}
+It also shows that a bound on $\E[e^{2G}]$ bounds $\E[e^{-pG}]$ for every gain~$G$ and every $p>0$.
+
+\paragraph{Why the condition~\eqref{e.window.one} is what is needed.} The potential $w=v\rho_\eps$ has integral~$v$ and range~$\eps$. It is compared with the Laplacian through the operator $\rho_\eps^{\nf12}(\lambda-\Delta)^{-1}\rho_\eps^{\nf12}$, whose norm we bound by
+\begin{equation*}
+\bigl\|\rho_\eps^{\nf12}(\lambda-\Delta)^{-1}\rho_\eps^{\nf12}\bigr\|\leq\min\Bigl\{\frac1{2\pi}\log_+\frac1{\eps\sqrt\lambda}+C\,,\ \frac C{\lambda\eps^2}\Bigr\}\qquad(\lambda\geq1)\,.
+\end{equation*}
+The logarithm is the Green function of the plane, $\int_{\eps^2}^{1/\lambda}ds/(4\pi s)$, between the range~$\eps$ of the potential and the length~$\lambda^{-\nf12}$. The second bound comes from $\rho_\eps\leq C\eps^{-2}$ and is small for large~$\eps$. If $v$ times the norm is less than one, then $w\leq\lambda-\Delta$ as quadratic forms, and $e^{t(\Delta+w)}$ has norm at most~$e^{\lambda t}$. Condition~\eqref{e.window.one} makes this hold for a fixed~$\lambda$ that depends only on $V'$ and~$\rho$: its second half with the first bound for small~$\eps$, and $v\leq V'$ with the second bound for large~$\eps$. In units of~$R_*$ we have $(2\pi)^{-1}\log(1/\eps)=1/v$: the logarithm uses up all of~$1/v$ at the length one. This is why moments are bounded uniformly in~$v$ over times of order one, while the bound $e^{\lambda t}$ grows with the time (Section~\ref{s.disk}). For three particles each pair contributes its own logarithm, and different pairs interact only through bounded terms, as in~\cite{CSZ19,GuQuastelTsai}.
+
+The bounds on the kernel are proved at time one, and obtained at a time $t<1$ by taking~$\sqrt t$ as the unit of length. This makes the unit smaller. The smoothing length becomes $\eps/\sqrt t$, which may be larger than one, and
+\begin{equation*}
+\frac1v-\frac1{2\pi}\log\frac{\sqrt t}\eps=\frac1v-\frac1{2\pi}\log\frac1\eps+\frac1{2\pi}\log\frac1{\sqrt t}\geq-V'\,.
+\end{equation*}
+So~\eqref{e.window.one} is preserved, while an upper bound on this difference, as in~\eqref{e.window}, would be lost as $t\to0$. For $1<t\leq4$ the unit grows by at most a factor two, and $V'$ increases by $(\log2)/(2\pi)$.
+
+\begin{lemma}[Moments over a bounded time]\label{l.moments}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For a deterministic law~$\omega$ of ends and $p>0$, $\E[e^{-pG^I_{s,t}[\omega]}]\leq C_p\,\E[e^{2G^I_{s,t}[\omega]}]^{C_p}$, where $C_p$ depends only on~$p$.
+\item Assume~\eqref{e.window.one}, and let $0<t\leq4$, $n\in\{2,3\}$ and $\alpha,\alpha_1,\dots,\alpha_n\in\R^2$, on the plane or on a torus. The semigroup on $L^2((\R^2)^n)$ generated by $\sum_i(\nf12\Delta_{x_i}+\alpha_i\cdot\nabla_{x_i})+\sum_{i<j}w(x_i-x_j)$ has norm at most~$C$ at time~$t$.
+\item Under the same assumptions, let $k_t$ be the kernel of $e^{t(\Delta+\alpha\cdot\nabla+w)}$, on the torus summed over the periods in the second variable, and let
+\begin{equation*}
+\ell_t(x)=1+\log_+\frac{\sqrt t}{\eps+|x|_L}\,.
+\end{equation*}
+Then for $x\in\R^2$
+\begin{equation*}
+\|k_t(x,\cdot)\|_{L^2}\leq\frac C{\sqrt t}\,\ell_t(x)\,,\qquad\|k_t(x,\cdot)\|_{L^1}\leq C\,\ell_t(x)\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+The factor $\ell_t(x)$ is one if the two particles of the relative motion start at a distance larger than~$\sqrt t$. It grows like the logarithm of $\sqrt t/(\eps+|x|_L)$ if they start closer, since then they return to the range of~$w$ on all scales between $\eps+|x|_L$ and~$\sqrt t$. By the remark after Lemma~\ref{l.tails}, part~(i) holds for every deterministic law of H\"older continuous paths in place of the bridges.
+
+\begin{proof}
+Part~(i) follows from the convexity of~$q^{-1}$ in Lemma~\ref{l.tails}. Parts (ii) and~(iii) rest on one bound,~\eqref{e.products.margin} below: the resolvent of the free motion and the time integral in Duhamel's formula for~$k_t$ are both at most $1/v-c$. Multiplied by the strength~$v$ of the potential this is $1-cv<1$, which bounds the semigroup and closes an estimate of~$k_t$ uniform in the starting point. What remains of~$k_1$ is the time that two particles spend in the range of~$w$.
+
+\emph{Step 1: inverse moments.} Let $M=e^{G^I_{s,t}[\omega]}$. If $|I\cap[s,t]|=0$, then $M=1$. Otherwise, by Lemma~\ref{l.tails}, $\log M$ has the law of $q^{-1}(Z)$, where $Z$ is a standard normal variable and $q^{-1}$ is increasing and convex. The idea is that $q^{-1}$ is pinned at two points, by the second moment and by the mean, and convexity bounds it everywhere below. Let $b=(2\log(4\E[M^2]))^{\nf12}\geq1$. By the Paley--Zygmund inequality and $\E[M]=1$,
+\begin{equation*}
+\P\bigl[M>\tfrac12\bigr]\geq\frac1{4\,\E[M^2]}=e^{-\nf{b^2}2}\geq\P[Z>b]\,,
+\end{equation*}
+so $q^{-1}(b)\geq-\log2$. On the other side $e^{q^{-1}(2b)}\,\P[Z>2b]\leq\E[M]=1$, so $q^{-1}(2b)\leq-\log\P[Z>2b]\leq Cb^2$. The secant of~$q^{-1}$ on $[b,2b]$ has a slope at most~$Cb$, and by convexity so has the right derivative at~$b$. Since $q^{-1}$ lies above its tangent at~$b$ for $Z\leq b$, and is at least $q^{-1}(b)$ for $Z\geq b$,
+\begin{equation*}
+\log M=q^{-1}(Z)\geq-\log2-Cb\,(b+|Z|)\,.
+\end{equation*}
+Hence $\E[M^{-p}]\leq2^pe^{pCb^2}\,\E[e^{pCb|Z|}]\leq C_pe^{C_pb^2}=C_p\,(4\E[M^2])^{2C_p}$, and $\E[M^2]\geq1$.
+
+\emph{Step 2: the resolvent.} In Steps 2 and~3 we allow $L\geq4$, as the change of unit in Step~4 requires. Let $\lambda\geq1$, let $R_\lambda=(\lambda-\nf12\sum_i\Delta_{x_i})^{-1}$ on $L^2((\R^2)^n)$, and let $B$ map a function~$f$ to the $\binom n2$ functions $\rho_\eps(x_i-x_j)^{\nf12}f$, $i<j$, so that $\sum_{i<j}w(x_i-x_j)=v\,B^*B$. In this proof, on the torus, $p_{2s}$ denotes the heat kernel summed over the periods. Let
+\begin{equation*}
+b(s)=\min\bigl(\|\rho_\eps\|_\infty\,,\,p_{2s}(0)\bigr)\,,\qquad p_{2s}(0)\leq\frac1{4\pi s}+\frac1{L\sqrt{\pi s}}+\frac1{L^2}\,,
+\end{equation*}
+where the bound comes from comparing the sum over the periods of a one-dimensional Gaussian with its integral. The quantity $b(s)$ bounds the density of the potential seen at time~$s$ by two particles: $(p_{2s}*\rho_\eps)(z)\leq b(s)$ for all~$z$. We show
+\begin{equation}\label{e.products.BS}
+\|BR_\lambda B^*\|\leq\frac1{2\pi}\log_+\frac1{\eps\sqrt\lambda}+C\,.
+\end{equation}
+The operator $BR_\lambda B^*$ is a matrix of operators, indexed by pairs.
+
+A diagonal entry is $\rho_\eps(a)^{\nf12}R_\lambda\,\rho_\eps(a)^{\nf12}$ with $a=x_i-x_j$, an operator with a positive kernel. We use Schur's test with the weight $\rho_\eps(a)^{\nf12}$. Since $R_\lambda=\int_0^\infty e^{-\lambda s}e^{s\sum_i\Delta_{x_i}/2}\,ds$, and since $a$ moves under the free motion with generator~$\Delta$, the entry maps the weight to at most $\rho_\eps(a)^{\nf12}\int_0^\infty e^{-\lambda s}(p_{2s}*\rho_\eps)(a)\,ds$. So its norm is at most $\int_0^\infty e^{-\lambda s}b(s)\,ds$. The times $s\leq\eps^2$ contribute at most $\eps^2\|\rho_\eps\|_\infty=\rho(0)$. The last two terms in the bound on $p_{2s}(0)$ contribute at most a constant, since $\lambda\geq1$ and $L\geq4$. The first term contributes
+\begin{equation*}
+\int_{\eps^2}^\infty\frac{e^{-\lambda s}}{4\pi s}\,ds\leq\int_{\eps^2}^{\max(\eps^2,1/\lambda)}\frac{ds}{4\pi s}+\int_{1/\lambda}^\infty\frac{e^{-\lambda s}}{4\pi s}\,ds\leq\frac1{2\pi}\log_+\frac1{\eps\sqrt\lambda}+C\,.
+\end{equation*}
+
+For $n=3$ two different pairs share one particle. By symmetry it suffices to bound $T=\rho_\eps(a)^{\nf12}R_\lambda\,\rho_\eps(z)^{\nf12}$ with $a=x_1-x_2$ and $z=x_1-x_3$, and here the logarithm disappears. Under the free motion at time~$s$, the vectors $a_s$ and~$z_s$ have variance~$2s$ and covariance~$s$ per coordinate, so given~$z_s$ the vector~$a_s$ is Gaussian with variance~$3s/2$ per coordinate, and its density summed over the periods is at most $C(1+s^{-1})$. Integrating $|a|_L^{-1}$ against it where $|a|_L<\min(\sqrt s,1)$, and bounding $|a|_L^{-1}$ elsewhere, gives $\E[|a_s|_L^{-1}\,|\,z_s]\leq C(1+s^{-\nf12})$: averaged over the third particle, the singularity of one pair is only of order $s^{-\nf12}$. This suggests Schur's test with the weights $h_1=\rho_\eps(z)^{\nf12}(1+|a|_L^{-1})$ and $h_2=\rho_\eps(a)^{\nf12}(1+|z|_L^{-1})$: if $Th_1\leq Ch_2$ and $T^*h_2\leq Ch_1$, then $\|T\|\leq C$. By the conditional bound
+\begin{equation*}
+Th_1\leq C\rho_\eps(a)^{\nf12}\int_0^\infty e^{-s}\bigl(1+s^{-\nf12}\bigr)\,(p_{2s}*\rho_\eps)(z)\,ds\,.
+\end{equation*}
+Without the convolution with~$\rho_\eps$ the time integral is at most $C(1+|z|_L^{-1})$, by the bound $p_{2s}(z)\leq Cs^{-1}e^{-|z|_L^2/(8s)}$ for $s\leq1$ and $p_{2s}\leq C$ for $s\geq1$. The convolution keeps this bound: if $|z|_L\geq\nf\eps2$ it moves~$z$ by at most $\nf\eps4\leq\nf{|z|_L}2$, and if $|z|_L<\nf\eps2$ the average of $|\cdot|_L^{-1}$ against~$\rho_\eps$ is at most $C/\eps\leq C/|z|_L$, since $\rho_\eps\leq C\eps^{-2}$. So $Th_1\leq Ch_2$, and $T^*h_2\leq Ch_1$ by exchanging the roles of $a$ and~$z$. The entries off the diagonal have bounded norms, and~\eqref{e.products.BS} follows.
+
+\emph{Step 3: the choice of~$\lambda$, and the semigroup.} For the kernel bounds we need~\eqref{e.products.BS} also with the factor $\sqrt{t/(t-s)}$, which appears when a particle that started at a point is smoothed only during the remaining time $t-s$:
+\begin{equation*}
+\sup_{0<t\leq1}\int_0^te^{-\lambda s}\,b(s)\sqrt{\frac t{t-s}}\,ds\leq\frac1{2\pi}\log_+\frac1{\eps\sqrt\lambda}+C\,.
+\end{equation*}
+Indeed $\sqrt{t/(t-s)}-1\leq s/t$ for $s\leq t/2$, and $b(s)\leq C/s$ for $s\leq1$, so the factor adds at most~$C$ on $[0,t/2]$, while on $[t/2,t]$ we have $b(s)\leq C/t$ and $\int_{t/2}^t\sqrt{t/(t-s)}\,ds=\sqrt2\,t$. Both the norm in~\eqref{e.products.BS} and this time integral are also at most $C/(\lambda\eps^2)$: the first is at most $\|B\|^2\|R_\lambda\|\leq3\|\rho_\eps\|_\infty/\lambda$, and the second at most $\|\rho_\eps\|_\infty\int_0^te^{-\lambda s}\sqrt{t/(t-s)}\,ds\leq C/(\lambda\eps^2)$. Let $C$ be the larger of the constants in these bounds. Choose $\theta\in(0,1)$, and then $\lambda\geq\theta^{-2}$, such that
+\begin{equation*}
+\frac1{2\pi}\log\frac1\theta\geq C+V'+1\,,\qquad\frac C{\lambda\theta^2}\leq\frac1{2V'}\,.
+\end{equation*}
+If $\eps<\theta$, then $\eps\sqrt\lambda\geq\eps/\theta$, and~\eqref{e.window.one} bounds the logarithmic bound:
+\begin{equation*}
+\frac1{2\pi}\log\frac\theta\eps+C\leq\frac1{2\pi}\log\frac1\eps-V'-1\leq\frac1v-1\,.
+\end{equation*}
+If $\eps\geq\theta$, the other bound is at most $1/(2V')\leq1/v-1/(2V')$, since $v\leq V'$. So with $c=1/(2V')$
+\begin{equation}\label{e.products.margin}
+\max\Bigl\{\|BR_\lambda B^*\|\,,\ \sup_{0<t\leq1}\int_0^te^{-\lambda s}\,b(s)\sqrt{\frac t{t-s}}\,ds\Bigr\}\leq\frac1v-c\,.
+\end{equation}
+This is the only place in the section where the parameters $\eps$ and~$v$ enter. Since $\|BR_\lambda^{\nf12}\|^2=\|BR_\lambda B^*\|$, we obtain for every~$f$ in the form domain
+\begin{equation*}
+\Bigl\langle\sum_{i<j}w(x_i-x_j)f,f\Bigr\rangle=v\,\|Bf\|^2\leq v\Bigl(\frac1v-c\Bigr)\bigl\|R_\lambda^{-\nf12}f\bigr\|^2\leq\Bigl\langle\Bigl(\lambda-\tfrac12\sum_i\Delta_{x_i}\Bigr)f,f\Bigr\rangle\,.
+\end{equation*}
+The drift terms are skew-adjoint. So the real part of the quadratic form of the generator is at most $\lambda\|f\|^2$, and the semigroup has norm at most $e^{\lambda t}\leq e^{4\lambda}$ at times $t\leq4$. This is~(ii).
+
+\emph{Step 4: reduction of~(iii) to time one.} In the unit of length~$\sqrt t$ the time~$t$ becomes one, the side becomes $L/\sqrt t\geq4$, and~\eqref{e.window.one} holds with $V'+(\log2)/(2\pi)$, as shown before the lemma. The kernel at time~$t$ is $t^{-1}$ times the kernel at time one in the new unit, at $(x/\sqrt t,y/\sqrt t)$, and $\ell_t(x)$ is $\ell_1(x/\sqrt t)$ in the new unit. So the $L^1$ norm is unchanged, the $L^2$ norm is multiplied by $t^{-\nf12}$, and it suffices to prove~(iii) at time one.
+
+We use the norm $\|\cdot\|=\|\cdot\|_{L^1}+\|\cdot\|_{L^2}$ on~$\T_L$, or on~$\R^2$ for the plane. Duhamel's formula at the first time at which the potential acts gives
+\begin{equation*}
+k_t(x,\cdot)=k^0_t(x,\cdot)+v\int_0^t\!\!\int p_{2s}(z-x-\alpha s)\,\rho_\eps(z)\,k_{t-s}(z,\cdot)\,dz\,ds\,,
+\end{equation*}
+with the integral over~$z$ over~$\R^2$ on the plane and over~$\T_L$ on the torus, where $k^0_t(x,\cdot)$ is the kernel of $e^{t(\Delta+\alpha\cdot\nabla)}$, the heat kernel~$p_{2t}$ translated by~$x+\alpha t$ and summed over the periods. Its norm is at most $C/\sqrt t$ for $t\leq1$. The integral of the first two factors over~$z$ is $(p_{2s}*\rho_\eps)(x+\alpha s)\leq b(s)$: a drift only translates the heat kernel.
+
+\emph{Step 5: a bound uniform in the starting point.} We show
+\begin{equation*}
+v\,U\leq C\,,\qquad U=\sup_{x\in\R^2,\ 0<t\leq1}\sqrt t\,e^{-\lambda t}\,\|k_t(x,\cdot)\|\,.
+\end{equation*}
+The supremum~$U$ is finite for fixed~$\eps$, since $k_t\leq e^{t\|w\|_\infty}k^0_t$ by the Feynman--Kac formula. Taking norms in Duhamel's formula, with $\|k_{t-s}(z,\cdot)\|\leq U\,e^{\lambda(t-s)}(t-s)^{-\nf12}$, and using~\eqref{e.products.margin},
+\begin{equation*}
+\sqrt t\,e^{-\lambda t}\,\|k_t(x,\cdot)\|\leq C+v\,U\int_0^te^{-\lambda s}\,b(s)\sqrt{\frac t{t-s}}\,ds\leq C+(1-cv)\,U\,.
+\end{equation*}
+Taking the supremum over~$x$ and~$t$ gives $cvU\leq C$. The factor~$v$ that the margin~$c$ gains in~\eqref{e.products.margin} is exactly the factor in front of the integral in Duhamel's formula.
+
+\emph{Step 6: the logarithm.} At time one, Duhamel's formula and Step~5 give
+\begin{equation*}
+\|k_1(x,\cdot)\|\leq C+v\,U\,e^\lambda\int_0^1(p_{2s}*\rho_\eps)(x+\alpha s)\,\frac{ds}{\sqrt{1-s}}\leq C+C\int_0^{\nf12}(p_{2s}*\rho_\eps)(x+\alpha s)\,ds\,,
+\end{equation*}
+since $(p_{2s}*\rho_\eps)\leq b(s)\leq C$ for $s\geq\nf12$, and $(1-s)^{-\nf12}$ is integrable. The last integral is the time that the difference of two particles, started at~$x$ and moving with the drift~$\alpha$, spends in the range of~$w$, weighted by~$\rho_\eps$. We show that it is at most $C\ell_1(x)$, uniformly in~$\alpha$. The times $s\leq2\eps^2$ contribute at most $2\eps^2\|\rho_\eps\|_\infty=2\rho(0)$. Divide the remaining times into dyadic intervals $[a,2a]$ with $\eps^2\leq a\leq\nf14$. For $s\in[a,2a]$ and all~$y$,
+\begin{equation*}
+(p_{2s}*\rho_\eps)(y)\leq\frac Ca\exp\Bigl(-\frac{|y|_L^2}{Ca}\Bigr)\,:
+\end{equation*}
+if $|y|_L\geq\nf\eps2$ the convolution moves~$y$ by at most $\nf{|y|_L}2$, and if $|y|_L<\nf\eps2$ the exponential is bounded below. So each dyadic interval contributes at most~$C$. If $|x|_L>0$, it also contributes at most $C\sqrt a/|x|_L$. Indeed, if $4a|\alpha|\leq|x|_L$, then $|x+\alpha s|_L\geq|x|_L/2$ for $s\leq2a$, and the contribution is at most $Ce^{-|x|_L^2/(Ca)}\leq C\sqrt a/|x|_L$. Otherwise choose a coordinate~$i$ with $|\alpha_i|\geq|\alpha|/\sqrt2$, and bound the exponential by the one of the distance of the $i$-th coordinate to~$L\Z$. As $s$ runs through $[a,2a]$, the $i$-th coordinate of $x+\alpha s$ runs through a segment of length $a|\alpha_i|$, which meets at most $2+a|\alpha_i|/L$ periods, each contributing at most $C/\sqrt a$ to the integral over the segment. Dividing by the speed~$|\alpha_i|$,
+\begin{equation*}
+\int_a^{2a}\frac Ca\exp\Bigl(-\frac{|x+\alpha s|_L^2}{Ca}\Bigr)\,ds\leq\frac{C\sqrt a}{a|\alpha_i|}\Bigl(2+\frac{a|\alpha_i|}L\Bigr)\leq\frac{C\sqrt a}{|x|_L}\,,
+\end{equation*}
+since $a|\alpha_i|\geq|x|_L/(4\sqrt2)$ and $|x|_L\leq L$. On the plane the term with~$L$ is absent. The intervals with $a<|x|_L^2$ give a geometric sum bounded by~$C$. The remaining intervals have $\max(\eps,|x|_L)^2\leq a\leq\nf14$, and there are at most $C\ell_1(x)$ of them, also if $|x|_L=0$. So $\|k_1(x,\cdot)\|\leq C\ell_1(x)$, which is~(iii) at time one.
+\end{proof}
+
+\subsection{Switching off the noise during a short time}\label{s.products.removal}
+
+Let $s<t$, let $I$ be the set of times at which the noise acts, a finite union of intervals, and let $\omega$ be a law of ends, which may be random. Let $J\subset[s,t]$ be an interval with $0<|J|\leq4$, let $J_0$ be its \emph{middle half}, the interval with the same centre and half the length, and let $\mathcal F_J$ be the $\sigma$-field generated by~$\omega$ and by the noise outside~$J$. We assume that $\mathcal F_J$ is independent of the noise during~$J$, and that $e^{G^I_{s,t}[\omega]}$ is finite almost surely. The \emph{removal} of~$J_0$ switches off the noise during~$J_0$: it replaces $I$ by $I\setminus J_0$. Its \emph{ratio} is
+\begin{equation*}
+\Xi=\exp\bigl(G^I_{s,t}[\omega]-G^{I\setminus J_0}_{s,t}[\omega]\bigr)=\frac{\iint\E^{x,y}_{s,t}\bigl[\mathcal W_{I\cap[s,t]}(X)\bigr]\,\omega(dx,dy)}{\iint\E^{x,y}_{s,t}\bigl[\mathcal W_{(I\setminus J_0)\cap[s,t]}(X)\bigr]\,\omega(dx,dy)}\,,
+\end{equation*}
+the factor by which the noise during~$J_0$ multiplies the kernel. Since the weight factorises, $\mathcal W_I=\mathcal W_{I\setminus J_0}\,\mathcal W_{I\cap J_0}$, the ratio is an average over the path from which the noise during~$J_0$ has been removed:
+\begin{equation*}
+\Xi=\int\mathcal W_{I\cap J_0}(X)\,\bar\P(dX)\,,
+\end{equation*}
+where $\bar\P$ is the law~\eqref{e.products.pathlaw} of the path for the times $I\setminus J_0$. By the assumption on~$\mathcal F_J$, the noise during~$J_0$ is independent of~$\omega$ and of the noise outside~$J_0$. Given these, each weight has mean one, and
+\begin{equation*}
+\E\bigl[\Xi\,\big|\,\omega,\text{ the noise outside }J_0\bigr]=1\,.
+\end{equation*}
+If $I$ does not meet~$J_0$, then $\Xi=1$. For one pair of ends and $J_0=[r-1,r+1]$, the ratio $\Xi$ is the quotient of two kernels described in Section~\ref{s.setting}.
+
+\paragraph{The stationary start.} On a torus we also switch off the noise at the start of the path of $F_b(H_t,y)$. Let $H_0$ have the law~$\mu$, let $b\geq1$ and $0<t_0\leq\min(t,2)$, and replace $[0,t]$ by $[t_0,t]$ in~\eqref{e.products.gainF}. The ratio is
+\begin{equation*}
+\Xi=\frac{\int K^{[0,t]}_{0,t+b}(x,y)\,e^{H_0(x)}\,dx}{\int K^{[t_0,t]}_{0,t+b}(x,y)\,e^{H_0(x)}\,dx}\,.
+\end{equation*}
+Here $[0,t_0]$ is the middle half of $[-t_0/2,3t_0/2]$, which begins before the path, and the law of the ends depends on~$H_0$, hence on the noise before time zero. Starting the stationary height at the time $-t_0/2$ instead makes this a removal as above (Step~5 of the proof).
+
+\paragraph{What a removal does to the law of the path.} Removals may be repeated, each one in the kernel left by the previous ones. Let $\bar\P_*$ be the joint law after $k$ removals: the noise and $\omega$ have the same law as before, and given them the path has the law~\eqref{e.products.pathlaw} for the times that remain. Let $\Xi$ be the product of the $k$ ratios, that is $e^{G^I[\omega]-G^{I'}[\omega]}$ with $I'$ the times that remain. For every event~$E$ that is determined by the path, by~$\omega$ and by the noise that has not been removed,
+\begin{equation}\label{e.change}
+\bar\P_*[E]=\E_*\bigl[\Xi\,\indc_E\bigr]\,.
+\end{equation}
+For one removal, \eqref{e.products.pathlaw} gives
+\begin{equation*}
+\E_*\bigl[\Xi\,\indc_E\bigr]=\E\Bigl[e^{-G^{I\setminus J_0}_{s,t}[\omega]}\int\indc_E\,\mathcal W_{(I\setminus J_0)\cap[s,t]}(X)\,\mathcal W_{I\cap J_0}(X)\,\P^{x,y}_{s,t}(dX)\,\omega(dx,dy)\Bigr]\,.
+\end{equation*}
+For a fixed path, all factors except $\mathcal W_{I\cap J_0}(X)$ are determined by~$\omega$ and by the noise outside~$J_0$, and $\mathcal W_{I\cap J_0}(X)$ has conditional mean one. Averaging over the noise during~$J_0$ leaves $\bar\P_*[E]$. For $k$ removals~\eqref{e.change} follows by induction, since each ratio is a function of the noise and of~$\omega$. So bounds on the moments of~$\Xi$ compare the probabilities of such events under the two laws.
+
+\paragraph{The idea of the proof.} Given $\omega$ and the noise outside~$J_0$, by~\eqref{e.moments} the second moment of~$\Xi$ is an average over two independent copies $X,X'$ of the path with the law~$\bar\P$:
+\begin{equation*}
+\E\bigl[\Xi^2\,\big|\,\omega,\text{ the noise outside }J_0\bigr]=\iint\exp\Bigl(\int_{I\cap J_0}w(X_r-X'_r)\,dr\Bigr)\,\bar\P(dX)\,\bar\P(dX')\,.
+\end{equation*}
+Given the positions of the two copies at the ends of~$J_0$, Lemma~\ref{l.moments} bounds the mean of the integrand over the two bridges in between by $C\ell(z)\,\ell(z')$, where $z$ and~$z'$ are the differences of the two copies at the two ends of~$J_0$, and $\ell=\ell_{|J|/4}$ is the logarithm of Lemma~\ref{l.moments}(iii). This is large if the two copies are close at an end of~$J_0$. So we have to show that two copies of the path are rarely close there, and this depends on the noise in $J\setminus J_0$, which the path has seen. We reveal the noise in~$J$ from its two ends towards~$J_0$, in steps that double the length revealed. Let $\Lambda_r$ be the mean of $\ell_r(z)^2+\ell_r(z')^2$ for two copies of the path at the times at distance~$r$ from the two ends of~$J$, given $\omega$, the noise outside~$J$ and the noise revealed so far. The proof rests on the contraction, for large~$m$,
+\begin{equation*}
+\E\bigl[\Lambda_{2r}^m\,\big|\,\omega,\text{ the noise outside $J$ and within distance $r$ of its ends}\bigr]\leq C(m)+\tfrac12\Lambda_r^m\,.
+\end{equation*}
+It holds with the same constant at every step, so the number of steps, which grows like $\log(|J|/\eps^2)$ as $\eps\to0$, does not matter. At the first step, when $r\leq\eps^2$, we have $\ell_r=1$ and $\Lambda_r=2$.
+
+\begin{lemma}[Switching off the noise during a short time]\label{l.removal}
+Assume~\eqref{e.window.one}, on the plane or on a torus, and let $0<p<\infty$. The ratio~$\Xi$ of every removal satisfies
+\begin{equation}\label{e.removal}
+\E\bigl[\Xi^2\bigr]+\E\bigl[\Xi^{-p}\bigr]\leq C(p)\,,
+\end{equation}
+and for the removal of the middle half of~$J$ the same holds conditionally on~$\mathcal F_J$. If $\bar\P_*$ is the joint law after $k$ successive removals, and the event~$E$ is determined by the path, by~$\omega$ and by the noise that has not been removed, then
+\begin{equation*}
+\bar\P_*[E]\leq C(k)\,\P_*[E]^{2^{-k}}\,,\qquad\P_*[E]\leq C(k)\,\bar\P_*[E]^{2^{-k}}\,.
+\end{equation*}
+The bounds~\eqref{e.removal} also hold, uniformly in $x_0\in\R^2$, if the factor $e^{-|X_\tau-x_0|^2/2}$ is inserted in both integrals over paths in the definition of~$\Xi$, at one time~$\tau$ that is the midpoint of~$J$ or lies outside the interior of~$J$. For the stationary start, $J$ denotes $[-t_0/2,3t_0/2]$ here.
+\end{lemma}
+
+\begin{proof}
+We follow the idea above. Step~4 bounds the second moment of~$\Xi$ by the closeness~$\Lambda_a$ of two copies of the path at the ends of~$J_0$, and Steps 1 to~3 bound the moments of~$\Lambda_a$ by doubling. In each doubling the squared gain~$Q_r^2$ of the step cancels the normalisation of the new law of the path.
+
+\emph{Step 1: the law of the path near~$J$.} Shift time so that $J=[0,4a]$ with $0<a\leq1$. Then $J_0=[a,3a]$, and its midpoint is~$2a$. For $0<r\leq a$ let $\mathcal F_r$ be the $\sigma$-field generated by~$\mathcal F_J$ and by the noise during $[0,r]\cup[4a-r,4a]$, and let $P_r$ be the law of the path with the noise during $(r,4a-r)$ switched off:
+\begin{equation*}
+P_r(dX)=\frac1{Z_r}\,\mathcal W_{I_r}(X)\,\P^{x,y}_{s,t}(dX)\,\omega(dx,dy)\,,\qquad I_r=(I\cap[s,t])\setminus(r,4a-r)\,,
+\end{equation*}
+with the inserted factor, if there is one, and with the normalisation~$Z_r$, which is determined by~$\mathcal F_r$. Given~$\mathcal F_r$, the numerator of~$\Xi$, with the inserted factor, has the conditional mean~$Z_r$ and, by~\eqref{e.moments}, a conditional second moment at most $e^{4aw(0)}Z_r^2$. The numerator is at most $e^{G^I_{s,t}[\omega]}<\infty$. If $Z_r$ were infinite with positive probability, the Paley--Zygmund inequality, applied with $\mathcal W_{I_r}\wedge N$ in place of~$\mathcal W_{I_r}$ and $N\to\infty$, would make the numerator infinite with positive probability. So $0<Z_r<\infty$ almost surely. Under~$P_r$, given the positions at the times $r$ and $4a-r$, the path in between is a Brownian bridge, weighted at its midpoint~$2a$ by the inserted factor if there is one.
+
+For two independent paths $X,X'$ with the law~$P_r$ let $z=X_r-X'_r$ and $z'=X_{4a-r}-X'_{4a-r}$ be their differences at the times at distance~$r$ from the ends of~$J$. With the function~$\ell_r$ of Lemma~\ref{l.moments}(iii) let
+\begin{equation*}
+\Lambda_r=\iint\bigl(\ell_r(z)^2+\ell_r(z')^2\bigr)\,P_r(dX)\,P_r(dX')\,.
+\end{equation*}
+It measures how close two copies of the path are at these times, on the scale~$\sqrt r$. Always $\Lambda_r\geq2$, with equality if $r\leq\eps^2$. The denominator of~$\Xi$ is~$Z_a$, so
+\begin{equation*}
+\Xi=\int\mathcal W_{I\cap[a,3a]}(X)\,P_a(dX)\,.
+\end{equation*}
+For $r\leq a/2$ the passage from~$\mathcal F_r$ to~$\mathcal F_{2r}$ reveals the noise during the times $I\cap([r,2r]\cup[4a-2r,4a-r])$. Let $\mathcal W^{(r)}(X)$ be the weight of~$X$ during these times, and
+\begin{equation*}
+Q_r=\int\mathcal W^{(r)}(X)\,P_r(dX)\,,\qquad\text{so that}\qquad P_{2r}(dX)=\frac{\mathcal W^{(r)}(X)}{Q_r}\,P_r(dX)\,.
+\end{equation*}
+Given $\mathcal F_r$, $\log Q_r=\log Z_{2r}-\log Z_r$ is the gain of one step, for the fixed law~$P_r$ and the new noise, which is independent of~$\mathcal F_r$.
+
+\emph{Step 2: one doubling.} Let $r\leq a/2$ and $m\geq1$. We show
+\begin{equation*}
+\E\bigl[Q_r^2\,\Lambda_{2r}^m\,\big|\,\mathcal F_r\bigr]\leq C(m)\,\Lambda_r\,.
+\end{equation*}
+The factor $Q_r^2$ cancels the two normalisations of $P_{2r}\otimes P_{2r}$. Indeed, $\Lambda_{2r}$ is an average over $P_{2r}\otimes P_{2r}$, so by Jensen's inequality and $(\ell^2+\ell'^2)^m\leq2^{m-1}(\ell^{2m}+\ell'^{2m})$,
+\begin{multline*}
+Q_r^2\,\Lambda_{2r}^m\leq2^{m-1}\iint\mathcal W^{(r)}(X)\,\mathcal W^{(r)}(X')\\
+\times\bigl(\ell_{2r}(X_{2r}-X'_{2r})^{2m}+\ell_{2r}(X_{4a-2r}-X'_{4a-2r})^{2m}\bigr)\,P_r(dX)\,P_r(dX')\,.
+\end{multline*}
+We average over the new noise with~\eqref{e.moments}, and use $w\geq0$ to replace the times in~$I$ by the full intervals:
+\begin{multline*}
+\E\bigl[Q_r^2\,\Lambda_{2r}^m\,\big|\,\mathcal F_r\bigr]\leq2^{m-1}\iint\exp\Bigl(\int_{[r,2r]\cup[4a-2r,4a-r]}w(X_q-X'_q)\,dq\Bigr)\\
+\times\bigl(\ell_{2r}(X_{2r}-X'_{2r})^{2m}+\ell_{2r}(X_{4a-2r}-X'_{4a-2r})^{2m}\bigr)\,P_r(dX)\,P_r(dX')\,.
+\end{multline*}
+Fix the positions of both copies at the times $r$, $2a$ and $4a-r$, and let $u=X_{2a}-X'_{2a}$. Then $X-X'$ is, on $[r,2a]$, a bridge of the motion with generator~$\Delta$ from~$z$ to~$u$, of duration $h=2a-r\geq3r$, and on $[2a,4a-r]$, run backwards in time, an independent bridge from~$z'$ to~$u$. Each of the two terms of the integrand is a product of a function of the first bridge on its first~$r$ units of time and a function of the second bridge on its first $r$ units of time. We compare a bridge with a motion with a drift. Let $\alpha=(u-z)/h$, and let $Z$ be the motion with generator $\Delta+\alpha\cdot\nabla$ started at~$z$. Conditioned on $Z_h=u$ it is the bridge, and up to the time~$r$ the law of the bridge has the density
+\begin{equation*}
+\frac{p_{2(h-r)}\bigl(u-Z_r-\alpha(h-r)\bigr)}{p_{2h}(0)}\leq\frac{p_{2(h-r)}(0)}{p_{2h}(0)}=\frac h{h-r}\leq\frac32
+\end{equation*}
+with respect to the law of~$Z$. By the Feynman--Kac formula the potential along~$Z$ gives the kernel~$k_r$ of $e^{r(\Delta+\alpha\cdot\nabla+w)}$, so the factor of the first bridge is at most
+\begin{equation*}
+\frac32\int k_r(z,y)\,\ell_{2r}(y)^{2m}\,dy\leq C(m)\,\ell_r(z)\,.
+\end{equation*}
+For the inequality write $\ell_{2r}^{2m}=1+(\ell_{2r}^{2m}-1)$. The constant one contributes at most $C\ell_r(z)$ by the $L^1$ bound of Lemma~\ref{l.moments}(iii), uniformly in the drift. The function $\ell_{2r}^{2m}-1$ vanishes outside the disks of radius $\sqrt{2r}\leq1$ about the points of $L\Z^2$, and its $L^2$ norm on the torus is at most $(2r\int_{|y|<1}(1+\log(1/|y|))^{4m}\,dy)^{\nf12}=C(m)\sqrt r$. So its contribution is at most the $L^2$ bound $C\ell_r(z)/\sqrt r$ times $C(m)\sqrt r$. In the same way the factor of the second bridge is at most $(3/2)\int k_r(z',y)\,dy\leq C\ell_r(z')$, and the same bounds hold with the roles of the two ends exchanged. Since $\ell_r(z)\ell_r(z')\leq(\ell_r(z)^2+\ell_r(z')^2)/2$, integrating over the positions gives the claim.
+
+\emph{Step 3: the iteration.} Since $\Lambda_{2r}\geq2$, Step~2 with $m=1$ gives $\E[Q_r^2\,|\,\mathcal F_r]\leq C\Lambda_r$. Given~$\mathcal F_r$, $Q_r$ is the exponential of a gain for the deterministic law~$P_r$ and the new noise, so Lemma~\ref{l.moments}(i) gives $\E[Q_r^{-2}\,|\,\mathcal F_r]\leq C\Lambda_r^{C}$. By the Cauchy--Schwarz inequality and Step~2 with~$2m$,
+\begin{equation*}
+\E\bigl[\Lambda_{2r}^m\,\big|\,\mathcal F_r\bigr]\leq\E\bigl[Q_r^{-2}\,\big|\,\mathcal F_r\bigr]^{\nf12}\,\E\bigl[Q_r^2\Lambda_{2r}^{2m}\,\big|\,\mathcal F_r\bigr]^{\nf12}\leq C(m)\,\Lambda_r^{C}\,,
+\end{equation*}
+with an exponent~$C$ that does not depend on~$m$. For $m\geq2C$, Young's inequality gives $C(m)\Lambda^{C}\leq C'(m)+\nf12\Lambda^m$, and so
+\begin{equation*}
+\E\bigl[\Lambda_{2r}^m\,\big|\,\mathcal F_r\bigr]\leq C'(m)+\tfrac12\Lambda_r^m\,.
+\end{equation*}
+Let $k\geq0$ be the least integer with $r_0=2^{-k}a\leq\eps^2$, so that $\Lambda_{r_0}=2$. Taking conditional expectations given~$\mathcal F_J$ at the times $r_0,2r_0,\dots,a$,
+\begin{equation*}
+\E\bigl[\Lambda_a^m\,\big|\,\mathcal F_J\bigr]\leq C'(m)\Bigl(1+\frac12+\frac14+\cdots\Bigr)+2^{-k}\,2^m\leq2C'(m)+2^m\,,
+\end{equation*}
+whatever the number~$k$ of doublings. By H\"older's inequality the same holds for all $m\geq1$.
+
+\emph{Step 4: the middle half.} We show
+\begin{equation*}
+\E\bigl[\Xi^2\,\big|\,\mathcal F_a\bigr]\leq C\Lambda_a\,,\qquad\E\bigl[\Xi^{-p}\,\big|\,\mathcal F_a\bigr]\leq C(p)\,\Lambda_a^{C(p)}\,.
+\end{equation*}
+By Step~3 this gives~\eqref{e.removal} conditionally on~$\mathcal F_J$. The second bound follows from the first by Lemma~\ref{l.moments}(i), since~$P_a$ is fixed given~$\mathcal F_a$. For the first, $\E[\Xi^2\,|\,\mathcal F_a]$ is at most the average over $P_a\otimes P_a$ of $\exp(\int_a^{3a}w(X_q-X'_q)\,dq)$, by~\eqref{e.moments} and $w\geq0$. Fix the positions of both copies at the times $a$ and~$3a$, with the differences $z$ and~$z'$. Under~$P_a$ the midpoint~$X_{2a}$ of the bridge of duration~$2a$ is Gaussian with variance $\nf a2$ per coordinate, or with variance $a/(2+a)$ if the factor $e^{-|X_{2a}-x_0|^2/2}$ is inserted, by completing the square. So the difference~$u$ of the midpoints of the two copies is Gaussian, with some mean~$\bar u$ and a variance between $2a/(2+a)\geq2a/3$ and~$a$ per coordinate, and its density is at most
+\begin{equation*}
+\frac3{4\pi a}\,e^{-|u-\bar u|^2/(2a)}=12\pi a\;p_{2a}(u-\bar u)^2\,.
+\end{equation*}
+Given the positions at the times $a,2a,3a$, the difference $X-X'$ consists of two independent bridges of the motion with generator~$\Delta$, from~$z$ to~$u$ on $[a,2a]$ and from~$z'$ to~$u$ on $[2a,3a]$ run backwards. The motion from~$z$ with the drift $\alpha=(\bar u-z)/a$ has the density $p_{2a}(u-\bar u)$ at~$u$ at the time~$a$, and conditioned to end at~$u$ it is the bridge. By the Feynman--Kac formula the mean of $\exp(\int_a^{2a}w(X_q-X'_q)\,dq)$ over the first bridge is therefore $k^\alpha_a(z,u)/p_{2a}(u-\bar u)$, where $k^\alpha_a$ is the kernel of $e^{a(\Delta+\alpha\cdot\nabla+w)}$ on the plane, not summed over the periods. The same holds for the second bridge with $\alpha'=(\bar u-z')/a$. The two denominators cancel the square in the bound on the density of~$u$, and the Cauchy--Schwarz inequality and Lemma~\ref{l.moments}(iii) give
+\begin{equation*}
+12\pi a\int k^\alpha_a(z,u)\,k^{\alpha'}_a(z',u)\,du\leq12\pi a\,\|k^\alpha_a(z,\cdot)\|_{L^2}\,\|k^{\alpha'}_a(z',\cdot)\|_{L^2}\leq C\,\ell_a(z)\,\ell_a(z')\,,
+\end{equation*}
+since on the torus the $L^2$ norm on the plane is at most the $L^2$ norm of the sum over the periods. Integrating over the positions gives $\E[\Xi^2\,|\,\mathcal F_a]\leq C\Lambda_a$.
+
+\emph{Step 5: the stationary start.} Let $H_{-t_0/2}$ have the law~$\mu$, independent of the noise after the time $-\nf{t_0}2$, and let $H_0$ be the solution at time zero. By stationarity $H_0$ has the law~$\mu$ up to an additive constant, independently of the noise after time zero, and the constant cancels in~$\Xi$. By~\eqref{e.HC} and composition,
+\begin{equation*}
+\int K^{I}_{0,t+b}(x,y)\,e^{H_0(x)}\,dx=\int K^{[-t_0/2,0]\cup I}_{-t_0/2,t+b}(x,y)\,e^{H_{-t_0/2}(x)}\,dx\qquad\text{for }I=[0,t]\text{ and }I=[t_0,t]\,.
+\end{equation*}
+So $\Xi$ is the ratio of the removal of $[0,t_0]$ from the times $[-t_0/2,t]$, on the time interval $[-t_0/2,t+b]$, for the law of ends with the density proportional to $p_{t+b+t_0/2}(y-x)\,e^{H_{-t_0/2}(x)}$ and the end~$y$. Now $[0,t_0]$ is the middle half of $J=[-t_0/2,3t_0/2]$, which has length $2t_0\leq4$ and lies in $[-t_0/2,t+b]$, since $3t_0/2\leq t+1\leq t+b$. The law of the ends depends only on $H_{-t_0/2}$, which is independent of the noise during~$J$. Steps 1 to~4 apply, with the same inserted factor.
+
+\emph{Step 6: comparison of laws.} By~\eqref{e.change} for one removal and the Cauchy--Schwarz inequality,
+\begin{equation*}
+\bar\P_*[E]=\E_*\bigl[\Xi\,\indc_E\bigr]\leq\E\bigl[\Xi^2\bigr]^{\nf12}\,\P_*[E]^{\nf12}\,,\qquad\P_*[E]=\E_*\bigl[\Xi^{-\nf12}\,\Xi^{\nf12}\,\indc_E\bigr]\leq\E\bigl[\Xi^{-1}\bigr]^{\nf12}\,\bar\P_*[E]^{\nf12}\,.
+\end{equation*}
+An event that is determined by the path, by~$\omega$ and by the noise that remains after all $k$ removals is admissible at each of them. Applying the two inequalities $k$ times, with~\eqref{e.removal}, gives the powers~$2^{-k}$.
+\end{proof}
+
+\subsection{Rough bounds}\label{s.products.rough}
+
+Let $G=G_{s,t}(x,y)$ with $t-s\geq2$. Switching off, one after the other, the noise during at most $\lceil t-s-2\rceil$ pieces of time of length at most one writes~$G$ as a sum of logarithms of ratios, each of order one by Lemma~\ref{l.removal}; this bounds the mean. Switching off the noise during each piece alone bounds its contribution to the Efron--Stein inequality, and the variance is at most of order $t-s$. On the plane, Theorem~\ref{t.A} says that the fluctuations are smaller than $\sqrt{t-s}$ by a power of $t-s$.
+
+\begin{lemma}[Rough bounds]\label{l.rough}
+Assume~\eqref{e.window.one}, on the plane or on a torus, and let $1\leq p<\infty$. For $t-s\geq2$ and $x,y\in\R^2$
+\begin{equation*}
+-C(t-s)\leq\E\bigl[G_{s,t}(x,y)\bigr]\leq0\,,\qquad\bigl\|G_{s,t}(x,y)-\E[G_{s,t}(x,y)]\bigr\|_p\leq C(p)\sqrt{t-s}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Divide $[s+1,t-1]$ into $k=\lceil t-s-2\rceil$ intervals of length at most one, with $k=0$ if $t-s=2$. Each of them is the middle half of the interval of twice its length with the same centre, which lies in $[s,t]$. Switching off the noise during these intervals one after the other ends with the kernel without noise, whose gain is zero. So $G=\sum_{i\leq k}\log\Xi_i$, where $\Xi_i$ is the ratio of the $i$-th removal. Since $(\log u)^2\leq2(u+u^{-1})$, each term has a bounded second moment by~\eqref{e.removal}, and $\E[G]\geq-Ck$. By Jensen's inequality $\E[G]\leq\log\E[e^G]=0$.
+
+The gain~$G$ is a function of the noise during the $k$ intervals, which are independent. Let $\Var_i$ denote the variance over the noise during the $i$-th interval, given the noise during the others. Switching off the noise during the $i$-th interval alone, with the ratio~$\Xi'_i$, writes $G$ as $\log\Xi'_i$ plus a gain that does not depend on the noise during this interval. So $\Var_i[G]=\Var_i[\log\Xi'_i]$, and by the Efron--Stein inequality~\cite{EfronStein} and~\eqref{e.removal}
+\begin{equation*}
+\Var[G]\leq\sum_{i\leq k}\E\bigl[\Var_i[G]\bigr]\leq\sum_{i\leq k}\E\bigl[(\log\Xi'_i)^2\bigr]\leq Ck\leq C(t-s)\,.
+\end{equation*}
+Hence $A=1+\Var[G]^{\nf12}\leq C\sqrt{t-s}$, and Lemma~\ref{l.tails} gives $\|G-\E[G]\|_p\leq C(p)A\leq C(p)\sqrt{t-s}$.
+\end{proof}
+
+\subsection{Cutting and joining}\label{s.products.cuts}
+
+We compare the gain $G_{s,t}(x,y)$ of~\eqref{e.G}, with its path~$Y$, with the gains of the pieces of $[s,t]$ between intermediate times, the \emph{cuts}. Without the noise near the cuts, the kernel is an integral of products of the kernels of the pieces. The whole gains at least as much as pieces joined at prescribed points, up to the logarithm of the density of the bridge at these points and a term of order one per cut. Pieces joined along the path~$Y$ have in the mean at least the height of the whole, up to the logarithm of a density at each cut. We first explain this for one cut.
+
+\paragraph{One cut.} Let $s<r<t$ with $r-s\geq2$ and $t-r\geq2$, and let $\mathcal R$ be the $\sigma$-field of the noise during $[s+1,r-1]\cup[r+1,t-1]$. Given~$\mathcal R$, we average over the noise during $[r-1,r+1]$. For each path its weight has mean one, and the bridge splits at the time~$r$ into two independent bridges. So
+\begin{equation*}
+\E\bigl[e^{G_{s,t}(x,y)}\,\big|\,\mathcal R\bigr]=\int q_0(z)\,e^{G_{s,r}(x,z)}\,e^{G_{r,t}(z,y)}\,dz\,,\qquad q_0(z)=\frac{p_{r-s}(z-x)\,p_{t-r}(y-z)}{p_{t-s}(y-x)}\,,
+\end{equation*}
+where $q_0$ is the density of~$X_r$ under the bridge~$\P^{x,y}_{s,t}$. In terms of kernels, $\E[K_{s,t}(x,y)\,|\,\mathcal R]=\int K_{s,r}(x,z)\,K_{r,t}(z,y)\,dz$ is the kernel without the noise during $[r-1,r+1]$. The quotient $\Xi=e^{G_{s,t}(x,y)}/\E[e^{G_{s,t}(x,y)}\,|\,\mathcal R]$ is the ratio of the removal of the middle half of $[r-2,r+2]$, and $\log\Xi$ is of order one by Lemma~\ref{l.removal}.
+
+To \emph{join}, we bound the integral over~$z$ from below by its part near a chosen point~$x_1$. By~\eqref{e.convex}, the logarithm of the integrand plus~$|z|^2$ is a convex function of~$z$, since $z$ is an end of two pieces. Jensen's inequality on the unit square centred at~$x_1$, on which the mean of $|z-x_1|^2$ is~$\nf16$, gives
+\begin{equation*}
+G_{s,t}(x,y)\geq G_{s,r}(x,x_1)+G_{r,t}(x_1,y)+\log q_0(x_1)-\frac16+\log\Xi\,.
+\end{equation*}
+The term $\log q_0(x_1)$ is the price for prescribing the position at the time~$r$. For the midpoint $r=(s+t)/2$ and $x_1=(x+y)/2$ it is $-\log(\pi(t-s)/2)$, minus the logarithm of the area over which the bridge spreads at that time. Joining instead through the free units of time next to~$r$, by $\int p_1(z-a)\,p_1(b-z)\,dz=p_2(b-a)\geq\pi\,p_1(x_1-a)\,p_1(b-x_1)$, gives $\log\pi$ in place of~$-\nf16$, as in~\eqref{e.join.sketch}.
+
+To \emph{cut} along the path, let $q$ be a probability density on~$\R^2$ that is a function of the noise in~$\mathcal R$. The identity~\eqref{e.cut} below says
+\begin{equation*}
+\E_*\Bigl[\frac q{q_0}(Y_r)\,\exp\bigl(G_{s,t}(x,y)-G_{s,r}(x,Y_r)-G_{r,t}(Y_r,y)\bigr)\Bigm|\mathcal R\Bigr]=1\,.
+\end{equation*}
+By Jensen's inequality, and since $\log q_0(z)+G_{s,r}(x,z)+G_{r,t}(z,y)=H_{s,r}(x,z)+H_{r,t}(z,y)-\log p_{t-s}(y-x)$,
+\begin{equation*}
+\E_*\bigl[H_{s,r}(x,Y_r)+H_{r,t}(Y_r,y)\bigr]\geq\E\bigl[H_{s,t}(x,y)\bigr]+\E_*\bigl[\log q(Y_r)\bigr]\,.
+\end{equation*}
+For a Gaussian density~$q$ centred on the straight line from $(s,x)$ to~$(t,y)$, with the variance $(t-s)A$ per coordinate, Lemma~\ref{l.paths} bounds the last term below by $-C(1+\log((t-s)A))$, as in~\eqref{e.cut.sketch}.
+
+\begin{lemma}[Cutting and joining]\label{l.cuts}
+Let $k\geq1$, let $s=r_0<r_1<\dots<r_{k+1}=t$ with $r_j-r_{j-1}\geq2$, and let $x,y\in\R^2$, on the plane or on a torus. Let $q_0$ be the density of $(X_{r_1},\dots,X_{r_k})$ under the bridge~$\P^{x,y}_{s,t}$, and let $\mathcal R$ be the $\sigma$-field of the noise during $\bigcup_j[r_{j-1}+1,r_j-1]$. With $z_0=x_0=x$ and $z_{k+1}=x_{k+1}=y$,
+\begin{equation*}
+\E\bigl[e^{G_{s,t}(x,y)}\,\big|\,\mathcal R\bigr]=\int q_0(z)\prod_{j=1}^{k+1}e^{G_{r_{j-1},r_j}(z_{j-1},z_j)}\,dz\,,
+\end{equation*}
+and for every probability density~$q$ on $(\R^2)^k$ that is a function of the noise in~$\mathcal R$
+\begin{equation}\label{e.cut}
+\E_*\Bigl[\frac q{q_0}(Y_{r_1},\dots,Y_{r_k})\,\exp\Bigl(G_{s,t}(x,y)-\sum_{j=1}^{k+1}G_{r_{j-1},r_j}(Y_{r_{j-1}},Y_{r_j})\Bigr)\Bigm|\mathcal R\Bigr]=1\,.
+\end{equation}
+Let $\Xi=e^{G_{s,t}(x,y)}/\E[e^{G_{s,t}(x,y)}\,|\,\mathcal R]$. For all $x_1,\dots,x_k\in\R^2$
+\begin{equation}\label{e.join}
+G_{s,t}(x,y)\geq\sum_{j=1}^{k+1}G_{r_{j-1},r_j}(x_{j-1},x_j)+\log q_0(x_1,\dots,x_k)-\frac k6+\log\Xi\,.
+\end{equation}
+Under~\eqref{e.window.one}, $\E[|\log\Xi|]\leq Ck$ and $\P[|\log\Xi|>z]\leq Ck\,e^{-z/k}$ for $z\geq0$.
+\end{lemma}
+
+\begin{proof}
+Multiplying the law of the path by $e^{G_{s,t}(x,y)}$ removes its normalisation and gives both identities. The convexity~\eqref{e.convex} on unit squares gives~\eqref{e.join}.
+
+\emph{Step 1: the identities.} Let $\varphi\geq0$ be a function on $(\R^2)^k$ that is determined by the noise in~$\mathcal R$. By~\eqref{e.Y},
+\begin{equation*}
+\E_*\bigl[e^{G_{s,t}(x,y)}\,\varphi(Y_{r_1},\dots,Y_{r_k})\,\big|\,W\bigr]=\E^{x,y}_{s,t}\bigl[\mathcal W_{[s+1,t-1]}(X)\,\varphi(X_{r_1},\dots,X_{r_k})\bigr]\,.
+\end{equation*}
+We average over the noise during the times $[r_j-1,r_j+1]$, $1\leq j\leq k$, which is independent of~$\mathcal R$. For each path its weight has mean one. Given the positions~$z$ at the cuts, the bridge consists of independent bridges between consecutive cuts. So
+\begin{equation*}
+\E_*\bigl[e^{G_{s,t}(x,y)}\,\varphi(Y_{r_1},\dots,Y_{r_k})\,\big|\,\mathcal R\bigr]=\int\varphi(z)\,q_0(z)\prod_{j=1}^{k+1}e^{G_{r_{j-1},r_j}(z_{j-1},z_j)}\,dz\,.
+\end{equation*}
+For $\varphi=1$ this is the first identity. For $\varphi(z)=q(z)\,q_0(z)^{-1}\prod_je^{-G_{r_{j-1},r_j}(z_{j-1},z_j)}$ the right side is $\int q=1$, and this is~\eqref{e.cut}.
+
+\emph{Step 2: joining.} Let $g(z)$ be the integrand of the first identity. Since $q_0(z)$ is the product of the heat kernels of the pieces divided by $p_{t-s}(y-x)$,
+\begin{equation*}
+g(z)=\frac1{p_{t-s}(y-x)}\prod_{j=1}^{k+1}e^{H_{r_{j-1},r_j}(z_{j-1},z_j)}\,.
+\end{equation*}
+By~\eqref{e.convex} the function $\log g(z)+\sum_{j=1}^k|z_j|^2$ is convex, since each~$z_j$, $1\leq j\leq k$, is an end of two pieces. Let $Z$ be uniform on the product of the unit squares centred at $x_1,\dots,x_k$, which has volume one. Restricting the integral to this product, and applying Jensen's inequality to the logarithm and then to the convex function,
+\begin{equation*}
+\log\E\bigl[e^{G_{s,t}(x,y)}\,\big|\,\mathcal R\bigr]\geq\log\E[g(Z)]\geq\E[\log g(Z)]\geq\log g(x_1,\dots,x_k)-\E\bigl[|Z-(x_1,\dots,x_k)|^2\bigr]\,,
+\end{equation*}
+where the expectation is over~$Z$, and the last term is $k$ times the mean square distance $\nf16$ of a uniform point of a unit square from its centre. Adding $\log\Xi=G_{s,t}(x,y)-\log\E[e^{G_{s,t}(x,y)}\,|\,\mathcal R]$ gives~\eqref{e.join}.
+
+\emph{Step 3: the ratio.} Switch off successively the noise during the middle halves $[r_j-1,r_j+1]$ of the intervals $[r_j-2,r_j+2]\subset[s,t]$, $1\leq j\leq k$. The noise that remains is the noise in~$\mathcal R$, and by~\eqref{e.products.weight} the exponential of the gain that remains is $\E[e^{G_{s,t}(x,y)}\,|\,\mathcal R]$. So $\Xi$ is the product of the $k$ ratios. Under~\eqref{e.window.one}, Lemma~\ref{l.removal} gives $\E[e^{|\log\Xi_j|}]\leq\E[\Xi_j+\Xi_j^{-1}]\leq C$ for the $j$-th ratio~$\Xi_j$. Summing the first moments gives $\E[|\log\Xi|]\leq Ck$, and since $|\log\Xi|>z$ forces $|\log\Xi_j|>z/k$ for some~$j$, $\P[|\log\Xi|>z]\leq Ck\,e^{-z/k}$.
+\end{proof}
+
+\subsection{The stationary height over bounded times}\label{s.products.input}
+
+Let $H_0$ be the stationary height on a torus of side $L\geq8$ (Section~\ref{s.setting}), let $H_t$ be the solution that starts from it, and let $Y$ be the path of the smoothed height $F_b(H_t,y)$ of~\eqref{e.F}, whose gain is~\eqref{e.products.gainF}. We show that over bounded times nothing large happens: the smoothed stationary height grows at most like~$r^{\nf34}$ over the distance~$r$, the smoothed height changes by a bounded amount during a bounded time, and the path stays at a bounded distance from its end. The constants do not depend on~$L$. Proposition~\ref{p.stationary} improves the first bound to the scale~$A(t)$ over the distance~$\rr(t)$.
+
+\paragraph{The idea.} Let the stationary height run for the time $T=r^{\nf54}$. By~\eqref{e.HC}, $F_1(H_T,y)$ is the logarithm of an integral of $e^{H_0}$ against the kernel over the time $T+1$. The heat kernel penalises starting points at the distance~$r$ by the parabola $r^2/T=r^{\nf34}$, while the gains over the time~$T$ fluctuate by at most $\sqrt T=r^{\nf58}$, by Lemma~\ref{l.rough}, which is a smaller power. So for $|y|\leq r$ one disk of starting points carries at least half of the integrals for $F_1(H_T,y)$ and for $F_1(H_T,0)$, and on it the logarithms of the two kernels differ by terms of order~$r^{\nf34}$. The initial height cancels in the difference. Since $H_T$ has the law of~$H_0$ modulo constants, this bounds the growth of the stationary height in terms of itself, with a power smaller than one, and the bound closes.
+
+\begin{lemma}[The stationary height over bounded times]\label{l.input}
+Assume~\eqref{e.window.one}, on a torus with $8\leq L<\infty$, and let $T_1\geq1$ and $0<p<\infty$. For $r\geq1$
+\begin{equation*}
+\Bigl\|\sup_{|x|\leq r}\bigl|F_1(H_0,x)-F_1(H_0,0)\bigr|\Bigr\|_p\leq C(p)\,r^{\nf34}\,,
+\end{equation*}
+and for $0\leq t\leq T_1$, $1\leq b\leq T_1$, $y\in\R^2$ and $z\geq1$ the path~$Y$ of $F_b(H_t,y)$ satisfies
+\begin{equation*}
+\bigl\|F_b(H_t,y)-F_1(H_0,y)\bigr\|_p\leq C(T_1,p)\,,\qquad\P_*\Bigl[\sup_{0\leq s\leq t+b}|Y_s-y|>z\Bigr]\leq C(T_1,p)\,z^{-p}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+It suffices to take $p\geq2$. The statements concern differences of heights, so we may add a constant to~$H_0$, and we choose it so that $F_1(H_0,0)=0$. Let $f(x)=F_1(H_0,x)$, and let
+\begin{equation*}
+B_p=\sup_{r\geq1}r^{-\nf34}\Bigl\|\sup_{|x|\leq r}|f(x)|\Bigr\|_p
+\end{equation*}
+be the best constant in the first bound. It is finite for a fixed~$L$, since $|f|$ is bounded by a constant that depends on~$L$: the heat kernel~$p_1$, summed over the periods, is bounded above and below by positive constants. We show $B_p\leq C(p)(1+B_p^{\nf{10}{11}})$, which gives $B_p\leq C(p)$. The exponent comes from Step~1, where the growth $r^{\nf34}\Lambda(|u|/r)^{\nf9{10}}$ that the first bound allows for the initial height is balanced against the parabola $|u|^2/T$ of the heat kernel. Fix $r\geq1$ and let $T=r^{\nf54}$, so that $r^2/T=r^{\nf34}$ and $\sqrt T=r^{\nf58}$.
+
+\emph{Step 1: the initial height seen by the heat kernel.} Let
+\begin{equation*}
+\Lambda=\sup_{x\in\R^2}\frac{|f(x)|}{r^{\nf34}(1+|x|/r)^{\nf9{10}}}\,.
+\end{equation*}
+Since $9/10>3/4$, summing over the disk of radius~$r$ and the dyadic annuli beyond it gives $\|\Lambda\|_p\leq CB_p\sum_{j\geq0}2^{(\nf34-\nf9{10})j}\leq CB_p$. We show
+\begin{equation}\label{e.products.heat}
+-\log s\leq F_s(H_0,0)\leq C\,r^{\nf34}\bigl(1+\Lambda^{\nf{20}{11}}\bigr)\qquad(1\leq s\leq4T)\,.
+\end{equation}
+For $s=1$ the upper bound holds since $F_1(H_0,0)=0$. For $s>1$, by the semigroup property $e^{F_s(H_0,0)}=\int p_{s-1}(u)\,e^{f(u)}\,du$. By Young's inequality with the exponents $20/9$ and~$20/11$, and since $r^{\nf34}/r^2=1/T\leq4/(s-1)$,
+\begin{equation*}
+f(u)\leq r^{\nf34}\Lambda\Bigl(1+\frac{|u|}r\Bigr)^{\nf9{10}}\leq\frac{|u|^2}{4(s-1)}+C\,r^{\nf34}\bigl(1+\Lambda^{\nf{20}{11}}\bigr)\,,
+\end{equation*}
+and $\int p_{s-1}(u)\,e^{|u|^2/(4(s-1))}\,du=2$. This gives the upper bound. For the lower one, $p_s\geq p_1/s$ for $s\geq1$, so $e^{F_s(H_0,0)}\geq e^{F_1(H_0,0)}/s=1/s$.
+
+\emph{Step 2: the gains for all pairs of ends.} Let $\bar G=\E[G_{0,T+1}(x,y)]$, which does not depend on $x,y$ by~\eqref{e.invariance}. We show that there is a random variable $\Theta\geq1$ with $\|\Theta\|_q\leq C(q)$ for every $q\geq1$ and
+\begin{equation}\label{e.products.allpairs}
+\bigl|G_{0,T+1}(x,y)-\bar G\bigr|\leq r^{\nf34}\,\Theta\,\Bigl(1+\frac{|x|}r\Bigr)\qquad(x\in\R^2,\ |y|\leq4r)\,.
+\end{equation}
+First let $x,y$ be points of the lattice~$\Z^2$, with $|y|\leq7r$. Let $\Theta_0$ be the supremum of the left side of~\eqref{e.products.allpairs} divided by $r^{\nf34}(1+|x|/r)$ over these points. By Lemma~\ref{l.rough}, $\|G_{0,T+1}(x,y)-\bar G\|_q\leq C(q)\sqrt{T+1}\leq C(q)\,r^{\nf58}$. Bounding the supremum by the sum, and using $\sum_{x\in\Z^2}(1+|x|/r)^{-q}\leq Cr^2$ and the $Cr^2$ choices of~$y$, we find for $q\geq32$
+\begin{equation*}
+\E\bigl[\Theta_0^q\bigr]\leq C(q)\,r^4\,\bigl(r^{\nf58-\nf34}\bigr)^q=C(q)\,r^{4-\nf q8}\leq C(q)\,.
+\end{equation*}
+To pass from the lattice to all points we use convexity. Let $\varphi$ be a function on~$\R^n$, $n\leq4$, such that $\varphi(v)+|v|^2/2$ is convex, let $v\in\R^n$, and let~$i$ be a nearest point of~$\Z^n$. Then $\psi(v')=\varphi(v')+|v'-i|^2/2$ is convex as well. Let $M$ be the largest value of~$|\varphi|$ at~$i$ and at the vertices of the cube $i+[-1,1]^n$, which lie within distance~$3$ of~$v$. On the cube $\psi\leq M+n/2$, by convexity, and $\psi(i)=\varphi(i)\geq-M$. Since $v$ and $2i-v$ lie in the cube,
+\begin{equation*}
+\varphi(v)\leq\psi(v)\leq M+\frac n2\,,\qquad\varphi(v)\geq\psi(v)-\frac n2\geq2\psi(i)-\psi(2i-v)-\frac n2\geq-3M-n\,.
+\end{equation*}
+By~\eqref{e.convex} this applies to $\varphi(x,y)=G_{0,T+1}(x,y)-\bar G$ with $n=4$. For $|y|\leq4r$ the vertices $(x',y')$ have $|y'|\leq4r+3\leq7r$ and $1+|x'|/r\leq4(1+|x|/r)$, so~\eqref{e.products.allpairs} holds with $\Theta=12\,\Theta_0+4$.
+
+\emph{Step 3: the starting points that matter.} Switch off the noise during $[0,1]$ at the start of the path of $F_1(H_T,y)$, with the ratio~$\Xi(y)$ of Section~\ref{s.products.removal} for $t_0=b=1$. The kernel that remains is $K_{0,T+1}(x,y)=p_{T+1}(y-x)\,e^{G_{0,T+1}(x,y)}$, so by~\eqref{e.HC}
+\begin{equation*}
+F_1(H_T,y)=\log\Xi(y)+\bar G+\log I(y)\,,\qquad I(y)=\int p_{T+1}(y-x)\,e^{G_{0,T+1}(x,y)-\bar G}\,e^{H_0(x)}\,dx\,.
+\end{equation*}
+For $|y|\leq4r$ we compare the integrand with a narrow and a wide Gaussian:
+\begin{equation*}
+e^{-Cr^{\nf34}\Theta^2}\,p_1(x)\leq p_{T+1}(y-x)\,e^{G_{0,T+1}(x,y)-\bar G}\leq e^{Cr^{\nf34}\Theta^2-c|x|^2/T}\,p_{4T}(x)\,.
+\end{equation*}
+Indeed $3|x|^2/4-3|y|^2\leq|x-y|^2\leq3|x|^2/2+3|y|^2$ and $|y|^2\leq16\,r^{\nf34}T$. The linear term in~\eqref{e.products.allpairs} is at most $c'|x|^2/T+C\,r^{\nf34}\Theta^2$ with a small~$c'$, since $r^{\nf34}/r^2=1/T$, and $\log(T+1)\leq Cr^{\nf34}$. The lower bound integrates against~$e^{H_0}$ to $e^{-Cr^{\nf34}\Theta^2}$, since $F_1(H_0,0)=0$. By the upper bound and~\eqref{e.products.heat} at $s=4T$, the starting points with $|x|>\varrho r$ contribute at most
+\begin{equation*}
+e^{Cr^{\nf34}\Theta^2-c\varrho^2r^2/T}\,e^{F_{4T}(H_0,0)}\leq\exp\Bigl(Cr^{\nf34}\bigl(\Theta^2+\Lambda^{\nf{20}{11}}\bigr)-c\varrho^2r^{\nf34}\Bigr)\,.
+\end{equation*}
+We choose $\varrho=C(\Theta+\Lambda^{\nf{10}{11}})$, with $C$ so large that this is at most half the lower bound. Then the starting points with $|x|\leq\varrho r$ carry at least half of the integral~$I(y)$, for every $|y|\leq4r$.
+
+\emph{Step 4: the bound closes.} Let $|x|\leq\varrho r$ and $|y|\leq4r$. The heat kernels satisfy $|\log p_{T+1}(y-x)-\log p_{T+1}(x)|\leq(2|x||y|+|y|^2)/(2T)\leq Cr^{\nf34}(1+\varrho)$, and by~\eqref{e.products.allpairs} the gains satisfy $|G_{0,T+1}(x,y)-G_{0,T+1}(x,0)|\leq2r^{\nf34}\Theta(1+\varrho)$. So on the disk the integrands of $I(y)$ and~$I(0)$ differ by at most the factor $e^{Cr^{\nf34}\Theta(1+\varrho)}$, and the disk carries at least half of each:
+\begin{equation*}
+|\log I(y)-\log I(0)|\leq C\,r^{\nf34}\,\Theta\,(1+\varrho)\,.
+\end{equation*}
+By Lemma~\ref{l.removal}, $\P[|\log\Xi(y)|>z]\leq\E[\Xi(y)+\Xi(y)^{-1}]\,e^{-z}\leq Ce^{-z}$. A union bound over the at most $Cr^2$ points of~$\Z^2$ in the disk of radius~$4r$ bounds the $L^p$ norm of the largest $|\log\Xi(y)|$ among them by $C(p)\log(2+r)\leq C(p)\,r^{\nf34}$. The function $y\mapsto F_1(H_T,y)+|y|^2/2$ is convex, being the logarithm of an integral of exponentials of affine functions of~$y$ by~\eqref{e.F}, so the interpolation of Step~2 with $n=2$ passes from these lattice points to all $|y|\leq r$. By stationarity $F_1(H_T,\cdot)-F_1(H_T,0)$ has the law of~$f$. With H\"older's inequality and Step~1 we obtain
+\begin{equation*}
+r^{-\nf34}\Bigl\|\sup_{|y|\leq r}|f(y)|\Bigr\|_p\leq C(p)\bigl(1+\|\Theta(1+\varrho)\|_p\bigr)\leq C(p)\bigl(1+\|\Theta\|_{2p}^2+\|\Theta\|_{11p}\|\Lambda\|_p^{\nf{10}{11}}\bigr)\leq C(p)\bigl(1+B_p^{\nf{10}{11}}\bigr)\,.
+\end{equation*}
+Taking the supremum over $r\geq1$ gives $B_p\leq C(p)(1+B_p^{\nf{10}{11}})$, and since $B_p$ is finite, $B_p\leq C(p)$. This is the first bound.
+
+\emph{Step 5: the starting point without noise.} By the invariance of~$\mu$ and of the noise under translations we may take $y=0$. With $r=T_1^{\nf45}$, the bound~\eqref{e.products.heat} and $\|\Lambda\|_q\leq CB_q\leq C(q)$ give $\|F_s(H_0,0)\|_q\leq C(T_1,q)$ for $1\leq s\leq4T_1$ and $q\geq1$. Let $1\leq s\leq2T_1$, and let
+\begin{equation*}
+m_s(x)=p_s(x)\,e^{H_0(x)-F_s(H_0,0)}
+\end{equation*}
+be the density~\eqref{e.F} for the height~$H_0$. Since $p_s(x)=2p_{2s}(x)\,e^{-|x|^2/(4s)}$,
+\begin{equation*}
+\int_{|x|>z}m_s(x)\,dx\leq2\exp\Bigl(F_{2s}(H_0,0)-F_s(H_0,0)-\frac{z^2}{8T_1}\Bigr)\,.
+\end{equation*}
+If $F_{2s}(H_0,0)-F_s(H_0,0)\leq z^2/(16T_1)$, this is at most $2e^{-z^2/(16T_1)}$. The opposite event has probability at most $C(T_1,q)z^{-q}$ by Markov's inequality. So
+\begin{equation*}
+\E\Bigl[\int_{|x|>z}m_s(x)\,dx\Bigr]\leq C(T_1,q)\,z^{-q}\qquad(z\geq1,\ q\geq1)\,.
+\end{equation*}
+
+\emph{Step 6: the change of the height.} By~\eqref{e.products.gainF}, $F_b(H_t,0)-F_{t+b}(H_0,0)$ is the gain for the law of ends with the density~$m_{t+b}$ and the end~$0$. We switch off all its noise. If $t>0$, we first switch off the noise at the start with $t_0=\min(t,1)$. If $t>1$, we then switch off the noise during the intervals of a partition of $[1,t]$ into at most~$T_1$ intervals of length at most one. Each of them is the middle half of the interval of twice its length with the same centre, which lies in $[\nf12,t+\nf12]\subset[0,t+b]$, and its noise is independent of~$H_0$ and of the noise outside it. At the end no noise is left, and the gain is zero. So $F_b(H_t,0)-F_{t+b}(H_0,0)$ is a sum of at most $T_1+1$ logarithms of ratios, and Lemma~\ref{l.removal} with $|\log u|^p\leq C(p)(u+u^{-1})$ bounds its $L^p$ norm by $C(T_1,p)$. With Step~5 at $s=t+b\leq2T_1$ and $F_1(H_0,0)=0$ this gives the second bound.
+
+\emph{Step 7: the path.} After all the removals of Step~6, the path, given~$H_0$, starts at a point with the density~$m_{t+b}$, and it is a Brownian bridge from there to $(t+b,0)$: the straight segment from its starting point to~$0$, plus a bridge from $0$ to~$0$. A one-dimensional bridge of duration~$\tau$ from $0$ to~$0$ exceeds $z\geq0$ with probability $e^{-2z^2/\tau}$, by reflection. So, with both signs of both coordinates and Step~5,
+\begin{equation*}
+\bar\P_*\Bigl[\sup_{0\leq s\leq t+b}|Y_s|>z\Bigr]\leq\E\Bigl[\int_{|x|>z/2}m_{t+b}(x)\,dx\Bigr]+4e^{-z^2/(4(t+b))}\leq C(T_1,q)\,z^{-q}\,.
+\end{equation*}
+The event is determined by the path. Lemma~\ref{l.removal}, with $k\leq T_1+1$ removals and $q=2^{T_1+1}p$, gives the third bound.
+\end{proof}
+
+\subsection{Three tools}\label{s.products.tools}
+
+The three lemmas of this subsection are general facts. Lemma~\ref{l.box} uses the first, for the largest of many errors at each dyadic level.
+
+\begin{lemma}[Chaining]\label{l.chaining}
+Let $\alpha,B\geq1$, $1\leq p<\infty$, $p'=p+\alpha^2$ and $a>0$. For $j\geq0$ let $X_{j,k}\geq0$, $k\leq n_j$, be random variables with $n_j\leq B\,2^{\alpha j}$ and $\|X_{j,k}\|_{p'}\leq B\,2^{-j/\alpha}a$, where a maximum over no terms is zero. Then $\|\sum_j\max_kX_{j,k}\|_p\leq C(\alpha,B,p)\,a$.
+\end{lemma}
+
+\begin{proof}
+Since $(\max_kX_{j,k})^{p'}\leq\sum_kX_{j,k}^{p'}$ and $p\leq p'$,
+\begin{equation*}
+\Bigl\|\max_kX_{j,k}\Bigr\|_p\leq\Bigl(\sum_{k\leq n_j}\E\bigl[X_{j,k}^{p'}\bigr]\Bigr)^{1/p'}\leq\bigl(B\,2^{\alpha j}\bigr)^{1/p'}B\,2^{-j/\alpha}a\leq B^2\,2^{-pj/(\alpha p')}a\,,
+\end{equation*}
+since $\alpha/p'-1/\alpha=(\alpha^2-p')/(\alpha p')=-p/(\alpha p')$. Minkowski's inequality sums these norms over~$j$, and the geometric series gives the constant.
+\end{proof}
+
+Proposition~\ref{p.contrast} uses the second, which replaces the noise outside a region by an independent copy, to make the heights at two distant points independent given the initial height.
+
+\begin{lemma}[Resampling]\label{l.resampling}
+Let $\mathcal H$ be a $\sigma$-field independent of the noise~$\xi$, let $\mathcal S$ be a measurable set in space-time, $\xi'$ a copy of~$\xi$ independent of $\sigma(\mathcal H,\xi)$, and $\tilde\xi=\xi$ on~$\mathcal S$, $\tilde\xi=\xi'$ off~$\mathcal S$. For $i\leq n$ let $0<M_i'\leq M_i$ be functions of~$\mathcal H$ and~$\xi$, where $M_i'$ depends on~$\xi$ only through its restriction to~$\mathcal S$. Let $U=\sum_i\pm\log M_i$, let $\tilde U$ be the same function of~$\mathcal H$ and~$\tilde\xi$, and $\varphi_i=\E[1-M_i'/M_i]$. Then
+\begin{equation*}
+\|U-\tilde U\|_2\leq4\sum_i\varphi_i^{\nf12}+2\Bigl(4\sum_i\varphi_i\Bigr)^{\nf14}\|U\|_4\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The smaller variable~$M_i'$ is the same for $\xi$ and~$\tilde\xi$, and we compare both $\log M_i$ and $\log\tilde M_i$ with it. With the lost fraction $\Phi_i=1-M_i'/M_i\in[0,1)$,
+\begin{equation*}
+\log M_i-\log\tilde M_i=\log(1-\tilde\Phi_i)-\log(1-\Phi_i)\,,
+\end{equation*}
+where the tilde denotes the same function of~$\mathcal H$ and~$\tilde\xi$. The pair $(\mathcal H,\tilde\xi)$ has the law of $(\mathcal H,\xi)$, so $\tilde\Phi_i$ has the law of~$\Phi_i$ and $\tilde U$ that of~$U$. We may assume that $\|U\|_4<\infty$: otherwise the right side is infinite, or all $\varphi_i$ vanish, all $\Phi_i$ and~$\tilde\Phi_i$ vanish almost surely, and $U=\tilde U$.
+
+On the event~$E$ that all $\Phi_i$ and $\tilde\Phi_i$ are at most~$\nf12$, the inequality $|\log(1-x)|\leq2x$ for $0\leq x\leq\nf12$ gives $|U-\tilde U|\leq2\sum_i(\Phi_i+\tilde\Phi_i)$. Since $\E[\Phi_i^2]\leq\E[\Phi_i]=\varphi_i$, the $L^2$ norm of the right side is at most $4\sum_i\varphi_i^{\nf12}$. By Markov's inequality $\P[E^c]\leq\sum_i\bigl(\P[\Phi_i>\nf12]+\P[\tilde\Phi_i>\nf12]\bigr)\leq4\sum_i\varphi_i$, and by H\"older's inequality
+\begin{equation*}
+\bigl\|(U-\tilde U)\,\indc_{E^c}\bigr\|_2\leq\|U-\tilde U\|_4\,\P[E^c]^{\nf14}\leq2\|U\|_4\Bigl(4\sum_i\varphi_i\Bigr)^{\nf14}\,.\qedhere
+\end{equation*}
+\end{proof}
+
+Proposition~\ref{p.lower} and Lemma~\ref{l.signal} use the first part of the third lemma, and Proposition~\ref{p.contrast} the second, for heights, which are nondecreasing functions of the noise.
+
+\begin{lemma}[Monotone functions of the noise]\label{l.covariance}
+Call a function~$f$ of the white noise~$\xi$ nondecreasing if $f(\xi+h)\geq f(\xi)$ almost surely for every nonnegative square integrable~$h$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $f,g$ are nondecreasing functions of~$\xi$, both square integrable, or $f$ integrable and $g$ bounded, then $\E[fg]\geq\E[f]\,\E[g]$.
+\item Let $U=U_1-U_2$ be a random function, where $U_1,U_2$ are independent and identically distributed given a $\sigma$-field~$\mathcal H$, and given~$\mathcal H$ all $U_1(y)$ are square integrable nondecreasing functions of one noise, the same for every~$y$, which is white under the conditional law. Then $\E[U(y)U(y')]\geq0$ whenever $U(y)U(y')$ is integrable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For finitely many independent Gaussian variables, nondecreasing square integrable functions of them are positively correlated, by Pitt's theorem~\cite{Pitt82}. We approximate the noise by its integrals over small cells,
+\begin{equation*}
+Y_Q=\xi(\indc_Q)\,,\qquad\text{so that adding }c\,\frac{\indc_Q}{|Q|}\text{ to }\xi\text{ adds }c\text{ to }Y_Q\,.
+\end{equation*}
+On the plane let the cells~$Q$ be the dyadic cubes of side $2^{-n}$ in $[-2^n,2^n]^3$; on the torus, the boxes in $[-2^n,2^n]\times[0,L)^2$ with the side $2^{-n}$ in time and $2^{-n}L$ in space. The $\sigma$-fields~$\mathcal G_n$ generated by the $Y_Q$ increase with~$n$ and generate that of~$\xi$. The rest $\xi-\sum_QY_Q\indc_Q/|Q|$ is independent of the vector~$Y$, and adding $c\indc_Q/|Q|$ to~$\xi$ does not change it. So $\E[f\,|\,\mathcal G_n]=\phi(Y)$, where $\phi(y+ce_Q)\geq\phi(y)$ for every cell~$Q$, with $e_Q$ the coordinate vector of~$Q$, every $c\geq0$ and almost every~$y$.
+
+To make~$\phi$ nondecreasing everywhere, we smooth it: for $\theta>0$ let $\phi_\theta(y)=\E[\phi(e^{-\theta}y+(1-e^{-2\theta})^{\nf12}Z)]$, with~$Z$ an independent copy of~$Y$. The law of the argument is absolutely continuous, so $\phi_\theta$ is nondecreasing in every coordinate. Since $e^{-\theta}Y+(1-e^{-2\theta})^{\nf12}Z$ has the law of~$Y$, $\E[\phi_\theta(Y)]=\E[\phi(Y)]$, and $\phi_\theta(Y)\to\phi(Y)$ in~$L^2$ as $\theta\to0$, by approximation of~$\phi$ by bounded continuous functions. Pitt's theorem, applied to~$\phi_\theta$ and to the same smoothing of $\E[g\,|\,\mathcal G_n]$, bounds the mean of their product below by $\E[f]\,\E[g]$. We let $\theta\to0$, and then $n\to\infty$, using that $\E[f\,|\,\mathcal G_n]\to f$ in~$L^2$ by the martingale convergence theorem. This proves~(i) for square integrable $f$ and~$g$. If $f$ is only integrable and $g$ is bounded, we apply this to $\max(-m,\min(f,m))$, which is nondecreasing, and let $m\to\infty$.
+
+(ii) By the conditional independence and the equal conditional laws,
+\begin{equation*}
+\E\bigl[U(y)\,U(y')\,\big|\,\mathcal H\bigr]=2\Cov\bigl(U_1(y),U_1(y')\,\big|\,\mathcal H\bigr)\,,
+\end{equation*}
+which is nonnegative by~(i) under the conditional law.
+\end{proof}
+

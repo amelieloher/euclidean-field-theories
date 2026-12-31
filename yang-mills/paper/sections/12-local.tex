@@ -1,0 +1,379 @@
+\section{Local functions}
+\label{s.local}
+
+In this section we prove Proposition~\ref{p.local}. We compute the expectation of $F(U_m)$ by conditioning on the fields at the following scales, one after the other. The first derivatives in the coarse field of such a conditional expectation are given exactly by~\eqref{e.manylinks}, through the product of the links of the steps. We expand the conditional expectation instead, one step at a time, as a polynomial in the field~$B_{m'}$ of Subsection~\ref{s.treepoly}, which on the links of a cube is the logarithm of the coarse field at the level~$m'$ in a tree gauge, multiplied by~$\beta_{m'}^{\nf12}$, where this logarithm is defined; Section~\ref{s.backstep} treats one step, with remainders of high order by Theorem~\ref{t.energy}. The Gaussian part of the expansion over $i$ steps is the average of a polynomial over the field $J_{m,i}B+Z_{m,i}$, in which the product $J_{m,i}=J_m\cdots J_{m+i-1}$ of the links of the Gaussian steps takes the place of the product in~\eqref{e.manylinks}; in Section~\ref{s.localcoeff} it is followed over many steps, and the coefficients $f_{m,j}$ are defined.
+
+The function~$F$ and the number $q\ge0$ are fixed, and $n\coloneqq2q+3$. As in Section~\ref{s.onestep}, $n$ is the order of an expansion and not the number of steps. The constants $c>0$ and~$C$ and the rates $\nu,\nu'>0$ depend only on $N$, $q$ and~$F$, unless a further dependence is written. In particular they do not depend on the number of steps, the side of the torus, Wilson's parameter and the level~$m$, nor on the choice of $\beta_{**}$ and~$\delta$ in Corollary~\ref{c.exit}.
+
+\subsection{Polynomials in the tree gauge}
+\label{s.treepoly}
+
+\emph{Polynomials.} A \emph{polynomial} of degree at most~$d$ is a function $P(A)=\sum_{l=0}^dP^{(l)}(A,\ldots,A)$ of the fields~$A$ on~$\Z^4$, where $P^{(0)}$ is a number and $P^{(l)}$, for $l\ge1$, is a symmetric form of degree~$l$ as in Section~\ref{s.linear}. For $\nu\ge0$ let
+\begin{equation*}
+\|P\|^\circ_\nu\coloneqq\sum_{l=0}^d\ \sum_{e_1,\ldots,e_l}\exp\big(\nu\max_i|e_i|\big)\,\big|P^{(l)}(e_1,\ldots,e_l)\big|\,,
+\end{equation*}
+where $|e|=|x|$ for a link $e=(x,i)$. If $\|P\|^\circ_0<\infty$ and $|A_e|\le r_0$ for all~$e$, where $r_0\ge1$, then the sum $P(A)$ converges absolutely and is at most $\|P\|^\circ_0\,r_0^d$.
+
+The number $P(0)=P^{(0)}$ is the \emph{constant term}. The polynomial \emph{vanishes on gradients} if its forms do. It has the \emph{parity of}~$j$ if $P^{(l)}=0$ whenever $l-j$ is odd.
+
+We compare this with the local polynomials of Section~\ref{s.byparts}. Expanding the coefficients in an orthonormal basis of the Lie algebra, one sees that a polynomial with $\|P\|^\circ_\nu\le1$ and degree at most~$d$ is $(N^2-1)^d$ times a polynomial which is local at the origin with rate~$\nu$. Conversely, a polynomial of degree at most~$d$ which is local at the origin with rate~$\nu$ satisfies $\|P\|^\circ_\nu\le C(N,d)$.
+
+In Section~\ref{s.byparts} the position of a coarse link~$f$ is~$bf$. For polynomials in a coarse field the same comparison therefore holds with the rate~$\nu/b$ for locality and the rate~$\nu$ for $\|\cdot\|^\circ_\nu$.
+
+A field or a function on the points \emph{grows at most polynomially} if its value at~$x$ is at most $C(1+|x|)^C$ for some~$C$. Let $\|P\|^\circ_\nu<\infty$ for some $\nu>0$. Then $P(A)$ converges absolutely if $A$ grows at most polynomially. If in addition $P$ vanishes on gradients and $\psi$ is a function which grows at most polynomially, then
+\begin{equation}
+\label{e.gradinv}
+P(A+\nabla\psi)=P(A)\,.
+\end{equation}
+Indeed, $\nabla\psi=\sum_x\psi(x)\nabla1_x$, where $1_x$ is one at~$x$ and zero elsewhere. If this is inserted into an argument of one of the forms, the double sum converges absolutely because of the exponential weight, and each of its terms vanishes.
+
+\emph{The tree gauge.} Let $R\ge1$ be an integer, and let $Y$ be the cube of the points~$x$ with $|x_\alpha|\le R$ for $\alpha=1,\ldots,4$, in~$\Z^4$ or in a torus whose side is larger than~$4R$. The links of~$Y$ are those with both endpoints in~$Y$.
+
+For a field~$U$ and $x\in Y$ let $U[0,x]$ be the product of~$U$ along the path from~$0$ to~$x$ which changes the coordinates $x_1,\ldots,x_4$ one after the other, in this order. These paths form a spanning tree of~$Y$, which consists of the links $(x,i)$ of~$Y$ with $x_l=0$ for all $l>i$.
+
+Let $g_U$ be the gauge transformation with $g_U(x)=U[0,x]$ on~$Y$ and $g_U=1$ elsewhere. For a link~$e$ of~$Y$ from~$x$ to~$x'$,
+\begin{equation*}
+(g_UU)_e=U[0,x]\,U_e\,U[0,x']^{-1}
+\end{equation*}
+is the holonomy of the \emph{loop of~$e$}, which runs from~$0$ to~$x$, through~$e$, and back to~$0$. So $g_UU$ is one on the tree. The loop of~$e$ has at most $8|e|+9$ links, at distance at most $|e|+1$ from the origin. They are links of~$Y$, and their number is at most $8R+1$.
+
+A gauge transformation~$g$ changes $U[0,x]$ into $g(0)\,U[0,x]\,g(x)^{-1}$. Hence, on the links of~$Y$, the field $g_{gU}gU$ is the conjugate of $g_UU$ by~$g(0)$. Moreover
+\begin{equation}
+\label{e.treegauge}
+\big|(g_UU)_e\big|\le3R\,\max_p|U(p)|\qquad\text{for every link~$e$ of~$Y$,}
+\end{equation}
+where the maximum is over the plaquettes with vertices in~$Y$.
+
+Indeed, as in the proof of Lemma~\ref{l.cubegauge}(i), we move a link $(x,i)$ outside the tree by one towards zero in the last direction~$l$ with $x_l\ne0$, where $l>i$. This changes $|g_UU|$ by at most $|U(p)|$ for one plaquette~$p$, and after at most $3R$ such steps we reach the tree.
+
+\emph{Logarithms.} Let $A$ be a field on~$\Z^4$ with finite support. We now use the paths from~$0$ to all points of~$\Z^4$. Let $s$ be a complex number and $V=\exp(sA)$, with values in the complexified group, and for a link~$e$ let
+\begin{equation*}
+\mathcal W^s(A)_e\coloneqq s^{-1}\log\big(g_VV\big)_e\,,
+\end{equation*}
+where $\log$ is the inverse of $\exp$ near the identity. This is defined if $|s|$ times the sum of $|A_{e'}|$ over the links~$e'$ of the loop of~$e$ is at most a small constant $c(N)$. Then it is analytic in~$s$. As for the function~$Y^s$ in~\eqref{e.ys}, we write $\mathcal W_k(A)$ for the coefficient of~$s^k$ in the Taylor expansion at $s=0$. It is homogeneous of degree $k+1$ in~$A$.
+
+The first coefficient is $\mathcal W_0(A)=A-\nabla\phi_A$, where $\phi_A(x)$ is the sum of~$A$ along the path from~$0$ to~$x$, each link counted with the sign of its orientation. For $A=\nabla\psi$ this sum is $\psi(x)-\psi(0)$. Hence $\mathcal W_0(A+\nabla\psi)=\mathcal W_0(A)$ for every~$\psi$ with finite support.
+
+Let $P$ be a polynomial with $\|P\|^\circ_\nu<\infty$. Since $|\mathcal W^s(A)_e|\le C\sum_{e'}|A_{e'}|$ for all~$e$ if $|s|$ is small, the function $s\mapsto P(\mathcal W^s(A))$ is analytic near zero. Let $(P\circ\mathcal W)_k(A)$ be its $k$-th Taylor coefficient.
+
+\begin{lemma}[Polynomials in the tree gauge]
+\label{l.treepoly}
+Let $\nu>0$ and $d,k\ge0$, and let $P$ be a polynomial of degree at most~$d$ with $\|P\|^\circ_\nu<\infty$.
+\begin{enumerate}[label=(\roman*)]
+\item $(P\circ\mathcal W)_k$ is a polynomial of degree at most $d+k$, with
+\begin{equation*}
+\|(P\circ\mathcal W)_k\|^\circ_{\nu/2}\le C(N,d,k,\nu)\,\|P\|^\circ_\nu\,.
+\end{equation*}
+If $P$ has the parity of~$j$, then $(P\circ\mathcal W)_k$ has the parity of $j+k$. The polynomial $(P\circ\mathcal W)_0$ vanishes on gradients, and it equals~$P$ if $P$ vanishes on gradients. If $P$ is constant and $k\ge1$, then $(P\circ\mathcal W)_k=0$.
+
+\item Let $r_0\ge1$, let $Y$ be the cube above, and let $A$ be a field on~$\Z^4$ with finite support and $|A_e|\le r_0$ for all~$e$. Let $\mathbf 1_Y\mathcal W^s(A)$ be the field which equals $\mathcal W^s(A)$ on the links of~$Y$ and vanishes elsewhere. If $0<s\le c(N)/(Rr_0)$, then
+\begin{equation*}
+\bigg|P\big(\mathbf 1_Y\mathcal W^s(A)\big)-\sum_{k=0}^ns^k\,(P\circ\mathcal W)_k(A)\bigg|\le C(N,q,d,\nu)\,\|P\|^\circ_\nu\Big((Rr_0)^{d+n+1}s^{n+1}+r_0^{d+n}e^{-\nu R/2}\Big)\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We first bound the coefficients of $\mathcal W_k(A)_e$. Let $\lambda\le8|e|+9$ be the number of links of the loop of~$e$. The ordered product of the elements $\exp(\pm w_a)$, $1\le a\le\lambda$, is an analytic function of $w_1,\ldots,w_\lambda$ in the complexified Lie algebra. If $\sum_a|w_a|\le c$, it is close to the identity and its logarithm is bounded by~$C$. By Cauchy's estimate the homogeneous part of degree~$k+1$ of the logarithm is at most $C(\sum_a|w_a|/c)^{k+1}$.
+
+By polarisation the coefficients of this part are bounded by~$C^{k+1}$, and there are $\lambda^{k+1}$ of them. If we insert for~$w_a$ the value of~$A$ at the link with the number~$a$, we find that $\mathcal W_k(A)_e$ is a form of degree $k+1$ in the values of~$A$ on the loop, and that the norms of its coefficients add up to at most $(C(1+|e|))^{k+1}$.
+
+The forms of $(P\circ\mathcal W)_k$ are obtained from $P^{(l)}(e_1,\ldots,e_l)$ by inserting $\mathcal W_{k_i}(A)_{e_i}$ into the argument with the number~$i$, for all $k_1,\ldots,k_l\ge0$ with $k_1+\cdots+k_l=k$, and by symmetrisation. Their degree is $l+k$, which proves the claims on degree and parity. Their links have distance at most $\max_i|e_i|+1$ from the origin. Hence $\|(P\circ\mathcal W)_k\|^\circ_{\nu/2}$ is at most
+\begin{equation*}
+\sum_{l\le d}\ \sum_{k_1+\cdots+k_l=k}\ \sum_{e_1,\ldots,e_l}\exp\Big(\frac\nu2\big(\max_i|e_i|+1\big)\Big)\,\big|P^{(l)}(e_1,\ldots,e_l)\big|\prod_{i=1}^l\big(C(1+|e_i|)\big)^{k_i+1}\,.
+\end{equation*}
+The product is at most $C(N,d,k,\nu)\exp(\nf\nu2\max_i|e_i|)$, and the bound follows.
+
+The polynomial $(P\circ\mathcal W)_0=P\circ\mathcal W_0$ is invariant under $A\mapsto A+\nabla\psi$ for every~$\psi$ with finite support, so it vanishes on gradients, by polarisation. If $P$ vanishes on gradients, then $P(A-\nabla\phi_A)=P(A)$ by~\eqref{e.gradinv}, since $\phi_A$ is bounded. If $P$ is constant, then $P(\mathcal W^s(A))$ does not depend on~$s$.
+
+(ii) The loops of the links of~$Y$ have at most $8R+1$ links. So if $c(N)$ is small, $s\mapsto P(\mathbf 1_Y\mathcal W^s(A))$ is analytic for $|s|\le2c(N)/(Rr_0)$ and bounded there by $\|P\|^\circ_0(CRr_0)^d$.
+
+Let $P_Y$ be the polynomial whose forms are those of~$P$ restricted to the links of~$Y$. Then $P(\mathbf 1_Y\mathcal W^s(A))=P_Y(\mathcal W^s(A))$. By Cauchy's estimates this function differs from $\sum_{k\le n}s^k(P_Y\circ\mathcal W)_k(A)$ by at most $C(N,q,d)\,\|P\|^\circ_0\,(Rr_0)^{d+n+1}s^{n+1}$.
+
+Every term of $P-P_Y$ contains a link~$e$ with $|e|\ge R$, so $\|P-P_Y\|^\circ_{\nu/2}\le e^{-\nu R/2}\|P\|^\circ_\nu$. By~(i) with $\nu/2$ in place of~$\nu$, the numbers $((P-P_Y)\circ\mathcal W)_k(A)$ with $k\le n$ are at most $C(N,q,d,\nu)\,r_0^{d+n}e^{-\nu R/2}\|P\|^\circ_\nu$. Since $s\le1$, this proves~(ii).
+\end{proof}
+
+\emph{The fields at every scale.} Let $m$ be the level in Proposition~\ref{p.local}, let $\beta_m\ge C$, and let $R\coloneqq\lceil(\log\beta_m)^6\rceil$. We consider the levels $m'\ge m$ for which $U_{m'}$ is defined and $\beta_{m'}\ge\beta_m/2$. By~\eqref{e.side} the side of the torus~$\Lambda_{m'}$ is larger than $4bR$ if $\beta_m$ is large.
+
+Let $Y$ be the cube above in~$\Lambda_{m'}$. For a field~$U$ on~$\Lambda_{m'}$ let $B_{m'}(U)$ be the field on~$\Z^4$ with
+\begin{equation*}
+B_{m'}(U)_e\coloneqq\beta_{m'}^{\nf12}\log\big(g_UU\big)_e
+\end{equation*}
+on the links of~$Y$, and $B_{m'}(U)_e=0$ on the other links. If $|(g_UU)_e|$ is so large that the logarithm is not defined, then $B_{m'}(U)_e$ is a fixed element of norm $\beta_{m'}^{\nf12}$. So we always have $|B_{m'}(U)_e|\le C\beta_{m'}^{\nf12}$. We write $B_{m'}=B_{m'}(U_{m'})$ and $|B_{m'}|=\max_e|B_{m'}(U_{m'})_e|$.
+
+For large~$\beta_m$ and every $p\ge1$ we have
+\begin{equation}
+\label{e.bmoments}
+\P\big[|B_{m'}|>(\log\beta_m)^9\big]\le\exp\big(-c(\log\beta_m)^4\big)\,,\qquad\E\big[(1+|B_{m'}|)^p\big]\le C(p)\,(\log\beta_m)^{9p}\,.
+\end{equation}
+To prove this let $t=\beta_{m'}^{-\nf12}(\log\beta_{m'})^2$. By Definition~\ref{d.admissible} we have $t\le\tau_{m'}$, and there are at most $CR^4$ plaquettes with vertices in~$Y$. So by~\eqref{e.tail} the probability that $|U_{m'}(p)|>t$ for one of them is at most $\exp(-c(\log\beta_m)^4)$.
+
+Otherwise $|(g_UU)_e|\le3Rt$ for $U=U_{m'}$ and all links of~$Y$, by~\eqref{e.treegauge}. Then $|B_{m'}|\le5R(\log\beta_{m'})^2\le(\log\beta_m)^9$, because $|\log V|\le\pi|V|/2$ for small~$|V|$. The second bound follows from the first one and from $|B_{m'}|\le C\beta_m^{\nf12}$.
+
+\subsection{One step backwards}
+\label{s.backstep}
+
+Let $m'\ge0$. We use the objects of Section~\ref{s.onestep} at the level~$m'$, with the actions $W_h=W_{m',h}$, $0\le h\le n$, of Proposition~\ref{p.perturbative} for $n$ in place of~$q$. Then $K=K_{m'}$, $\Gamma=\Gamma_{m'}$, $J=J_{m'}$ and $Z=Z_{m'}$, and $Y_j$ are the polynomials~\eqref{e.vertices} for these actions.
+
+For a polynomial~$f$ in a fine field on~$\Z^4$ let $\langle f\rangle^{(m')}_j$, $j\ge0$, be the polynomials in a coarse field on~$\Z^4$ which are defined by~\eqref{e.formalrec} with these objects. By the remarks before Lemma~\ref{l.polynomials}, if $f$ has degree at most~$d$, then
+\begin{equation}
+\label{e.formalbound}
+\big\|\langle f\rangle^{(m')}_j\big\|^\circ_{\nu'}\le C(N,q,d,j,\nu)\,\|f\|^\circ_\nu\qquad\text{for some $\nu'=\nu'(N,q,d,j,\nu)>0$.}
+\end{equation}
+Neither constant depends on~$m'$, because the bounds for $\Gamma_{m'}$ and~$J_{m'}$ in~\eqref{e.uniform} and those for~$Y_j$ in Lemma~\ref{l.flowseries}(ii) do not.
+
+The polynomial $\langle f\rangle^{(m')}_j$ has degree at most $d+j$, and it has the parity of $i+j$ if $f$ has the parity of~$i$. This follows from~\eqref{e.formalrec} by induction on~$j$. Indeed, $f_{[e]}$ has degree at most $d-1$ and the parity of $i-1$, since the law of~$Z$ is symmetric. By~\eqref{e.vertices}, $\partial_{e'}Y_j$ has degree at most $j+1$ and the parity of $j-1$.
+
+If $f$ is constant, then $f_{[e]}=0$, and hence $\langle f\rangle^{(m')}_j=0$ for $j\ge1$.
+
+For a polynomial~$P$ and numbers $s\ge0$ and $\varrho>0$ we define the polynomial
+\begin{equation}
+\label{e.stepmap}
+\mathcal S_{m'}[s,\varrho]P(B)\coloneqq\sum_{k+j\le n}s^{k+j}\,\big\langle(P\circ\mathcal W)_k\big\rangle^{(m')}_j(\varrho B)\,.
+\end{equation}
+By the next lemma this is the conditional expectation of $P(B_{m'})$ given~$U_{m'+1}$, as a function of~$B_{m'+1}$, up to a small error.
+
+\begin{lemma}[One step backwards]
+\label{l.backstep}
+Let $\nu,\eps>0$, $p\ge1$ and $d\ge0$, and let $\beta_m\ge C(N,q,d,\nu,p,\eps)$. Let $m'\ge m$ be a level such that $U_{m'+1}$ is defined and $\beta_{m'+1}\ge\beta_m/2$, and let $P$ be a polynomial of degree at most~$d$ with $\|P\|^\circ_\nu\le1$. Then, with $s=\beta_{m'}^{-\nf12}$ and $\varrho=(\beta_{m'}/\beta_{m'+1})^{\nf12}$,
+\begin{equation*}
+\Big\|\E\big[P(B_{m'})\,\big|\,U_{m'+1}\big]-\mathcal S_{m'}[s,\varrho]P(B_{m'+1})\Big\|_{L^p}\le C(N,q,d,\nu,p,\eps)\,\beta_m^{-\nf{(n+1)}2+\eps}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+We apply Lemma~\ref{l.polynomials} at the level~$m'$ in the gauge~$g_{U_{m'+1}}$, on an event of probability close to one. The tree gauge of~$U_{m'}$ is then that of the fine field of Section~\ref{s.onestep}, and Lemma~\ref{l.treepoly}(ii) turns $P(B_{m'})$ into a polynomial in this field. In the proof $C$ and~$c$ may depend on $N$, $q$, $d$, $\nu$, $p$ and~$\eps$, and $\beta_m$ is large. By~\eqref{e.rough}, $\beta_m/2\le\beta_{m'+1}\le\beta_{m'}\le\beta_m$.
+
+\emph{Step 1.} We choose the data of Section~\ref{s.onestep}. The actions are those above, and $\mathcal R$ is the remainder~$\mathcal R_{m'}$ of order~$n$. By Theorem~\ref{t.energy} with $n$ in place of~$q$ it is of order $u=n+1$. So the exponent in Lemma~\ref{l.polynomials} is $v=\nf{(n+1)}2$.
+
+Let $D=10$, let $Y$ be the cube of side~$2R$ in~$\Lambda_{m'+1}$ with centre $o=0$, and let $g=g_{U_{m'+1}}$, which is a continuous function of~$U_{m'+1}$. The side of~$Y$ lies between $(\log\beta_{m'})^6$ and $(\log\beta_{m'})^{10}$.
+
+Let $\mathcal U$ be the event that $|U_{m'+1}(p)|\le\beta_{m'+1}^{-\nf12}(\log\beta_{m'+1})^2$ for all plaquettes~$p$ with vertices in~$Y$. As in the proof of~\eqref{e.bmoments}, $\P[\mathcal U]\ge1-\exp(-c(\log\beta_m)^4)$, and $|B_{m'+1}|\le(\log\beta_m)^9$ on~$\mathcal U$. The coarse field~$B$ of Section~\ref{s.onestep} is $\beta_{m'}^{\nf12}\log(gU_{m'+1})$ on the links of~$Y$. So $B=\varrho B_{m'+1}$ on~$\mathcal U$. In particular $|B|\le(\log\beta_{m'})^{10}$, and~\eqref{e.event} holds.
+
+\emph{Step 2.} Let $g'$, $U'=g'U_{m'}$, $A$ and~$\chi$ be as in Section~\ref{s.onestep}. Since $g'(0)=g(0)=1$, the tree gauges of $U_{m'}$ and~$U'$ agree on the links of the fine cube of side~$2R$ around the origin, which lies in~$bY$.
+
+Where $\chi\ne0$, the links of~$U'$ in~$bY$ are $\exp(sA_e)$ with $|A_e|\le2(\log\beta_{m'})^{27}$. We regard~$A$, which vanishes outside~$bY$, as a field on~$\Z^4$ with finite support. Then $B_{m'}$ is the field $\mathbf 1_Y\mathcal W^s(A)$ of Lemma~\ref{l.treepoly}(ii), with the fine cube in place of~$Y$. The lemma gives, where $\chi\ne0$,
+\begin{equation}
+\label{e.ptof}
+\Big|P(B_{m'})-\sum_{k\le n}s^kf_k(A)\Big|\le C(\log\beta_m)^Cs^{n+1}\,,\qquad f_k=(P\circ\mathcal W)_k\,,
+\end{equation}
+because $e^{-\nu R/2}$ is smaller than every power of~$\beta_m^{-1}$.
+
+\emph{Step 3.} Let $k\le n$, and let $\tilde f_k$ be the polynomial whose forms are those of~$f_k$ restricted to the links of~$bY$. Then $\tilde f_k(A)=f_k(A)$, and $\tilde f_k$ is also a polynomial in the fields on~$\Lambda_{m'}$. By Lemma~\ref{l.treepoly}(i), it is $C$ times a polynomial of degree at most $d+n$ which is local at the origin with rate~$\nu/2$. Lemma~\ref{l.polynomials} and its bound for the covariance give
+\begin{equation}
+\label{e.torusaverage}
+\Big\|\langle f_k\rangle-\sum_{j\le n}s^j\,\langle\tilde f_k\rangle_j(B)\Big\|_{p,\mathcal U}\le C\beta_m^{-\nf{(n+1)}2+\eps}\,,
+\end{equation}
+where $\langle\tilde f_k\rangle_j$ is defined by~\eqref{e.formalrec} with the objects of the torus~$\Lambda_{m'}$. We replace them by those of~$\Z^4$.
+
+Fields on the torus are periodic fields on~$\Z^4$. The derivative of~$Y_j$ on the torus with respect to a link is the derivative of~$Y_j$ on~$\Z^4$ with respect to one link above it, at the periodic fields. By Lemma~\ref{l.fluctuation}(vi), the kernel $\Gamma$ of the torus is the sum of $\Gamma(e,e'')$ over the translates~$e''$ of~$e'$ by the periods, and $J$ acts on periodic fields as on~$\Z^4$. So in~$\mathcal M_{Y_j}$ the sums over the links of the torus, over the links above them and over the translates combine to sums over all links of~$\Z^4$.
+
+Hence $\langle\tilde f_k\rangle_j(B)$ is the value at the periodic extension of~$B$ of the polynomial which is defined by~\eqref{e.formalrec} on~$\Z^4$, where only the covariance~$\Gamma$ of the field~$Z$ in the expectations is replaced by its sum over the translates. With $L'=L/\ell_{m'}$ for the side of the torus, this changes the covariance at $(e,e')$ by at most
+\begin{equation*}
+\sum_{e''\ne e'}C\exp\big(-c|e-e''|\big)\le C\exp\big(-cL'+c|e|+c|e'|\big)\,,
+\end{equation*}
+with smaller constants~$c$ on the right, which we may choose as small as we like. The expectations are polynomials in the covariance, by Wick's formula~\cite{peccati-taqqu2011}. The links $e$ and~$e'$ occur in monomials of polynomials which are local at the origin with a positive rate, so for small~$c$ the factors $e^{c|e|}$ and~$e^{c|e'|}$ only lower this rate. So the polynomial changes by at most $C\exp(-cL')$ in a norm $\|\cdot\|^\circ_{\nu'}$ with $\nu'>0$.
+
+The field~$B$ and its periodic extension agree at the links with distance less than $cL'$ from the origin, so this replacement changes the value by at most $C\exp(-cL')(1+|B|)^C$. By~\eqref{e.side} all these errors are smaller than every power of~$\beta_m^{-1}$ on~$\mathcal U$. Finally $\|f_k-\tilde f_k\|^\circ_{\nu/4}\le Ce^{-\nu R/4}$, and with~\eqref{e.formalbound} we may also replace $\tilde f_k$ by~$f_k$. So~\eqref{e.torusaverage} holds with $\langle f_k\rangle^{(m')}_j(B)$ in place of $\langle\tilde f_k\rangle_j(B)$.
+
+The terms $s^{k+j}\langle f_k\rangle^{(m')}_j(B)$ with $k+j>n$ are at most $C(\log\beta_m)^Cs^{n+1}$ on~$\mathcal U$. With~\eqref{e.ptof} and $B=\varrho B_{m'+1}$ we obtain
+\begin{equation*}
+\Big\|\E\big[\chi P(B_{m'})\,\big|\,U_{m'+1}\big]-\mathcal S_{m'}[s,\varrho]P(B_{m'+1})\Big\|_{p,\mathcal U}\le C\beta_m^{-\nf{(n+1)}2+\eps}\,.
+\end{equation*}
+
+\emph{Step 4.} It remains to remove $\chi$ and~$\mathcal U$. The random variables $P(B_{m'})$ and $\mathcal S_{m'}[s,\varrho]P(B_{m'+1})$ are always at most $C\beta_m^C$. So the complement of~$\mathcal U$ contributes at most $C\beta_m^C\exp(-c(\log\beta_m)^4/p)$ to the norm in~$L^p$. By Jensen's inequality, as in~\eqref{e.jensen}, and by Lemma~\ref{l.smallfine},
+\begin{equation*}
+\big\|\E[(1-\chi)P(B_{m'})\,|\,U_{m'+1}]\big\|_{p,\mathcal U}^p\le C\beta_m^C\,\P[\mathcal U]^{-1}\exp\big(-(\log\beta_{m'})^{11}\big)\,.
+\end{equation*}
+Since $\P[\mathcal U]\ge\nf12$, this is smaller than every power of~$\beta_m^{-1}$. The norm in~$L^p$ of a random variable on~$\mathcal U$ is at most its norm $\|\cdot\|_{p,\mathcal U}$, and the lemma follows.
+\end{proof}
+
+\subsection{The coefficients}
+\label{s.localcoeff}
+
+\begin{lemma}[Gaussian averages over many steps]
+\label{l.manysteps}
+Let $\nu>0$ and $d\ge0$. There are $c,\nu'>0$ and~$C$, depending only on $N$, $d$ and~$\nu$, such that the following holds for all $m',i\ge0$. Let $Z_{m',i}$ be the Gaussian field of Lemma~\ref{l.covariance}, and let $P$ be a polynomial of degree at most~$d$ with $\|P\|^\circ_\nu\le1$ which vanishes on gradients. Then
+\begin{equation*}
+\mathcal J_{m',i}P(B)\coloneqq\E\big[P(J_{m',i}B+Z_{m',i})\big]
+\end{equation*}
+defines a polynomial of degree at most~$d$ which vanishes on gradients, with
+\begin{equation*}
+|\mathcal J_{m',i}P(0)|\le C\qquad\text{and}\qquad\big\|\mathcal J_{m',i}P-\mathcal J_{m',i}P(0)\big\|^\circ_{\nu'}\le Ce^{-ci}\,.
+\end{equation*}
+Moreover $\mathcal J_{m'+i,i'}\mathcal J_{m',i}P=\mathcal J_{m',i+i'}P$ for $i'\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $\tilde Z$ be the field $\tilde Z_{m',i}$ of Lemma~\ref{l.covariance}, whose values have variance at most~$C$. The kernels of the operators $J_{m',i'}$ with $i'<i$ are bounded by Lemma~\ref{l.lift}(iii), so the values of $Z_{m',i}$ have variances at most~$C(i)$.
+
+Let $\psi$ be the function with $\psi(0)=0$ whose gradient is $Z_{m',i}-\tilde Z$. Its value at~$x$ has variance at most $C(i)(1+|x|)^2$. So almost surely $\tilde Z$ and~$\psi$ grow at most polynomially. By~\eqref{e.gradinv} we may replace $Z_{m',i}$ by~$\tilde Z$ in the definition of $\mathcal J_{m',i}P$.
+
+For $0\le k\le l\le d$ let $P^{(l)}_k$ be the form of degree $l-k$ which is obtained from~$P^{(l)}$ by inserting the tensor $\E[\tilde Z_{e_1}\otimes\cdots\otimes\tilde Z_{e_k}]$ into the last $k$ arguments and summing over $e_1,\ldots,e_k$. By H\"older's inequality this tensor is bounded by~$C(d)$, uniformly in $m'$ and~$i$. Hence $P^{(l)}_k$ is a form which vanishes on gradients, and the sum in Lemma~\ref{l.scaling}(iii) for it is at most~$C(d)$.
+
+The part of degree $l'\ge1$ of $\mathcal J_{m',i}P$ is the sum over $l-k=l'$ of $\binom lkP^{(l)}_k(J_{m',i}B,\ldots,J_{m',i}B)$, which Lemma~\ref{l.scaling}(iii) bounds. The constant term is $\sum_lP^{(l)}_l$, which is at most~$C$. By Lemma~\ref{l.fluctuation}(iv), $J_{m',i}$ maps gradients of finitely supported functions to such gradients, so $\mathcal J_{m',i}P$ vanishes on gradients.
+
+Finally, let $Z_{m',i}$ and $Z_{m'+i,i'}$ be built from independent fields $Z_{m'},\ldots,Z_{m'+i+i'-1}$. Then
+\begin{equation*}
+J_{m',i+i'}=J_{m',i}J_{m'+i,i'}\qquad\text{and}\qquad Z_{m',i+i'}=Z_{m',i}+J_{m',i}Z_{m'+i,i'}
+\end{equation*}
+by definition, and the last claim follows from Fubini's theorem.
+\end{proof}
+
+\emph{The expansion of $\beta_{m+i}$ in powers of~$\beta_m^{-1}$.} For a complex number~$z$ let $z_0(z)=z$, and for $i\ge0$
+\begin{equation}
+\label{e.zflow}
+z_{i+1}(z)\coloneqq\frac{z_i(z)}{1+\sum_{h=1}^na_{m+i,h}\,z_i(z)^h}\,.
+\end{equation}
+For $z_i=\beta_{m+i}^{-1}$ this is the recursion~\eqref{e.betaflow} with $n$ in place of~$q$, without its error.
+
+\begin{lemma}[The coefficients over many steps]
+\label{l.betaexp}
+There are $c$ and~$C$ such that the following holds for $i\ge0$.
+\begin{enumerate}[label=(\roman*)]
+\item For $|z|\le c/(1+i)$ the function~$z_i$ is defined and analytic, and $|z_i(z)-z|\le|z|/4$.
+\item If $\beta_m\ge C$, $i\le\beta_m^{\nf12}$ and $U_{m+i}$ is defined, then $|\beta_{m+i}^{-1}-z_i(\beta_m^{-1})|\le C(1+i)\,\beta_m^{-n-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\varphi_i(x)=x/(1+\sum_{h=1}^na_{m+i,h}x^h)$, so that $z_{i+1}=\varphi_i(z_i)$. The numbers~$a_{m+i,h}$ are bounded by Lemma~\ref{l.flowseries}(i). So $|\varphi_i(x)-x|\le C|x|^2$ and $|\varphi_i'(x)|\le1+C|x|$ for $|x|\le c$.
+
+(i) If $|z_{i'}(z)|\le2|z|$ for all $i'<i$, then $|z_{i'+1}(z)-z_{i'}(z)|\le4C|z|^2$ for these~$i'$. Hence $|z_i(z)-z|\le4Ci|z|^2\le|z|/4$ for $|z|\le c/(1+i)$, if $c$ is small, and in particular $|z_i(z)|\le2|z|$. The claim follows by induction on~$i$.
+
+(ii) Since $i\le\beta_m^{\nf12}$, part~(i) applies to $z=\beta_m^{-1}$ if $\beta_m$ is large. By~\eqref{e.rough} we have $\beta_{m+i'}\ge\beta_m-2\kappa i'\log b\ge\beta_m/2$ for $i'\le i$. So~\eqref{e.betaflow} with $n$ in place of~$q$ gives
+\begin{equation*}
+\big|\beta_{m+i'+1}^{-1}-\varphi_{i'}\big(\beta_{m+i'}^{-1}\big)\big|\le C\beta_m^{-n-2}\,,\qquad i'<i\,.
+\end{equation*}
+Let $\eps_{i'}=|\beta_{m+i'}^{-1}-z_{i'}(\beta_m^{-1})|$. By the bound for the derivative of~$\varphi_{i'}$, $\eps_{i'+1}\le(1+C\beta_m^{-1})\,\eps_{i'}+C\beta_m^{-n-2}$. Since $\eps_0=0$ and $i\beta_m^{-1}\le1$, we obtain $\eps_i\le Ci\beta_m^{-n-2}$.
+\end{proof}
+
+For complex~$s$ with $|s|^2\le c/(1+i)$ let
+\begin{equation*}
+\tilde s_i(s)\coloneqq s\,\big(s^{-2}z_i(s^2)\big)^{\nf12}\,,\qquad\tilde\varrho_i(s)\coloneqq\big(z_{i+1}(s^2)/z_i(s^2)\big)^{\nf12}\,,
+\end{equation*}
+with the branches of the roots which are one at $s=0$. For $s=\beta_m^{-\nf12}$ these are the approximations of $\beta_{m+i}^{-\nf12}$ and of $(\beta_{m+i}/\beta_{m+i+1})^{\nf12}$ given by Lemma~\ref{l.betaexp}. By part~(i) of the lemma, for integers $k,l\ge0$ the function $\tilde s_i^k\tilde\varrho_i^l$ is $s^k$ times an even analytic function which is at most $C(k,l)$. So its Taylor coefficient of order~$j$ at $s=0$ vanishes unless $j-k$ is even and nonnegative, and by Cauchy's estimate it is at most $C(j,k,l)(1+i)^j$.
+
+\emph{The recursion.} For a polynomial~$P$ and $0\le j\le n$ let $\mathcal S_{i,j}P$ be the coefficient of~$s^j$ in the Taylor expansion at $s=0$ of $\mathcal S_{m+i}[\tilde s_i(s),\tilde\varrho_i(s)]P$. We define polynomials $P_{i,j}$ for $i\ge0$ and $0\le j\le n$ by
+\begin{equation}
+\label{e.localrec}
+P_{0,j}(A)\coloneqq\frac1{j!}\,D^jF(1)[A,\ldots,A]\,,\qquad P_{i+1,j}\coloneqq\sum_{j'=0}^j\mathcal S_{i,j-j'}P_{i,j'}\,.
+\end{equation}
+Thus $\sum_{j\le n}s^jP_{i+1,j}$ is the Taylor polynomial of degree~$n$ in~$s$ of $\mathcal S_{m+i}[\tilde s_i(s),\tilde\varrho_i(s)]$ applied to $\sum_{j\le n}s^jP_{i,j}$. The polynomials $P_{i,j}$ depend on~$m$, but not on $\beta$ and~$L$.
+
+We need three properties of these maps. First, $\tilde s_i(0)=0$ and $\tilde\varrho_i(0)=1$, so by~\eqref{e.stepmap}
+\begin{equation}
+\label{e.szero}
+\mathcal S_{i,0}P=\mathcal J_{m+i,1}(P\circ\mathcal W)_0\,.
+\end{equation}
+Second, $\mathcal S_{m+i}[s,\varrho]P=P$ if $P$ is constant, so $\mathcal S_{i,j}$ annihilates the constants for $j\ge1$.
+
+Third, let $P$ have degree at most $d\le n$. By Lemma~\ref{l.treepoly}(i) and the properties of $\langle\cdot\rangle^{(m')}_j$ in Section~\ref{s.backstep}, the term with the indices $k$ and~$j'$ in~\eqref{e.stepmap} has degree at most $d+k+j'$, and it changes the parity by $k+j'$. It contributes to $\mathcal S_{i,j}$ only if $j-k-j'$ is even and nonnegative. So $\mathcal S_{i,j}$ raises the degree by at most~$j$ and changes the parity by~$j$.
+
+With~\eqref{e.formalbound} and the bound for the Taylor coefficients, for every $\nu>0$ there is $\nu'>0$ such that for these~$P$
+\begin{equation}
+\label{e.sbound}
+\|\mathcal S_{i,j}P\|^\circ_{\nu'}\le C(\nu)\,(1+i)^j\,\|P\|^\circ_\nu\,.
+\end{equation}
+
+\begin{lemma}[The polynomials $P_{i,j}$]
+\label{l.localcoeff}
+There are $c,\nu>0$ and~$C$ such that the following holds for all $m,i\ge0$ and $0\le j\le n$.
+\begin{enumerate}[label=(\roman*)]
+\item $P_{i,j}$ has degree at most~$j$ and the parity of~$j$, and $\|P_{i,j}\|^\circ_\nu\le C$.
+
+\item $\|P_{i,j}-P_{i,j}(0)\|^\circ_\nu\le C(1+i)^{2j}e^{-ci}$ and $|P_{i+1,j}(0)-P_{i,j}(0)|\le C(1+i)^{2j}e^{-ci}$.
+
+\item For fixed $i$ and~$j$, the number $P_{i,j}(0)$ converges as $m\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We solve the recursion~\eqref{e.localrec} with Lemma~\ref{l.manysteps}, for one~$j$ after the other. Part~(iii) follows from the convergence of the objects which enter in it.
+
+The form $D^jF(1)$ has finitely many coefficients, so $\|P_{0,j}\|^\circ_1\le C$, and $P_{0,j}$ is homogeneous of degree~$j$. The claims on degree and parity follow by induction on~$i$ from the third property above. Since $\mathcal S_{i,0}$ preserves the constants, $P_{i,0}=F(1)$ for all~$i$.
+
+\emph{Step 1.} We prove~(ii), and the bound in~(i), by induction on~$j$. The constant~$c$ and the rate~$\nu$ become smaller with each of the $n$ steps of this induction. Let $j\ge1$, and suppose that the bounds hold for all $j'<j$. Since $\mathcal S_{i,j-j'}$ annihilates the constants for $j'<j$,
+\begin{equation*}
+P_{i+1,j}=\mathcal S_{i,0}P_{i,j}+\Delta_i\,,\qquad\Delta_i=\sum_{j'<j}\mathcal S_{i,j-j'}\big(P_{i,j'}-P_{i,j'}(0)\big)\,.
+\end{equation*}
+The term with $j'=0$ vanishes, and~\eqref{e.sbound} gives $\|\Delta_i\|^\circ_{\nu'}\le C(1+i)^{2j-1}e^{-ci}$, because $(j-j')+2j'\le2j-1$.
+
+By Lemmas \ref{l.treepoly}(i) and~\ref{l.manysteps} the polynomial~\eqref{e.szero} vanishes on gradients, so $(\,\cdot\circ\mathcal W)_0$ does not change it. Hence the last claim of Lemma~\ref{l.manysteps} gives $\mathcal S_{i+i'-1,0}\cdots\mathcal S_{i,0}P=\mathcal J_{m+i,i'}(P\circ\mathcal W)_0$ for $i'\ge1$. We solve the recursion and find, for $i\ge1$,
+\begin{equation*}
+P_{i,j}=\mathcal J_{m,i}(P_{0,j}\circ\mathcal W)_0+\sum_{i'=0}^{i-2}\mathcal J_{m+i'+1,\,i-i'-1}(\Delta_{i'}\circ\mathcal W)_0+\Delta_{i-1}\,.
+\end{equation*}
+
+By Lemmas \ref{l.treepoly}(i) and~\ref{l.manysteps}, the constant terms on the right are at most $C+C\sum_{i'}(1+i')^{2j-1}e^{-ci'}\le C$. Similarly, the rest of the right side is, in a norm $\|\cdot\|^\circ_{\nu'}$ with $\nu'>0$, at most
+\begin{equation*}
+Ce^{-ci}+C\sum_{i'=0}^{i-2}e^{-c(i-i'-1)}(1+i')^{2j-1}e^{-ci'}+C(1+i)^{2j-1}e^{-c(i-1)}\le C(1+i)^{2j}e^{-ci}\,.
+\end{equation*}
+This proves the first bound in~(ii) and the bound in~(i). Finally $P_{i+1,j}(0)-P_{i,j}(0)$ is the constant term of $\mathcal S_{i,0}(P_{i,j}-P_{i,j}(0))+\Delta_i$, which gives the second bound in~(ii).
+
+\emph{Step 2.} For~(iii) we show by induction on~$i$ that $P_{i,j}$ converges as $m\to\infty$ in a norm $\|\cdot\|^\circ_{\nu'}$ with $\nu'=\nu'(i)>0$. For $i=0$ it does not depend on~$m$. The polynomial $\mathcal S_{i,j}P$ is a finite sum of terms which are linear in~$P$, in the homogeneous parts of the polynomials~$Y_{j'}$ at the level $m+i$, in each factor $\Gamma_{m+i}$ and~$J_{m+i}$, and in the Taylor coefficients of $\tilde s_i^k\tilde\varrho_i^l$. The sums over the links converge absolutely, as in~\eqref{e.formalbound}. So it suffices that each of these objects converges in its norm, with a uniform exponential decay.
+
+For $J_{m+i}$ this is Lemma~\ref{l.scaling}(iv), and for $\Gamma_{m+i}$ it follows from Lemma~\ref{l.fluctuation}(v) and Lemma~\ref{l.km}(iii). For the polynomials~$Y_{j'}$ it follows from~\eqref{e.vertices} and~\eqref{e.alllimits}, since $\mathring Y_{j'}$ does not depend on the actions. By~\eqref{e.zflow} the Taylor coefficients of $\tilde s_i^k\tilde\varrho_i^l$ are polynomials in the numbers $a_{m+i',h}$ with $i'\le i$ and $h\le n$, which converge by Lemma~\ref{l.flowseries}(i).
+\end{proof}
+
+\emph{The coefficients $f_{m,j}$.} By Lemma~\ref{l.localcoeff}(ii) the limits of $P_{i,j}(0)$ as $i\to\infty$ exist, and by~(i) they vanish for odd~$j$. For $0\le j\le q$ let
+\begin{equation*}
+f_{m,j}\coloneqq\lim_{i\to\infty}P_{i,2j}(0)\,.
+\end{equation*}
+These numbers are at most~$C$, and they do not depend on $\beta$ and~$L$. They converge as $m\to\infty$, because each $P_{i,2j}(0)$ does and the convergence in~$i$ is uniform in~$m$, by Lemma~\ref{l.localcoeff}(ii).
+
+\subsection{Proof of Proposition~\ref{p.local}}
+\label{s.localproof}
+
+\begin{proof}[Proof of Proposition~\ref{p.local}]
+We compare $\E_m[F]$ with the constant terms of the polynomials $P_{i,j}$ after a number of steps of order $\log\beta_m$. Each step is an application of Lemma~\ref{l.backstep}, and Lemma~\ref{l.betaexp} replaces the true coefficients by their expansions.
+
+Let $m\le M$ in the setting of Corollary~\ref{c.exit}, and let $s=\beta_m^{-\nf12}$. Let $i_*=\lceil(q+2)c^{-1}\log\beta_m\rceil$ be the number of steps, with the constant~$c$ of Lemma~\ref{l.localcoeff}. In Steps 1 to~4 we assume that $\beta_m\ge C$, with a sufficiently large constant~$C$.
+
+\emph{Step 1.} We show that $U_{m+i_*}$ is defined and that $\beta_m/2\le\beta_{m+i}\le\beta_m$ for $i\le i_*$. If $M-m\ge i_*$, then $U_{m+i_*}$ is defined because $U_M$ is. Otherwise $\beta_M\ge\beta_m-2\kappa i_*\log b\ge\beta_m/2$ by~\eqref{e.rough}. By Corollary~\ref{c.exit}, $U_{m'}$ is defined for $m'\le M+\beta_M/C$, where $C$ depends only on~$N$. Since $\beta_M/C\ge\beta_m/(2C)\ge i_*$ if $\beta_m$ is large, $U_{m+i_*}$ is defined.
+
+The bounds for~$\beta_{m+i}$ follow from~\eqref{e.rough}, because $i_*\le C\log\beta_m$. Nothing in this step uses the size of $\beta_{**}$ or~$\delta$.
+
+\emph{Step 2.} If $\beta_m$ is large, the links of~$F$ lie in~$Y$. Since $F$ is gauge invariant, $F(U_m)=F(g_{U_m}U_m)$. If $|B_m|\le(\log\beta_m)^9$, then $g_{U_m}U_m=\exp(sB_m)$ on the links of~$Y$, and Taylor's formula for the smooth function $A\mapsto F(\exp(A))$ gives
+\begin{equation*}
+\Big|F(U_m)-\sum_{j\le n}s^jP_{0,j}(B_m)\Big|\le C\,\big(s(\log\beta_m)^9\big)^{n+1}\,.
+\end{equation*}
+By~\eqref{e.bmoments} and the Cauchy--Schwarz inequality, the event $|B_m|>(\log\beta_m)^9$ contributes less than every power of~$\beta_m^{-1}$ to the expectation of the left side. Since $\nf{(n+1)}2=q+2$, we obtain for every $\eps>0$
+\begin{equation*}
+\Big|\E_m[F]-\sum_{j\le n}s^j\,\E\big[P_{0,j}(B_m)\big]\Big|\le C(\eps)\,\beta_m^{-q-2+\eps}\,.
+\end{equation*}
+
+\emph{Step 3.} We show that for $i<i_*$ and every $\eps>0$
+\begin{equation}
+\label{e.localstep}
+\bigg|\sum_{j\le n}s^j\,\E\big[P_{i,j}(B_{m+i})\big]-\sum_{j\le n}s^j\,\E\big[P_{i+1,j}(B_{m+i+1})\big]\bigg|\le C(\eps)\,\beta_m^{-q-2+\eps}\,.
+\end{equation}
+Let $s'=\beta_{m+i}^{-\nf12}$ and $\varrho'=(\beta_{m+i}/\beta_{m+i+1})^{\nf12}$. By Lemma~\ref{l.localcoeff}(i) we can apply Lemma~\ref{l.backstep} with $p=1$ to each of the polynomials $P_{i,j}$. Up to an error as in~\eqref{e.localstep}, this replaces $\E[P_{i,j}(B_{m+i})]$ by the expectation of $\mathcal S_{m+i}[s',\varrho']P_{i,j}(B_{m+i+1})$.
+
+By Lemma~\ref{l.betaexp}(ii) we have $|s'-\tilde s_i(s)|\le C(1+i)s^{2n+3}$ and $|\varrho'-\tilde\varrho_i(s)|\le C(1+i)s^{2n+2}$. The polynomial $\mathcal S_{m+i}[s',\varrho']P_{i,j}$ depends polynomially on $s'$ and~$\varrho'$, with coefficients which are bounded in $\|\cdot\|^\circ_0$. With~\eqref{e.bmoments} we may therefore replace $(s',\varrho')$ by $(\tilde s_i(s),\tilde\varrho_i(s))$, with an error of at most $C(\log\beta_m)^C\beta_m^{-n-1}$.
+
+It remains to replace the polynomial $\sum_js^j\mathcal S_{m+i}[\tilde s_i(s),\tilde\varrho_i(s)]P_{i,j}$ by its Taylor polynomial $\sum_js^jP_{i+1,j}$ of degree~$n$. As a function of a complex variable~$s$ it is analytic and bounded in $\|\cdot\|^\circ_0$ for $|s|^2\le c/(1+i)$. So by Cauchy's estimate the difference at $s=\beta_m^{-\nf12}$ is at most $C((1+i)^{\nf12}s)^{n+1}\le C(\log\beta_m)^C\beta_m^{-q-2}$ in this norm. With~\eqref{e.bmoments} this proves~\eqref{e.localstep}.
+
+\emph{Step 4.} We add the bound of Step~2 and the bounds~\eqref{e.localstep} for $i<i_*$, with $\eps=\nf14$. Up to an error of at most $Ci_*\beta_m^{-q-\nf74}\le C\beta_m^{-q-1}$, the number $\E_m[F]$ is the sum of $s^j\,\E[P_{i_*,j}(B_{m+i_*})]$ over $j\le n$. By the choice of~$i_*$, Lemma~\ref{l.localcoeff}(ii) and~\eqref{e.bmoments},
+\begin{equation*}
+\big|\E\big[P_{i_*,j}(B_{m+i_*})\big]-P_{i_*,j}(0)\big|\le C(1+i_*)^{2n}e^{-ci_*}(\log\beta_m)^{9n}\le C(\log\beta_m)^C\beta_m^{-q-2}\,,
+\end{equation*}
+and $P_{i_*,j}(0)$ differs from its limit as $i\to\infty$ by at most the same bound. The limits vanish for odd~$j$, and for $j=2j'\le2q$ they are~$f_{m,j'}$. The term with $j=2q+2$ is at most $Cs^{2q+2}=C\beta_m^{-q-1}$. This proves~\eqref{e.localexp} for $\beta_m\ge C$.
+
+\emph{Step 5.} If $\beta_m$ is smaller than this constant, then $\beta_m\ge3$ by Definition~\ref{d.admissible}, and the left side of~\eqref{e.localexp} is at most $\sup|F|+\sum_j|f_{m,j}|\le C\le C\beta_m^{-q-1}$, with another constant on the right. This proves~\eqref{e.localexp} for all $m\le M$, with a constant which depends only on $N$, $q$ and~$F$.
+
+\emph{Step 6.} We prove~\eqref{e.localleading}. Since $P_{i,0}=F(1)$, we have $f_{m,0}=F(1)$. Let $l\in\{2,4\}$ with $l\le2q$, and suppose that the derivatives of~$F$ of the orders $1,\ldots,l-1$ vanish at the flat field; for $l=2$ this holds by the remark after Proposition~\ref{p.local}. Then $P_{0,j}=0$ for $0<j<l$.
+
+Since $\mathcal S_{i,j}$ annihilates the constants for $j\ge1$, \eqref{e.localrec} gives by induction on~$i$ that $P_{i,j}=0$ for $0<j<l$ and that $P_{i+1,l}=\mathcal S_{i,0}P_{i,l}$. The form $P_{0,l}$ vanishes on gradients by the same remark. So~\eqref{e.szero} and Lemmas \ref{l.treepoly}(i) and~\ref{l.manysteps} give $P_{i,l}=\mathcal J_{m,i}P_{0,l}$.
+
+Let $A$ be the Gaussian field with energy $\nf12\ip A{K_mA}$ of Proposition~\ref{p.local}, realised as the centred Gaussian field whose covariance has the symbol $C_m=\Pi\hat G_m\Pi$ of Lemma~\ref{l.km}(i). Let $A'$ be the centred Gaussian field on the links at the level $m+i$ whose covariance has the symbol $C_{m+i}$, independent of~$Z_{m,i}$. Both fields exist, and their components have variance at most~$C$, uniformly in~$i$, because by Lemma~\ref{l.km}(i) the symbols are at most $C|h|^{-2}$, which is integrable near zero in four dimensions.
+
+For test fields~$f$ the variance of $\ip f{A'}$ is $\ip f{C_{m+i}f}$, and $J_{m,i}^*$ maps test fields to test fields. So, by Lemma~\ref{l.covariance} and polarisation, the values of $J_{m,i}A'+Z_{m,i}$ and of~$A$ at test fields have the same covariances, and hence the same joint law.
+
+Since $P_{0,l}$ vanishes on gradients, it is a polynomial in finitely many variables $\ip vA$, where the fields~$v$ vanish outside the links of~$F$ and are orthogonal to all gradients. They are test fields, and by Fubini's theorem
+\begin{equation*}
+\E\big[P_{i,l}(A')\big]=\E\big[P_{0,l}(J_{m,i}A'+Z_{m,i})\big]=\E\big[P_{0,l}(A)\big]\,.
+\end{equation*}
+The moments of the components of~$A'$ are bounded uniformly in~$i$, so the left side differs from $P_{i,l}(0)$ by at most $C\|P_{i,l}-P_{i,l}(0)\|^\circ_0$, which tends to zero as $i\to\infty$ by Lemma~\ref{l.localcoeff}(ii). Hence $f_{m,l/2}=\lim_iP_{i,l}(0)=\E[P_{0,l}(A)]$, and by~\eqref{e.localrec} this is~\eqref{e.localleading}.
+\end{proof}
+
+For fixed~$m$ we have $\beta_m\to\infty$ as $\beta\to\infty$, so the expansion~\eqref{e.localexp} determines its coefficients. Hence the numbers $f_{m,j}$ do not depend on~$q$.

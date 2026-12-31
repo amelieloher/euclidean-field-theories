@@ -1,0 +1,93 @@
+cff-version: 1.2.0
+message: >-
+  If you use the papers or the formalization, please cite the paper and this repository.
+title: "euclidean-field-theories: coarse-graining for five random fields, with Lean 4 formalizations"
+type: software
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+    affiliation: "CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of Mathematics, Computing, and Data Science, New York University"
+  - family-names: Loher
+    given-names: Amélie
+    affiliation: "All Souls College, University of Oxford"
+abstract: >-
+  Eight papers on five random fields, a guide to each of the five, and formalizations in Lean 4 and
+  Mathlib. The fields are the four-dimensional φ⁴ model, the long-range φ⁴ model just below its
+  critical dimension, the two-dimensional O(n) model, four-dimensional lattice Yang–Mills theory, and
+  the two-dimensional KPZ equation. For each of them the papers follow the strength of the interaction
+  over all lengths on which it stays small, and they compute correlations, exponents, correlation
+  lengths or relaxation times from it. The common idea is a renormalization group which coarse-grains
+  the Helffer–Sjöstrand operator of the field.
+keywords:
+  - renormalization group
+  - coarse-graining
+  - Helffer–Sjöstrand operator
+  - Euclidean field theory
+  - φ⁴ model
+  - O(n) model
+  - Yang–Mills theory
+  - KPZ equation
+  - homogenization
+  - Lean
+  - mathlib
+  - formal verification
+license: Apache-2.0
+repository-code: "https://github.com/amelieloher/euclidean-field-theories"
+references:
+  - type: article
+    title: "The four-dimensional φ⁴ model at weak coupling"
+    authors:
+      - family-names: Armstrong
+        given-names: Scott
+      - family-names: Loher
+        given-names: Amélie
+    year: 2026
+    notes: "phi44/paper/phi44.pdf"
+  - type: article
+    title: "The long-range φ⁴ model just below its critical dimension"
+    authors:
+      - family-names: Armstrong
+        given-names: Scott
+      - family-names: Loher
+        given-names: Amélie
+    year: 2026
+    notes: "phi44ep/paper/phi44eps.pdf"
+  - type: article
+    title: "The two-dimensional O(n) model: running stiffness, mobility and mass"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "sigma-model/paper-stiffness/on-model-stiffness-mobility-mass.pdf"
+  - type: article
+    title: "The relaxation time of the two-dimensional O(n) model"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "sigma-model/paper-relaxation/on-model-relaxation-time.pdf"
+  - type: article
+    title: "The weak-coupling renormalization flow of four-dimensional lattice Yang–Mills theory"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "yang-mills/paper/weak-coupling-flow.pdf"
+  - type: article
+    title: "Weak coupling for the KPZ equation in two space dimensions"
+    authors:
+      - family-names: Armstrong
+        given-names: Scott
+      - family-names: Loher
+        given-names: Amélie
+    year: 2026
+    notes: "kpz-2d/paper-weak/KPZ-weak.pdf"
+  - type: article
+    title: "Strong coupling for the KPZ equation in two space dimensions"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "kpz-2d/paper-strong/KPZ-strong.pdf"
+  - type: article
+    title: "Weak and strong coupling for the critical two-dimensional stochastic heat flow"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "kpz-2d/paper-shf/KPZ-SHF.pdf"

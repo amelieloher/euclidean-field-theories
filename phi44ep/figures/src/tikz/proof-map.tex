@@ -1,0 +1,33 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=center,text=ink,minimum height=1.35cm,text width=4.6cm,inner xsep=5pt,font=\small,fill=white},
+  op/.style={box,fill=orange!12,draw=orange},thm/.style={box,fill=blue!10,draw=blue},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[font=\bfseries] at (0,1.5) {First induction: the measure};
+\node[font=\bfseries] at (13,1.5) {Second induction: the dynamics};
+\node[box] (S) at (0,0) {\textbf{Signs}\\correlation inequalities\\at every length and source};
+\node[box] (W) at (0,-2.3) {\textbf{Weak coupling}\\from an absolute length on,\\even for Ising spins};
+\node[box] (F) at (0,-4.6) {\textbf{The flow of the coupling}\\$\varepsilon g-\frac{9}{2\pi^2}g^2$, and\\exactly one critical mass};
+\node[box] (L) at (0,-6.9) {\textbf{Every source}\\two critical laws differ\\only by their coupling};
+\node[thm] (A) at (0,-9.2) {\textbf{Theorems A--E}\\fixed point, scaling limit,\\static exponents};
+\node[op] (O) at (13,0) {\textbf{Observe}\\an exact identity\\between two lengths};
+\node[op] (Q) at (13,-2.3) {\textbf{Worst and average}\\no environment is much\\slower than the average};
+\node[op] (B) at (13,-4.6) {\textbf{Blocks of lengths}\\the logarithms of the\\resistances add up};
+\node[op] (V) at (13,-6.9) {\textbf{The value}\\two bounds with\\the same coefficient};
+\node[thm] (D) at (13,-9.2) {\textbf{Theorems F, G, H}\\the critical dynamics and\\its exponent $z$};
+\draw[ar] (S)--(W);\draw[ar] (W)--(F);\draw[ar] (F)--(L);\draw[ar] (L)--(A);
+\draw[ar] (O)--(Q);\draw[ar] (Q)--(B);\draw[ar] (B)--(V);\draw[ar] (V)--(D);
+\draw[ar] (S)--(O) node[midway,above,font=\small,text=ink]{positivity, order};
+\draw[ar] (F)--(Q) node[midway,above,sloped,font=\small,text=ink]{the coupling stays small};
+\draw[ar] (A)--(B) node[midway,above,sloped,font=\small,text=ink]{the same law at every length};
+\end{tikzpicture}
+\end{document}

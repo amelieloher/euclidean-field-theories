@@ -1,0 +1,33 @@
+name: KPZ
+
+# Builds and checks the Lean code in kpz-2d/ (see lean.yml).
+# It runs when this Lean code changes, and by hand.
+"on":
+  push:
+    branches: [main]
+    paths:
+      - "kpz-2d/lean/**"
+      - "!**/*.md"
+  pull_request:
+    paths:
+      - "kpz-2d/lean/**"
+      - "!**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A build in progress is never cancelled: what it saves is where the next run
+# starts.
+concurrency:
+  group: kpz-2d-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    uses: ./.github/workflows/lean.yml
+    with:
+      theory: kpz-2d
+      lake: kpz-2d/lean
+      targets: KPZ KPZChallenges
+      keys: '["SHF", "SHFFluct", "SHFPolymer", "Strong", "Weak"]'

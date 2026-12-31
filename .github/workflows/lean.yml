@@ -1,0 +1,210 @@
+name: Lean
+
+# Builds and checks the Lean code of one theory. The workflows of the five
+# theories call it. Mathlib is taken from its own build cache. Then it checks
+#   - the sources: no `sorry`, no axiom, no option which bypasses the kernel;
+#   - the axioms of the main theorems: propext, Classical.choice, Quot.sound;
+#   - the comparators: the library proves exactly the theorems stated in the
+#     Challenge files, which import only Mathlib, and Lean's kernel and the
+#     independent kernels NanoDa and con-ron accept the proofs.
+# A cold build can be longer than GitHub's six-hour limit for one job, so it
+# runs in up to four stages, each continuing from what the previous one saved.
+"on":
+  workflow_call:
+    inputs:
+      theory:
+        type: string
+        required: true
+      lake:
+        type: string
+        required: true
+      targets:
+        type: string
+        required: true
+      keys:
+        description: The comparators, as a JSON list.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    name: Sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check-sources.py ${{ inputs.theory }}
+
+  stage-1:
+    name: Build (stage 1)
+    needs: sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          lake: ${{ inputs.lake }}
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          theory: ${{ inputs.theory }}
+          lake: ${{ inputs.lake }}
+          targets: ${{ inputs.targets }}
+          stage: "1"
+          minutes: "300"
+
+  stage-2:
+    name: Build (stage 2)
+    needs: stage-1
+    if: needs.stage-1.outputs.done == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          lake: ${{ inputs.lake }}
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          theory: ${{ inputs.theory }}
+          lake: ${{ inputs.lake }}
+          targets: ${{ inputs.targets }}
+          stage: "2"
+          minutes: "300"
+
+  stage-3:
+    name: Build (stage 3)
+    needs: stage-2
+    if: needs.stage-2.outputs.done == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          lake: ${{ inputs.lake }}
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          theory: ${{ inputs.theory }}
+          lake: ${{ inputs.lake }}
+          targets: ${{ inputs.targets }}
+          stage: "3"
+          minutes: "300"
+
+  stage-4:
+    name: Build (stage 4)
+    needs: stage-3
+    if: needs.stage-3.outputs.done == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          lake: ${{ inputs.lake }}
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          theory: ${{ inputs.theory }}
+          lake: ${{ inputs.lake }}
+          targets: ${{ inputs.targets }}
+          stage: "4"
+          minutes: "300"
+          final: "true"
+
+  axioms:
+    name: Axioms
+    needs: [stage-1, stage-2, stage-3, stage-4]
+    if: >-
+      always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
+      (needs.stage-1.outputs.done == 'true' || needs.stage-2.outputs.done == 'true' ||
+      needs.stage-3.outputs.done == 'true' || needs.stage-4.outputs.done == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          lake: ${{ inputs.lake }}
+      - uses: ./.github/actions/restore-build
+        with:
+          theory: ${{ inputs.theory }}
+          lake: ${{ inputs.lake }}
+          sha: ${{ github.sha }}
+          run-id: ${{ github.run_id }}
+          run-attempt: ${{ github.run_attempt }}
+      - name: Check the axioms of the main theorems
+        run: python3 scripts/check-axioms.py ${{ inputs.theory }}
+
+  comparator:
+    name: Comparator
+    needs: [stage-1, stage-2, stage-3, stage-4]
+    if: >-
+      always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
+      (needs.stage-1.outputs.done == 'true' || needs.stage-2.outputs.done == 'true' ||
+      needs.stage-3.outputs.done == 'true' || needs.stage-4.outputs.done == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        key: ${{ fromJSON(inputs.keys) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          lake: ${{ inputs.lake }}
+          swap-gib: "24"
+      - uses: ./.github/actions/restore-build
+        with:
+          theory: ${{ inputs.theory }}
+          lake: ${{ inputs.lake }}
+          sha: ${{ github.sha }}
+          run-id: ${{ github.run_id }}
+          run-attempt: ${{ github.run_attempt }}
+
+      # Ubuntu 24.04 restricts the unprivileged user namespaces that the
+      # comparator's sandbox (bubblewrap) needs; the runner is disposable.
+      - name: Install bubblewrap for the comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap time >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Run lake comparator
+        timeout-minutes: 330
+        run: |
+          status=0
+          /usr/bin/time -v scripts/verify-comparator.sh ${{ inputs.theory }} ${{ matrix.key }} || status=$?
+          df -h .
+          free -h
+          exit "$status"

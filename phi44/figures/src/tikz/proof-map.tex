@@ -1,0 +1,33 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=center,text=ink,minimum height=1.35cm,text width=4.5cm,inner xsep=5pt,font=\small,fill=white},
+  op/.style={box,fill=orange!12,draw=orange},thm/.style={box,fill=blue!10,draw=blue},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[font=\bfseries] at (0,1.5) {First induction: the measure};
+\node[font=\bfseries] at (13,1.5) {Second induction: the dynamics};
+\node[op] (O) at (0,0) {\textbf{Observe}\\the new coefficient is\\a least energy};
+\node[op] (C) at (0,-2.3) {\textbf{Every field}\\the gain in curvature\\is a capacity};
+\node[box] (S) at (0,-4.6) {\textbf{One step}\\coupling and stiffness,\\to second order};
+\node[box] (M) at (0,-6.9) {\textbf{The mass}\\exactly one value stays small\\through all scales};
+\node[thm] (A) at (6.5,-6.9) {\textbf{Theorems A, B, C}\\two-point function, coupling,\\distance from a free field};
+\node[op] (T) at (13,0) {\textbf{Two gradients}\\close when tested\\with slow functions};
+\node[op] (W) at (13,-2.3) {\textbf{Response to a wave}\\the nonlinear part has\\the size of the coupling};
+\node[op] (E) at (13,-4.6) {\textbf{Mobility}\\$\log(4/3)$ from three\\Gaussian waves};
+\node[thm] (D) at (13,-6.9) {\textbf{Theorems D, E}\\scaling limit of the dynamics,\\integration by parts};
+\draw[ar] (O)--(C);\draw[ar] (C)--(S);\draw[ar] (S)--(M);\draw[ar] (M)--(A);
+\draw[ar] (T)--(W);\draw[ar] (W)--(E);\draw[ar] (E)--(D);
+\draw[ar] (O)--(T) node[midway,above,font=\small,text=ink]{gradients move from scale to scale};
+\draw[ar] (C)--(W) node[midway,above,font=\small,text=ink]{coercivity};
+\draw[ar] (S)--(E) node[midway,above,font=\small,text=ink]{size of the coupling at each scale};
+\draw[ar] (A)--(D) node[midway,above,font=\small,text=ink]{stiffness};
+\end{tikzpicture}
+\end{document}

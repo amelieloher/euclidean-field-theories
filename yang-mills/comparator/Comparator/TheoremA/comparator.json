@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.TheoremA.Challenge",
+  "solution_module": "Comparator.TheoremA.Solution",
+  "theorem_names": [
+    "YMFlowChallenge.theoremA"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

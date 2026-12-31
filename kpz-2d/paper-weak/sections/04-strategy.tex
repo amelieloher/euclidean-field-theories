@@ -1,0 +1,166 @@
+\section{Strategy of the proof}\label{s.strategy}
+
+We want to expand the effective diffusivity~$\NN_R$ and the effective noise~$\QQ_R$ in powers of the running coupling~$u_R$, with bounds that do not depend on the number of scales between $\eps$ and~$R$. By Section~\ref{s.formulas} both can be computed from positions drawn independently from the densities~$m_s$ of~\eqref{e.m} with~$s\approx R^2$. The proof has five steps:
+\begin{enumerate}
+\item the energy of~$m_s$ is at most of order~$u_R$ (Section~\ref{s.strategy.energy});
+\item the attraction~$w$ may be replaced by the coarse-grained attraction~$w_r$ of~\eqref{e.wD} (Section~\ref{s.strategy.step});
+\item over one unit of time, the law of positions drawn from~$m_s$ has an expansion in powers of~$u_R$ (Section~\ref{s.strategy.interval});
+\item a recursion over increasing smoothing times, which double until they reach~$L^2$, removes the unknown initial law after about $\log(1/u_R)$ steps (Section~\ref{s.strategy.recursion});
+\item the expansion of~$1/g_R$ to second order gives the flow (Section~\ref{s.strategy.flow}).
+\end{enumerate}
+
+By scaling we take $R$ as the unit of length from now on. So $R=1$, the smoothing length of the noise is $\eps\leq1$, the torus has side $L\geq1$, and we write $u=u_1$ for the running coupling at the radius of observation. The running coupling at a smaller radius~$r$ is~$u_r\leq u$, and~\eqref{e.u.flow} reads
+\begin{equation*}
+\frac u{u_r}=1+\frac u{2\pi}\log\frac1r\qquad(\eps\leq r\leq1)\,.
+\end{equation*}
+All constants are uniform in $\eps\leq1\leq L$ and $v$, as long as $0<u\leq u_\star$.
+
+\subsection{The energy bound closes on one scale}\label{s.strategy.energy}
+
+For a probability density~$m$ and $\eps\leq r\leq1$, the density of pairs at distance about~$r$ is $\iint\rho_r(y-z)\,m(y)\,m(z)\,dy\,dz$. For $r=\eps$ it is $\abs m_w^2/v$. Formula~\eqref{e.chi.ratio} for two particles suggests that for $m=m_s$ it is at most of order~$u/u_r$. We prove this upper bound for all moments (see Proposition~\ref{p.energy}): for $1\leq s\leq4$ and $1\leq p<\infty$,
+\begin{equation}\label{e.energy.sketch}
+\E\Bigl[\Bigl(\iint\rho_r(y-z)\,m_s(y)\,m_s(z)\,dy\,dz\Bigr)^p\Bigr]^{\nf1p}\leq C\,\frac u{u_r}\,,\qquad\text{hence}\qquad
+\E\bigl[\abs{m_s}_w^{2p}\bigr]^{\nf1p}\leq C\,v\,\frac{u}{u_\eps}\leq C\,u\,.
+\end{equation}
+
+The bound is proved without an induction over the scales, because the height is stationary. Fix $q>p$, and let $M$ be the best constant in the tail bound
+\begin{equation}\label{e.tail.sketch}
+\P\Bigl[\iint\rho_r(y-z)\,m_1(y)\,m_1(z)\,dy\,dz>K\,\frac u{u_r}\Bigr]\leq\frac M{K^q}\qquad(K>0,\ \eps\leq r\leq1)\,.
+\end{equation}
+For fixed $\eps,L,v$ it is finite, since the density of pairs is at most~$C\eps^{-2}$, but it might depend on these parameters. A bound on~$M$ gives~\eqref{e.energy.sketch} for $s=1$ by integration, since $q>p$.
+
+\emph{Other smoothing times.} For $1<s\leq4$ the density~$m_s$ is a mixture of the densities $m_1^x=p_1(x-\cdot)\,e^{H-F_1(H,x)}$ seen from other points~$x$: by the semigroup property of the heat kernel,
+\begin{equation*}
+m_s=\int J(x)\,m_1^x\,dx\,,\qquad J(x)=p_{s-1}(x)\,e^{F_1(H,x)-F_s(H,0)}\,.
+\end{equation*}
+The density of pairs is convex in the density, and so is its excess $\Phi_K$ over the level $Ku/u_r$, measured in units of $u/u_r$. Hence $\Phi_K(m_s)\leq\int J(x)\,\Phi_K(m_1^x)\,dx$. The weights~$J(x)$ depend on the height, but $e^{F_s(H,0)-F_1(H,x)}$ is the mean of $p_s(y)/p_1(y-x)$ over~$y$ drawn from~$m_1^x$, and Jensen's inequality for $1/\cdot$ gives $J(x)\leq\int(p_{s-1}(x)\,p_1(y-x)/p_s(y))\,m_1^x(y)\,dy$. Now everything depends on the height through~$m_1^x$ only, and by translation invariance the law of $m_1^x(x+\cdot)$ does not depend on~$x$. Integrating first in~$x$, with $\int p_{s-1}(x)p_1(z)/p_s(x+z)\,dx=s^2$ for every~$z$, we obtain $\E[\Phi_K(m_s)]\leq s^2\E[\Phi_K(m_1)]\leq s^2MK^{1-q}/(q-1)$. The excess is at least~$K$ where the density of pairs exceeds $2Ku/u_r$, so Markov's inequality gives~\eqref{e.tail.sketch} for~$m_s$, with $CM$ in place of~$M$.
+
+\emph{The tail bound at $s=1$.} Let $A$ be a large constant. For $K\leq A$ the left side of~\eqref{e.tail.sketch} is at most $1\leq A^qK^{-q}$. For $K>A$ we run the stationary height for the short time $T=A/K$, and follow the density $\bar m_t=m_{1+T-t}(H_t,\cdot)$ of~\eqref{e.mbar}. At the end $\bar m_T=m_1(H_T,\cdot)$, and $H_T$ has the law of~$H_0$ modulo constants, so $\bar m_T$ has the law of~$m_1$, and we estimate the left side of~\eqref{e.tail.sketch} for~$\bar m_T$. We may assume $r\leq\sqrt T$: the density of pairs is at most~$Cr^{-2}$, so the event in~\eqref{e.tail.sketch} is empty unless $K\leq Cr^{-2}$, and then $T\geq r^2$ if $A\geq C$. We fix an integer $k>q+2$ and work with $n=2k$ positions, that is, with $k$ pairs, and with $c=1/(n(n+1))$. There are two cases.
+
+\emph{The energy accumulated on the way is large,} $\int_0^T\abs{\bar m_t}_w^2\,dt\geq c$. Then the part of~$\abs{\bar m_t}_w^2$ above the level $\nf c{(2T)}$ has at least the integral~$\nf c2$. But this level is high: it exceeds $u$ by the factor $c/(2uT)$. By~\eqref{e.tail.sketch} for $r=\eps$ and the smoothing times $1\leq1+T-t\leq2$,
+\begin{equation*}
+\frac c2\,\P\Bigl[\int_0^T\abs{\bar m_t}_w^2\,dt\geq c\Bigr]\leq\int_0^T\E\Bigl[\Bigl(\abs{\bar m_t}_w^2-\frac c{2T}\Bigr)_+\Bigr]\,dt\leq C\,M\,(uT)^q=C\,M\,(uA)^qK^{-q}\,.
+\end{equation*}
+
+\emph{The accumulated energy is small.} For $n$ positions drawn from~$\bar m_t$ the normalisation terms, which for $n=2$ form the last line of~\eqref{e.pair}, act by the factor $-n\sum_i(w*\bar m_t)(x_i)+\nf{n(n+1)}2\,\abs{\bar m_t}_w^2$ (Lemma~\ref{l.value}). The terms with $w*\bar m_t$ are negative. Let $p_t^w(Z,X)$ be the heat kernel of $\nf12\Delta+\sum_{i<j}w(x_i-x_j)$, for $n$~particles that move from $Z=(z_1,\dots,z_n)$ to $X=(x_1,\dots,x_n)$ in the time~$t$. Let $f\geq0$ be a test of $n$ positions, transferred backwards from time~$T$ to time~$t$ along the bridges with this kernel. Its integral against~$\bar m_t^{\otimes n}$, multiplied by $\exp(-\nf{n(n+1)}2\int_0^t\abs{\bar m_{t'}}_w^2\,dt')$, is a supermartingale in~$t$, since the kernel accounts for the attraction and the negative terms only decrease it; for $n=2$ the factor is $\exp(-3\int_0^t\abs{\bar m_{t'}}_w^2dt')$. Where the accumulated energy is less than~$c$, the factor is at least $e^{-\nf12}>\nf12$, and so (see Lemma~\ref{l.stopped})
+\begin{equation*}
+\E\Bigl[\indc_{\{\int_0^T\abs{\bar m_t}_w^2dt<c\}}\int f\,\bar m_T^{\otimes n}\,\Big|\,H_0\Bigr]\leq2\iint f(X)\,\frac{p^w_T(Z,X)\,p_1(X)}{p_{1+T}(Z)}\,\bar m_0^{\otimes n}(Z)\,dX\,dZ\,:
+\end{equation*}
+the positions are at most twice as likely as for particles that only attract each other. For these we have an explicit bound,
+\begin{equation}\label{e.kernel.sketch}
+p_t^w(Z,X)\leq C\,p_t(X-Z)\prod_{i<j}\frac{u_{\sqrt t}}{u_{|z_i-z_j|\wedge\sqrt t}}\cdot\frac{u_{\sqrt t}}{u_{|x_i-x_j|\wedge\sqrt t}}\qquad(\eps^2\leq t\leq1)\,,
+\end{equation}
+where $u_{|z|}=u_\eps$ for $|z|<\eps$ (see Proposition~\ref{p.kernel}): the attraction changes the free kernel~$p_t$ by one factor~\eqref{e.chi.ratio} per close pair, at the beginning and at the end.
+
+We take $f(X)=\prod_{a=1}^k\rho_r(x_{2a-1}-x_{2a})$, so that $\int f\,\bar m_T^{\otimes n}$ is the $k$-th power of the density of pairs, and let $\lambda=\sqrt T$. By~\eqref{e.kernel.sketch}, each of the $k$ designated pairs contributes the density~$\lambda^{-2}$ of meeting after a diffusion over the distance~$\lambda$, times the factor $u_\lambda/u_r$ by which the attraction favours the distance~$r$. The positions at time zero are drawn from $\bar m_0=m_{1+T}(H_0,\cdot)$, and a pair whose two positions start at a distance much larger than~$\lambda$ meets only with a Gaussian penalty, so the main contribution comes from pairs that start at a distance of order at most~$\lambda$. Given~$H_0$, two positions drawn from~$\bar m_0$ are within the distance $h\leq\lambda$ with a probability at most $X_h=\min(1,Ch^2\iint\rho_h\,\bar m_0\bar m_0)$. The tail bound at the smoothing time $1+T$, integrated up to the deterministic bound one, gives the truncated moment $\E[X_h^{k-1}]=\int_0^1(k-1)\kappa^{k-2}\,\P[X_h>\kappa]\,d\kappa\leq CM(h^2u/u_h)^q$, since $k-1>q$. With $h=\lambda$, and a dyadic decomposition for the factors of~\eqref{e.kernel.sketch} at the start, this gives
+\begin{equation*}
+\E\Bigl[\iint f(X)\,\frac{p^w_T(Z,X)\,p_1(X)}{p_{1+T}(Z)}\,\bar m_0^{\otimes n}(Z)\,dX\,dZ\Bigr]\leq CM\Bigl(\frac{u_\lambda}{\lambda^2u_r}\Bigr)^k\Bigl(\lambda^2\,\frac u{u_\lambda}\Bigr)^q\,.
+\end{equation*}
+By Chebyshev's inequality of order~$k$, and since $K\lambda^2=A$,
+\begin{align*}
+\P\Bigl[\iint\rho_r\,\bar m_T\bar m_T>K\,\frac u{u_r}\,,\ \int_0^T\abs{\bar m_t}_w^2\,dt<c\Bigr]&\leq\Bigl(\frac{u_r}{Ku}\Bigr)^k\,2CM\Bigl(\frac{u_\lambda}{\lambda^2u_r}\Bigr)^k\Bigl(\lambda^2\,\frac u{u_\lambda}\Bigr)^q\\
+&=2CM\Bigl(A\,\frac u{u_\lambda}\Bigr)^{q-k}K^{-q}\,.
+\end{align*}
+This is at most $CMA^{q-k}K^{-q}$, since $u/u_\lambda\geq1$ and $k>q$.
+
+Together, $M\leq\max\bigl(A^q,\,C(uA)^qM+CA^{q-k}M\bigr)$. We choose first $A$ so large that $CA^{q-k}\leq\nf14$, and then $u_\star$ so small that $C(u_\star A)^q\leq\nf14$. Then $M\leq\max(A^q,\nf M2)$, and since $M$ is finite, $M\leq A^q$.
+
+\subsection{The coarse-graining step}\label{s.strategy.step}
+
+Let $2\eps\leq r\leq\nf18$, and let $w_r=u_r\rho_r^\circ$ be the attraction of range~$r$ and strength~$u_r$ from~\eqref{e.wD}. We compare $w$ with~$w_r$ on positions drawn from~$m_s$, when $s$ is of order one. Proposition~\ref{p.comparison} states that for $n\geq2$ positions and $1\leq p<\infty$ there is an exponent $\theta>0$ such that for $1\leq s\leq2$
+\begin{equation}\label{e.comparison.sketch}
+\E\Bigl[\sup_f\Bigl|\int f(x_1,\dots,x_n)\,(w-w_r)(x_1-x_2)\prod_{i=1}^nm_s(x_i)\,dx_i\Bigr|^p\Bigr]^{\nf1p}\leq C\,u\,r^\theta\,,
+\end{equation}
+where the supremum is over the functions~$f$ with $|f(X)|+|\nabla f(X)|/(1+\sum_i|x_i|)\leq1$; the gradient may grow linearly in the positions, as the drift of the bridges does. Either of the two attractions alone gives a term of order~$u$. Their difference is smaller by the factor~$r^\theta$.
+
+To see why, consider the heat kernel of two particles that attract each other. As a function of the centre~$y$ and the relative position~$z$ of the two it solves $\partial_tq=(\nf14\Delta_y+\Delta_z+w(z))q$. The function~$\chi(z)$ of~\eqref{e.chi} is a solution that does not depend on time. We divide by it and write
+\begin{equation*}
+q(y,z)=\chi(z)\,U(y,z)\,,\qquad \partial_tU=\frac14\Delta_yU+\frac1{\chi^2}\nabla_z\cdot\bigl(\chi^2\,\nabla_zU\bigr)\,.
+\end{equation*}
+The equation for~$U$ has no term of order zero, so it preserves constants, and its drift $2\nabla\log\chi$ is small in the scale-invariant sense: $|z|\,|\nabla\log\chi(z)|\leq Cu$, by~\eqref{e.chi.log} and $\chi\geq1$. So, as for the heat equation, $\osc_{\mathcal Q_\delta}U\leq C(\delta/\varrho)^\theta\osc_{\mathcal Q_\varrho}U$ for cylinders $\mathcal Q_\delta\subset\mathcal Q_\varrho$ in space and time, of radii $\delta\leq\varrho\leq\nf1{16}$, about a point with $z=0$, uniformly in~$\eps$ (see Lemma~\ref{l.contacts}, applied to $q(y,z)\,\chi(z')$). Since $\int(w-w_r)\chi=0$ by~\eqref{e.matching}, the value $U(y,0)$ cancels, and $w-w_r$ vanishes for $|z|>2r$:
+\begin{align*}
+\int(w-w_r)(z)\,q(y,z)\,dz&=\int(w-w_r)(z)\,\chi(z)\,\bigl(U(y,z)-U(y,0)\bigr)\,dz\\
+&\leq2u\osc_{|z|\leq2r}U(y,\cdot)=O\bigl(u\,r^\theta\osc U\bigr)\,.
+\end{align*}
+
+The density~$m_s$ in~\eqref{e.comparison.sketch} is random, and $w-w_r$ changes sign. As in Section~\ref{s.strategy.energy} we run the stationary height for a short time~$T$ and keep the event~$\mathcal E$ that the accumulated energy is small. For a test~$\phi$ of $k$ positions, the second moment of $\int\phi\,\bar m_T^{\otimes k}$, weighted by the power $e^{2k\mathcal Y_T}$ of the normalisation, $\mathcal Y_T=F_1(H_T,0)-F_{1+T}(H_0,0)$, is exactly the attracted transfer of~$\phi\otimes\phi$, without any term dropped:
+\begin{equation*}
+\E\Bigl[e^{2k\mathcal Y_T}\Bigl(\int\phi\,\bar m_T^{\otimes k}\Bigr)^2\,\Big|\,H_0\Bigr]=\iint(\phi\otimes\phi)(X)\,\frac{p^w_T(Z,X)\,p_1(X)}{p_{1+T}(Z)}\,\bar m_0^{\otimes2k}(Z)\,dX\,dZ\,.
+\end{equation*}
+On~$\mathcal E$ the weight $e^{-2k\mathcal Y_T}$ has a bounded conditional mean, and the Cauchy--Schwarz inequality bounds $\E[\indc_{\mathcal E}|\int\phi\,\bar m_T^{\otimes k}|\,|\,H_0]$ by twice the square root of the right side (Lemma~\ref{l.stopped}). For $\phi=g\,(w-w_r)(x_1-x_2)$ there are two pairs at once, and a factor $w-w_r$ for each. This is why Lemma~\ref{l.contacts} is about two close pairs, $z=0$ and $z'=0$. Applied on cylinders of radius $\varrho=\sqrt r$, with $2r\leq\varrho\leq\nf1{16}$, it gains the factor $(2r/\varrho)^{\theta}$, and after averaging over~$H_0$ it bounds the mean of the right side by $u^2$ times a positive power of~$r$, for a test~$g$ localised at the scale~$r^a$ with a small exponent~$a$; configurations in which other positions are close are estimated separately. The supremum over~$f$ is approximated by finitely many such tests on a mesh, and the higher moments follow by interpolation with~\eqref{e.energy.sketch}.
+
+Inequality~\eqref{e.comparison.sketch} is the renormalisation step: for the observer at distance one, noise of range~$\eps$ and strength~$v$ acts as noise of range~$r$ and strength~$u_r$. It does not change the equation: $w_r$ enters only as an attraction between positions.
+
+\subsection{Expansion over one unit of time}\label{s.strategy.interval}
+
+Let $\bar m_t=m_{S-t}(H_t,\cdot)$ be the density followed along the evolution of the height over a time interval $0\leq t\leq T\leq1$, with $S=1+T$. For a function~$f$ of $n$~positions we write $\int f\,\bar m_t^{\otimes n}$ for its integral against $\prod_i\bar m_t(x_i)\,dx_i$. By~\eqref{e.pair} and its analogue for $n$~positions, the attraction acts on~$f$ by an \emph{insertion}~$\mathcal I f$, a function of $n+2$ positions. For $n=2$, with $w_{ij}=w(x_i-x_j)$,
+\begin{equation*}
+\mathcal If(x_1,\dots,x_4)=\bigl(w_{12}-2w_{13}-2w_{23}+3w_{34}\bigr)\,f(x_1,x_2)\,.
+\end{equation*}
+For smoothing times $s\leq s'$ let $\mathcal P_{s,s'}$ be the \emph{free transfer}: it moves positions from the smoothing time~$s'$ to the smoothing time~$s$ along independent Brownian bridges to the origin, as in~\eqref{e.mbar}. On the plane, a position~$z$ becomes a Gaussian point with mean $sz/s'$ and covariance $s(1-s/s')$ times the identity. Then
+\begin{equation}\label{e.duhamel.sketch}
+\E\Bigl[\int f\,\bar m_T^{\otimes n}\,\Big|\,H_0\Bigr]=\int\mathcal P_{S-T,S}f\,\bar m_0^{\otimes n}+\int_0^T\E\Bigl[\int\mathcal I\,\mathcal P_{S-T,S-t}f\,\bar m_t^{\otimes(n+2)}\,\Big|\,H_0\Bigr]\,dt\,.
+\end{equation}
+The second term is of order~$u$, by~\eqref{e.energy.sketch}. Applied again inside it, the formula gives a term linear in the insertion and evaluated on~$\bar m_0$, and an error with two insertions. Repeating this, we expand in the number of insertions, with all terms evaluated on~$\bar m_0$.
+
+The terms still contain~$w$, and so depend on~$\eps$ and~$v$. We therefore replace $w$ by~$w_r$ in each insertion, by~\eqref{e.comparison.sketch}, with a range~$r_j$ for the $j$-th insertion. The test to which~\eqref{e.comparison.sketch} is applied contains the earlier insertions, and its gradient is bounded only by a power of the inverses of their ranges. So the ranges must decrease quickly. Exponents $3\leq\alpha_0<\alpha_1<\dots$ are fixed first, depending only on the order of the expansion, on the number of positions and on the moment~$p$, each so large that the gain~$r_j^\theta$ beats the gradients produced by the earlier insertions. The ranges are $r_j=e^{-\alpha_jN}$, with an integer $N\geq1$ that is still free; Section~\ref{s.strategy.recursion} takes it to be the number of steps of the recursion. After $i$ insertions the error is at most $C(1+N)^C(u^{i+1}+u\,e^{-N})$, in total variation and in every~$L^p$ (see Proposition~\ref{p.interval}).
+
+Now the terms of the expansion are explicit. Each insertion is a profile of mass one times a strength~$\gamma_j$. If $r_j\geq2\eps$, then $\gamma_j=u_{r_j}$, and $1/\gamma_j=1/u+\alpha_jN/(2\pi)$ by~\eqref{e.u.flow}. If $r_j<2\eps$, we keep~$w$, and $\gamma_j=v$ is a function of $u_\eps=u/(1+(u/2\pi)\log(1/\eps))$, where now $\log(1/\eps)<\alpha_jN+\log2$. In both cases $\gamma_j$ is an analytic function of~$u$ on the complex disc $|u|\leq c/N$, with $|\gamma_j|\leq C|u|$ there. By Cauchy's estimates, the coefficient of~$u^a$ in a product of strengths is at most~$CN^a$. A fixed radius $r=u^\alpha$ would put powers of $\log(1/u)$ into the coefficients; with $r_j=e^{-\alpha_jN}$ they become powers of~$N$, which does not depend on~$u$.
+
+\subsection{The recursion over smoothing times}\label{s.strategy.recursion}
+
+The expansion over one interval expresses the law of positions drawn from~$m_s$ by that of positions drawn from~$m_{s'}$ at a larger smoothing time~$s'$. Indeed, the stationary height at time zero is the stationary height of time~$s-s'$, run for the time~$s'-s$, and in this run the smoothing time decreases from~$s'$ to~$s$. We use the smoothing times $s_0=1$ and $s_{i+1}=s_i+\min(s_i,L^2)$: they double until they reach~$L^2$, and then grow by~$L^2$ at each step. Let $\mathcal M_i=\E[m_{s_i}^{\otimes n}]$ and $\mathcal M_i^0=p_{s_i}^{\otimes n}$ be the joint law of $n$ positions drawn independently from~$m_{s_i}$, averaged over the height, and the same for the heat kernel. We do not write the number~$n$, which increases by two with each insertion. In units of length $(s_{i+1}-s_i)^{\nf12}$, one step is one interval of Section~\ref{s.strategy.interval}, with the radii $r_j=e^{-\alpha_jN}$ in these units, and the coupling in these units is at most~$2u$ as long as $uN\leq c$. So, for every~$k$, the step from $\mathcal M_{i+1}$ to~$\mathcal M_i$ has the form
+\begin{equation}\label{e.recursion.sketch}
+\mathcal M_i=\mathcal M_{i+1}\mathsf T_{i,0}+u\,\mathcal M_{i+1}\mathsf T_{i,1}+\dots+u^k\mathcal M_{i+1}\mathsf T_{i,k}+O\bigl(N^C(u^{k+1}+u\,e^{-N})\bigr)\,,
+\end{equation}
+with explicit maps~$\mathsf T_{i,a}$ that act on the law of $n+2a$ positions, do not depend on~$v$, and have norms at most~$CN^C$ (see Lemma~\ref{l.onestep}). The map~$\mathsf T_{i,0}=\mathcal P_{s_i,s_{i+1}}$ is the free transfer, and $\mathcal M^0_i=\mathcal M^0_{i+1}\mathsf T_{i,0}$. To start the recursion we would need the law~$\mathcal M_N$, about which we know little. We replace it by~$\mathcal M_N^0$, and need that the error is forgotten. Two facts give this.
+\begin{itemize}
+\item \emph{The error has total mass zero, and this is preserved.} Both $\mathcal M_N$ and $\mathcal M_N^0$ are probability measures. The free transfer preserves the mass. For $a\geq1$ the measure $\mathcal M\mathsf T_{i,a}$ has mass zero for every symmetric~$\mathcal M$: for $n=2$ the weights in $\mathcal I$ add up to $1-2-2+3=0$.
+\item \emph{The free transfer contracts measures of total mass zero.} We measure a signed measure~$\alpha$ by its total variation with the first moments in units of~$\sqrt{s_i}$, $\norm\alpha_i=\int(1+s_i^{-\nf12}\sum_a|x_a|)\,d|\alpha|$. On the plane one step takes a position~$x$, in units of~$\sqrt{s_{i+1}}$, to $(x+G)/\sqrt2$ in units of~$\sqrt{s_i}$, with a standard Gaussian vector~$G$. So two starting points move together by the factor $2^{-\nf12}$ per step, and $\norm{\alpha\mathcal P_{s_i,s_j}}_i\leq Ce^{-c(j-i)}\norm\alpha_j$ for~$\alpha$ of mass zero (see Lemma~\ref{l.contraction}). The norm on the right is needed: two starting points far apart are not close after a fixed number of steps. Once $s_i\geq L^2$, the contraction comes from the mixing of Brownian motion on the torus.
+\end{itemize}
+The initial error has a bounded norm, $\norm{\mathcal M_N-\mathcal M_N^0}_N\leq C$. If $s_N\geq L^2$, the weight in the norm is bounded, since positions on the torus are at distance at most $L\leq\sqrt{s_N}$ from the origin. Otherwise we work in units of length~$\sqrt{s_N}$, where the smoothing time is one and the coupling at most~$2u$: by the formula for $\int|y|^2m_s$ in Section~\ref{s.introduction}, a position drawn from~$m_1$ has the mean square $2+\E[|\nabla F_1(H_0,0)|^2]$, and the mean square slope is at most the mean energy (see Corollary~\ref{c.velocity}), so this is at most $2+Cu$. The maps $\mathsf T_{i,a}$ with $a\geq1$ are not contractions, but each comes with a factor~$u$. We use~\eqref{e.recursion.sketch} with $k+1$ in place of~$k$. In a term of order at most~$k+1$ there are at most $k+1$ of them, and the free transfers between them contract the error by $Ce^{-cN}$ in all. So $\mathcal M_0$ is a polynomial~$P_N(u)$ of degree $k+1$ up to the error $CN^C(u^{k+2}+e^{-cN})$, and with $N=C\log(1/u)$ steps the error is at most $Cu^{k+1}$; a smaller power of~$u$ needs a larger order~$k$, chosen first. We do not follow the flow from~$\eps$ to~$R$ in order to bound the height at~$R$. A window of $\log(1/u)$ scales above~$R$ is enough, and everything below~$R$ is contained in the number~$u$.
+
+The coefficients of~$P_N$ do not depend on~$v$, but they depend on~$N$, through the radii and the number of steps. Their limits as $N\to\infty$ are the coefficients we want. On the interval $0<u\leq h_N=e^{-cN/(k+2)}$ we have $u^{k+2}\leq e^{-cN}$, so $P_N$ and~$P_{N+1}$ both approximate~$\mathcal M_0$ up to $CN^Ce^{-cN}$ there. Their difference~$Q$ has degree at most $k+1$, and Lagrange interpolation at $k+2$ points of the interval bounds its coefficient of~$u^a$, for $a\leq k+1$, by $Ch_N^{-a}\sup_{0<u\leq h_N}|Q(u)|\leq CN^Ce^{-cN/(k+2)}$. So the coefficients converge geometrically as $N\to\infty$, and with $N=C\log(1/u)$ the limits give an expansion in powers of~$u$ with bounded coefficients. For $\eps\leq e^{-CN}$ and $L\geq e^{CN}$ the polynomial~$P_N$ is that of the plane up to~$e^{-N}$, which gives the rate in~$\eps$ and~$L$. This holds for every product of bounded functions of positions drawn from~$m_s$ (see Theorem~\ref{t.expansion}).
+
+We apply it to $\NN_R$, $\VV_R$ and~$\QQ_R$. The conditional variance in~\eqref{e.V} is $\E[\Var[F_1(H_1,0)\,|\,H_0]]=\nf12\E[(F_1(H^1_1,0)-F_1(H^2_1,0))^2]$, where $H^1,H^2$ solve~\eqref{e.KPZ} from the same initial height~$H_0$ with independent noises. Subtracting $F_2(H_0,0)$, we are left with the changes $\mathcal Y^i=F_1(H^i_1,0)-F_2(H_0,0)$ of the smoothed height along the two futures. Their powers are recorded by the weight $e^{\mathsf z\mathcal Y_t}$ with a formal variable~$\mathsf z$, which Section~\ref{s.twopoint} carries through the evolution; given~$H_0$, each future is expanded by Section~\ref{s.strategy.interval}. The covariance~\eqref{e.Q.cov} at the distance~$|y|$ is brought back to the origin by the formula $F_1(H,y)=F_{\lambda^2}(H,0)+\log\int(p_1(y-\cdot)/p_{\lambda^2})\,dm_{\lambda^2}$ with $\lambda$ comparable to~$|y|$, and the logarithm is replaced by a Taylor polynomial. To integrate over the torus we also need that the covariance decays faster than any power of~$|y|$, uniformly in the size of the torus (see Lemma~\ref{l.decay}); interpolation in~$u$, as above, passes this decay to the coefficients. For~$\NN_R$ we use the identity of Section~\ref{s.formulas} for $(\NN_R-1)\log2$, in which the mean velocity of the height is also expanded. In the original units, for $\mathcal O=\NN_R$, $\VV_R/u_R$ or $\QQ_R/u_R$ and every~$k$,
+\begin{equation}\label{e.expansion.sketch}
+\mathcal O=1+\sum_{j=1}^k\mathcal O_j\,u_R^j+O\bigl(u_R^{k+1}\bigr)\,,\qquad
+\mathcal O_j\Bigl(\frac\eps R,\frac LR\Bigr)=\mathcal O_j(0,\infty)+O\Bigl(\Bigl(\frac\eps R\Bigr)^\theta+\Bigl(\frac RL\Bigr)^\theta\Bigr)\,,
+\end{equation}
+where the coefficients~$\mathcal O_j$ do not depend on~$v$ (see Proposition~\ref{p.measurements}).
+
+\subsection{From the second-order expansion to the flow}\label{s.strategy.flow}
+
+Dividing the expansions~\eqref{e.expansion.sketch} of $\NN_R^3$ and~$\QQ_R/u_R$ gives the expansion~\eqref{e.second.order} of $1/g_R=\NN_R^3/\QQ_R$. Let $R_k=2^k\eps$ and $u_k=u_{R_k}$. By~\eqref{e.u}, $1/u_{k+1}=1/u_k-\log2/(2\pi)$. So the error of one step of the flow is
+\begin{equation*}
+\frac1{g_{R_{k+1}}}-\frac1{g_{R_k}}+\frac{\log2}{2\pi}=\mathfrak c_1\,(u_{k+1}-u_k)+O\Bigl(u_{k+1}^2+\Bigl(\frac\eps{R_k}\Bigr)^\theta+\Bigl(\frac{R_{k+1}}L\Bigr)^\theta\Bigr)\,,
+\end{equation*}
+and the constant~$\mathfrak c_0$ has cancelled. We sum the absolute values over $i\leq k<j$. The first term telescopes, since $u_k$ increases. For the second we use the flow once more. Multiplying $1/u_k-1/u_{k+1}=\log2/(2\pi)$ by $u_ku_{k+1}$, and using that $u_{k+1}\leq2u_k$, we get $u_{k+1}^2\leq2u_ku_{k+1}=(4\pi/\log2)(u_{k+1}-u_k)$, so the sum of the squares is bounded by a telescoping sum as well. The last two terms are geometric series. The sum is therefore at most $C(u_j+(\eps/R_i)^\theta+(R_j/L)^\theta)$, whatever the number of steps, and $u_j\leq2g_{R_j}$. This is~\eqref{e.flow} (see Proposition~\ref{p.step}).
+
+\subsection{The coupling read from the dynamics}\label{s.strategy.dynamics}
+
+For Theorem~\ref{t.B} we apply the same expansions to the functions $X_1,X_2$ and~$Y$ of~\eqref{e.tests}, which are integrals of fixed functions against the density~$m_1$. The expectations in~\eqref{e.tilde} and~\eqref{e.skew} involve two times. For $\E[X_i(H_0)^2\,Y(H_\tau)]$ we first condition on~$H_0$. By~\eqref{e.duhamel.sketch} with $T=\tau$, the conditional expectation of~$Y(H_\tau)$ is approximated by a sum of integrals against products of $m_{1+\tau}(H_0,\cdot)$. The factor $X_i(H_0)^2$ is an integral against $m_1(H_0,\cdot)^{\otimes2}$, with $m_1(H_0,\cdot)=(p_1/p_{1+\tau})\,m_{1+\tau}(H_0,\cdot)/Z$, where $Z=\int(p_1/p_{1+\tau})\,m_{1+\tau}(H_0,\cdot)$ is close to one, and $Z^{-2}$ is expanded in powers of $Z-1$. So the expectation is again one of positions drawn from $m_{1+\tau}(H_0,\cdot)$, and has an expansion in powers of~$u$. The difficulty is to show that the leading coefficients are not zero, uniformly in the size of the torus and the smoothing length, and it is greatest for the asymmetry~$\mathcal A$.
+
+Its leading coefficient is the number $s=\lim_{v\to0}\mathcal A/v^2$ of Section~\ref{s.dynamics}, computed at fixed $\eps$ and~$L$ from the expansion $H-\langle H\rangle=\sqrt v\,H^{(1)}+v\,H^{(2)}+O(v^{\nf32})$ (see Lemma~\ref{l.linear}). After the cancellations by reversibility, what remains is linear in~$H^{(2)}$ and is a sum over triples of nonzero frequencies $k_1+k_2+k_3=0$ in $(2\pi/L)\Z^2$. At first order in~$\tau$ we average the coefficient over the permutations of each triple, and find $s=\tau\bar s+O(\tau^2)$, that is, $\bar s$ is the derivative of~$s$ in~$\tau$ at $\tau=0$, with
+\begin{equation*}
+\bar s=\frac1{3L^4}\sum_{k_1+k_2+k_3=0}\frac{\hat\rho_{\nf14}(k_1)\,\hat\rho_{\nf14}(k_2)\,\hat\rho_{\nf14}(k_3)}{|k_1|^2+|k_2|^2+|k_3|^2}\sum_{i,j=1}^3|k_i|^2|k_j|^2\,(\gamma_i-\gamma_j)^2\,,
+\end{equation*}
+where $\gamma_1=-(k_2\cdot k_3)\,\hat\rho_\eps(k_2)\,\hat\rho_\eps(k_3)$ and $\gamma_2,\gamma_3$ are defined in the same way. Since $\rho=\eta*\eta$, the Fourier transforms are nonnegative, and $\bar s$ is a sum of nonnegative terms. For frequencies of order one the weights are positive, and the term of a triple is positive unless $\gamma_1=\gamma_2=\gamma_3$. If $k_1$ and~$k_2$ have nonnegative coordinates and lengths of order one, then $\gamma_3=-(k_1\cdot k_2)\hat\rho_\eps(k_1)\hat\rho_\eps(k_2)\leq0$, while $\gamma_1=(|k_2|^2+k_1\cdot k_2)\,\hat\rho_\eps(k_2)\hat\rho_\eps(k_3)\geq c$; for instance, if $k_1$ and~$k_2$ lie on the two coordinate axes, then $\gamma_3=0<\gamma_1$. For every~$L$, the sets $E_1,E_2$ of the proof of Lemma~\ref{l.skew} give of order~$L^4$ triples with $k_1\in E_1$ and $k_2\in E_2$, which have nonnegative coordinates and lengths of order one, and with the factor $1/(3L^4)$ they give a lower bound on~$\bar s$ that does not depend on $\eps\leq1\leq L$. So $s$ is positive when $\tau$ is small (see the proof of Lemma~\ref{l.skew}).
+
+\subsection{Why one induction is enough}\label{s.one.induction}
+
+The $\varphi^4$ model in four dimensions also has a marginal coupling, and its rigorous renormalisation~\cite{GawedzkiKupiainen,BauerschmidtBrydgesSlade} follows an effective energy, obtained by integrating out the field scale by scale. Its quartic coupling is marginally irrelevant, $g_{j+1}=g_j-\beta_jg_j^2+O(g_j^3)$ with $\beta_j$ between two positive constants, so that $g_j$ is of order~$1/j$. Its irrelevant part must stay small, also where the field is large. And the deviation of the mass from its critical value is relevant: the rescaling $x=bx'$, $\varphi=b^{-1}\varphi'$ of one step multiplies it by~$b^2$. So the bare mass must be tuned, by a second argument over all scales at once, to the trajectory on which this deviation stays small. Here there is one recursion, \eqref{e.recursion.sketch}, over $\log(1/u)$ scales. The reasons are these.
+\begin{itemize}
+\item \emph{There is no effective energy.} We never integrate out a part of the field. At every radius the height is a stationary solution of the same equation~\eqref{e.KPZ}, with the parameters $\eps/R$, $L/R$ and~$v$, and stationarity replaces the induction in the proof of~\eqref{e.energy.sketch}.
+\item \emph{There is nothing to tune.} The drift of~\eqref{e.KPZ} commutes with the addition of constants to the height, so it contains no term $-aH$, which would play the role of a mass. For the same reason the derivative~$m_s$ has integral one at all scales, and is a probability density whatever the height is. The additional term in~\eqref{e.HS.source} has integral zero and is bounded by the energy, for which we have~\eqref{e.energy.sketch}.
+\item \emph{The logarithms are summed by two particles.} The problem~\eqref{e.chi} for two particles sums the logarithms of the annuli between $\eps$ and~$R$, exactly and before any probabilistic estimate, in the geometric series
+\begin{equation*}
+u_R=u_\eps\sum_{j\geq0}\Bigl(\frac{u_\eps}{2\pi}\log\frac R\eps\Bigr)^j\,.
+\end{equation*}
+So we can expand in powers of~$u_R$ from the start, and the remaining terms are bounded through the expansions of observed quantities.
+\end{itemize}
+The last point reflects a special structure of the equation, since $\Delta+w$ is also the operator that moves the relative position of two particles in the second moment of the linear equation for~$e^H$. We also prove less than one does for~$\varphi^4$: we follow measured quantities up to a finite radius, and do not describe the whole law of the height at each scale.
+
+\subsection{The order of the constants}
+
+The threshold~$u_\star$, the exponent~$\theta$ and the constant~$C$ of the two theorems depend only on the profile~$\rho$ of the noise. In the proofs they also depend on the number of positions, on the moment~$p$ and on the order of the expansion, which are finite numbers fixed by the two theorems: we need expansions up to order two in Theorem~\ref{t.A}, and up to two orders beyond the leading one in Theorem~\ref{t.B}. The constants are chosen in this order: first the range $v\leq v_1$ of the problem for two particles (Proposition~\ref{p.disk}); then, for Theorem~\ref{t.B}, the time~$\tau$, from the lower bound on~$s$ that is uniform in $\eps\leq1\leq L$ (Lemma~\ref{l.skew}); then the constants of the expansions and of the inversion that defines~$\tilde\NN_R$; and last those of the summation over the scales (Proposition~\ref{p.step}). Each choice decreases $u_\star$ and~$\theta$ and increases~$C$, and $u_\star$ is halved where an estimate is used in units in which the coupling is at most~$2u$.

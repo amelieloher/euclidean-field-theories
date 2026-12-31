@@ -1,0 +1,33 @@
+name: Long-range φ⁴
+
+# Builds and checks the Lean code in phi44ep/ (see lean.yml).
+# It runs when this Lean code changes, and by hand.
+"on":
+  push:
+    branches: [main]
+    paths:
+      - "phi44ep/lean/**"
+      - "!**/*.md"
+  pull_request:
+    paths:
+      - "phi44ep/lean/**"
+      - "!**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A build in progress is never cancelled: what it saves is where the next run
+# starts.
+concurrency:
+  group: phi44ep-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    uses: ./.github/workflows/lean.yml
+    with:
+      theory: phi44ep
+      lake: phi44ep/lean
+      targets: Phi44Eps Comparator
+      keys: '["Dynamics", "Static"]'

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.Static.Challenge",
+  "solution_module": "Comparator.Static.Solution",
+  "theorem_names": [
+    "Phi44Comparator.Static.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

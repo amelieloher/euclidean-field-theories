@@ -1,0 +1,7 @@
+{
+  "phi44": {"lake": "phi44/lean", "sources": ["phi44/lean"], "comparators": "phi44/lean/Comparator", "build": ["Phi44", "Comparator"]},
+  "phi44ep": {"lake": "phi44ep/lean", "sources": ["phi44ep/lean"], "comparators": "phi44ep/lean/Comparator", "build": ["Phi44Eps", "Comparator"]},
+  "sigma-model": {"lake": "sigma-model/lean", "sources": ["sigma-model/lean"], "comparators": "sigma-model/lean/Comparator", "build": ["SigmaModel", "Comparator"]},
+  "yang-mills": {"lake": "yang-mills/bridge", "sources": ["yang-mills/lean", "yang-mills/bridge", "yang-mills/comparator"], "comparators": "yang-mills/comparator/Comparator", "build": ["YMFlow", "YMFlowBridge", "YMFlowComparator"]},
+  "kpz-2d": {"lake": "kpz-2d/lean", "sources": ["kpz-2d/lean"], "comparators": "kpz-2d/lean/KPZChallenges", "build": ["KPZ", "KPZChallenges"]}
+}

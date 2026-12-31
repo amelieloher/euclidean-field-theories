@@ -1,0 +1,235 @@
+\section{What is taken from the construction}
+\label{s.axioms}
+
+The blocked fields~$U_m$, and a first description of their laws, come from the construction of four-dimensional Yang--Mills theory in~\cite{ym-construction}. That construction is a computer-checked proof. An account of it in ordinary mathematical language is given in~\cite{ym-account}. We use two facts from it, which we state in this section as axioms. They concern finite tori only, and they do not refer to a continuum limit. Appendix~\ref{s.correspondence} explains how they follow from the statements that are proved there, and this derivation has been carried out in Lean. Nothing else in this paper depends on the construction. The last subsection introduces the Helffer--Sj\"ostrand operator and proves the variational identities for the coarse-grained matrix which the rest of the paper uses.
+
+\subsection{The block average}
+
+For $V\in\SU$ let $|V|\coloneqq(2\rho(V))^{\nf12}$. This is the Hilbert--Schmidt norm of $V-1$ divided by~$\sqrt N$. The Lie algebra of $\SU$ carries the inner product $-N^{-1}\re\tr(XY)$. We write $(x,i)$ for the link from $x$ to $x+e_i$, and for a function $\psi$ on the points we let $(\nabla\psi)_{(x,i)}=\psi(x+e_i)-\psi(x)$. Distances are taken in the maximum norm.
+
+Consider a torus whose side is a multiple of~$b$. We identify a point~$y$ of the torus with side $b$ times smaller, which we call the coarse torus, with the point~$by$ of the original one. Let $U$ be a field on the original torus and let $\gamma>0$. The \emph{block average of $U$ with parameter~$\gamma$} is the random field $V$ on the coarse torus given by
+\begin{equation*}
+V_e\coloneqq\zeta_e\,Q_e(U,\omega)\,.
+\end{equation*}
+Here $\zeta=(\zeta_e)$ and $\omega=(\omega_z)$ are independent of each other and of~$U$. The variables $\zeta_e\in\SU$, one for each link~$e$ of the coarse torus, are independent with density proportional to $\exp(-\gamma\rho(\zeta_e))$ with respect to Haar measure. The variables~$\omega_z$, one for each point and each link~$z$ of the coarse torus, are independent and uniform on~$[0,1]$. The functions~$Q_e$ are those of the first axiom.
+
+\begin{axiom}[The block average]
+\label{a.average}
+There are an odd integer $b\ge3$, a number~$R_0$, and measurable functions $Q_e$ with values in~$\SU$, all depending only on~$N$, such that the following holds on every torus whose side is a multiple of~$b$.
+\begin{enumerate}[label=(\roman*)]
+\item The value $Q_e(U,\omega)$ depends only on the links of $U$ and on the variables~$\omega_z$ within distance $R_0b$ of the link~$e$.
+
+\item Suppose that $U$ is changed by a gauge transformation~$g$, or by a translation, a reflection or a permutation of the coordinates which maps the points of the coarse torus to themselves. Then the law of the field $Q(U,\omega)$ is changed by the gauge transformation $y\mapsto g(by)$, or by the same symmetry.
+
+\item There is $\delta_0>0$, depending only on~$N$, such that on the set of fields with $|U(p)|\le\delta_0$ for every plaquette $p$ which has a corner within distance $R_0b$ of an end point of~$e$, the value $Q_e(U,\omega)$ does not depend on~$\omega$. It is the restriction to this set of a real analytic function on a neighbourhood of it, and each of its derivatives is bounded on the set by a constant which depends only on $N$ and the order. This function is the same for all tori: for each direction~$i$, the functions $Q_{(y,i)}$ are the translates by~$by$ of one function of the fields on~$\Z^4$, evaluated at the periodic extension of~$U$.
+
+\item At the flat field, $Q_e(1,\omega)=1$. For a field $A$ with values in the Lie algebra, the derivative of $Q_e(\exp(tA),\omega)$ at $t=0$ is $(TA+\nabla\psi)_e$, where $\psi(y)$ is a linear function of the variables of~$A$ within distance $R_0b$ of~$by$, and
+\begin{equation*}
+(TA)_{(y,i)}\coloneqq\sum_{z}w(z)\sum_{j=0}^{b-1}A_{(by+z+je_i,\,i)}\,.
+\end{equation*}
+The weight $w$ is the law of the sum of $r$ independent uniform points of the cube $\{-\nf{(b-1)}2,\ldots,\nf{(b-1)}2\}^4$, for an integer $r\ge4$ which depends only on~$N$. The function~$\psi$ is given by the same translated real linear kernel on each component of the Lie algebra. If $A=\nabla\phi$, the derivative is the gradient of the function $y\mapsto\phi(by)$.
+\end{enumerate}
+\end{axiom}
+
+The average is random for two reasons. The factor~$\zeta_e$ gives the new field a smooth positive density. The variables~$\omega_z$ choose between several averages at places where $U$ is far from flat, and by~(iii) they play no role elsewhere. Since they are attached to points and links, the averages at distant places are independent given~$U$. Part~(iv) says that to first order at the flat field the noiseless map~$Q$ sums the field along the $b$ links of a straight path and smooths the sum $r$ times, up to a gradient.
+
+\subsection{The energy of a blocked field}
+
+When the law of a field has a positive continuous density with respect to the product of Haar measures, we write the density as $\exp(-H)$ and call $H$ the energy. For Wilson's law it is $\beta\sum_p\rho(U(p))$ up to a constant. After one block average the energy has no simple formula. It is close to a multiple of a Maxwell energy where the field is nearly flat. The side of the torus, however, will be exponentially large in~$\beta$, and even at weak coupling the field can be far from flat at some places. The description of the energy therefore has to say something about every field.
+
+\begin{definition}[Admissible energy]
+\label{d.admissible}
+Let $\Lambda$ be a four-dimensional discrete torus, let $\alpha\ge3$, and let $H$ be a continuous function of the gauge field on~$\Lambda$. We say that $H$ is an \emph{admissible energy with coefficient~$\alpha$} if there are functions $W$ and~$E$ of the field, invariant under gauge transformations and under the symmetries of the torus, and a number $\tau$ with
+\begin{equation*}
+c\le\tau\,\alpha^{\nf12}\exp\big(-(\log\log\alpha)^2\big)\le C\,,
+\end{equation*}
+such that the function $S\coloneqq\alpha W+E$ and these objects have the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item $W(U)=\sum_{x\in\Lambda}\sum_Xa_X(\theta_xU)$, where $\theta_xU$ is the field translated by~$x$ and regarded as a periodic field on~$\Z^4$. The second sum is over the finite sets $X$ of links of~$\Z^4$, and $a_X$ is a smooth gauge invariant function of the links in~$X$. If $d(X)$ is the diameter of $X\cup\{0\}$, then $\sum_X\exp(c\,d(X))\,\|a_X\|_{C^j}\le C_j$ for every~$j$.
+
+\item The second derivative at the flat field of the function $W$ on fields on~$\Z^4$ is a quadratic form $\ip A{KA}$ with
+\begin{equation*}
+c\,\|\curl A\|^2\le\ip A{KA}\le C\,\|\curl A\|^2\,,\qquad|\hat K(k)-\hat K_0(k)|\le C|k|^3\,,
+\end{equation*}
+where $\hat K(k)$ is the Fourier symbol of $K$ and $K_0=\curl^*\curl$.
+
+\item $E=\sum_XE_X$, where $X$ runs over the sets of links of~$\Lambda$. The function $E_X$ is gauge invariant, it depends only on the links in~$X$, it has six continuous derivatives, and it vanishes at the flat field. For every link~$e$ and every $j\le6$,
+\begin{equation*}
+\sum_{X\ni e}\exp\Big(\frac{c\,\mathrm{diam}(X)}{(\log\alpha)^2}\Big)\,\tau^j\,\|D^jE_X\|_\infty\le\alpha^{-1-c}\,.
+\end{equation*}
+Here $D^jE_X$ is the $j$-th derivative of $A\mapsto E_X(\exp(A)U)$ at $A=0$, and its norm is the largest value of this multilinear form at fields whose components have norm at most one. If the diameter of $X$ is at most one tenth of the side of~$\Lambda$, we may regard $X$ as a set of links of~$\Z^4$. In this case the second derivative of $E_X$ at the flat field vanishes on every pair of fields whose components are affine functions on~$X$.
+
+\item The function $H-S$ is constant on the set of fields with $|U(p)|\le\tau$ for all~$p$. For every field~$U$,
+\begin{align}
+\label{e.largeone}
+H(U)-H(1)&\ge S(U)-S(1)-C\alpha^2\,\#\{p:|U(p)|>\tau\}\,,\\
+\label{e.largetwo}
+H(U)-H(1)&\ge c\,\alpha\sum_p\min\big\{|U(p)|^2,\tau|U(p)|\big\}-\alpha^{-c}\,|\Lambda|\,.
+\end{align}
+\end{enumerate}
+Here $c$, $C$ and $C_j$ are positive constants which depend only on~$N$. They are fixed such that Axiom~\ref{a.step} below holds, and such that Wilson's energy is admissible with these constants for every coefficient at least three.
+\end{definition}
+
+In~\eqref{e.largetwo}, $|\Lambda|$ is the number of points of~$\Lambda$. Wilson's energy $\beta\sum_p\rho(U(p))$ is admissible with coefficient~$\beta$, with $E=0$ and $S=H$. In general, (i) and~(ii) say that $W$ is a local function whose quadratic term at the flat field is, to leading order at small momenta, the energy of $N^2-1$ Maxwell fields.
+
+The second derivatives of~$E$ are smaller than those of the quadratic part of~$\alpha W$, which are of order~$\alpha$, by more than a factor~$\alpha$ if $\alpha$ is large: by~(iii) with $j=2$, $\sum_{X\ni e}\|D^2E_X\|_\infty\le\alpha^{-1-c}\tau^{-2}\le C\alpha^{-c}$ for every link~$e$. By the last sentence of~(iii), the terms of~$E$ with a small support do not contribute to the term of order $|k|^2$ in the Fourier symbol of the second derivative. For the blocked fields the side of the torus is at least exponentially large in the coefficient, by~\eqref{e.side} below, so the terms of~$E$ whose diameter exceeds one tenth of the side are smaller than every power of~$\alpha^{-1}$. Up to such an error the coefficient~$\alpha$ is therefore determined by~$S$.
+
+Part~(iv) concerns the fields with large plaquettes. A typical plaquette has $|U(p)|$ of order $\alpha^{-\nf12}$. The threshold~$\tau$ is larger by a factor comparable to $\exp((\log\log\alpha)^2)$, which grows faster than every power of $\log\alpha$. For the blocked fields, the bound~\eqref{e.tail} of Proposition~\ref{p.large} shows the following: for each~$D$, a given plaquette exceeds the threshold with probability less than $\exp(-(\log\alpha)^D)$ once $\alpha$ is larger than a constant which depends on~$N$ and~$D$. By~\eqref{e.largeone}, each such plaquette lowers $H-H(1)$ below $S-S(1)$ by at most $C\alpha^2$.
+
+\subsection{One step}
+
+The second axiom says that the energy stays admissible under the block average, for a number of steps which is limited only by the size of the coefficient. We first define the sequence of fields. Let $\kappa=11N^2/(12\pi^2)$, and let $\beta_*\ge3$ and $L_0\in4\mathbb N$ be numbers which depend only on~$N$. Let $n\ge1$, let the side~$L$ be a multiple of~$L_0b^n$, and let
+\begin{equation*}
+h_m\coloneqq\beta_*+\kappa(n-m)\log b\,,\qquad0\le m\le n\,.
+\end{equation*}
+
+We start with a field $U_0$ with Wilson's law~\eqref{e.wilson}, where $h_0/2\le\beta\le2h_0$, and we let $\beta_0\coloneqq\beta$. Suppose that $U_m$ and $\beta_m$ have been defined for some $m<n$. If $h_m/2\le\beta_m\le2h_m$, then $U_{m+1}$ is the block average of~$U_m$ with parameter~$\beta_m$, and the number $\beta_{m+1}$ is chosen as in the axiom. Otherwise the sequence ends with~$U_m$.
+
+At each step the variables $\zeta$ and~$\omega$ of the block average are new: they are independent of the fields $U_0,\ldots,U_m$ and of the variables of the earlier steps.
+
+\begin{axiom}[The blocked fields]
+\label{a.step}
+The numbers $\beta_*$ and $L_0$ can be chosen, depending only on~$N$, such that for all $n$, $L$ and $\beta$ as above the numbers $\beta_1,\beta_2,\ldots$ can be chosen one after the other with the following property. If $U_{m+1}$ is defined, then its energy is admissible with the coefficient~$\beta_{m+1}$, and
+\begin{equation}
+\label{e.rough}
+|\beta_{m+1}-\beta_m+\kappa\log b|\le\frac14\,\kappa\log b\,.
+\end{equation}
+\end{axiom}
+
+Whenever $U_m$ is defined, $\beta_m\le2h_m+2\kappa\log b$, since $\beta_0\le2h_0$ and $\beta_m<\beta_{m-1}\le2h_{m-1}$ for $m\ge1$ by~\eqref{e.rough}. So the torus of~$U_m$ is large compared with~$\beta_m$, also at the last level, see~\eqref{e.side}. Given~$\beta$, we choose~$n$, and with it the sequence~$h_m$, in Corollary~\ref{c.exit}.
+
+The error allowed in~\eqref{e.rough} is a quarter of the main term, at every step. After $m$ steps the axiom determines~$\beta_m$ only up to an error proportional to~$m$, so by itself it does not locate the exit radius~$R_e$.
+
+\subsection{The Helffer--Sj\"ostrand operator}
+\label{s.hs}
+
+In this subsection a field is a family $U=(U_e)$ of elements of~$\SU$ indexed by a finite set of links, for instance by the links of a torus. A \emph{vector} at~$U$ is a family $\mathsf X=(\mathsf X_e)$ of elements of the Lie algebra, indexed by the same links, with $\|\mathsf X\|^2\coloneqq\sum_e|\mathsf X_e|^2$, as in Section~\ref{s.results}. For a function~$F$ of the field, $\partial_{\mathsf X}F(U)$ is the derivative of $F(e^{t\mathsf X}U)$ at $t=0$, where $e^{t\mathsf X}U$ has the links $e^{t\mathsf X_e}U_e$. The gradient $\partial F(U)$ is the vector with $\ip{\partial F(U)}{\mathsf X}=\partial_{\mathsf X}F(U)$. With this inner product we identify vectors with one-forms on the product of the groups.
+
+Since the curve $t\mapsto e^{tB}U$ is a geodesic, the Hessian $\Hess F(U)(B,B)$ is the second derivative of $F(e^{tB}U)$ at $t=0$.
+
+Let $\mu$ be a probability measure on the fields whose density~$w$ with respect to the product of the Haar measures satisfies $a\le w\le A$ for two numbers $A\ge a>0$. We write~$\E$ for its expectation. A \emph{vector field} is a measurable map~$\mathsf X$ from fields to vectors with $\E\|\mathsf X\|^2<\infty$. Its \emph{divergence} is the function $\partial^*\mathsf X\in L^2(\mu)$ with $\E\ip{\partial F}{\mathsf X}=\E[F\,\partial^*\mathsf X]$ for all smooth~$F$, if there is such a function. Its exterior derivative~$\mathrm d\mathsf X$ is the two-form defined in the sense of distributions. Let $\fd(\mu)$ be the space of the vector fields whose divergence exists and whose exterior derivative is square integrable. For $\mathsf X\in\fd(\mu)$ we call
+\begin{equation}
+\label{e.hsform}
+\ip{\mathsf X}{\cH\mathsf X}\coloneqq\E\big[|\partial^*\mathsf X|^2+|\mathrm d\mathsf X|^2\big]
+\end{equation}
+the \emph{energy} of~$\mathsf X$. We use this notation for every $\mathsf X\in\fd(\mu)$, also where the operator~$\cH$ defined below cannot be applied to~$\mathsf X$.
+
+The divergence and the exterior derivative are closed operators, so~\eqref{e.hsform} is a closed quadratic form on~$\fd(\mu)$. It is densely defined. Indeed, the vector fields which are orthogonal to all gradients in~$L^2(\mu)$ have divergence zero. The orthogonal projection of a smooth vector field onto them differs from it by a gradient, so it has the same exterior derivative and lies in~$\fd(\mu)$. The gradients $\partial u$ with $\partial^*\partial u\in L^2(\mu)$ are dense among the gradients and also lie in~$\fd(\mu)$.
+
+The energy is at least $c\,\E\|\mathsf X\|^2$, where $c>0$ depends only on $N$ and~$A/a$. To see this, write $\mathsf X=\partial u+\mathsf Y$ with $\mathsf Y$ orthogonal to the gradients. Then $\partial^*\partial u=\partial^*\mathsf X$, and $\E\|\partial u\|^2=\E[(u-\E u)\,\partial^*\mathsf X]$. The Poincar\'e inequality for Haar measure holds for~$\mu$ with the additional factor~$A/a$. With the Cauchy--Schwarz inequality it bounds $\E\|\partial u\|^2$ by a constant times $\E|\partial^*\mathsf X|^2$.
+
+The norm of~$\mathsf Y$ is the distance of~$\mathsf X$ from the gradients. With respect to Haar measure this distance is at most $\sqrt2/N$ times the norm of~$\mathrm d\mathsf X$, by the Hodge decomposition and Bochner's formula with the Ricci curvature~$\nf{N^2}2$. The distance in~$L^2(\mu)$ is at most $A^{\nf12}$ times the distance for Haar measure, since both are infima over the same gradients, and the norm of~$\mathrm d\mathsf X$ for Haar measure is at most $a^{-\nf12}$ times its norm in~$L^2(\mu)$. Hence $\E\|\mathsf Y\|^2\le2A\,(aN^2)^{-1}\,\E|\mathrm d\mathsf X|^2$. For the conditional laws below the ratio~$A/a$ depends on the volume, and we use the lower bound only at fixed volume.
+
+The self-adjoint operator~$\cH$ of the form~\eqref{e.hsform} is the \emph{Helffer--Sj\"ostrand operator} of~$\mu$. If $w=e^{-H}$ with a smooth~$H$, then for smooth vector fields Bochner's formula~\cite{bakry-gentil-ledoux} gives
+\begin{equation*}
+\ip{\mathsf X}{\cH\mathsf X}=\E\Big[|\nabla\mathsf X|^2+\Hess H(\mathsf X,\mathsf X)+\frac{N^2}2\,\|\mathsf X\|^2\Big]\,,
+\end{equation*}
+where $\nabla$ is the Levi-Civita connection. So $\cH=\nabla_\mu^*\nabla+\Hess H+\nf{N^2}2$, where $\nabla_\mu^*$ is the adjoint of~$\nabla$ in~$L^2(\mu)$. This is the operator of Helffer and Sj\"ostrand~\cite{helffer-sjostrand}.
+
+\begin{lemma}[Variances as energies]
+\label{l.hs}
+Let $f\in L^2(\mu)$. The maximum in
+\begin{equation}
+\label{e.varmax}
+\var f=\max_{\mathsf X\in\fd(\mu)}\Big\{2\,\E[f\,\partial^*\mathsf X]-\ip{\mathsf X}{\cH\mathsf X}\Big\}
+\end{equation}
+is attained at exactly one~$\mathsf X_f$. It is a gradient, and $\partial^*\mathsf X_f=f-\E f$. If $F\in H^1$, then $\cov[F,f]=\E\ip{\partial F}{\mathsf X_f}$ and $\mathsf X_F=\cH^{-1}\partial F$. If moreover $\var F>0$, then
+\begin{equation*}
+\frac1{\var F}=\min\Big\{\ip{\mathsf X}{\cH\mathsf X}:\mathsf X\in\fd(\mu),\ \E\ip{\partial F}{\mathsf X}=1\Big\}\,,
+\end{equation*}
+and the minimum is attained at $\mathsf X_F/\var F$.
+\end{lemma}
+
+\begin{proof}
+By the Poincar\'e inequality for Haar measure~\cite{bakry-gentil-ledoux} and the bounds for the density, there is $u\in H^1$ with $\E\ip{\partial u}{\partial v}=\E[(f-\E f)v]$ for all $v\in H^1$, and $\mathsf X_f\coloneqq\partial u$ satisfies $\partial^*\mathsf X_f=f-\E f$ and $\mathrm d\mathsf X_f=0$. Since $\E[\partial^*\mathsf X]=0$, for every $\mathsf X\in\fd(\mu)$
+\begin{equation*}
+\var f-2\,\E[f\,\partial^*\mathsf X]+\ip{\mathsf X}{\cH\mathsf X}=\E\big[(\partial^*\mathsf X-f+\E f)^2\big]+\E|\mathrm d\mathsf X|^2\ge0\,,
+\end{equation*}
+with equality at~$\mathsf X_f$. If equality holds at~$\mathsf X$, then $\mathsf Y=\mathsf X-\mathsf X_f$ satisfies $\partial^*\mathsf Y=0$ and $\mathrm d\mathsf Y=0$. So the energy of~$\mathsf Y$ is zero, and $\mathsf Y=0$ by the lower bound for the energy.
+
+For $F\in H^1$, $\cov[F,f]=\E[F\,\partial^*\mathsf X_f]=\E\ip{\partial F}{\mathsf X_f}$, and the bilinear form of~\eqref{e.hsform} at $(\mathsf X_F,\mathsf Y)$ is $\E[(F-\E F)\,\partial^*\mathsf Y]=\E\ip{\partial F}{\mathsf Y}$, that is, $\cH\mathsf X_F=\partial F$. Finally $\E\ip{\partial F}{\mathsf X}=\E[(F-\E F)\,\partial^*\mathsf X]\le(\var F)^{\nf12}\ip{\mathsf X}{\cH\mathsf X}^{\nf12}$, with equality at $\mathsf X=\mathsf X_F$, where both sides are $\var F$.
+\end{proof}
+
+\emph{The exact step.} Let $U_{m+1}$ be defined, let $\Lambda_m$ and~$\Lambda_{m+1}$ be the tori of $U_m$ and~$U_{m+1}$, and let $\mu_m$ be the law of~$U_m$, with the energy~$H_m$. For fields $U$ on~$\Lambda_m$ and $V$ on~$\Lambda_{m+1}$ let
+\begin{equation*}
+\Xi(U,V)\coloneqq\E\bigg[\prod_e\exp\Big(-\beta_m\,\rho\big(V_eQ_e(U,\omega)^{-1}\big)\Big)\bigg]\,,\qquad\tre\coloneqq-\log\Xi\,,
+\end{equation*}
+where the expectation is over~$\omega$ and the product over the links of~$\Lambda_{m+1}$. Since the noise has a density proportional to $\exp(-\beta_m\rho)$, the transition density of~$U_{m+1}$ given $U_m=U$, with respect to the product of the Haar measures, is $\Xi(U,\cdot\,)$ up to a constant factor. We call $\tre(U,V)$ the \emph{transition energy}. The pair $(U_m,U_{m+1})$ has the density $e^{-H_m(U)}\,\Xi(U,V)$, up to a constant factor, and
+\begin{equation}
+\label{e.outputdensity}
+e^{-H_{m+1}(V)}=\mathrm{const}\cdot\int e^{-H_m(U)}\,\Xi(U,V)\prod_e\dd U_e\,.
+\end{equation}
+Since $\rho\le2$ and $\Lambda_{m+1}$ has $4|\Lambda_{m+1}|$ links, we have $1\ge\Xi\ge\exp(-8\beta_m|\Lambda_{m+1}|)$. So for every~$V$ the law~$\mu_V$ of~$U_m$ given $U_{m+1}=V$ has a density proportional to $e^{-H_m(U)-\tre(U,V)}$, which lies between two positive constants.
+
+We write $\E_V$, $\var_V$, $\cov_V$ and~$\cH_V$ for its expectation, variance, covariance and Helffer--Sj\"ostrand operator, and $\cH_m$ for the operator of~$\mu_m$. The derivatives $\partial_B\tre$ and $\Hess_V\tre$ in a direction~$B$ on~$\Lambda_{m+1}$ are taken in~$V$. The \emph{coarse-grained matrix} of the step at~$V$ is the quadratic form
+\begin{equation}
+\label{e.cgm}
+\cgm_{m+1}(V)(B,B)\coloneqq\E_V\big[\Hess_V\tre(B,B)\big]+\min_{\mathsf X\in\fd(\mu_V)}\Big\{\ip{\mathsf X}{\cH_V\mathsf X}+2\,\E_V\big[\partial_B\tre\,\partial^*\mathsf X\big]\Big\}\,.
+\end{equation}
+For the original field we let $\cgm_0(V)\coloneqq\Hess H_0(V)$, the Hessian of Wilson's energy. In the introduction the coarse-grained matrix is defined by~\eqref{e.wholeminimum}, a minimum over the variations of~$U_0$. Proposition~\ref{p.composed} proves that the two definitions agree, and therefore we use the same letter.
+
+\begin{proposition}[The exact step]
+\label{p.exactstep}
+Let $U_{m+1}$ be defined. Then $H_{m+1}$ is smooth, and for every field~$V$ and every direction~$B$ on~$\Lambda_{m+1}$
+\begin{equation}
+\label{e.exactstep}
+\Hess H_{m+1}(V)(B,B)=\cgm_{m+1}(V)(B,B)\,.
+\end{equation}
+The minimum in~\eqref{e.cgm} is attained at exactly one vector field~$\cJ_VB$, the \emph{link}. It is a gradient, $\partial^*\cJ_VB=-\partial_B\tre+\E_V[\partial_B\tre]$, and for every $F\in H^1$
+\begin{equation}
+\label{e.link}
+\partial_B\E_V[F]=\E_V\ip{\partial F}{\cJ_VB}\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At fixed~$\beta_m$ and finite volume, the product in the definition of~$\Xi$ is a smooth function of~$V$, with derivatives bounded uniformly in $U$ and~$\omega$. Since $\Xi$ is bounded below, $\tre$ is smooth in~$V$ with derivatives bounded uniformly in~$U$, and $H_{m+1}$ is smooth.
+
+Let $V_t=e^{tB}V$. Differentiating~\eqref{e.outputdensity} under the integral, we find that the derivative of $H_{m+1}(V_t)$ is $\E_{V_t}[\partial_B\tre(\,\cdot\,,V_t)]$, and that its second derivative at $t=0$ is $\E_V[\Hess_V\tre(B,B)]-\var_V[\partial_B\tre]$. By~\eqref{e.varmax} with $f=\partial_B\tre$ and with $-\mathsf X$ in place of~$\mathsf X$, the last term is the minimum in~\eqref{e.cgm}, attained exactly at $-\mathsf X_f$. In the same way the derivative of $\E_{V_t}[F]$ at $t=0$ is $-\cov_V[F,\partial_B\tre]=-\E_V\ip{\partial F}{\mathsf X_f}$.
+\end{proof}
+
+By~\eqref{e.link} the link turns the derivative of a conditional expectation in a coarse direction into the expectation of a derivative in a fine direction. Outside the region of part~(iii) of Axiom~\ref{a.average}, the axiom says only that the functions~$Q_e$ are measurable, and so $\tre$ is only measurable in~$U$. This is why~\eqref{e.cgm} pairs $\partial_B\tre$ with the divergence of~$\mathsf X$ and never differentiates it in~$U$.
+
+\emph{An upper bound.} The minimum in~\eqref{e.cgm} is at most zero. Differentiating $\tre=-\log\Xi$ twice in the direction~$B$, we find that $\Hess_V\tre(B,B)$ is the mean of the second derivative of $\beta_m\sum_e\rho(V_eQ_e(U,\omega)^{-1})$ minus the variance of its first derivative, both under the law of~$\omega$ whose density is proportional to the product in the definition of~$\Xi$. For $M=V_eQ_e^{-1}$ the second derivative of $\rho(e^{tB_e}M)$ at $t=0$ is $-N^{-1}\re\tr(B_e^2M)$. Since $M$ is unitary, the Cauchy--Schwarz inequality for the trace bounds its absolute value by~$|B_e|^2$. Hence $\Hess_V\tre(B,B)\le\beta_m\|B\|^2$, and
+\begin{equation}
+\label{e.cgmupper}
+\cgm_{m+1}(V)(B,B)\le\beta_m\|B\|^2\qquad\text{for every field }V\,,
+\end{equation}
+uniformly in the volume.
+
+\emph{Several steps.} Let $0\le k<m$ and let $U_m$ be defined. The fields $U_k,\ldots,U_m$ form a Markov chain, since the variables of each block average are independent of the earlier fields. For fields $U$ on~$\Lambda_k$ and $V$ on~$\Lambda_m$ let $\tre_{k,m}(U,V)$ be minus the logarithm of the transition density of~$U_m$ given $U_k=U$, with respect to the product of the Haar measures. So $\tre_{m-1,m}$ is the transition energy of the step from~$U_{m-1}$, up to a constant.
+
+We write $\mu^{(k)}_V$ for the law of~$U_k$ given $U_m=V$, and $\E^{(k)}_V$, $\var^{(k)}_V$ and~$\cH^{(k)}_V$ for its expectation, variance and Helffer--Sj\"ostrand operator.
+
+\begin{proposition}[Several steps]
+\label{p.composed}
+Let $0\le k<m$ and let $U_m$ be defined. Then $\tre_{k,m}$ is smooth in~$V$, and for every field~$V$ and every direction~$B$ on~$\Lambda_m$
+\begin{equation}
+\label{e.composed}
+\Hess H_m(V)(B,B)=\E^{(k)}_V\big[\Hess_V\tre_{k,m}(B,B)\big]+\min_{\mathsf X\in\fd(\mu^{(k)}_V)}\Big\{\ip{\mathsf X}{\cH^{(k)}_V\mathsf X}+2\,\E^{(k)}_V\big[\partial_B\tre_{k,m}\,\partial^*\mathsf X\big]\Big\}\,.
+\end{equation}
+In particular, for $k=0$ the coarse-grained matrix $\cgm_m(V)=\Hess H_m(V)$ is given by one minimisation over the variations of the original field~$U_0$, with the transition energy from~$U_0$ to $U_m=V$. The whole right side of~\eqref{e.composed} equals the whole right side of~\eqref{e.cgm} for the single step from~$U_{m-1}$, although the mean and the minimum need not agree separately.
+\end{proposition}
+
+\begin{proof}
+For $k=m-1$ this is Proposition~\ref{p.exactstep}. Let $k<m-1$, and let $\tre$ be the transition energy of the step from~$U_{m-1}$ to~$U_m$. By the Markov property
+\begin{equation*}
+e^{-\tre_{k,m}(U,V)}=\mathrm{const}\cdot\E\big[e^{-\tre(U_{m-1},V)}\,\big|\,U_k=U\big]\,.
+\end{equation*}
+As in the proof of Proposition~\ref{p.exactstep}, $\tre$ is smooth in~$V$, with derivatives bounded uniformly in the fine field, and $e^{-\tre}\ge\exp(-8\beta_{m-1}|\Lambda_m|)$. So $\tre_{k,m}$ is smooth in~$V$, we may differentiate under the expectation, and the density of~$\mu^{(k)}_V$ lies between two positive constants. Given $U_k=U$ and $U_m=V$, the law of~$U_{m-1}$ is its law given $U_k=U$, tilted by the factor $e^{-\tre(U_{m-1},V)}$. Writing $\E[\,\cdot\,|\,U,V]$ and $\var[\,\cdot\,|\,U,V]$ for this law, we obtain
+\begin{align*}
+\partial_B\tre_{k,m}(U,V)&=\E\big[\partial_B\tre\,\big|\,U,V\big]\,,\\
+\Hess_V\tre_{k,m}(U,V)(B,B)&=\E\big[\Hess_V\tre(B,B)\,\big|\,U,V\big]-\var\big[\partial_B\tre\,\big|\,U,V\big]\,,
+\end{align*}
+where $\tre$ and its derivatives are evaluated at $(U_{m-1},V)$. We take the expectation over~$U_k$ under~$\mu^{(k)}_V$. By the law of total variance, applied to $\partial_B\tre(U_{m-1},V)$ given $U_m=V$ and conditioned in addition on~$U_k$,
+\begin{equation*}
+\E^{(k)}_V\big[\Hess_V\tre_{k,m}(B,B)\big]-\var^{(k)}_V\big[\partial_B\tre_{k,m}\big]=\E^{(m-1)}_V\big[\Hess_V\tre(B,B)\big]-\var^{(m-1)}_V\big[\partial_B\tre\big]\,.
+\end{equation*}
+By Lemma~\ref{l.hs} for the law~$\mu^{(k)}_V$, with $f=\partial_B\tre_{k,m}$ and with $-\mathsf X$ in place of~$\mathsf X$, the left side is the right side of~\eqref{e.composed}. In the same way the right side is~\eqref{e.cgm} for the step from~$U_{m-1}$, which is $\Hess H_m(V)(B,B)$ by Proposition~\ref{p.exactstep}.
+\end{proof}
+
+The proof shows what happens when intermediate fields are integrated out. The score $\partial_B\tre_{k,m}$ of the composed step is the conditional mean of the score of the last step. The expected conditional variance which is lost in this mean moves from the minimum in~\eqref{e.cgm} to the mean of the Hessian: the mean term of~\eqref{e.composed} is smaller than that of~\eqref{e.cgm} by this amount, and its minimum is larger by the same amount. By~\eqref{e.cgmupper} for the step from~$U_{m-1}$, $\cgm_m(V)(B,B)\le\beta_{m-1}\|B\|^2$ at every field for $m\ge1$.
+
+\emph{The tree gauge.} Let $\mathcal T$ be the set of links of a spanning tree of the cell $\{0,\ldots,b-1\}^4$ and of its translates by~$b\Z^4$. By part~(ii) of Axiom~\ref{a.average}, a gauge transformation~$g'$ of~$\Lambda_m$ with $g'(by)=1$ for all~$y$ preserves $H_m$, Haar measure and $\Xi(\,\cdot\,,V)$, hence $\mu_V$ and~$\partial_B\tre$. It acts on vectors by conjugation of their components, which preserves their norms and the energy~\eqref{e.hsform}. By uniqueness it therefore maps the link~$\cJ_VB$ to itself.
+
+Exactly one such~$g'$ makes the links of $U'=g'U$ on~$\mathcal T$ equal to one, and it depends only on the links of~$U$ on~$\mathcal T$. Given these links, the map $U\mapsto U'$ multiplies each other link from the left and from the right by fixed elements, so it preserves Haar measure. Hence under~$\mu_V$ the links of~$U'$ outside~$\mathcal T$ have a density proportional to $e^{-H_m(U')-\tre(U',V)}$ with respect to the product of the Haar measures. The score $\partial_B\tre$ is invariant, so it is a function of these links, and its variance is the same for their law. By Lemma~\ref{l.hs} for this law, with the product metric on the links outside~$\mathcal T$, the minimum in~\eqref{e.cgm} may therefore be computed in the tree gauge.

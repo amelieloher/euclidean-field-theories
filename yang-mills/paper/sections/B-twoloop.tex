@@ -1,0 +1,1117 @@
+\section{The two-loop vacuum energy}
+\label{s.twoloop}
+
+In this appendix we prove Proposition~\ref{p.twoloop}, which gives the second coefficient of the flow of the coarse-grained coefficient. As in Section~\ref{s.coefficients}, the number~$a_{\infty,2}$ is a Maxwell coefficient, that of the term of order~$\beta^{-1}$ in the block average of the limiting energy, and we read it from this term at the uniform magnetic field~$U^{(t)}$, as two times its coefficient of~$t^2$ (Lemma~\ref{l.fieldenergy}). At this field the term is the sum of the connected vacuum graphs of order~$\beta^{-1}$ of the fine field around the critical point, among them the graphs with two loops. We write it with explicit kernels and a cutoff which depend on a length~$R$; the resulting two-loop energy~$\mathcal E_R$ of the limiting actions, which includes the local terms, changes by $a_{\infty,2}+o(1)$ from $R$ to~$bR$, and its derivative in $\log R$ tends to $-\nf{51}{121}\kappa^2$.
+
+We use Lemma~\ref{l.flowseries} with $q=2$ and the bounds for~$K_\infty$ in Lemma~\ref{l.km}. Only the derivatives of~$W_{\infty,h}$ at the flat field of the orders at most $7-2h$ enter. The function~$\Phi$ is that of Section~\ref{s.coefficients}. The constants $c$ and~$C$ depend only on~$N$ and on the cutoff function~$\chi$ of Subsection~\ref{s.kernels}. For displacements and positions $x\in\R^4$, $|x|$ is the Euclidean norm in this appendix.
+
+\subsection{The energy at the field}
+\label{s.fieldenergy}
+
+In this subsection we extend the proof of Lemma~\ref{l.fixedfield} by one order in~$\beta^{-1}$, and we allow gauge conditions other than the tree gauge. Let $\Lambda$ be a torus whose side is a multiple of~$b$, or~$\Z^4$. For a fine field~$U$, a field~$A$ and a function~$\phi$ on the fine points, let $\mathcal D_U(A)\phi$ be the derivative in~$s$ at $s=0$ of the field~$A_s$ with $\exp(A_s)U=\exp(-s\phi)\exp(A)U$.
+
+A fine function is \emph{internal} if it vanishes on~$b\Z^4$, and $\mathfrak G_\circ$ is the group of the gauge transformations which are one on~$b\Z^4$.
+
+A \emph{gauge condition} assigns to every fine field~$U$ with small plaquettes a linear map~$\mathfrak k_U$ from the fine fields to a space with as many components per cell as the internal functions. We require that $\mathfrak k_U\mathcal D_U(0)$ is invertible on the internal functions, and that $\mathfrak k_{gU}$ is the conjugate of~$\mathfrak k_U$ by the action of every gauge transformation~$g$ on the coordinates. For the translations~$\theta$ by the vectors of~$b\Z^4$ we require that $\mathfrak k_{\theta U}=\theta\,\mathfrak k_U\,\theta^{-1}$. We also require that the kernels of~$\mathfrak k_U$ and of this inverse are analytic in~$U$, that the coefficients of their derivatives in~$U$ of every order decay exponentially in the distances of all labels, uniformly in~$U$ and~$\Lambda$, and that these coefficients converge to those on~$\Z^4$ as the side of~$\Lambda$ tends to infinity.
+
+In the \emph{tree gauge} $\mathfrak k_UA$ is the restriction of~$A$ to the links of~$\mathcal T$. It does not depend on~$U$, and the inverse is a sum of transports along the paths of~$\mathcal T$ in one cell. In the \emph{orthogonal gauge} $\mathfrak k_UA$ is the restriction of $\mathcal D_U(0)^*A$ to the points outside~$b\Z^4$. The inverse decays exponentially by the estimate of Combes and Thomas~\cite{combes-thomas}, as in Subsection~\ref{s.joint}. Its derivatives in~$U$ are sums of products of the inverse and of derivatives of $\mathfrak k_U\mathcal D_U(0)$, which has finite range.
+
+Let $V$ be a coarse field near the flat field, $U_*=U_*(V)$ the critical point of Lemma~\ref{l.criticalfield}, $\mathfrak k_*=\mathfrak k_{U_*}$ and $\mathcal D(A)=\mathcal D_{U_*}(A)$. By part~(i) of that lemma, on a fixed torus the integrand~\eqref{e.laplace} is smaller than at~$U_*$ by a factor $\exp(-c\beta)$ in the region of integration outside a neighbourhood of~$U_*$.
+
+Every fine field is $gU$ for exactly one $g\in\mathfrak G_\circ$ and one field~$U$ which is one on~$\mathcal T$. Haar measure is invariant under multiplication, and the integrand is invariant under~$\mathfrak G_\circ$. So the integral near~$U_*$ over the fields which are one on~$\mathcal T$ is the integral over all fine fields near the orbit of~$U_*$, divided by the volume of~$\mathfrak G_\circ$.
+
+The map $(g,A)\mapsto g\exp(A)U_*$, from $\mathfrak G_\circ$ times a neighbourhood of zero in $\ker\mathfrak k_*$, is a diffeomorphism onto a neighbourhood of the orbit of~$U_*$, because $\mathfrak G_\circ$ acts freely and $\mathfrak k_*\mathcal D(0)$ is invertible. In these coordinates Haar measure is the product of Haar measure on~$\mathfrak G_\circ$ and of the measure on $\ker\mathfrak k_*$ with the density
+\begin{equation*}
+\mathfrak h(A)\,\big|\det\big(\mathfrak k_*\mathcal D(A)\big)\big|\,\det\big(\mathfrak k_*\mathfrak k_*^*\big)^{-\nf12}\,,
+\end{equation*}
+where $\mathfrak h$ is the density of Haar measure in the coordinates $\exp(A)U_*$. Indeed, by the invariance of Haar measure it suffices to take $g=1$, where the derivative maps $(\phi,\dot A)$ to $\mathcal D(A)\phi+\dot A$, and the component of $\mathcal D(A)\phi$ orthogonal to $\ker\mathfrak k_*$ is $\mathfrak k_*^*(\mathfrak k_*\mathfrak k_*^*)^{-1}\mathfrak k_*\mathcal D(A)\phi$.
+
+The second derivative of $A\mapsto\Phi(\exp(A)U_*,V)$ annihilates $\mathcal D(0)\phi$ for internal~$\phi$. Let $\mathcal G^{\mathcal T}$ be its inverse in the tree gauge, extended by zero, and $\Pi_{\mathfrak k}=I-\mathcal D(0)(\mathfrak k_*\mathcal D(0))^{-1}\mathfrak k_*$, the projection onto $\ker\mathfrak k_*$ along the internal gradients. Then $\Pi_{\mathfrak k}\mathcal G^{\mathcal T}\Pi_{\mathfrak k}^*$ is its inverse on $\ker\mathfrak k_*$, extended by zero.
+
+Indeed, let $H$ be the second derivative. Then $\Pi_{\mathfrak k}^*H=H$, because $H\mathcal D(0)\phi=0$. A field $A\in\ker\mathfrak k_*$ is $A'+\mathcal D(0)\phi$ with $A'$ zero on~$\mathcal T$, so that $\Pi_{\mathfrak k}\mathcal G^{\mathcal T}\Pi_{\mathfrak k}^*HA=\Pi_{\mathfrak k}\mathcal G^{\mathcal T}HA'=\Pi_{\mathfrak k}A'=\Pi_{\mathfrak k}A=A$. So the inverse decays exponentially, by part~(i) of Lemma~\ref{l.criticalfield}.
+
+On a torus we apply Laplace's method with parameters~\cite[Section~7.7]{hormander1983} as in Step~1 of the proof of Lemma~\ref{l.fixedfield}, with the error $O(\beta^{-3})$ and with $\exp(-\beta^{-1}W_{\infty,2})$ expanded in the amplitude. Minus the logarithm of the integral is $\sum_{h\le3}\beta^{1-h}F_h(V)+O(\beta^{-3})$, up to a number which does not depend on~$V$, uniformly for~$V$ near the flat field, with smooth functions~$F_h$. The functions $F_0$ and~$F_1$ are those of that proof, and none of the~$F_h$ depends on the gauge condition.
+
+In the coordinates $A\in\ker\mathfrak k_*$ near~$U_*$, the integrand is the product of the number
+\begin{equation*}
+\exp\big(-\beta\Phi(U_*,V)\big)\det\big(\mathfrak k_*\mathfrak k_*^*\big)^{-\nf12}
+\end{equation*}
+and of two exponentials. The first is $\exp(-\beta\Phi_2(A))$, where $\Phi_2$ is the part of degree two of $A\mapsto\Phi(\exp(A)U_*,V)$; the Gaussian measure with this density has the covariance $\beta^{-1}\Pi_{\mathfrak k}\mathcal G^{\mathcal T}\Pi_{\mathfrak k}^*$. The exponent of the second is minus the sum of $\beta$ times the part of degree at least three of this function, of $W_{\infty,1}+\beta^{-1}W_{\infty,2}$ at $\exp(A)U_*$, of $-\log\mathfrak h(A)$ and of $-\log|\det(\mathfrak k_*\mathcal D(A))|$.
+
+A \emph{vacuum graph} consists of vertices and of lines which join the arguments of the vertices in pairs. A vertex is the derivative at $A=0$, of some order $d\ge0$, of one of the functions $\Phi$, with $d\ge3$, $W_{\infty,1}$, $W_{\infty,2}$, $-\log\mathfrak h$ and $-\log|\det(\mathfrak k_*\mathcal D(A))|$. The value of a graph with $n$ vertices is $(-1)^{n+1}$ times the contraction of the vertices with one factor $\Pi_{\mathfrak k}\mathcal G^{\mathcal T}\Pi_{\mathfrak k}^*$ for each line, divided by the order of the symmetry group of the graph. Its order is the power of~$\beta$ whose exponent is the number of vertices of~$\Phi$ minus the number of vertices of~$W_{\infty,2}$ and minus the number of lines.
+
+By Wick's rule, minus the logarithm of the Gaussian expectation of the second exponential, as a formal series in~$\beta^{-\nf12}$, is the sum of the values of the connected vacuum graphs~\cite{peccati-taqqu2011}. So for $h\ge2$, $F_h(V)$ is the sum of the values of the connected vacuum graphs of order~$\beta^{1-h}$, and these are finitely many.
+
+We insert $V=\exp(\beta^{-\nf12}B)$ and use Taylor's formula for $F_0$, $F_1$ and~$F_2$ to the orders six, four and two. Comparing with~\eqref{e.series} at the orders up to~$\beta^{-2}$, and passing from tori to~$\Z^4$ with Lemmas \ref{l.graphs}(iv) and~\ref{l.fluctuation}(vi), we obtain from part~(iv) of Lemma~\ref{l.flowseries}
+\begin{equation}
+\label{e.reproduction}
+\begin{gathered}
+D^lF_0(1)=D^lW_{\infty,0}(1)\,,\qquad D^{l'}F_1(1)=D^{l'}\big(W_{\infty,1}+a_{\infty,1}W_{\infty,0}\big)(1)\,,\\
+D^2F_2(1)=a_{\infty,2}K_\infty+D^2W_{\infty,2}(1)
+\end{gathered}
+\end{equation}
+for $2\le l\le6$ and $2\le l'\le4$. Indeed, the part of degree~$d$ of the coefficient of~$\beta^{1-h-d/2}$ is $D^dF_h(1)/d!$ on one side. On the other side it receives $D^dW_{\infty,h}(1)/d!$ from the term~$h$ of the sum in Lemma~\ref{l.flowseries}(iv), and $a_{\infty,h}D^dW_{\infty,0}(1)/d!$ from the term $h=0$ if $h\ge1$; the factor $(\beta+a_{\infty,1}+a_{\infty,2}\beta^{-1})^{-1}$ of the term $h=2$ contributes~$a_{\infty,1}$ only at the order~$\beta^{-3}$.
+
+At $V=U^{(t)}$ we choose $U_*=\tilde U^{(t)}$, which is a critical point by part~(iii) of Lemma~\ref{l.criticalfield}. Let $\mathfrak F_2(t)$ be the sum of the connected vacuum graphs of order~$\beta^{-1}$ on~$\Z^4$ at this point, with every line and vertex expanded in powers of~$t$, in which the label of one slot, chosen once for each graph, runs over the cell $\{0,\ldots,b-1\}^4$ and the labels of the other slots over~$\Z^4$. The only graph of this order without lines is the vertex $W_{\infty,2}$ with $d=0$; its contribution is $\sum_xW^\circ_{\infty,2}(\theta_xU_*)$, where $x$ runs over the points of the same cell and $W^\circ_{\infty,2}$ is as in Subsection~\ref{s.magnetic}.
+
+The coefficients of~$\mathfrak F_2$ converge absolutely: at each order in~$t$ the lines are sums of products of the inverse at $t=0$, which decays exponentially, with kernels of polynomial growth. Since $\tilde U^{(t)}=g_\circ U^{(t/b^2)}$ with $g_\circ\in\mathfrak G_\circ$ and the gauge condition is covariant, $\mathfrak F_2$ is also the graph sum at~$U^{(t/b^2)}$.
+
+\begin{lemma}[The second coefficient in the field]
+\label{l.fieldenergy}
+For every gauge condition, $a_{\infty,2}=2\,[t^2]\,\mathfrak F_2(t)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak e(V)$ be the sum of the connected vacuum graphs of order~$\beta^{-1}$ at~$U_*(V)$ on~$\Z^4$, with the chosen slot in the cell $\{0,\ldots,b-1\}^4$ and with the same convention for the graph without lines. It takes the place of the function~$\mathfrak d$ in the proof of Lemma~\ref{l.fixedfield}.
+
+The lines and the vertices of these graphs are functions of~$V$ whose derivatives at $V=1$ are multilinear maps with exponentially decaying coefficients. For the lines and for the derivatives of $\Phi$, $W_{\infty,1}$, $W_{\infty,2}$ and~$\log\mathfrak h$ at~$U_*(V)$ this follows from part~(ii) of Lemma~\ref{l.criticalfield}, and for~$\Pi_{\mathfrak k}$ and the determinant from the hypothesis on the gauge condition.
+
+The same bounds hold for the derivatives at every coarse field~$V$ with $|V_e|\le c'$, uniformly in~$V$: for~$\Phi$ and the inverse of its second derivative by Step~1 of the proof of Lemma~\ref{l.criticalfield}, for $W_{\infty,1}$ and~$W_{\infty,2}$ by part~(i) of Definition~\ref{d.admissible}, for~$\log\mathfrak h$ because it is a sum of smooth functions of single links, and for the gauge condition because its hypothesis is uniform in~$U$.
+
+Every derivative of a connected graph is a finite sum of products of such coefficients, and in each product the chosen slot is joined to every label by a chain of factors. So the coefficient of $\mathfrak e_l$, the derivative of order~$l$ at the flat field, at the coarse links $e_1,\ldots,e_l$ is at most $C_l\exp(-c_l\,\mathrm{diam}\{0,e_1,\ldots,e_l\})$, after the summation over all other labels, and the same bound holds for the derivatives at every~$V$ as above. So the graph sums converge with all their derivatives, uniformly near the flat field. Hence $\mathfrak e$ is smooth, and the forms~$\mathfrak e_l$ are a density.
+
+Let $\gamma$ be a coarse gauge transformation near one, and $\bar\gamma$ its extension which is constant on cells. Then $U_*(\gamma V)=\bar\gamma U_*(V)$. The actions and Haar measure are invariant and the gauge condition is covariant, so every line and every vertex at~$\gamma V$ is the conjugate by~$\operatorname{Ad}(\bar\gamma)$ of the one at~$V$, and the contractions do not change. Hence $\mathfrak e$ is gauge invariant. It follows that $\mathfrak e_1=0$, as the Lie algebra has no nonzero invariant element, and that $\mathfrak e_2(\nabla\phi,A)=0$, as in Subsection~\ref{s.magnetic}.
+
+On a torus~$\Lambda$, $F_2$ is the sum of the translates by the coarse vectors of the corresponding function~$\mathfrak e^\Lambda$, because the gauge condition is covariant under these translations, the chosen slot of each graph lies in exactly one coarse cell, and $W_{\infty,2}$ is the sum of the translates of~$W^\circ_{\infty,2}$. So $D^2F_2(1)=K_{\mathfrak e^\Lambda}$. As the side of~$\Lambda$ tends to infinity, the coefficients of~$\mathfrak e^\Lambda_2$ converge to those of~$\mathfrak e_2$, by part~(ii) of Lemma~\ref{l.criticalfield} and the hypothesis on the gauge condition. With~\eqref{e.reproduction} we obtain
+\begin{equation*}
+K_{\mathfrak e}=a_{\infty,2}K_\infty+D^2W_{\infty,2}(1)\,.
+\end{equation*}
+By part~(iv) of Lemma~\ref{l.flowseries} the Maxwell coefficient of~$K_\infty$ is one and that of~$W_{\infty,2}$ vanishes. So the Maxwell coefficient of~$K_{\mathfrak e}$ is~$a_{\infty,2}$, and $2[t^2]\,\mathfrak e(U^{(t)})=a_{\infty,2}$ by Lemma~\ref{l.fieldmaxwell}.
+
+By parts (ii) and~(iii) of Lemma~\ref{l.criticalfield}, the insertion of~$tA^{(1)}$ commutes with the products, inverses and derivatives which define these graphs, and it replaces $U_*(V)$ by~$\tilde U^{(t)}$. So $\mathfrak e(U^{(t)})=\mathfrak F_2(t)$ modulo~$t^3$.
+\end{proof}
+
+\subsection{Fundamental solutions in the field}
+\label{s.kernels}
+
+In this subsection we work on~$\Z^4$ at the field~$U^{(t)}$, with the classical action~$W_{\infty,0}$. We construct inverses of its second derivative, with a gauge fixing, which satisfy the gauge identities exactly at each order in~$t$ up to the second. Their parts which grow at large distances are fixed by a length~$R$. For a formal power series~$F$ in~$t$ we write $F^{[j]}$ for $[t^j]F$.
+
+Let $\mathfrak z\coloneqq t\,\mathrm{ad}_X$. For $x,y\in\R^4$ the transport from~$y$ to~$x$ is the linear map of the Lie algebra
+\begin{equation*}
+\Upsilon(x,y)\coloneqq\exp\Big(\frac12\,\mathfrak z\,(x_1+y_1)(y_2-x_2)\Big)\,.
+\end{equation*}
+Then $\Upsilon(x,x+e_2)$ is conjugation by $U^{(t)}_{(x,2)}$, the inverse of $\Upsilon(x,y)$ is $\Upsilon(y,x)$, and $\Upsilon(x,y)\Upsilon(y,z)=\Upsilon(x,z)$ if the three points lie on a line. Let $\Omega$ be the $4\times4$ matrix with $\Omega_{12}=1$, $\Omega_{21}=-1$ and all other entries zero, and $x^\perp\coloneqq\Omega x$, so that $u\cdot v^\perp=u_1v_2-u_2v_1$. By the formula for the area of a triangle, for any three points,
+\begin{equation}
+\label{e.area}
+\Upsilon(y,x)\Upsilon(x,z)\Upsilon(z,y)=\exp\Big(\frac12\,\mathfrak z\,(x-z)\cdot(z-y)^\perp\Big)\,.
+\end{equation}
+
+A link~$e$ in the direction~$e_i$ has the starting point~$x_e$ and the midpoint $m_e=x_e+\nf12e_i$. We write a field near~$U^{(t)}$ as $U_e=\exp(\Upsilon(x_e,m_e)A_e)U^{(t)}_e$, and regard~$A_e$ as attached to the midpoint. Gauge parameters are functions on the points. The infinitesimal gauge transformation at~$U^{(t)}$ is $\mathcal D=\mathcal D_{U^{(t)}}(0)$, with the notation of Subsection~\ref{s.fieldenergy}, in these coordinates. Graph sums do not change under such pointwise rotations of the coordinates, since the lines and vertices transform as tensors. For a link in the direction~$e_i$ it is the centred covariant difference
+\begin{equation*}
+(\mathcal D\phi)_e=\Upsilon\Big(m_e,m_e+\frac{e_i}2\Big)\phi\Big(m_e+\frac{e_i}2\Big)-\Upsilon\Big(m_e,m_e-\frac{e_i}2\Big)\phi\Big(m_e-\frac{e_i}2\Big)\,.
+\end{equation*}
+
+An operator~$F$ between fields and functions has a kernel, $(Ff)(x)=\sum_yF(x,y)f(y)$, where $x$ and~$y$ are points or midpoints and $F(x,y)$ is a linear map of the Lie algebra. The \emph{type} of a midpoint is the direction of its link. We consider kernels which commute with conjugation by $\exp(sX)$ and with the magnetic translations $(M_uf)(x)=\exp(\mathfrak zu_1x_2)f(x+u)$, where $x$ is a point or a midpoint. These are the translations followed by the inverses of the gauge transformations in~\eqref{e.magtrans}. On the joint space of Subsection~\ref{s.joint} the translations are those by the vectors of the coarse lattice, and the position of a label within its cell is part of its type. Since
+\begin{equation*}
+\Upsilon(x+u,y+u)=\exp(-\mathfrak zu_1x_2)\,\Upsilon(x,y)\exp(\mathfrak zu_1y_2)\,,
+\end{equation*}
+the map $\Upsilon(y,x)F(x,y)$ then depends only on $x-y$ and on the two types, and it commutes with~$\mathrm{ad}_X$. We call it the kernel \emph{in transport frames} and denote it by $F(x-y)$, with the types understood.
+
+By~\eqref{e.area}, the composition of two kernels is, in transport frames,
+\begin{equation*}
+(FJ)(x)=\sum_{u+v=x}F(u)J(v)\exp\Big(\frac12\,\mathfrak z\,u\cdot v^\perp\Big)\,.
+\end{equation*}
+The symbol of~$F$ is $\hat F(k)=\sum_xF(x)e^{-\mathrm ik\cdot x}$, where $x$ runs over the displacements between the two types, a translate of~$\Z^4$. Multiplication by~$x_a$ corresponds to $\mathrm i\partial_a$, with $\partial_a$ the derivative in~$k_a$. Expanding the exponential, we obtain up to terms of order~$t^3$ the product~\eqref{e.moyal} of Lemma~\ref{l.covariant}, whose symbols agree with these for kernels between points:
+\begin{equation}
+\label{e.star}
+\widehat{FJ}=\hat F\hat J-\frac{\mathfrak z}2\big(\partial_1\hat F\,\partial_2\hat J-\partial_2\hat F\,\partial_1\hat J\big)+\frac{\mathfrak z^2}8\big(\partial_1^2\hat F\,\partial_2^2\hat J+\partial_2^2\hat F\,\partial_1^2\hat J-2\,\partial_1\partial_2\hat F\,\partial_1\partial_2\hat J\big)\,.
+\end{equation}
+This holds when one factor is smooth in~$k$ and the other is a distribution. The symbols are periodic up to signs, which come from the half-integer displacements.
+
+Let $F$ decay exponentially in transport frames, and let $G$ be a smooth function of the displacement. Since $u\cdot(x-u)^\perp=u\cdot x^\perp$,
+\begin{gather*}
+(FG)(x)=\sum_uF(u)\exp\Big(\frac12\,\mathfrak z\,u\cdot x^\perp\Big)G(x-u)=\sum_uF(u)\exp\big(-u\cdot D^{(1)}\big)G(x)\,,\\
+D^{(1)}\coloneqq\partial-\frac12\,\mathfrak zx^\perp\,.
+\end{gather*}
+Here $\partial$ is the gradient in~$x$, and $u\cdot\partial$ commutes with $u\cdot x^\perp$ because $\Omega$ is antisymmetric. A kernel acting on the second slot of~$G$ acts in the same way through $D^{(2)}\coloneqq-\partial-\nf12\,\mathfrak zx^\perp$. So on smooth functions $F$ acts as $\hat F(-\mathrm iD^{(1)})$ on the first slot and as $\hat F(\mathrm iD^{(2)})$ on the second, in symmetrised products of the components. We count a derivative and a factor $|x|^{-1}$ as weight one, and~$\mathfrak z$ as weight two.
+
+Let $\mathcal K$ be the second derivative of $W_{\infty,0}$ at~$U^{(t)}$ in these coordinates, and let $\mathcal P\coloneqq\mathcal K+\mathcal D\mathcal D^*$. Differentiating the gauge invariance of $W_{\infty,0}$ at $\exp(-s\phi)\exp(A)U^{(t)}$ in $s$ and~$A$, and using part~(ii) of Lemma~\ref{l.image}, we obtain
+\begin{equation}
+\label{e.kd}
+\mathcal K\mathcal D=0\,.
+\end{equation}
+The symbol of~$\mathcal D$ does not depend on~$t$: it is $\hat{\mathcal D}$, with $\hat{\mathcal D}_i(k)=2\mathrm i\sin(\nf{k_i}2)$. The symbol of $\mathcal D^*\mathcal D$ is $|\hat{\mathcal D}|^2$, without the corrections in~\eqref{e.star}, because the displacements in each product are parallel. The inversion maps each coordinate~$A_e$ to minus the coordinate at the image of~$e$, and it fixes~$U^{(t)}$, so the coefficients of~$\hat{\mathcal P}$ are even in~$k$.
+
+The symbol of~$\mathcal P$ satisfies
+\begin{equation}
+\label{e.spin}
+\hat{\mathcal P}^{[0]}(k)=|k|^2I+O(|k|^4)\,,\qquad t\,\hat{\mathcal P}^{[1]}(k)=-2\mathfrak z\,\Omega+O(t|k|^2)\,,\qquad\hat{\mathcal P}^{[2]}(k)=O(1)\,,
+\end{equation}
+and each derivative in~$k$ of an error term lowers its power by one, down to zero. Indeed, by part~(ii) of Definition~\ref{d.admissible} and since the Maxwell coefficient is one, $\hat K_\infty=|\hat{\mathcal D}|^2I-\hat{\mathcal D}\hat{\mathcal D}^*+O(|k|^3)$ in these coordinates, and the error is $O(|k|^4)$ because it is even. With $\hat{\mathcal D}=\mathrm ik+O(|k|^3)$ this gives the first claim. By~\eqref{e.kd}, $\mathcal P\mathcal D=\mathcal D(\mathcal D^*\mathcal D)$. At the order~$t$ and at small~$k$, the corrections in~\eqref{e.star} to the two sides of this identity are $\mathrm i\mathfrak z\Omega k$ and $-\mathrm i\mathfrak z\Omega k$, up to $O(t|k|^3)$. So $t\hat{\mathcal P}^{[1]}(0)\,\mathrm ik+\mathrm i\mathfrak z\Omega k=-\mathrm i\mathfrak z\Omega k$ for all~$k$, which is the second claim.
+
+By~\eqref{e.spin}, the leading operator of~$\mathcal P$ at large distances is
+\begin{equation*}
+\mathring{\mathcal P}\coloneqq-(D^{(1)})^2I-2\mathfrak z\,\Omega\,,
+\end{equation*}
+and those of $\mathcal D$ and~$\mathcal D^*$ are $D^{(1)}$ and $-(D^{(1)})^\top$. The omitted terms have weight at least four for~$\mathcal P$, and at least three for~$\mathcal D$.
+
+Let $\mathfrak q(x)\coloneqq x_1^2+x_2^2-x_3^2-x_4^2$ and $\varsigma\coloneqq\log(|x|/R)$. For $x\ne0$ we define the scalar and the vector kernel of the continuum,
+\begin{equation}
+\label{e.continuum}
+\begin{aligned}
+\mathring{\mathcal S}_R(x)&\coloneqq\frac1{4\pi^2}\Big(\frac1{|x|^2}-\mathfrak z^2\Big(\frac{|x|^2}{64}+\frac{\mathfrak q\varsigma}{48}\Big)\Big)\,,\\
+\mathring{\mathcal G}_R(x)&\coloneqq\mathring{\mathcal S}_R(x)I+\frac1{4\pi^2}\Big(-\mathfrak z\varsigma\,\Omega+\mathfrak z^2\Big(\frac{|x|^2\varsigma}4-\frac{|x|^2}6\Big)\Omega^2+\frac{\mathfrak z^2}{12}\,x^\perp(x^\perp)^\top\Big)\,,
+\end{aligned}
+\end{equation}
+and the ghost kernel $\mathring{\mathcal N}_R\coloneqq D^{(2)}\mathring{\mathcal S}_R$, whose index is that of the field at the second slot. For $x\ne0$, up to terms of order~$t^3$,
+\begin{equation}
+\label{e.contid}
+-(D^{(1)})^2\mathring{\mathcal S}_R=0\,,\qquad\mathring{\mathcal P}\mathring{\mathcal G}_R=0\,,\qquad\sum_j\Big(\partial_j+\frac12\,\mathfrak zx^\perp_j\Big)(\mathring{\mathcal G}_R)_{ij}=\Big(\partial_i-\frac12\,\mathfrak zx^\perp_i\Big)\mathring{\mathcal S}_R\,.
+\end{equation}
+These are verified by differentiation. One uses $(D^{(1)})^2=\partial^2-\mathfrak zx^\perp\cdot\partial+\nf14\,\mathfrak z^2|x^\perp|^2$, $x\cdot x^\perp=0$, $|x^\perp|^2=\nf12(\mathfrak q+|x|^2)$, and the Laplacians
+\begin{equation*}
+\partial^2\varsigma=\frac2{|x|^2}\,,\qquad\partial^2(|x|^2\varsigma)=8\varsigma+6\,,\qquad\partial^2(\mathfrak q\varsigma)=\frac{6\mathfrak q}{|x|^2}\,,\qquad\partial^2\big(x^\perp(x^\perp)^\top\big)=-2\Omega^2\,.
+\end{equation*}
+In the first identity the terms of the orders $1$ and~$\mathfrak z$ are $-\partial^2|x|^{-2}=0$ and $x^\perp\cdot\partial|x|^{-2}=0$. Those of order~$\mathfrak z^2$ are, up to the factor~$(4\pi^2)^{-1}$,
+\begin{equation*}
+\partial^2\Big(\frac{|x|^2}{64}+\frac{\mathfrak q\varsigma}{48}\Big)-\frac{|x^\perp|^2}{4|x|^2}=\frac18+\frac{\mathfrak q}{8|x|^2}-\frac{\mathfrak q+|x|^2}{8|x|^2}=0\,.
+\end{equation*}
+
+In the second identity the multiples of~$I$ are the terms of the first. The other terms of order~$\mathfrak z$ are $\partial^2\varsigma\,\Omega-2\Omega|x|^{-2}=0$. The other terms of order~$\mathfrak z^2$ are, up to the same factor,
+\begin{equation*}
+-\partial^2\Big(\frac{|x|^2\varsigma}4-\frac{|x|^2}6\Big)\Omega^2-\frac1{12}\,\partial^2\big(x^\perp(x^\perp)^\top\big)+2\varsigma\,\Omega^2=\Big(-2\varsigma-\frac32+\frac43+\frac16+2\varsigma\Big)\Omega^2=0\,,
+\end{equation*}
+where $2\varsigma\,\Omega^2$ is $-2\mathfrak z\Omega$ applied to $-\mathfrak z\varsigma\,\Omega$, and $\mathfrak zx^\perp\cdot\partial$ annihilates~$\varsigma$.
+
+In the third identity the terms with $\partial_i\mathring{\mathcal S}_R$ are the same on both sides. The difference of the other terms of order~$\mathfrak z$ is $x^\perp_i|x|^{-2}-\sum_j\Omega_{ij}\partial_j\varsigma=0$, up to the same factor. At the order~$\mathfrak z^2$ there are three terms: $\nf12x^\perp_j$ applied to $-\varsigma\,\Omega_{ij}$, the divergence of $(\nf14|x|^2\varsigma-\nf16|x|^2)\Omega^2$, and $\nf1{12}\sum_j\partial_j(x^\perp_ix^\perp_j)=\nf1{12}(\Omega^2x)_i$. Their sum is
+\begin{equation*}
+\Big(-\frac\varsigma2+\Big(\frac\varsigma2+\frac14-\frac13\Big)+\frac1{12}\Big)(\Omega^2x)_i=0\,.
+\end{equation*}
+
+Since $-\partial^2(4\pi^2|x|^2)^{-1}$ is the Dirac mass at the origin of~$\R^4$, and the other terms and their first derivatives are bounded by $C|x|^{-1}(1+|\log|x||)$ near zero, the first two identities hold on~$\R^4$ in the sense of distributions, with the Dirac mass and its product with~$I$ on the right sides. The derivatives in~$\log R$ are the polynomials
+\begin{equation}
+\label{e.rdot}
+\partial_{\log R}\mathring{\mathcal S}_R=\frac{\mathfrak z^2\,\mathfrak q}{192\pi^2}\,,\qquad\partial_{\log R}\mathring{\mathcal G}_R=\frac1{4\pi^2}\Big(\mathfrak z\,\Omega+\mathfrak z^2\Big(\frac{\mathfrak q}{48}\,I-\frac{|x|^2}4\,\Omega^2\Big)\Big)\,.
+\end{equation}
+Let $\chi$ be a smooth function on $[0,\infty)$ with values in $[0,1]$, equal to one on $[0,1]$ and to zero on $[4,\infty)$, fixed in this appendix. For $R>0$ and $x\in\R^4$ let $\chi_R(x)\coloneqq\chi(|x|^2/R^2)$.
+
+\begin{lemma}[Fundamental solutions]
+\label{l.kernels}
+Let $R\ge2$. There are kernels~$\mathcal G_R$ on fields and~$\mathcal S_R$ on functions, formal power series in~$t$ with self-adjoint coefficients, such that, with $\mathcal N_R\coloneqq\mathcal S_R\mathcal D^*$, the following identities hold at each order in~$t$ up to two:
+\begin{equation}
+\label{e.kernelid}
+\mathcal P\mathcal G_R=I\,,\quad\mathcal D^*\mathcal D\mathcal S_R=I\,,\quad\mathcal G_R\mathcal D=\mathcal D\mathcal S_R\,,\quad\mathcal N_R\mathcal D=I\,,\quad\mathcal G_R\mathcal K+\mathcal D\mathcal N_R=I\,.
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+\item Let $j\le2$. In transport frames and for each pair of types, the coefficient of~$t^j$ of $\mathcal G_R-\mathring{\mathcal G}_R$, or of $\mathcal S_R-\mathring{\mathcal S}_R$, is at the displacements with $|x|\ge1$ the value of a smooth function~$F$ with
+\begin{equation*}
+|\partial^qF(x)|\le C_q|x|^{-4+2j-q}\log(2+|x|)\,.
+\end{equation*}
+The same holds for $\mathcal N_R-\mathring{\mathcal N}_R$ with the exponent $-5+2j-q$. These differences do not depend on~$R$.
+\item At all displacements, including zero, $\partial_{\log R}\mathcal G_R$ and $\partial_{\log R}\mathcal S_R$ are the polynomials~\eqref{e.rdot}.
+\item The kernels commute with the inversion and with conjugation by the elements which commute with~$X$. At $t=0$ they are invariant under the symmetries of~$\Z^4$ and act in the same way on each component of the Lie algebra.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We construct the symbols away from $k=0$, extend them, and show that the identities have no defect at $k=0$.
+
+\emph{Step 1.} For $k\ne0$ in the domain of periodicity, let $\hat{\mathcal G}$ be the inverse of~$\hat{\mathcal P}$ for the product~\eqref{e.star}, which we denote by~$\star$, computed order by order. Its coefficient $\hat{\mathcal G}^{[0]}$ is $(\hat{\mathcal P}^{[0]})^{-1}$, and $\hat{\mathcal G}^{[j]}$ is $-\hat{\mathcal G}^{[0]}$ times the terms of order~$t^j$ of $\hat{\mathcal P}\star\hat{\mathcal G}$ which contain the lower coefficients. By~\eqref{e.spin} and part~(ii) of Definition~\ref{d.admissible}, $\hat{\mathcal P}^{[0]}\ge c|k|^2$, and the derivatives of order~$q$ of $\hat{\mathcal G}^{[j]}$ are bounded by $C_q|k|^{-2-2j-q}$.
+
+Let $\hat{\mathcal G}^\circ$ be the inverse computed in the same way from the polynomial $|k|^2I-2\mathfrak z\Omega$. Each correction in~\eqref{e.star} uses two derivatives per order in~$t$, and the omitted terms of~\eqref{e.spin} gain two powers of~$|k|$. So the derivatives of order~$q$ of $\hat{\mathcal G}^{[j]}-\hat{\mathcal G}^{\circ[j]}$ are bounded by $C_q|k|^{-2j-q}$. The same holds for the scalar inverses of~$|\hat{\mathcal D}|^2$ and of~$|k|^2$.
+
+\emph{Step 2.} By the distributional identities above~\eqref{e.rdot}, the Fourier transform of $\mathring{\mathcal G}_R$ away from $k=0$ is the rational function~$\hat{\mathcal G}^\circ$, which does not depend on~$R$. The length~$R$ enters only through a distribution supported at $k=0$.
+
+The function $\chi_{\nf12}$, that is, $k\mapsto\chi(4|k|^2)$, is even, equal to one for $|k|\le\nf12$ and to zero for $|k|\ge1$. The symbol of~$\mathcal G_R$ is the sum of three terms: $\chi_{\nf12}$ times the Fourier transform of~$\mathring{\mathcal G}_R$; the extension of $\chi_{\nf12}(\hat{\mathcal G}-\hat{\mathcal G}^\circ)$ described below; and $(1-\chi_{\nf12})\hat{\mathcal G}$. The scalar kernel $\mathcal S_R$ is constructed in the same way.
+
+Let $f$ be a function on $0<|k|\le1$ with $|\partial^qf|\le C_q|k|^{-a-q}$, where $a\le5$ is an integer. If $a<4$ the extension of~$f$ is the integral against test functions. If $a\ge4$ we integrate~$f$ against the test function minus $\chi_{\nf12}$ times its Taylor polynomial of degree $a-4$ at zero.
+
+We decompose $f$ by a smooth partition of unity into parts supported in dyadic shells $|k|\asymp2^{-n}$, $n\ge0$. By integration by parts, the inverse Fourier transform of the part in the $n$-th shell has derivatives of order~$q$ bounded by $C_q2^{-n(4-a+q)}(1+2^{-n}|x|)^{-q-8}$. Let $|x|\ge1$ and $0\le a\le5$.
+
+\emph{The shells with $2^{-n}|x|\ge1$.} The sum of these bounds is at most $C_q|x|^{-q-8}\sum_{2^n\le|x|}2^{n(a+4)}\le C_q|x|^{a-4-q}$. If $a\ge4$, the Taylor term subtracted in such a shell gives a polynomial in~$x$ of degree at most $a-4$, whose coefficient of degree~$d$ is at most $C2^{-n(4-a+d)}\le C|x|^{a-4-d}$. There are at most $C\log(2+|x|)$ such shells.
+
+\emph{The shells with $2^{-n}|x|<1$.} If $q>a-4$, the derivative of order~$q$ annihilates the polynomials which come from the Taylor terms, and the sum of the bounds $C_q2^{-n(4-a+q)}$ over $2^n>|x|$ is at most $C_q|x|^{a-4-q}$.
+
+If $q\le a-4$, we keep the exponential and the Taylor term together. In the shells inside $\{|k|\le\nf12\}$, where $\chi_{\nf12}=1$, the derivative of order~$q$ in~$x$ of $e^{\mathrm ik\cdot x}$ minus its Taylor polynomial of degree $a-4$ in~$k$ is at most $|k|^q(|k||x|)^{a-3-q}$. So such a shell contributes at most $C2^{-n}|x|^{a-3-q}$, and the sum over $2^n>|x|$ is at most $C|x|^{a-4-q}$. The other shells are finitely many; for them $|x|\le C$, and their contributions are bounded.
+
+Altogether, the inverse transform has derivatives of order~$q$ bounded by $C_q|x|^{a-4-q}\log(2+|x|)$ for $|x|\ge1$. In this proof we use this with $a=2j\le4$.
+
+\emph{Step 3.} We prove~(i). The inverse transform of $\chi_{\nf12}$ times the transform of~$\mathring{\mathcal G}_R$ is the convolution of~$\mathring{\mathcal G}_R$ with the inverse transform of~$\chi_{\nf12}$. It differs from~$\mathring{\mathcal G}_R$ by the inverse transform of $(\chi_{\nf12}-1)$ times the transform of~$\mathring{\mathcal G}_R$, which is smooth and decays faster than every power for $|x|\ge1$. The term $(1-\chi_{\nf12})\hat{\mathcal G}$ is smooth, so its kernel decays faster than every power. With Step~2 this gives~(i) for~$\mathcal G_R$ and~$\mathcal S_R$, and only the first term depends on~$R$.
+
+The kernel $\mathcal N_R=\mathcal S_R\mathcal D^*$ is the action of~$\mathcal D^*$ on the second slot of~$\mathcal S_R$. In transport frames and for the type~$i$, $\mathcal D^*$ is $1$ at the displacement $\nf12e_i$ and $-1$ at $-\nf12e_i$. Since $\partial_i$ commutes with~$x^\perp_i$, for a smooth function~$G$ of the displacement
+\begin{equation*}
+(G\mathcal D^*)_i=e^{\frac12D^{(2)}_i}G-e^{-\frac12D^{(2)}_i}G\,,\qquad\big(e^{sD^{(2)}_i}G\big)(x)=\exp\Big(-\frac s2\,\mathfrak zx^\perp_i\Big)G(x-se_i)\,.
+\end{equation*}
+By Taylor's formula in~$s$,
+\begin{equation*}
+\big(\mathcal N_R-\mathring{\mathcal N}_R\big)_i=\Big(\big(\mathcal S_R-\mathring{\mathcal S}_R\big)\mathcal D^*\Big)_i+\int_{-\nf12}^{\nf12}\frac12\Big(\frac12-|s|\Big)^2\,e^{sD^{(2)}_i}\big(D^{(2)}_i\big)^3\mathring{\mathcal S}_R\dd s\,.
+\end{equation*}
+For $|x|\ge1$ the functions on the right are evaluated at distance at least~$\nf12$ from zero, where the bounds of~(i) hold with other constants.
+
+Up to the order~$t^2$ the difference $\mathcal N_R-\mathring{\mathcal N}_R$ does not depend on~$R$. Indeed, $\mathcal S_R-\mathring{\mathcal S}_R$ does not depend on~$R$ by~(i), and by~\eqref{e.rdot} the derivative of~$\mathring{\mathcal S}_R$ in $\log R$ is a multiple of~$\mathfrak z^2\mathfrak q$. So the derivative of the second term in $\log R$ is, up to the order~$t^2$, a multiple of~$\mathfrak z^2$ times $\mathfrak q(x-\nf12e_i)-\mathfrak q(x+\nf12e_i)+\partial_i\mathfrak q(x)$, which vanishes since $\mathfrak q$ is quadratic. We may therefore take $R=2$.
+
+Let $F$ be the function of~(i) for $\mathcal S_R-\mathring{\mathcal S}_R$ (the scalar error). For $j\le2$ and $|x|\ge\nf12$, the derivatives of order~$q$ of the coefficients of~$t^j$ of~$F$ and of~$\mathring{\mathcal S}_2$ are bounded by
+\begin{equation*}
+C_q|x|^{p+2j-q}\log(2+|x|)\,,\qquad\text{with $p=-4$ and $p=-2$,}
+\end{equation*}
+respectively, by~(i) and by~\eqref{e.continuum}; for $\mathring{\mathcal S}_2$ we use that $1+|\log(|x|/2)|\le3\log(2+|x|)$ for $|x|\ge\nf12$. Each application of $D^{(2)}_i=-\partial_i-\nf12\,\mathfrak zx^\perp_i$ lowers~$p$ by one: a derivative takes away one power of~$|x|$, and the factor $\mathfrak zx^\perp_i$ adds one power of~$|x|$ and lowers the order of the coefficient by one, which takes away two powers. At the points with $|x|\ge1$, the operators $e^{sD^{(2)}_i}$ with $|s|\le\nf12$ preserve these bounds, with other constants, since $|x-se_i|\ge|x|/2$ and every factor $\mathfrak zx^\perp_i$ of the exponential adds one power of~$|x|$ and takes away two.
+
+By Taylor's formula and by~(i) for $\mathcal S_R-\mathring{\mathcal S}_R$, the first term on the right is $\int_{-\nf12}^{\nf12}e^{sD^{(2)}_i}D^{(2)}_iF\dd s$. So for $|x|\ge1$ both terms satisfy the bounds with $p=-5$, which proves~(i) for~$\mathcal N_R$.
+
+\emph{Step 4.} We prove the identities. Off $k=0$ the symbol of~$\mathcal G_R$ is~$\hat{\mathcal G}$, so the symbol of $\mathcal P\mathcal G_R-I$ is supported at $k=0$, at each order in~$t$. Hence $\mathcal P\mathcal G_R-I$ is a polynomial in transport frames. It tends to zero at infinity. Indeed, $\mathcal P$ acts on $\mathring{\mathcal G}_R$ as~$\mathring{\mathcal P}$, which gives zero by~\eqref{e.contid}, up to terms of weight at least four more than $\mathring{\mathcal G}_R$. These are of order $|x|^{-6+2j}\log(2+|x|)$.
+
+On $\mathcal G_R-\mathring{\mathcal G}_R$ the operator gains two powers, by~(i) and~\eqref{e.spin}. So the polynomial vanishes. The second identity is proved in the same way, with $\mathcal D^*\mathcal D$, whose leading operator is $-(D^{(1)})^2$, with~$\mathcal S_R$, and with the first identity in~\eqref{e.contid}.
+
+For the third, $\mathcal P\mathcal D=\mathcal D(\mathcal D^*\mathcal D)$ implies that $\hat{\mathcal G}\star\hat{\mathcal D}=\hat{\mathcal D}\star\hat{\mathcal S}$ off $k=0$, where $\hat{\mathcal S}$ is the symbol of~$\mathcal S_R$ off $k=0$. So $\mathcal G_R\mathcal D-\mathcal D\mathcal S_R$ is a polynomial. It is of order $|x|^{-5+2j}\log(2+|x|)$, by~(i) and the third identity in~\eqref{e.contid}, and vanishes.
+
+The kernels are self-adjoint, since the inverse of a self-adjoint symbol is self-adjoint and $\chi_{\nf12}$ is even. Hence $\mathcal N_R\mathcal D=\mathcal S_R\mathcal D^*\mathcal D=(\mathcal D^*\mathcal D\mathcal S_R)^*=I$, and $\mathcal G_R\mathcal P=I$. Then $\mathcal G_R\mathcal K+\mathcal D\mathcal N_R=I-\mathcal G_R\mathcal D\mathcal D^*+\mathcal D\mathcal S_R\mathcal D^*=I$. All products here are absolutely convergent, because one factor decays exponentially.
+
+\emph{Step 5.} The derivative in $\log R$ of the symbol is $\chi_{\nf12}$ times the Fourier transform of~\eqref{e.rdot}, which is supported at $k=0$, where $\chi_{\nf12}=1$. This proves~(ii). Part~(iii) follows from the symmetries of~$\mathcal P$, of the continuum kernels and of~$\chi_{\nf12}$.
+\end{proof}
+
+At bounded displacements the coefficients of the kernels grow at most like $\log R$.
+
+\subsection{The two-loop functional}
+\label{s.functional}
+
+In this subsection the space of fields is either that of Subsection~\ref{s.kernels} or the joint space of fine and coarse fields of Subsection~\ref{s.joint}.
+
+In both cases there are coordinates~$A$ around a stationary point of a classical action~$\Phi$, an action $\mathcal D(A)$ of the gauge parameters as in Subsection~\ref{s.fieldenergy}, and the one-loop density $\mathcal W\coloneqq W_{\infty,1}-\log\mathfrak h$, where $\mathfrak h$ is the density of Haar measure in the coordinates. On one lattice $\Phi=W_{\infty,0}$.
+
+The indices $i,j,k,l$ of the fields include the link, the direction and the colour. We write $\mathcal K$, $\Phi'''$ and~$\Phi''''$ for the derivatives of~$\Phi$ at zero, and $\Phi'''_i$ for the matrix $(\Phi'''_{ijk})_{jk}$.
+
+We write $\mathcal D$ for $\mathcal D(0)$, and $\mathcal D_i$ and~$\mathcal D_{ij}$ for the derivatives of~$\mathcal D(A)$ at zero in the directions of the components $A_i$ and~$A_j$. As in~\eqref{e.kd}, $\mathcal K\mathcal D=0$.
+
+A \emph{pair} $(\mathcal G,\mathcal N)$ consists of a self-adjoint kernel~$\mathcal G$ on the fields and a kernel~$\mathcal N$ from the fields to the gauge parameters, both commuting with the magnetic translations, with conjugation by $\exp(sX)$ and with the inversion, of polynomial growth at each order in~$t$, and such that up to the order~$t^2$
+\begin{equation}
+\label{e.pair}
+\mathcal G\mathcal K+\mathcal D\mathcal N=I\,,\qquad\mathcal N\mathcal D=I\,.
+\end{equation}
+By~\eqref{e.kernelid}, $(\mathcal G_R,\mathcal N_R)$ is a pair. If $(\mathcal G,\mathcal N)$ is a pair and $\mathcal M$ is a kernel from the fields to the gauge parameters with the same symmetries, then
+\begin{equation}
+\label{e.gen}
+\big(\mathcal G-\mathcal D\mathcal M-\mathcal M^*\mathcal D^*,\ \mathcal N+\mathcal M\mathcal K\big)
+\end{equation}
+is again a pair, because $\mathcal K\mathcal D=0$. We call this the gauge variation by~$\mathcal M$.
+
+For a kernel~$F$ which commutes with the magnetic translations, $\mathrm{Tr}\,F$ is the sum of the traces of the diagonal entries $F(x,x)$ over the labels~$x$ in one cell. On one lattice a cell is a point with the four links which start there. For two fields $f$ and~$f'$ which are invariant under the magnetic translations, $\ip f{f'}$ is the sum over the links of one cell. These sums do not depend on the cell. If a label is fixed, or if a field has finite support, traces and inner products are the full sums over the other labels, in particular in~\eqref{e.tadpole} and in the definition of~$\mathfrak r_f$ below. The \emph{tadpole} of a pair is the field
+\begin{equation}
+\label{e.tadpole}
+\mathfrak p_i\coloneqq\partial_i\mathcal W+\frac12\,\mathrm{Tr}\big(\mathcal G\Phi'''_i\big)-\mathrm{Tr}\big(\mathcal N\mathcal D_i\big)\,,
+\end{equation}
+in which the traces are over the slots other than~$i$, confined near~$i$ by the exponential decay of $\Phi'''_i$ and~$\mathcal D_i$. On one lattice the tadpole of every pair vanishes. Indeed, it commutes with~$X$ and with the magnetic translations, so that it is constant in transport frames, and it changes sign under the inversion.
+
+The cutoff on the distance of two vertices is the function~$\chi_R$ of Subsection~\ref{s.kernels}. The \emph{centre} of a third derivative $\Phi'''_{ijk}$ is the arithmetic mean of the midpoints of the links of $i$, $j$ and~$k$, and that of~$\mathcal D_i$ is the midpoint of the link of~$i$. On the joint space the positions are measured in the units of the coarse lattice. For $R\ge2$ and a pair we define the \emph{two-loop functional}
+\begin{equation}
+\label{e.functional}
+\begin{aligned}
+\mathcal F_R(\mathcal G,\mathcal N)\coloneqq{}&\frac12\,\mathrm{Tr}\big(\mathcal W''\mathcal G\big)+\frac18\sum_{ijkl}\Phi''''_{ijkl}\,\mathcal G_{ij}\mathcal G_{kl}-\frac12\sum_{ij}\mathrm{Tr}\big(\mathcal N\mathcal D_{ij}\big)\mathcal G_{ij}\\
+&-\frac1{12}\Big[\sum\Phi'''_{ijk}\Phi'''_{i'j'k'}\,\mathcal G_{ii'}\mathcal G_{jj'}\mathcal G_{kk'}\Big]_R+\frac12\Big[\sum_{ij}\mathrm{Tr}\big(\mathcal N\mathcal D_i\mathcal N\mathcal D_j\big)\mathcal G_{ij}\Big]_R\,.
+\end{aligned}
+\end{equation}
+In each term the label of one slot runs over one cell and the others over the whole lattice. The bracket $[\cdot]_R$ multiplies each summand by $\chi_R(y-y')$, where $y$ and~$y'$ are the centres of the vertices.
+
+The terms of the first line are local: in each of them all slots are confined near one vertex. In the second line the cutoff confines the distance of the two vertices to at most~$2R$, and the other slots are confined near the vertices. So every sum in~\eqref{e.functional} converges absolutely at each order in~$t$, for kernels of polynomial growth.
+
+The functional collects the vacuum graphs of order~$\beta^{-1}$. Let $\mathfrak k$ be the orthogonal gauge condition. We consider the fine fields at the fixed coarse field~$U^{(t)}$, around~$U^{(t/b^2)}$, as in Subsection~\ref{s.fieldenergy}, where the gauge parameters are the internal functions.
+
+Let $\mathcal G$ be the inverse of the second derivative of $\Phi(\cdot,U^{(t)})$ on $\ker\mathfrak k$, extended by zero, and let $\mathcal N\coloneqq(\mathfrak k\mathcal D)^{-1}\mathfrak k$. Then $\mathcal N\mathcal D=I$. A field~$A$ is $A_0+\mathcal D\phi$ with $A_0\in\ker\mathfrak k$ and $\phi=\mathcal NA$, and $\mathcal G\mathcal KA=A_0$ because $\mathcal K\mathcal D=0$. Moreover $\mathcal G$ and~$\mathcal N$ commute with the magnetic translations by the vectors of~$b\Z^4$, with conjugation by $\exp(sX)$ and with the inversion, because $\mathcal D^*$ does and the inversion maps~$b\Z^4$ to itself. So $(\mathcal G,\mathcal N)$ is a pair, for the translations of the coarse lattice. We claim that
+\begin{equation}
+\label{e.graphs}
+\mathfrak F_2(t)=b^4\,W^\circ_{\infty,2}\big(U^{(t/b^2)}\big)+\mathcal F_\infty(\mathcal G,\mathcal N)-\frac12\,\ip{\mathfrak p}{\mathcal G\mathfrak p}\,,
+\end{equation}
+where $\mathcal F_\infty$ is~\eqref{e.functional} with $\chi$ replaced by one, the traces are per coarse cell, and $W^\circ_{\infty,2}(U^{(t/b^2)})$ is the value of the density of~$W^\circ_{\infty,2}$ of Subsection~\ref{s.magnetic}.
+
+Indeed, the value of~$W_{\infty,2}$ per coarse cell is $\sum_xW^\circ_{\infty,2}(\theta_xU^{(t/b^2)})$ over the $b^4$ fine points~$x$ of the cell, which is $b^4W^\circ_{\infty,2}(U^{(t/b^2)})$ by gauge invariance and~\eqref{e.magtrans}.
+
+Next, $-\log|\det(\mathfrak k\mathcal D(A))|$ is a constant plus $-\mathrm{Tr}\log(I+\mathcal N(\mathcal D(A)-\mathcal D))$, whose terms of degree one and two in~$A$ are $-\mathrm{Tr}(\mathcal N\mathcal D_i)A_i$ and $\nf12(-\mathrm{Tr}(\mathcal N\mathcal D_{ij})+\mathrm{Tr}(\mathcal N\mathcal D_i\mathcal N\mathcal D_j))A_iA_j$.
+
+In the variable $\beta^{\nf12}A$, which is Gaussian with covariance~$\mathcal G$, the vertices of order~$\beta^{-1}$ are the quartic term, the terms of degree two of~$\mathcal W$ and of the determinant, and the products of two vertices of order $\beta^{-\nf12}$, which are the cubic term and the terms of degree one. The quartic term has three pairings out of $4!$ orderings, which gives~$\nf18$. Two cubic terms have six complete pairings, which give $-\nf12\cdot\nf6{36}=-\nf1{12}$. Their nine pairings with one line between the vertices, together with the terms of degree one, give $-\nf12\ip{\mathfrak p}{\mathcal G\mathfrak p}$. The terms of degree two give the remaining terms of~\eqref{e.functional}.
+
+On one lattice we define the \emph{two-loop energy}
+\begin{equation}
+\label{e.energy}
+\mathcal E_R\coloneqq2\,[t^2]\,\mathcal F_R(\mathcal G_R,\mathcal N_R)\,,
+\end{equation}
+with the actions $W_{\infty,0}$ and~$W_{\infty,1}$, the kernels of Lemma~\ref{l.kernels} and the lattice~$\Z^4$ with unit spacing. Since the tadpole vanishes, no term $\ip{\mathfrak p}{\mathcal G\mathfrak p}$ is needed. The energy does not change if $W_{\infty,1}$ is replaced by $W_{\infty,1}+\alpha W_{\infty,0}$ for a real number~$\alpha$. Indeed, $\mathcal W''$ changes by~$\alpha\mathcal K$, and $\mathrm{Tr}(\mathcal K\mathcal G_R)=\mathrm{Tr}(I-\mathcal D\mathcal N_R)=\mathrm{Tr}(I)-\mathrm{Tr}(\mathcal N_R\mathcal D)$, which is the number of field components minus the number of gauge components per point and does not depend on~$t$. The cyclic exchange is allowed because $\mathcal D$ has finite range.
+
+We also need two kernels obtained by cutting one line of the uncut functional. The first is a kernel on the fields and the second maps gauge parameters to fields:
+\begin{equation}
+\label{e.cut}
+\begin{aligned}
+\Sigma_{ij}&\coloneqq\partial_i\partial_j\mathcal W+\frac12\sum_{kl}\Phi''''_{ijkl}\mathcal G_{kl}-\frac12\,\mathrm{Tr}\big(\mathcal G\Phi'''_i\mathcal G\Phi'''_j\big)-\mathrm{Tr}\big(\mathcal N\mathcal D_{ij}\big)+\mathrm{Tr}\big(\mathcal N\mathcal D_i\mathcal N\mathcal D_j\big)\,,\\
+\mathcal Y&\coloneqq\sum_{ij}\Big(\mathcal D_i\mathcal N\mathcal D_j-\frac12\,\mathcal D_{ij}\Big)\mathcal G_{ij}\,.
+\end{aligned}
+\end{equation}
+Their entries are absolutely convergent sums, because the vertices confine all internal slots near the two external ones. Let $\delta\mathcal G=\delta\mathcal G^*$ and~$\delta\mathcal N$ be kernels of the same kind as $\mathcal G$ and~$\mathcal N$ which decay faster than every power. The sums in~\eqref{e.functional} without the cutoff need not converge for a general pair, but they converge absolutely if one line is replaced by its variation. We call the sum of these terms, over the three, two or one copies of each kernel in~\eqref{e.functional}, the variation of~$\mathcal F_\infty$. It is the derivative of~$\mathcal F_\infty$ if the sums for the pair itself converge, and it equals
+\begin{equation}
+\label{e.var}
+\frac12\,\mathrm{Tr}\big(\Sigma\,\delta\mathcal G\big)+\mathrm{Tr}\big(\delta\mathcal N\,\mathcal Y\big)\,.
+\end{equation}
+Here the coefficient of the cubic term is $-\nf1{12}\cdot3=-\nf12\cdot\nf12$, and the two copies of~$\mathcal N$ in the last term give the same contribution, by cyclicity and the symmetry of~$\mathcal G$.
+
+\begin{lemma}[Ward identities]
+\label{l.ward}
+Let $(\mathcal G,\mathcal N)$ be a pair, with the tadpole~$\mathfrak p$ and the kernels $\Sigma$ and~$\mathcal Y$ above. For a field~$f$ let $\mathfrak r_f$ be the kernel from gauge parameters to fields with $(\mathfrak r_f\phi)_i\coloneqq\ip f{\mathcal D_i\phi}$. Then
+\begin{equation}
+\label{e.ward}
+\mathcal D^*\mathfrak p=0\,,\qquad\Sigma\mathcal D=\mathcal K\mathcal Y-\mathfrak r_{\mathfrak p}\,.
+\end{equation}
+Let $\mathcal M$ be a kernel from the fields to the gauge parameters with the symmetries of a pair and with polynomial growth at each order in~$t$, and let $\mathfrak b(\mathcal M)$ be the field with $\mathfrak b(\mathcal M)_i\coloneqq\sum_j(\mathcal D_j\mathcal M)_{ij}$. Under the gauge variation by~$\mathcal M$ the tadpole changes by $\mathcal K\mathfrak b(\mathcal M)$. If $\mathcal M$ decays faster than every power, then~\eqref{e.var} with $\delta\mathcal G=-\mathcal D\mathcal M-\mathcal M^*\mathcal D^*$ and $\delta\mathcal N=\mathcal M\mathcal K$ equals $\ip{\mathfrak p}{\mathfrak b(\mathcal M)}$.
+\end{lemma}
+
+\begin{proof}
+The proof differentiates the gauge invariance at a field displaced in a direction~$\dot A$. \emph{Step 1.} For a gauge parameter~$\phi$ of finite support and a field~$A$, let $\mathcal D'_\phi(A)$ and $\mathcal D''_\phi(A)$ be the first and the second derivative of $A\mapsto\mathcal D(A)\phi$. The gauge transformations preserve Haar measure and $W_{\infty,1}$, so the vector field $A\mapsto\mathcal D(A)\phi$ has divergence zero for the measure $\mathfrak h(A)\,\dd A$, which gives $\mathcal W'(A)\mathcal D(A)\phi=\mathrm{Tr}\,\mathcal D'_\phi(A)$. Differentiating $\Phi'(A)\mathcal D(A)\phi=0$ once and twice, we obtain
+\begin{gather*}
+\Phi''(A)\mathcal D(A)\phi=-\Phi'(A)\mathcal D'_\phi(A)\,,\\
+\Phi'''(A)[\mathcal D(A)\phi]=-\mathcal D'_\phi(A)^*\Phi''(A)-\Phi''(A)\mathcal D'_\phi(A)-\Phi'(A)\mathcal D''_\phi(A)\,,
+\end{gather*}
+where $\Phi'''(A)[f]$ is the matrix $\sum_kf_k\Phi'''_{ijk}(A)$. The commutator of two infinitesimal gauge transformations gives $\partial_{\mathcal D(A)\phi}\mathcal D(A)=\mathcal D'_\phi(A)\mathcal D(A)+\mathcal D(A)\mathrm{ad}_\phi$, where $\mathrm{ad}_\phi$ acts pointwise by $\mathrm{ad}_{\phi(x)}$.
+
+\emph{Step 2.} Let $\dot A$ be a field of finite support and $\epsilon$ a real number. We write $\Phi'''[\dot A]$ for $\Phi'''(0)[\dot A]$, and $\partial_{\dot A}\mathcal D$ for the derivative of $\mathcal D(A)$ at zero in the direction~$\dot A$. To the first order in~$\epsilon$ let
+\begin{equation*}
+\tilde{\mathcal G}\coloneqq\mathcal G-\epsilon\,\mathcal G\Phi'''[\dot A]\mathcal G\,,\qquad\tilde{\mathcal N}\coloneqq\mathcal N-\epsilon\,\mathcal N\partial_{\dot A}\mathcal D\mathcal N\,.
+\end{equation*}
+Then $\tilde{\mathcal N}\mathcal D(\epsilon\dot A)=I$. Differentiating the first identity of Step~1 in the direction~$\dot A$ at zero gives $\Phi'''[\dot A]\mathcal D+\mathcal K\partial_{\dot A}\mathcal D=-\mathfrak r_{\mathcal K\dot A}$. With~\eqref{e.pair} this gives, up to $O(\epsilon^2)$,
+\begin{equation*}
+I-\tilde{\mathcal G}\,\Phi''(\epsilon\dot A)-\mathcal D(\epsilon\dot A)\tilde{\mathcal N}=-\epsilon\,\mathcal G\big(\Phi'''[\dot A]\mathcal D+\mathcal K\partial_{\dot A}\mathcal D\big)\mathcal N=\epsilon\,\mathcal G\mathfrak r_{\mathcal K\dot A}\mathcal N\,.
+\end{equation*}
+
+\emph{Step 3.} Let $\mathfrak p(\epsilon)$ be the tadpole~\eqref{e.tadpole} with $\tilde{\mathcal G}$ and~$\tilde{\mathcal N}$ and with the derivatives taken at~$\epsilon\dot A$. By~\eqref{e.cut} its derivative at $\epsilon=0$ is~$\Sigma\dot A$. By Step~1, and since $\mathrm{Tr}\,\mathrm{ad}_\phi=0$,
+\begin{equation*}
+\ip{\mathfrak p(\epsilon)}{\mathcal D(\epsilon\dot A)\phi}=\mathrm{Tr}\Big(\mathcal D'_\phi\big(I-\tilde{\mathcal G}\Phi''-\mathcal D\tilde{\mathcal N}\big)\Big)-\frac12\,\mathrm{Tr}\big(\tilde{\mathcal G}\,\Phi'\mathcal D''_\phi\big)\,,
+\end{equation*}
+with everything evaluated at~$\epsilon\dot A$. Since $\Phi'(\epsilon\dot A)=\epsilon\mathcal K\dot A+O(\epsilon^2)$, Step~2 shows that the right side is $\epsilon\ip{\mathcal K\dot A}{\mathcal Y\phi}+O(\epsilon^2)$. In the first term we used $\mathcal D'_\phi(0)f=\sum_if_i\mathcal D_i\phi$, which gives $\mathrm{Tr}(\mathcal D'_\phi\mathcal G\mathfrak r_{\mathcal K\dot A}\mathcal N)=\sum_{ij}\mathcal G_{ij}\ip{\mathcal K\dot A}{\mathcal D_i\mathcal N\mathcal D_j\phi}$. At the order~$\epsilon^0$ we obtain $\ip{\mathfrak p}{\mathcal D\phi}=0$. At the order~$\epsilon$ we obtain $\ip{\Sigma\dot A}{\mathcal D\phi}+\ip{\mathfrak p}{\partial_{\dot A}\mathcal D\phi}=\ip{\mathcal K\dot A}{\mathcal Y\phi}$. This is~\eqref{e.ward}.
+
+All traces in Steps 2 and~3 contain a vertex at the support of~$\dot A$ or of~$\phi$, so they converge absolutely, and the cyclic exchanges are allowed. The identities hold entry by entry.
+
+\emph{Step 4.} Under the gauge variation, by cyclicity, by the symmetry of~$\Phi'''_i$ and by the identity of Step~2 with $\dot A=\mathbf 1_i$,
+\begin{equation*}
+\delta\mathfrak p_i=-\frac12\,\mathrm{Tr}\big((\mathcal D\mathcal M+\mathcal M^*\mathcal D^*)\Phi'''_i\big)-\mathrm{Tr}\big(\mathcal M\mathcal K\mathcal D_i\big)=-\mathrm{Tr}\big(\mathcal M(\Phi'''_i\mathcal D+\mathcal K\mathcal D_i)\big)=\mathrm{Tr}\big(\mathcal M\mathfrak r_{\mathcal K\mathbf 1_i}\big)\,,
+\end{equation*}
+where $\mathbf 1_i$ is the field whose component~$i$ is one and whose other components vanish. This is $(\mathcal K\mathfrak b(\mathcal M))_i$. Finally, by~\eqref{e.ward} and the symmetry of~$\Sigma$,
+\begin{equation*}
+-\frac12\,\mathrm{Tr}\big(\Sigma(\mathcal D\mathcal M+\mathcal M^*\mathcal D^*)\big)+\mathrm{Tr}\big(\mathcal M\mathcal K\mathcal Y\big)=\mathrm{Tr}\big((\mathfrak r_{\mathfrak p}-\mathcal K\mathcal Y)\mathcal M\big)+\mathrm{Tr}\big(\mathcal K\mathcal Y\mathcal M\big)=\mathrm{Tr}\big(\mathfrak r_{\mathfrak p}\mathcal M\big)\,,
+\end{equation*}
+which is $\ip{\mathfrak p}{\mathfrak b(\mathcal M)}$. The traces in the tadpole computation converge absolutely at each order in~$t$ for $\mathcal M$ of polynomial growth, since $\Phi'''_i$, $\mathcal K\mathcal D_i$ and $\mathfrak r_{\mathcal K\mathbf 1_i}$ decay exponentially away from~$i$. For the last display, the rapid decay of~$\mathcal M$ is preserved in the varied kernels by the finite range of~$\mathcal D$ and the exponential decay of~$\mathcal K$. The traces per cell therefore converge absolutely.
+\end{proof}
+
+If the tadpole is present, the gauge variation of the term $-\nf12\ip{\mathfrak p}{\mathcal G\mathfrak p}$ is $-\ip{\mathfrak p}{\mathcal G\mathcal K\mathfrak b(\mathcal M)}+\ip{\mathcal D^*\mathfrak p}{\mathcal M\mathfrak p}=-\ip{\mathfrak p}{\mathfrak b(\mathcal M)}$, by~\eqref{e.pair} and~\eqref{e.ward}, whenever these pairings converge. Then the variation of the uncut functional with this term vanishes.
+
+\subsection{Two gauges on the joint field}
+\label{s.joint}
+
+We compare the energies of the two lattices on the joint space of the fine and the coarse fields. One pair of propagators integrates out the coarse field at a fixed fine field and gives~$\mathcal E_{bR}$; another integrates out the fine field at a fixed coarse field and gives $a_{\infty,2}+\mathcal E_R$. The two pairs differ by a gauge variation, and Lemma~\ref{l.ward} shows that the energy changes only through the cutoff.
+
+\emph{Coordinates.} Positions are measured in the units of the coarse lattice, so that the fine points form $b^{-1}\Z^4$, and the coordinates and transports of Subsection~\ref{s.kernels} are used on both lattices with the same~$\mathfrak z$. A link~$e$ has the length~$|e|$, which is $b^{-1}$ or one.
+
+The joint field is $(A,B)$, where $A$ is the fine field at~$U^{(t/b^2)}$ and $B$ the coarse field at~$U^{(t)}$, and the classical action is the function~$\Phi$ of Subsection~\ref{s.fixedfield}. A gauge parameter~$\phi$ is a function on the fine points, which acts on the coarse links through its restriction $\phi|_{\Z^4}$. So $\mathcal D\phi=(\mathcal D_{\mathrm f}\phi,\mathcal D_{\mathrm c}(\phi|_{\Z^4}))$, where $\mathcal D_{\mathrm f}$ and~$\mathcal D_{\mathrm c}$ are the operators~$\mathcal D$ of Subsection~\ref{s.kernels} on the two lattices.
+
+Let $\mathcal K_{\mathrm f}$ and~$\mathcal K_{\mathrm c}$ be the second derivatives of~$W_{\infty,0}$ at~$U^{(t/b^2)}$ and at~$U^{(t)}$, and $Q'$ the derivative of~$Q$ at~$U^{(t/b^2)}$, all in these coordinates. Since $\rho(\exp Y)=\nf12|Y|^2+O(|Y|^4)$ and $Q(U^{(t/b^2)})=U^{(t)}$ by Lemma~\ref{l.image}, the second derivative of~$\Phi$ is the form
+\begin{equation*}
+\ip A{\mathcal K_{\mathrm f}A}+\|B-Q'A\|^2\,.
+\end{equation*}
+By part~(ii) of Axiom~\ref{a.average}, in the form given in Subsection~\ref{s.magnetic}, $Q'\mathcal D_{\mathrm f}\phi=\mathcal D_{\mathrm c}(\phi|_{\Z^4})$, as in~\eqref{e.threeids}, and $\mathcal K_{\mathrm f}\mathcal D_{\mathrm f}=0$ by~\eqref{e.kd}. At $t=0$ the map~$Q'$ is $T+\nabla\psi$ of part~(iv) of the axiom.
+
+For an affine function $f=(f_i)$ on~$\R^4$ with values in the quadruples of elements of the Lie algebra, let $\mathbb Sf$ be the joint field with the component $|e|\,f_i(m_e)$ on every link~$e$ in the direction~$e_i$, and let $\mathfrak sf$ be its fine part. We call $\mathbb Sf$ the \emph{affine field}~$f$, and a constant field if $f$ is constant. The same names are used for its fine part and for its coarse part. A map between two of these spaces of fields \emph{reproduces} the affine fields if it maps the affine field~$f$ to the affine field~$f$, for every~$f$, and similarly for affine functions.
+
+For a kernel~$F$ on~$\R^4$ with values in the $4\times4$ matrices, $\mathbb SF\mathbb S^*$ is the kernel whose entry between links $e$ and~$e'$ in the directions $e_i$ and~$e_{i'}$ is $|e|\,|e'|\,F_{ii'}(m_e-m_{e'})$.
+
+\emph{The input pair.} Let $(\mathcal G_{\mathrm f},\mathcal N_{\mathrm f})$ be the pair of Lemma~\ref{l.kernels} on the fine lattice, with the length~$bR$ in fine units, and let $\Xi_{\mathrm f}A\coloneqq(A,Q'A)$. We define
+\begin{equation}
+\label{e.minus}
+\mathcal G_-\coloneqq\Xi_{\mathrm f}\,\mathcal G_{\mathrm f}\,\Xi_{\mathrm f}^*+\begin{pmatrix}0&0\\0&I\end{pmatrix},\qquad\mathcal N_-\coloneqq\begin{pmatrix}\mathcal N_{\mathrm f}&0\end{pmatrix}.
+\end{equation}
+This is a pair. Indeed, $\Xi_{\mathrm f}^*\mathcal K(A,B)=\mathcal K_{\mathrm f}A$, so that $\mathcal G_-\mathcal K(A,B)=(\mathcal G_{\mathrm f}\mathcal K_{\mathrm f}A,\,Q'\mathcal G_{\mathrm f}\mathcal K_{\mathrm f}A+B-Q'A)$. On the other hand $\mathcal D\mathcal N_-(A,B)=(\mathcal D_{\mathrm f}\mathcal N_{\mathrm f}A,\,Q'\mathcal D_{\mathrm f}\mathcal N_{\mathrm f}A)$. The sum is $(A,B)$ by~\eqref{e.kernelid}, and $\mathcal N_-\mathcal D=\mathcal N_{\mathrm f}\mathcal D_{\mathrm f}=I$.
+
+\emph{The gapped part.} In coarse units the internal functions of Subsection~\ref{s.fieldenergy} are the functions on the fine points which vanish on~$\Z^4$. Let $\mathcal D_\circ$ be the restriction of~$\mathcal D_{\mathrm f}$ to the internal functions. The operator $\mathcal D_\circ^*\mathcal D_\circ$ has a bounded inverse, because an internal function is the sum of its differences along a path of at most~$4b$ links to~$\Z^4$. Let $\mathcal D_\circ^+\coloneqq(\mathcal D_\circ^*\mathcal D_\circ)^{-1}\mathcal D_\circ^*$, whose values are internal functions, and let $\Pi\coloneqq I-\mathcal D_\circ\mathcal D_\circ^+$ be the orthogonal projection onto the fine fields orthogonal to the internal gradients. On the range of~$\Pi$ let
+\begin{equation*}
+\mathcal K_\circ\coloneqq\Pi\big(\mathcal K_{\mathrm f}+Q'^*Q'\big)\Pi\,,\qquad\mathcal G_\circ\coloneqq\Pi\,\mathcal K_\circ^{-1}\Pi\,.
+\end{equation*}
+
+At $t=0$, $\mathcal K_\circ\ge c$. Indeed, with the trees~$\mathcal T$ of Section~\ref{s.perturbative}, a field~$A$ in the range of~$\Pi$ is an internal gradient plus a field~$A'$ which vanishes on~$\mathcal T$. The form $\ip A{(\mathcal K_{\mathrm f}+Q'^*Q')A}$ takes the same value at~$A'$, because $(\mathcal K_{\mathrm f}+Q'^*Q')\mathcal D_\circ=0$, and this value is at least $c\|A'\|^2$ by Section~\ref{s.perturbative}. Since $A$ is orthogonal to the internal gradients, $\|A\|\le\|A'\|$.
+
+Conjugation with $\exp(\epsilon|x-x_0|)$ changes $\mathcal K_\circ$ and $\mathcal D_\circ^*\mathcal D_\circ$ by $O(\epsilon)$ in norm. So, by the argument of Combes and Thomas~\cite{combes-thomas}, the kernels of $\mathcal G_\circ$ and~$\mathcal D_\circ^+$ at each order in~$t$ are bounded by $C\exp(-c|x-y|)$.
+
+\emph{The retained part.} Let $\mathcal I$ be a linear map of finite range from the coarse fields to the fine fields, with the symmetries of a pair, which reproduces the affine fields at $t=0$. Linear interpolation in each coordinate from the coarse midpoints of each direction, in transport frames and divided by~$b$, is an example. Let $\mathcal I_0$ extend functions on~$\Z^4$ to the fine points, constantly on cells in transport frames, that is, $(\mathcal I_0\phi)(x)=\Upsilon(x,y)\phi(y)$ for $x\in y+b^{-1}\{0,\ldots,b-1\}^4$. We define
+\begin{equation*}
+\tilde{\mathcal I}\coloneqq\mathcal G_\circ Q'^*+(I-\Pi)\,\mathcal I\,,\qquad\tilde{\mathcal I}_0\coloneqq\mathcal I_0-\mathcal D_\circ^+\big(\mathcal D_{\mathrm f}\mathcal I_0-\tilde{\mathcal I}\mathcal D_{\mathrm c}\big)\,.
+\end{equation*}
+
+Since $(\mathcal K_{\mathrm f}+Q'^*Q')(I-\Pi)=0$ and $Q'(I-\Pi)=0$, we have $(I-\Pi)\tilde{\mathcal I}=(I-\Pi)\mathcal I$ and $\Pi(\mathcal K_{\mathrm f}+Q'^*Q')\tilde{\mathcal I}=Q'^*$. So $\tilde{\mathcal I}B$ minimises the form above at fixed~$B$ among the fine fields~$A$ with $\mathcal D_\circ^+(A-\mathcal IB)=0$.
+
+The function $\tilde{\mathcal I}_0\phi$ restricts to~$\phi$ on~$\Z^4$, and $\mathcal D_{\mathrm f}\tilde{\mathcal I}_0=\tilde{\mathcal I}\mathcal D_{\mathrm c}$. Indeed, $\mathcal D_{\mathrm f}\tilde{\mathcal I}_0\phi=\Pi\mathcal D_{\mathrm f}\mathcal I_0\phi+(I-\Pi)\tilde{\mathcal I}\mathcal D_{\mathrm c}\phi$. Moreover $(\mathcal K_{\mathrm f}+Q'^*Q')\mathcal D_{\mathrm f}\mathcal I_0\phi=Q'^*\mathcal D_{\mathrm c}\phi$, which gives $\Pi\mathcal D_{\mathrm f}\mathcal I_0\phi=\mathcal G_\circ Q'^*\mathcal D_{\mathrm c}\phi=\Pi\tilde{\mathcal I}\mathcal D_{\mathrm c}\phi$.
+
+The map~$\tilde{\mathcal I}_0$ does not depend on the extension~$\mathcal I_0$. Indeed, another extension of the functions on~$\Z^4$ is $\mathcal I_0+E$, where $E$ has internal values, and it changes $\tilde{\mathcal I}_0$ by $E-\mathcal D_\circ^+\mathcal D_\circ E=0$. The image of~$\mathcal I_0$ under the inversion is such an extension, and the other maps in the definition of~$\tilde{\mathcal I}_0$ commute with the inversion. So $\tilde{\mathcal I}_0$ commutes with the inversion, although $\mathcal I_0$ need not.
+
+We use the reproduction of the actions in the following form. Modulo~$t^3$, a derivative of order~$l$ at~$U^{(t)}$ depends only on the derivatives at the flat field of the orders at most $l+2$, through the insertion of~$tA^{(1)}$ as in part~(ii) of Lemma~\ref{l.criticalfield}. So, by~\eqref{e.reproduction}, the derivatives at~$U^{(t)}$ of~$F_0$ of the orders at most four and of~$F_1$ of the orders at most two are, modulo~$t^3$, those of~$W_{\infty,0}$ and of $W_{\infty,1}+a_{\infty,1}W_{\infty,0}$.
+
+\emph{The output pair.} Let $(\mathcal G_{\mathrm c},\mathcal N_{\mathrm c})$ be the pair of Lemma~\ref{l.kernels} on the coarse lattice with the length~$R$, and let $\Xi_{\mathrm c}B\coloneqq(\tilde{\mathcal I}B,B)$. We define
+\begin{equation}
+\label{e.plus}
+\mathcal G_+\coloneqq\begin{pmatrix}\mathcal G_\circ&0\\0&0\end{pmatrix}+\Xi_{\mathrm c}\,\mathcal G_{\mathrm c}\,\Xi_{\mathrm c}^*\,,\qquad\mathcal N_+\coloneqq\begin{pmatrix}\mathcal D_\circ^+&-\mathcal D_\circ^+\mathcal I+\tilde{\mathcal I}_0\mathcal N_{\mathrm c}\end{pmatrix}.
+\end{equation}
+
+Every joint field is $(A_\circ+\mathcal D_\circ\phi_\circ+\tilde{\mathcal I}B,\,B)$ with unique $A_\circ$ in the range of~$\Pi$ and internal~$\phi_\circ$, namely $\phi_\circ=\mathcal D_\circ^+(A-\mathcal IB)$ and $A_\circ=\Pi(A-\tilde{\mathcal I}B)$. Every gauge parameter is $\phi_\circ+\tilde{\mathcal I}_0\phi_{\mathrm c}$ with internal~$\phi_\circ$ and $\phi_{\mathrm c}=\phi|_{\Z^4}$. We call $(A_\circ,\phi_\circ,B)$ and $(\phi_\circ,\phi_{\mathrm c})$ the \emph{adapted coordinates}. By the two preceding paragraphs, in these coordinates
+\begin{equation*}
+\mathcal K=\mathcal K_\circ\oplus0\oplus\mathcal K_{\mathrm c}\,,\qquad\mathcal D(\phi_\circ,\phi_{\mathrm c})=(0,\phi_\circ,\mathcal D_{\mathrm c}\phi_{\mathrm c})\,,
+\end{equation*}
+because $\Xi_{\mathrm c}^*\mathcal K\,\Xi_{\mathrm c}$ is the minimum of the form over the fine field at fixed~$B$, that is, the second derivative of~$F_0$ at~$U^{(t)}$, which is~$\mathcal K_{\mathrm c}$ by part~(ii) of Lemma~\ref{l.fixedfield}. In the adapted coordinates the kernels~\eqref{e.plus} are $\mathcal K_\circ^{-1}\oplus0\oplus\mathcal G_{\mathrm c}$ and the map $(A_\circ,\phi_\circ,B)\mapsto(\phi_\circ,\mathcal N_{\mathrm c}B)$. So~\eqref{e.plus} is a pair, by~\eqref{e.kernelid} on the coarse lattice.
+
+\begin{lemma}[Slow fields]
+\label{l.slow}
+At $t=0$, for the symbols with the phases of the midpoints and the points, and for small~$k$ in coarse units,
+\begin{equation*}
+\hat Q'(k)\,\mathfrak s=I+O(|k|^2)\,,\qquad\widehat{\tilde{\mathcal I}}(k)=\mathfrak s+O(|k|^2)\,,\qquad\widehat{\tilde{\mathcal I}}_0(k)=1+O(|k|^2)\,,
+\end{equation*}
+where $1$ is the constant function on the fine points. So $Q'$, $\tilde{\mathcal I}$ and $b^{-2}\tilde{\mathcal I}^*$ reproduce the affine fields, and $\tilde{\mathcal I}_0$ reproduces the affine functions.
+\end{lemma}
+
+\begin{proof}
+The inversion changes the sign of the components of all fields and of the midpoints, and it permutes the fine links of a cell up to translations by coarse vectors. So it maps the field with the component $|e|\,e^{\mathrm ik\cdot m_e}$ times a fixed element of the Lie algebra on the links~$e$ in a direction~$e_i$, and zero on the others, to minus the same field with~$-k$ in place of~$k$, on each lattice. By part~(ii) of Axiom~\ref{a.average}, $Q'$ commutes with the inversion, the two signs cancel, and the symbol $\hat Q'(k)\mathfrak s$ is even in~$k$. By part~(iv) of Axiom~\ref{a.average}, $T$ sums a field along $b$ links with weights of sum one, so $T\mathfrak sc=c$. The function $\psi$ of the axiom is constant for constant fields, by the coarse translations, so $\hat Q'(0)\mathfrak s=I$. This proves the first claim.
+
+The map~$\tilde{\mathcal I}$ is determined by $(I-\Pi)\tilde{\mathcal I}=(I-\Pi)\mathcal I$ and $\Pi(\mathcal K_{\mathrm f}+Q'^*Q')\tilde{\mathcal I}=Q'^*$. The map~$\mathfrak s$ satisfies these two equations up to $O(|k|^2)$, because $\hat{\mathcal K}_{\mathrm f}\mathfrak s=O(|k|^2)$, $\hat Q'\mathfrak s=I+O(|k|^2)$ and $\hat{\mathcal I}=\mathfrak s+O(|k|^2)$. The gap of~$\mathcal K_\circ$ and the bounded inverse of $\mathcal D_\circ^*\mathcal D_\circ$ give the second claim.
+
+For the third claim, let $\phi$ be the plane wave with momentum~$k$ on the fine points. The difference of $\mathcal D_{\mathrm f}\phi$ and $\tilde{\mathcal I}\mathcal D_{\mathrm c}(\phi|_{\Z^4})$ is $O(|k|^3)$, by the second claim and the expansion of the sines. The function $\phi-\tilde{\mathcal I}_0(\phi|_{\Z^4})$ is internal, and its gradient is this difference, so it is $O(|k|^3)$.
+
+The value and the first derivatives of a symbol at $k=0$ determine the action of the kernel on affine fields. So the three claims give the last statement for $Q'$, $\tilde{\mathcal I}$ and~$\tilde{\mathcal I}_0$. A cell contains $b^4$ fine links of each direction, with the length~$b^{-1}$, so that $\mathfrak s^*\mathfrak s=b^2I$. By the second claim, the symbol of~$\tilde{\mathcal I}^*$ satisfies $\widehat{\tilde{\mathcal I}}(k)^*\,\mathfrak s=b^2I+O(|k|^2)$, which gives the statement for $b^{-2}\tilde{\mathcal I}^*$.
+\end{proof}
+
+\emph{Classes of kernels.} For an integer~$a$, a kernel on the joint space is $O_a$ if, for $j\le2$ and every pair of types, its coefficient of~$t^j$ in transport frames is bounded by $C(\log R)^C$ at the displacements with $|x|\le1$, and at the displacements with $|x|\ge1$ it is the value of a smooth function whose derivatives of order~$q$ are bounded by
+\begin{equation*}
+C_q\,|x|^{a-4+2j-q}\big(\log R+\log(2+|x|)\big)^C\,.
+\end{equation*}
+A kernel which decays exponentially in transport frames is~$O_a$ for every~$a$. A composition of an $O_a$ kernel with one which decays exponentially is~$O_a$.
+
+\begin{lemma}[Compositions]
+\label{l.compositions}
+Let $F$ be an $O_a$ kernel, and let $J$ be a kernel which decays exponentially in transport frames.
+
+Suppose that, up to an $O_{a-2}$ kernel, the entries of~$F$ depend on the first label as follows. If it is a link~$e$ in the direction~$e_i$, the entries are $|e|\,F_i$ at the displacement, where the function~$F_i$ does not depend on the type of~$e$. If it is a point, the entries are given by a function of the displacement which does not depend on the type of the point.
+\begin{enumerate}[label=(\roman*)]
+\item If $J$ annihilates the constant fields or functions at $t=0$, then $JF$ is~$O_{a-1}$. If $J$ also annihilates the affine ones, then $JF$ is~$O_{a-2}$.
+\item If $J$ reproduces the affine fields or functions at $t=0$, then the entries of~$JF$ are given by the same functions as those of~$F$, up to an $O_{a-2}$ kernel.
+\end{enumerate}
+The same holds for $FJ^*$ and the second label of~$F$, because $FJ^*=(JF^*)^*$. If the first label of~$F$ is on the coarse lattice, the assumption on~$F$ holds.
+\end{lemma}
+
+\begin{proof}
+We extend the functions of~$F$ from $\{|x|\ge1\}$ to smooth functions on~$\R^4$ which take the values of~$F$ at the finitely many displacements with $|x|\le1$ and whose derivatives are bounded by $C_q(\log R)^C$ on this ball. By Subsection~\ref{s.kernels}, the entries of~$JF$ are then the values of the functions
+\begin{equation*}
+(JF)(x)=\sum_uJ(u)\big(e^{-u\cdot D^{(1)}}F\big)(x)\,,
+\end{equation*}
+where $u$ runs over the displacements of~$J$. For $1\le|x|\le2$ all derivatives of this function are bounded by $C_q(\log R)^C$. Let $|x|\ge2$. The terms with $|u|>|x|/2$ and their derivatives are smaller than every power of~$|x|^{-1}$, times $(\log R)^C$, because $J$ decays exponentially. For $|u|\le|x|/2$ we use Taylor's formula
+\begin{equation*}
+e^{-u\cdot D^{(1)}}F=F-u\cdot D^{(1)}F+\int_0^1(1-s)\,e^{-su\cdot D^{(1)}}\big(u\cdot D^{(1)}\big)^2F\,\dd s\,,
+\end{equation*}
+which involves~$F$ only at points~$x-su$ with $|x-su|\ge|x|/2$.
+
+The operator $u\cdot D^{(1)}$ multiplies the bounds of an $O_a$ kernel by $|u|\,|x|^{-1}$. Indeed, a derivative lowers them by one power of~$|x|$. A factor $\mathfrak zx^\perp$ adds one power of~$|x|$ and replaces the coefficient of~$t^j$ by that of~$t^{j-1}$, whose bound is smaller by two powers. So the second term satisfies the bounds of an $O_{a-1}$ kernel times~$|u|$, and the integral those of an $O_{a-2}$ kernel times a power of $1+|u|$.
+
+The coefficient of~$t^l$ of~$J$ with $l\ge1$ multiplies the coefficient of~$t^{j-l}$ of~$F$, whose bound is smaller by $2l$ powers. So these coefficients contribute an $O_{a-2}$ kernel, and so does the part of~$F$ which is excepted in the assumption.
+
+There remains the sum over~$u$ of $J^{[0]}(u)$ times $F(x)-u\cdot D^{(1)}F(x)$. At fixed~$x$ this is the value at the first label of the image under~$J^{[0]}$ of an affine field or function. Its constant part is given by~$F(x)$, and its linear part vanishes at the first label and is given by $D^{(1)}F(x)$.
+
+If $J^{[0]}$ annihilates the constant fields or functions, the linear part remains, and $JF$ is~$O_{a-1}$. If it also annihilates the affine ones, nothing remains, and $JF$ is~$O_{a-2}$. If $J^{[0]}$ reproduces the affine ones, the linear part gives zero and the constant part gives~$F(x)$. This proves (i) and~(ii).
+\end{proof}
+
+\emph{Sizes.} A formal power series in~$t$ which depends on~$R$ has the \emph{size}~$S$ if, for $j\le2$, its coefficient of~$t^j$ is at most $C\,S\,R^{2j}(\log R)^C$. So $t$ has the size~$R^{-2}$, sizes multiply under products, and the coefficient of~$t^2$ of a series of size~$S$ is at most $C\,S\,R^4(\log R)^C$.
+
+A smooth function of the displacement has the size~$S$ if, for $\nf R4\le|x|\le4R$, its derivatives of every order~$q$ have the size~$SR^{-q}$. Since $\mathfrak zx^\perp$ has the size~$R^{-1}$ in this region, $D^{(1)}$ and~$D^{(2)}$ multiply the size of a function by~$R^{-1}$.
+
+A kernel has the size~$S$ if its functions in transport frames have the size~$S$ and if, at every displacement~$x$, its coefficients of~$t^j$ with $j\le2$ are at most $C\,S\,(R+|x|)^C$. An $O_a$ kernel with $a\le4$ has the size~$R^{a-4}$.
+
+\emph{Graphs with two vertices.} A \emph{vertex} is one of the forms $\Phi'''$ and~$\mathcal D_i$ on the joint space, possibly composed in some slots with kernels which decay exponentially in transport frames. Its labels are those of its slots and of the slots of these compositions, and its coefficients decay exponentially in the distances of the labels, uniformly in~$R$. A \emph{configuration} of a vertex is a choice of all its labels, and its \emph{cell point} is the point of~$\Z^4$ in whose cell the first label lies.
+
+We consider sums over the configurations of two vertices, where the cell point~$x_0$ of the first is fixed. The summand is the product of the coefficients of the two vertices, of three lines which join slots of the first vertex to slots of the second, and of a real weight. Let $x=x_0-x_0'$ be the difference of the two cell points, and $d$ the largest distance of a label from the cell point of its vertex.
+
+\begin{lemma}[Graphs with two vertices]
+\label{l.twovertices}
+Suppose that the three lines have the sizes $S_1$, $S_2$ and~$S_3$, that the weight is at most $\Psi(1+d)^C$, and that the summand vanishes unless $R-C(1+d)\le|x|\le2R+C(1+d)$.
+\begin{enumerate}[label=(\roman*)]
+\item The coefficient of~$t^2$ of the sum is at most $C\,\Psi\,S_1S_2S_3\,R^8(\log R)^C$.
+\item Suppose also that the following conditions hold at the first vertex.
+\begin{enumerate}[label=(\alph*)]
+\item The weight is the product of a function~$p$ of the configuration of this vertex, bounded by $(1+d)^C$, and of a function of~$x$ and of the configuration of the other vertex, bounded by $\Psi(1+d)^C$.
+\item For each line~$a$ and each label~$e$ of this vertex at which it ends, with the direction~$e_i$, the function of the line is $|e|$ times a function which depends on~$e$ only through~$i$, up to a function of the size $S_aR^{-1}$.
+\item At $t=0$, the sum per cell of~$p$ times the coefficient of this vertex vanishes if the three slots at which the lines end are evaluated at any three fields with components of the form $|e|\,c_i$.
+\end{enumerate}
+Then the bound of~(i) holds with the additional factor~$R^{-1}$. The same is true with the two vertices exchanged.
+\item Suppose that (a) and~(c) hold at both vertices and that, for each line~$a$ between labels $e$ and~$e'$ in the directions $e_i$ and~$e_{i'}$, the function of the line is $|e|\,|e'|$ times a function which depends on the labels only through $i$ and~$i'$, up to a function of the size~$S_aR^{-2}$. Then the bound of~(i) holds with the additional factor~$R^{-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We compose each vertex slotwise with the transports from its cell point to its labels, and each line with the inverse transports, which does not change the summand. By the invariance under the magnetic translations, the coefficient of a vertex then depends only on the types of its labels and on their positions relative to the cell point, and at each order in~$t$ it decays exponentially in these positions. By~\eqref{e.area}, the line from the label $x_0+u$ to the label $x_0'+u'$ becomes $\Upsilon(x_0,x_0')$ times
+\begin{equation}
+\label{e.lineframe}
+\exp\Big(\frac{\mathfrak z}2\big(u\cdot u'^\perp-(u+u')\cdot x^\perp\big)\Big)F(x+u-u')=\big(e^{u\cdot D^{(1)}}e^{u'\cdot D^{(2)}}F\big)(x)\,,
+\end{equation}
+where $F$ is the line in transport frames. The factor $\Upsilon(x_0,x_0')$ is common to the three lines, and it cancels because the vertices commute with conjugation by~$\exp(sX)$.
+
+(i) Let $\epsilon>0$ be a small constant. The coefficients of the vertices are at most $C\exp(-cd)$, and the weight, the lines and the number of the points~$x$ are at most $\Psi S_1S_2S_3$ times a power of $R+d$. So the configurations with $d>\epsilon R$ contribute at most $C_n\Psi S_1S_2S_3R^{-n}$, for every~$n$.
+
+For $d\le\epsilon R$ the summand vanishes unless $\nf R2\le|x|\le3R$, and then $x+u-u'$ lies in the region of the definition of sizes. The exponential factor in~\eqref{e.lineframe} has the size $(1+d)^4$. So the summand has the size $\Psi S_1S_2S_3$, times $(1+d)^C\exp(-cd)$, and there are at most $CR^4$ such~$x$. This proves~(i).
+
+(ii) By the proof of~(i) we may restrict the sum to $\nf R2\le|x|\le3R$ and to the configurations in which the labels of each vertex have at most the distance~$\epsilon R$ from its cell point. For each line we write $e^{u\cdot D^{(1)}}=1+(e^{u\cdot D^{(1)}}-1)$. By Taylor's formula, the second term multiplies the size by~$R^{-1}$ and a power of $1+d$. We split the function of each line as in~(b), and the coefficient of the first vertex into its value at $t=0$ and a series which is smaller by the factor~$R^{-2}$. In the sum of products which results, every term but one contains a factor which is smaller by~$R^{-1}$. It is bounded as in~(i), since the region of summation is now fixed.
+
+In the remaining term the lines depend on the configuration of the first vertex only through the factors~$|e|$ and the directions of its labels. So at fixed~$x$ and at a fixed configuration of the second vertex, the sum over all configurations of the first vertex is the sum in~(c), which vanishes. The sum over the configurations with labels at most at the distance~$\epsilon R$ is therefore minus the sum over the others, which is smaller than every power of~$R^{-1}$, as in~(i).
+
+(iii) We restrict the sum in the same way. In each line we split off the function of the size $S_aR^{-2}$, at each vertex the part with a positive power of~$t$, and we write $e^{u\cdot D^{(1)}}=1+(e^{u\cdot D^{(1)}}-1)$ and $e^{u'\cdot D^{(2)}}=1+(e^{u'\cdot D^{(2)}}-1)$; the operators $D^{(1)}$ and~$D^{(2)}$ commute. The terms which contain one of the parts split off are smaller by~$R^{-2}$. Among the other terms, those without a factor $e^{u\cdot D^{(1)}}-1$ are smaller than every power of~$R^{-1}$ by~(c) at the first vertex, as in~(ii), and those without a factor $e^{u'\cdot D^{(2)}}-1$ by~(c) at the second. The remaining terms contain a factor of each kind, and each of the two is smaller by~$R^{-1}$.
+\end{proof}
+
+\emph{The comparison.} For $0\le\vartheta\le1$ let $(\mathcal G_\vartheta,\mathcal N_\vartheta)\coloneqq(1-\vartheta)(\mathcal G_-,\mathcal N_-)+\vartheta(\mathcal G_+,\mathcal N_+)$, with the pairs~\eqref{e.minus} and~\eqref{e.plus}. Since~\eqref{e.pair} is affine, this is a pair, and its tadpole~$\mathfrak p_\vartheta$ is affine in~$\vartheta$. In the adapted coordinates the tadpole has only the component~$A_\circ$, which we denote by~$\pi_\vartheta$. Its component~$\phi_\circ$ vanishes by~\eqref{e.ward}. Its component~$B$ is a coarse field invariant under conjugation by $\exp(sX)$ and under the magnetic translations, and it vanishes because it changes sign under the inversion, as after~\eqref{e.tadpole}. We define
+\begin{equation*}
+\mathcal V_R(\vartheta)\coloneqq\mathcal F_R(\mathcal G_\vartheta,\mathcal N_\vartheta)-\frac12\,\ip{\mathfrak p_\vartheta}{\mathcal G_\circ\mathfrak p_\vartheta}\,,
+\end{equation*}
+where $\mathcal G_\circ$ acts on the fine component and the traces are per coarse cell. The last term is $-\nf12\ip{\pi_\vartheta}{\mathcal K_\circ^{-1}\pi_\vartheta}$, which converges because $\mathcal G_\circ$ decays exponentially.
+
+\begin{lemma}[The two ends]
+\label{l.ends}
+As $R\to\infty$,
+\begin{equation*}
+2\,[t^2]\,\mathcal V_R(0)=\mathcal E_{bR}+O\big(R^{-1}(\log R)^C\big)\,,\qquad2\,[t^2]\,\mathcal V_R(1)=a_{\infty,2}+\mathcal E_R+O\big(R^{-1}(\log R)^C\big)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+At each end the joint field is the lift of a retained field plus a gapped field, and the second derivative has no mixed terms. Integrating out the gapped field reproduces the energies of one lattice, and the cutoff is the only difference. We write $\mathrm r$ and~$\mathrm g$ for the slots in the retained and in the gapped directions.
+
+\emph{Step 1.} At $\vartheta=0$ the joint field is $\Xi_{\mathrm f}A+(0,B-Q'A)$, with the covariances $\mathcal G_{\mathrm r}=\mathcal G_{\mathrm f}$ of the retained fine field and $\mathcal G_{\mathrm g}=I$ of the gapped coarse field. The ghost operator $\mathcal N_-\mathcal D(A,B)=\mathcal N_{\mathrm f}\mathcal D_{\mathrm f}(A)$ depends only on the retained field.
+
+At $\vartheta=1$ the joint field is $\Xi_{\mathrm c}B+(A_\circ,0)$, up to the internal gradient, which carries no line. The covariances are $\mathcal G_{\mathrm r}=\mathcal G_{\mathrm c}$ and $\mathcal G_{\mathrm g}=\mathcal G_\circ$. In the adapted coordinates of the gauge parameters, the coarse part of $\mathcal N_+\mathcal D(A,B)(\phi_\circ+\tilde{\mathcal I}_0\phi_{\mathrm c})$ is $\mathcal N_{\mathrm c}\mathcal D_{\mathrm c}(B)\phi_{\mathrm c}$. So this operator is block triangular, with the diagonal blocks $\mathcal D_\circ^+\mathcal D_{\mathrm f}(A)$ on the internal functions and $\mathcal N_{\mathrm c}\mathcal D_{\mathrm c}(B)$.
+
+The ghost terms of~\eqref{e.functional} and of~\eqref{e.tadpole} are derivatives of $-\mathrm{Tr}\log(\mathcal N\mathcal D(A))$, and the last term of~\eqref{e.functional} carries the cutoff. Their traces are invariant under the change of coordinates and split along the diagonal blocks. The first block gives $-\log\det(\mathcal D_\circ^*\mathcal D_{\mathrm f}(A))$ up to a constant, a function of the fine field with exponentially decaying Taylor coefficients. In this proof we add it to~$\mathcal W$, and we drop the cutoff of its terms, with an error smaller than every power of~$R^{-1}$. The remaining ghost terms are those of the coarse lattice.
+
+\emph{Step 2.} Let $\mathfrak p^{\mathrm g}\coloneqq\partial_{\mathrm g}\mathcal W+\nf12\mathrm{Tr}(\mathcal G_{\mathrm g}\Phi'''_{\mathrm{ggg}})$ be the tadpole of the gapped field alone. The retained vertices are $\Phi'''_{\mathrm{rrr}}$ and
+\begin{equation*}
+\bar\Phi''''\coloneqq\Phi''''_{\mathrm{rrrr}}-\sum\ip{\Phi'''_{\mathrm{grr}}}{\mathcal G_{\mathrm g}\Phi'''_{\mathrm{grr}}}\,,
+\end{equation*}
+\begin{equation*}
+\bar{\mathcal W}''\coloneqq\mathcal W_{\mathrm{rr}}+\frac12\,\mathrm{Tr}\big(\mathcal G_{\mathrm g}\Phi''''_{\mathrm{ggrr}}\big)-\frac12\,\mathrm{Tr}\big(\mathcal G_{\mathrm g}\Phi'''_{\mathrm{ggr}}\mathcal G_{\mathrm g}\Phi'''_{\mathrm{ggr}}\big)-\ip{\mathfrak p^{\mathrm g}}{\mathcal G_{\mathrm g}\Phi'''_{\mathrm{grr}}}\,.
+\end{equation*}
+The sum is over the three ways of grouping the four retained slots into two pairs, and the pairings are over the gapped slots.
+
+These are derivatives of two functions of the retained field~$r$. Let $g_*(r)$ be the minimiser of~$\Phi$ over the gapped field at fixed~$r$, and let $\Phi''_{\mathrm{gg}}(r)$ be the second derivative of~$\Phi$ in the gapped slots at $(r,g_*(r))$, so that $\Phi''_{\mathrm{gg}}(0)=\mathcal G_{\mathrm g}^{-1}$. The \emph{classical energy} and the \emph{one-loop energy} of the retained field are
+\begin{equation*}
+\bar\Phi(r)\coloneqq\Phi\big(r,g_*(r)\big)\,,\qquad\bar{\mathcal W}(r)\coloneqq\mathcal W\big(r,g_*(r)\big)+\frac12\log\det\Phi''_{\mathrm{gg}}(r)\,.
+\end{equation*}
+By Laplace's method on a torus, minus the logarithm of the integral of $\exp(-\beta\Phi-\mathcal W)$ over the gapped field is $\beta\bar\Phi+\bar{\mathcal W}+O(\beta^{-1})$, up to a number which does not depend on~$r$.
+
+The second derivative of~$\Phi$ has no mixed terms, so the equation for the minimiser gives $g_*(r)=-\nf12\,\mathcal G_{\mathrm g}\Phi'''_{\mathrm{grr}}[r,r]+O(|r|^3)$. The terms of degree at most four of $\bar\Phi(r)$ which contain~$g_*$ are
+\begin{equation*}
+\frac12\ip{g_*}{\mathcal G_{\mathrm g}^{-1}g_*}+\frac12\ip{\Phi'''_{\mathrm{grr}}[r,r]}{g_*}=-\frac18\ip{\Phi'''_{\mathrm{grr}}[r,r]}{\mathcal G_{\mathrm g}\Phi'''_{\mathrm{grr}}[r,r]}+O(|r|^5)\,.
+\end{equation*}
+So the third derivative of~$\bar\Phi$ at zero is~$\Phi'''_{\mathrm{rrr}}$, and the fourth is~$\bar\Phi''''$, since each grouping arises from eight of the $4!$ orderings of the slots.
+
+For the one-loop energy we insert
+\begin{equation*}
+\Phi''_{\mathrm{gg}}(r)=\mathcal G_{\mathrm g}^{-1}+\Phi'''_{\mathrm{ggr}}[r]+\Phi'''_{\mathrm{ggg}}[g_*(r)]+\frac12\,\Phi''''_{\mathrm{ggrr}}[r,r]+O(|r|^3)
+\end{equation*}
+into $\nf12\log\det(I+\mathcal G_{\mathrm g}Y)=\nf12\mathrm{Tr}(\mathcal G_{\mathrm g}Y)-\nf14\mathrm{Tr}(\mathcal G_{\mathrm g}Y\mathcal G_{\mathrm g}Y)+O(|Y|^3)$. The first derivative of~$\bar{\mathcal W}$ at zero is $\mathcal W_{\mathrm r}+\nf12\mathrm{Tr}(\mathcal G_{\mathrm g}\Phi'''_{\mathrm{ggr}})$. In the second derivative, $\mathcal W_{\mathrm{rr}}$ and the terms with two factors~$r$ outside~$g_*$ give the first three terms of~$\bar{\mathcal W}''$. The terms with~$g_*$, whose second derivative is $-\mathcal G_{\mathrm g}\Phi'''_{\mathrm{grr}}$, give $-\ip{\partial_{\mathrm g}\mathcal W+\nf12\mathrm{Tr}(\mathcal G_{\mathrm g}\Phi'''_{\mathrm{ggg}})}{\mathcal G_{\mathrm g}\Phi'''_{\mathrm{grr}}}$, which is the last term. So this derivative is~$\bar{\mathcal W}''$.
+
+At $\vartheta=0$ the integral of the coarse field at a fixed fine field does not depend on the fine field, by the invariance of Haar measure. So the two energies are $W_{\infty,0}$ and the density~$\mathcal W$ of the fine lattice. At $\vartheta=1$ they are~$F_0$ and $F_1-\log\mathfrak h_{\mathrm c}$, where $\mathfrak h_{\mathrm c}$ is the Haar density of the coarse field. Indeed, the integral of the fine field at a fixed coarse field does not depend on the gauge condition, and asymptotic expansions are unique. By the reproduction stated before~\eqref{e.plus}, the derivatives are those of~$W_{\infty,0}$ and of $W_{\infty,1}+a_{\infty,1}W_{\infty,0}-\log\mathfrak h_{\mathrm c}$.
+
+So at both ends the retained theory is that of one lattice, and its tadpole vanishes. This tadpole is the retained component of~$\mathfrak p_\vartheta$, by the formula for the first derivative. The gapped component of~$\mathfrak p_\vartheta$ is $\mathfrak p^{\mathrm g}+\nf12\mathrm{Tr}(\mathcal G_{\mathrm r}\Phi'''_{\mathrm{grr}})$. At $\vartheta=0$ it is a coarse field and vanishes by the symmetries, so $\mathfrak p_0=0$. At both ends the last term of~$\mathcal V_R$ is therefore $-\nf12$ times the pairing of the gapped component with itself through~$\mathcal G_{\mathrm g}$.
+
+\emph{Step 3.} Let $\bar{\mathcal F}_R$ be~\eqref{e.functional} for the retained field, with the covariance~$\mathcal G_{\mathrm r}$, the ghosts of its lattice and the retained vertices, where the cutoff of the cubic graph is evaluated at the centres of the slots of the joint field. Let $\mathcal F^{\mathrm g}$ be~\eqref{e.functional} for the gapped field alone, without cutoff and without ghosts. We claim that, up to an error smaller than every power of~$R^{-1}$,
+\begin{equation*}
+\mathcal V_R(\vartheta)=\bar{\mathcal F}_R+\mathcal F^{\mathrm g}-\frac12\,\ip{\mathfrak p^{\mathrm g}}{\mathcal G_{\mathrm g}\mathfrak p^{\mathrm g}}\qquad(\vartheta\in\{0,1\})\,.
+\end{equation*}
+
+We split every line into its retained and its gapped part. In the cubic graph, the terms with three gapped lines belong to~$\mathcal F^{\mathrm g}$. The terms with two gapped lines have the weight $-\nf3{12}=\nf12\cdot(-\nf12)$ and give the third term of~$\bar{\mathcal W}''$. Those with one gapped line have the weight $-\nf3{12}=\nf18\cdot(-2)$ and give the second term of~$\bar\Phi''''$ for the two groupings which differ from the pairing of the four slots by the lines~$\mathcal G_{\mathrm r}$. The last term of~$\mathcal V_R$ gives $-\nf12\ip{\mathfrak p^{\mathrm g}}{\mathcal G_{\mathrm g}\mathfrak p^{\mathrm g}}$, the last term of~$\bar{\mathcal W}''$, and the remaining grouping with the weight $-\nf18$. The quartic term and~$\mathcal W$ give the rest. The terms with a gapped line between the two vertices decay exponentially in their distance, so their cutoff can be dropped.
+
+\emph{Step 4.} At $\vartheta=0$ the gapped terms are the part of order~$\beta^{-1}$ of minus the logarithm of the integral of the coarse field, which does not depend on~$t$. At $\vartheta=1$ they are $\mathfrak F_2(t)-b^4W^\circ_{\infty,2}(U^{(t/b^2)})$, by~\eqref{e.graphs} for the orthogonal gauge. Here $2[t^2]\mathfrak F_2=a_{\infty,2}$ by Lemma~\ref{l.fieldenergy}. By Lemma~\ref{l.fieldmaxwell} and part~(iv) of Lemma~\ref{l.flowseries}, two times the coefficient of~$t^2$ of $b^4W^\circ_{\infty,2}(U^{(t/b^2)})$ is $b^4\cdot b^{-4}\pi(W_{\infty,2})=0$.
+
+\emph{Step 5.} It remains to compare $\bar{\mathcal F}_R$ with~\eqref{e.energy}. At $\vartheta=0$, a coarse cell contains $b^4$ fine cells, the flux per fine plaquette is $b^{-2}t$ and the length is~$bR$ in fine units, so that~\eqref{e.energy} gives~$\mathcal E_{bR}$. At $\vartheta=1$ it gives~$\mathcal E_R$, by the invariance under $W_{\infty,1}\mapsto W_{\infty,1}+\alpha W_{\infty,0}$.
+
+By Step~2, the ghost graphs and the terms without cutoff of~$\bar{\mathcal F}_R$ are those of~\eqref{e.functional} on the lattice of the retained field. It remains to compare the cubic graphs. The vertex of~$\bar{\mathcal F}_R$ is the third derivative~$\Phi'''$ on the joint space, composed in each slot with the lift~$\Xi$, which is $\Xi_{\mathrm f}$ or~$\Xi_{\mathrm c}$. A configuration consists of three retained links $e_1,e_2,e_3$ and three joint links $\tilde e_1,\tilde e_2,\tilde e_3$, where $\tilde e_a$ is joined to~$e_a$ by~$\Xi$. Let $y$ be the centre of the retained links and $y+u$ that of the joint links, so that
+\begin{equation*}
+u=\frac13\sum_{a=1}^3\big(m_{\tilde e_a}-m_{e_a}\big)\,,
+\end{equation*}
+and let $y'$ and~$u'$ be the same for the second vertex. The cutoff is $\chi_R(y+u-y'-u')$ in~$\bar{\mathcal F}_R$ and $\chi_R(y-y')$ in~\eqref{e.functional} on the lattice of the retained field. So the difference of the two cubic graphs is $-\nf1{12}$ times a sum as in Lemma~\ref{l.twovertices}, with the three lines~$\mathcal G_{\mathrm r}$ between the retained links and the weight
+\begin{equation*}
+\psi\coloneqq\chi_R(y+u-y'-u')-\chi_R(y-y')\,.
+\end{equation*}
+We show that its coefficient of~$t^2$ is $O(R^{-1}(\log R)^C)$.
+
+The function~$\chi_R$ is constant on $\{|z|\le R\}$ and on $\{|z|\ge2R\}$, so the summand vanishes unless $R-C(1+d)\le|x|\le2R+C(1+d)$.
+
+On both lattices and in coarse units, the line~$\mathcal G_{\mathrm r}$ between links $e$ and~$e'$ in the directions $e_i$ and~$e_{i'}$ is $|e|\,|e'|\,(\mathring{\mathcal G}_R)_{ii'}$ at the displacement of the midpoints, plus an $O_0$ kernel.
+
+This is part~(i) of Lemma~\ref{l.kernels}; on the fine lattice we use that $\mathring{\mathcal G}$ at the length~$bR$, the flux $b^{-2}t$ and the displacement~$bx$ is $b^{-2}\mathring{\mathcal G}_R(x)$. By~\eqref{e.continuum}, $\mathring{\mathcal G}_R$ is~$O_2$. So the lines have the size~$R^{-2}$ and the form required in part~(iii) of Lemma~\ref{l.twovertices}, and condition~(b) holds at both vertices.
+
+Let $\eta$ and~$\eta'$ be the positions of $y$ and~$y'$ relative to the cell points, so that $y-y'=x+\eta-\eta'$. The derivatives of order~$n$ of~$\chi_R$ are at most $C_nR^{-n}$. By Taylor's formula at~$x$,
+\begin{equation*}
+\psi=\big((u-u')\cdot\partial\big)\chi_R(x)+\big((\eta-\eta')\cdot\partial\big)\big((u-u')\cdot\partial\big)\chi_R(x)+\frac12\big((u-u')\cdot\partial\big)^2\chi_R(x)+\rho\,,
+\end{equation*}
+with $|\rho|\le C(1+d)^3R^{-3}$. By part~(i) of Lemma~\ref{l.twovertices}, $\rho$ contributes at most $CR^{-3}\cdot R^{-6}\cdot R^8(\log R)^C$.
+
+The other terms are sums of products of a derivative of~$\chi_R$ at~$x$, a monomial~$p$ in the components of $u$ and~$\eta$, and a monomial~$p'$ in the components of $u'$ and~$\eta'$. So condition~(a) holds at both vertices. Condition~(c) holds at a vertex whose monomial is one. Indeed, the lift maps constant fields to constant joint fields, by Lemma~\ref{l.slow}, and at $t=0$ the cubic term per cell vanishes on three constant joint fields, because it changes sign under the inversion.
+
+Condition~(c) also holds at a vertex whose monomial is a single component of $u$ or~$u'$. Indeed, since the lifts reproduce the affine fields, at $t=0$ and for every joint link~$\tilde e$
+\begin{equation*}
+\sum_e\big(m_{\tilde e}-m_e\big)\,\Xi(\tilde e,e)\,|e|\,c_{i(e)}=0\,,
+\end{equation*}
+where $e$ runs over the retained links and $i(e)$ is the index of its direction. So each of the three terms of~$u$ gives zero.
+
+In a term of the first order in~$\psi$, one monomial is a component of $u$ or~$u'$ and the other is one. By part~(iii) of Lemma~\ref{l.twovertices} its contribution is at most $CR^{-1}\cdot R^{-6}\cdot R^8\cdot R^{-2}(\log R)^C$. In a term of the second order, at least one factor is a component of $u$ or~$u'$. If both factors belong to the same vertex, the other monomial is one; if not, one of the monomials is a single component of $u$ or~$u'$. In both cases part~(ii) applies at one vertex, and the contribution is at most $CR^{-2}\cdot R^{-6}\cdot R^8\cdot R^{-1}(\log R)^C$. So the two cubic graphs differ by $O(R^{-1}(\log R)^C)$.
+\end{proof}
+
+Let $\delta\mathcal G=\mathcal G_+-\mathcal G_-$ and $\delta\mathcal N=\mathcal N_+-\mathcal N_-$. By~\eqref{e.pair},
+\begin{equation*}
+\delta\mathcal G\,\mathcal K=-\mathcal D\,\delta\mathcal N\,,\qquad\delta\mathcal N\,\mathcal D=0\,.
+\end{equation*}
+
+\begin{lemma}[The generator]
+\label{l.generator}
+The kernels $\mathcal G_-$ and~$\mathcal G_+$ are $\mathbb S\mathring{\mathcal G}_R\mathbb S^*+O_0$, and $\mathcal N_-$ and~$\mathcal N_+$ are~$O_1$. There is a kernel~$\mathcal M_1$ from the joint fields to the gauge parameters, with the symmetries of a pair, such that
+\begin{equation}
+\label{e.generator}
+\delta\mathcal G=-\mathcal D\mathcal M_1-\mathcal M_1^*\mathcal D^*\,,\qquad\delta\mathcal N=\mathcal M_1\mathcal K\,.
+\end{equation}
+It is~$O_1$, and there is an $O_1$ kernel~$\mathcal M_{\mathrm c}$ from the joint fields to the functions on~$\Z^4$ such that $\mathcal M_1-\mathcal I_0\mathcal M_{\mathrm c}$ is~$O_0$.
+\end{lemma}
+
+\begin{proof}
+We solve~\eqref{e.generator} in the adapted coordinates, where only one block is not determined by the others. \emph{Step 1.} In coarse units, the kernels of Lemma~\ref{l.kernels} on the fine lattice are $\mathfrak s\mathring{\mathcal G}_R\mathfrak s^*+O_0$ and $b^{-3}\mathring{\mathcal N}_R+O_{-1}$. For~$\mathcal G_{\mathrm f}$ this was shown in Step~5 of the proof of Lemma~\ref{l.ends}. The same scaling holds for~$\mathring{\mathcal S}_R$, and $\mathring{\mathcal N}_R=D^{(2)}\mathring{\mathcal S}_R$, where the derivative in fine units is $b^{-1}$ times that in coarse units.
+
+By Lemma~\ref{l.slow}, $\Xi_{\mathrm f}$ and~$\Xi_{\mathrm c}$ reproduce the affine fields at $t=0$. We apply part~(ii) of Lemma~\ref{l.compositions} to the compositions with them on the left and with their adjoints on the right, and obtain that $\Xi_{\mathrm f}\mathcal G_{\mathrm f}\Xi_{\mathrm f}^*$ and $\Xi_{\mathrm c}\mathcal G_{\mathrm c}\Xi_{\mathrm c}^*$ are $\mathbb S\mathring{\mathcal G}_R\mathbb S^*+O_0$. This proves the first two claims, since $\mathcal G_\circ$, $\mathcal D_\circ^+$ and~$\mathcal I$ decay exponentially.
+
+\emph{Step 2.} In the adapted coordinates we number the blocks of the fields $1,2,3$ for $A_\circ,\phi_\circ,B$, and those of the gauge parameters $2,3$ for $\phi_\circ,\phi_{\mathrm c}$. The kernels transform as tensors, and~\eqref{e.pair} and~\eqref{e.generator} keep their form, with $\mathcal K$ and~$\mathcal D$ as displayed before Lemma~\ref{l.slow}. We write $\mathcal M_{ab}$ for the blocks of~$\mathcal M_1$ in these coordinates.
+
+The first row of~\eqref{e.pair} reads $\mathcal G_{11}\mathcal K_\circ=I$ for every pair, so $\delta\mathcal G_{11}=0$. The identities above the lemma give $\delta\mathcal N_{a2}=0$, $\delta\mathcal G_{21}\mathcal K_\circ=-\delta\mathcal N_{21}$, $\delta\mathcal G_{31}\mathcal K_\circ=-\mathcal D_{\mathrm c}\delta\mathcal N_{31}$ and $\delta\mathcal G_{23}\mathcal K_{\mathrm c}=-\delta\mathcal N_{23}$. With them,~\eqref{e.generator} holds in all blocks except the block~$33$ if
+\begin{equation*}
+\mathcal M_{a1}=\delta\mathcal N_{a1}\,\mathcal K_\circ^{-1}\,,\qquad\mathcal M_{22}=-\frac12\,\delta\mathcal G_{22}\,,\qquad\mathcal M_{32}=0\,,\qquad\mathcal M_{23}=-\delta\mathcal G_{23}\,.
+\end{equation*}
+
+These blocks belong to the following classes. The kernel $\mathcal N_+$ has no column~$1$. The column~$1$ of~$\mathcal N_-$ in the adapted coordinates has the rows $\mathcal N_{\mathrm f}-\tilde{\mathcal I}_0(\mathcal N_{\mathrm f}|_{\Z^4})$ and $\mathcal N_{\mathrm f}|_{\Z^4}$, where the restriction acts at the gauge end. By Step~1, $\mathcal N_{\mathrm f}$ does not depend on the type of the fine point up to~$O_{-1}$. By Lemma~\ref{l.slow}, $\phi\mapsto\phi-\tilde{\mathcal I}_0(\phi|_{\Z^4})$ annihilates the affine functions at $t=0$. So, by Lemma~\ref{l.compositions}, $\mathcal M_{21}$ is~$O_{-1}$ and $\mathcal M_{31}$ is~$O_1$.
+
+The blocks $\delta\mathcal G_{22}$ and~$\delta\mathcal G_{23}$ are those of~$-\mathcal G_-$, whose row~$2$ is $\mathcal D_\circ^+$ times the row of $\mathcal G_-$ composed with $(I,-\mathcal I)$. They are~$O_0$ by Lemma~\ref{l.compositions}, because $(I,-\mathcal I)\Xi_{\mathrm f}=I-\mathcal IQ'$ annihilates the affine fields at $t=0$.
+
+\emph{Step 3.} The block $\mathcal M_{33}$ must satisfy
+\begin{equation*}
+\delta\mathcal G_{33}=-\mathcal D_{\mathrm c}\mathcal M_{33}-\mathcal M_{33}^*\mathcal D_{\mathrm c}^*\,,\qquad\delta\mathcal N_{33}=\mathcal M_{33}\mathcal K_{\mathrm c}\,,
+\end{equation*}
+where $\delta\mathcal G_{33}\mathcal K_{\mathrm c}=-\mathcal D_{\mathrm c}\delta\mathcal N_{33}$ and $\delta\mathcal N_{33}\mathcal D_{\mathrm c}=0$. Here $\delta\mathcal G_{33}$ is~$O_0$ by Step~1.
+
+Moreover $\delta\mathcal N_{33}=\mathcal N_{\mathrm c}-(\mathcal N_{\mathrm f}\tilde{\mathcal I})|_{\Z^4}$. By Step~1, the entry of~$\mathcal N_{\mathrm f}$ at a fine link~$e$ in the direction~$e_i$ is $b^{-2}|e|\,(\mathring{\mathcal N}_R)_i$ up to~$O_{-1}$, and $b^{-2}\tilde{\mathcal I}^*$ reproduces the affine fields at $t=0$, by Lemma~\ref{l.slow}. So, by part~(ii) of Lemma~\ref{l.compositions} for the second label, $\mathcal N_{\mathrm f}\tilde{\mathcal I}$ is $\mathring{\mathcal N}_R+O_{-1}$. The same holds for~$\mathcal N_{\mathrm c}$, by Lemma~\ref{l.kernels}. Hence $\delta\mathcal N_{33}$ is~$O_{-1}$.
+
+For $k\ne0$ in the domain of periodicity, the coefficients of~$t^j$ of the symbols of $\delta\mathcal G_{33}$ and~$\delta\mathcal N_{33}$ have derivatives of order~$q$ bounded by $C_q|k|^{-2j-q}$ and $C_q|k|^{1-2j-q}$, times powers of $\log R+|\log|k||+1$.
+
+To show this, let $F$ be the coefficient of~$t^j$ of an $O_a$ kernel on the coarse lattice, with $a\le0$. It is the sum of its restriction to $|x|\le2$, whose symbol is smooth and bounded by $C(\log R)^C$, and of smooth pieces~$F_n$ supported in $2^{n-1}\le|x|\le2^{n+1}$ with $n\ge1$. By the Poisson summation formula, the symbol of~$F_n$ is the sum of the translates of its Fourier transform by $2\pi\Z^4$, up to signs. By integration by parts, the derivatives of order~$q$ of this transform at~$k$ are at most
+\begin{equation*}
+C_q\,2^{n(a+2j+q)}\big(1+2^n|k|\big)^{-q-8}\big(\log R+n\big)^C\,.
+\end{equation*}
+Since $a+2j-8<0$, the sum over~$n$ is at most $C_q|k|^{-a-2j-q}$ for $a+2j+q\ge0$ and bounded for $a+2j+q<0$, up to powers of the logarithms. The translates by nonzero vectors contribute bounded functions. With $a=0$ this is the first bound.
+
+With $a=-1$ it is the second, except for $j=q=0$, where it only shows that the symbol is continuous at $k=0$. There the symbol vanishes at $k=0$, which follows from $\delta\mathcal N_{33}\mathcal D_{\mathrm c}=0$ and $\hat{\mathcal D}(k)=\mathrm ik+O(|k|^3)$, and we integrate the bound for its first derivative. For $k\ne0$ we take the symbol
+\begin{equation*}
+\hat{\mathcal M}_{33}=\frac12\big(-\hat{\mathcal N}_{\mathrm c}\star\widehat{\delta\mathcal G}_{33}+\widehat{\delta\mathcal N}_{33}\star\hat{\mathcal G}_{\mathrm c}\big)\,.
+\end{equation*}
+By the relations above and~\eqref{e.kernelid}, both equations hold for $k\ne0$. For instance, $\nf12\mathcal D_{\mathrm c}\mathcal N_{\mathrm c}\delta\mathcal G_{33}=\nf12\delta\mathcal G_{33}-\nf12\mathcal G_{\mathrm c}\mathcal K_{\mathrm c}\delta\mathcal G_{33}$, and the last term cancels against the adjoint of $-\nf12\mathcal D_{\mathrm c}\delta\mathcal N_{33}\mathcal G_{\mathrm c}=\nf12\delta\mathcal G_{33}\mathcal K_{\mathrm c}\mathcal G_{\mathrm c}$.
+
+The derivatives of order~$q$ of this symbol are bounded by $C_q|k|^{-1-2j-q}$ times powers of the logarithm. Its extension as in Step~2 of the proof of Lemma~\ref{l.kernels}, with $a=1+2j\le5$, is~$O_1$; the logarithms only raise the powers of $\log R+\log(2+|x|)$.
+
+\emph{Step 4.} For the kernel with this symbol, the differences of the two sides of the two equations have symbols supported at $k=0$, so they are polynomials in transport frames. We call them the defects. The defect of the second is~$O_{-1}$ by Lemma~\ref{l.compositions}, because $\mathcal K_{\mathrm c}$ is self-adjoint and annihilates the affine fields at $t=0$; it tends to zero at infinity and vanishes. The defect of the first is~$O_0$. It vanishes at the orders $t^0$ and~$t$, and at the order~$t^2$ it is a constant~$t^2B_0$ in transport frames, with $|B_0|\le C(\log R)^C$.
+
+We add to~$\mathcal M_{33}$ the kernel with the coefficient $-\nf12t^2\sum_l(x_l-x'_l)(B_0)_{lj}$ between the point~$x$ and the coarse link with the midpoint~$x'$ in the direction~$e_j$. This removes the defect, because at this order $\mathcal D_{\mathrm c}$ is the centred difference. It does not change the second equation, because $\mathcal K_{\mathrm c}$ annihilates the affine fields at $t=0$.
+
+Returning to the original coordinates, $\mathcal M_1$ is the sum of the row~$2$ of the blocks $\mathcal M_{ab}$ and of $\tilde{\mathcal I}_0$ times the row~$3$, composed at the field end with the adjoint of the change of coordinates, which decays exponentially. We let $\mathcal M_{\mathrm c}$ be the row~$3$ composed in this way. It is~$O_1$, the row~$2$ is~$O_0$, and $\tilde{\mathcal I}_0-\mathcal I_0$ annihilates the constant functions at $t=0$. This proves the last claim. The symmetries are preserved at each step.
+\end{proof}
+
+\begin{lemma}[Comparison of the gauges]
+\label{l.compare}
+As $R\to\infty$,
+\begin{equation*}
+[t^2]\big(\mathcal V_R(1)-\mathcal V_R(0)\big)=O\big(R^{-1}(\log R)^C\big)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The Ward identity makes the derivative in~$\vartheta$ vanish up to the commutators of the generator with the cutoff, which we bound with Lemma~\ref{l.twovertices}. \emph{Step 1.} By~\eqref{e.generator}, $(\mathcal G_\vartheta,\mathcal N_\vartheta)$ is the gauge variation~\eqref{e.gen} of $(\mathcal G_-,\mathcal N_-)$ by~$\vartheta\mathcal M_1$. So $\mathfrak p_\vartheta=\mathfrak p_0+\vartheta\mathcal K\mathfrak b(\mathcal M_1)$, by Lemma~\ref{l.ward}, where $\mathfrak b(\mathcal M_1)$ uses only bounded displacements. In the adapted coordinates $\pi_\vartheta$ changes by $\vartheta\mathcal K_\circ$ times the component~$A_\circ$ of $\mathfrak b(\mathcal M_1)$. Hence the derivative of the last term of~$\mathcal V_R$ is $-\ip{\mathfrak p_\vartheta}{\mathfrak b(\mathcal M_1)}$.
+
+By Lemma~\ref{l.generator}, the kernels $\mathcal G_\vartheta$, $\mathcal N_\vartheta$, $\delta\mathcal G$, $\delta\mathcal N$ and~$\mathcal M_1$ have the sizes $R^{-2}$, $R^{-3}$, $R^{-4}$, $R^{-3}$ and~$R^{-3}$.
+
+\emph{Step 2.} In the derivative in~$\vartheta$ of $\mathcal F_R(\mathcal G_\vartheta,\mathcal N_\vartheta)$ we move the cutoff from the centres of the vertices to the endpoints of the varied line. The two cutoffs differ by at most $C(1+d)R^{-1}$, and the difference vanishes unless $R-C(1+d)\le|x|\le2R+C(1+d)$.
+
+The lines of the cubic graph have the sizes $R^{-4}$, $R^{-2}$, $R^{-2}$, and those of the ghost graph $R^{-4}$, $R^{-3}$, $R^{-3}$ or $R^{-3}$, $R^{-3}$, $R^{-2}$. So the change is $O(R^{-1}(\log R)^C)$, by part~(i) of Lemma~\ref{l.twovertices}.
+
+In the local terms the cutoff on the varied line changes less than every power of~$R^{-1}$. After this change the derivative is~\eqref{e.var} with $\chi_R\delta\mathcal G$ and $\chi_R\delta\mathcal N$, where $\chi_R$ multiplies each entry at the displacement~$x$ by~$\chi_R(x)$.
+
+\emph{Step 3.} By Lemma~\ref{l.ward},~\eqref{e.var} for the gauge variation by~$\chi_R\mathcal M_1$ is $\ip{\mathfrak p_\vartheta}{\mathfrak b(\chi_R\mathcal M_1)}=\ip{\mathfrak p_\vartheta}{\mathfrak b(\mathcal M_1)}$, which cancels the derivative of the last term of~$\mathcal V_R$.
+
+The difference of the two variations is~\eqref{e.var} with~$\delta\mathcal G$ equal to minus the sum of the first of the kernels
+\begin{equation*}
+\chi_R(\mathcal D\mathcal M_1)-\mathcal D(\chi_R\mathcal M_1)\,,\qquad\chi_R(\mathcal M_1\mathcal K)-(\chi_R\mathcal M_1)\mathcal K
+\end{equation*}
+and its adjoint, and with~$\delta\mathcal N$ equal to the second. An entry of either kernel is a sum over the displacements of $\mathcal D$ or of~$\mathcal K$, whose terms are entries of~$\mathcal M_1$ times a difference of two values of~$\chi_R$. We regard $\mathcal D$ and~$\mathcal K$ here as composed with a vertex. Then the varied line is~$\mathcal M_1$, and the weight is at most $C(1+d)R^{-1}$ and vanishes unless $R-C(1+d)\le|x|\le2R+C(1+d)$.
+
+So the local terms of $\Sigma$ and~$\mathcal Y$ in~\eqref{e.cut} contribute less than every power of~$R^{-1}$. By part~(i) of Lemma~\ref{l.twovertices}, the ghost term of~$\Sigma$ contributes at most $CR^{-1}\cdot R^{-3-3-3}\cdot R^8(\log R)^C$, and the other term of~$\mathcal Y$ at most $CR^{-1}\cdot R^{-3-3-2}\cdot R^8(\log R)^C$.
+
+\emph{Step 4.} There remains the cubic term $-\nf12\mathrm{Tr}(\mathcal G_\vartheta\Phi'''_i\mathcal G_\vartheta\Phi'''_j)$ of~$\Sigma$, for which the same bound is $C(\log R)^C$, so that we need one more power of~$R^{-1}$. We regard the first kernel as a line, whose field label belongs to the first vertex~$\Phi'''$, and apply part~(ii) of Lemma~\ref{l.twovertices} at this vertex, with the weight one and $p=1$.
+
+An entry of the first kernel vanishes unless the distance of its labels is between $R-1$ and $2R+1$, so the condition on the support holds. Condition~(a) holds because the weight is one, and (c) because at $t=0$ the cubic term per cell vanishes on three constant joint fields. For the two lines~$\mathcal G_\vartheta$, condition~(b) holds by Lemma~\ref{l.generator}. We verify it for the first kernel.
+
+Let $e$ be a link in the direction~$e_i$, with the endpoints $m_e\pm\nf12|e|e_i$, and let $z$ be the position of the other label. By the definition of~$\mathcal D$, the entry is
+\begin{equation*}
+\sum_\pm\pm\,\Upsilon\Big(m_e,m_e\pm\frac{|e|}2e_i\Big)\Big(\chi_R(m_e-z)-\chi_R\Big(m_e\pm\frac{|e|}2e_i-z\Big)\Big)\,\mathcal M_1\Big(m_e\pm\frac{|e|}2e_i,\,z\Big)\,.
+\end{equation*}
+The difference of the values of~$\chi_R$ is $\mp\nf12|e|\,\partial_i\chi_R(m_e-z)$ up to a function of the size~$R^{-2}$. By Lemma~\ref{l.generator}, $\mathcal M_1-\mathcal I_0\mathcal M_{\mathrm c}$ is~$O_0$. So in transport frames $\mathcal M_1$ at each endpoint is the function of~$\mathcal M_{\mathrm c}$ at the displacement $m_e-z$, up to functions of the size~$R^{-4}$.
+
+These are the function of the $O_0$ kernel and the change of the function of~$\mathcal M_{\mathrm c}$ between~$m_e$ and the coarse point of the cell of the endpoint. Hence the entry is $|e|$ times $-\partial_i\chi_R\,\mathcal M_{\mathrm c}$ at the displacement $m_e-z$, which depends on~$e$ only through~$i$, up to a function of the size~$R^{-5}$. This is condition~(b), since the first kernel has the size~$R^{-4}$.
+
+So the pairing with the first kernel is $O(R^{-1}(\log R)^C)$. The field label of its adjoint belongs to the other vertex, where the same conditions hold. All bounds are uniform in~$\vartheta$, and integrating the derivative over $0\le\vartheta\le1$ proves the lemma.
+\end{proof}
+
+By Lemmas \ref{l.ends} and~\ref{l.compare},
+\begin{equation}
+\label{e.endpoints}
+\mathcal E_{bR}=a_{\infty,2}+\mathcal E_R+O\big(R^{-1}(\log R)^C\big)\,.
+\end{equation}
+
+\subsection{The derivative in the length}
+\label{s.slope}
+
+In this subsection we work on one lattice, with the pair $(\mathcal G_R,\mathcal N_R)$ of Lemma~\ref{l.kernels}, and $\mathcal F_R$ stands for $\mathcal F_R(\mathcal G_R,\mathcal N_R)$. Let $\dot{\mathcal G}$, $\dot{\mathcal S}$ and~$\dot{\mathcal N}$ be the derivatives in~$\log R$ of $\mathcal G_R$, $\mathcal S_R$ and~$\mathcal N_R$. By part~(ii) of Lemma~\ref{l.kernels} the first two are the polynomials~\eqref{e.rdot} in transport frames, and $\dot{\mathcal N}=\dot{\mathcal S}\mathcal D^*$.
+
+For $q\in\{1,2,3\}$ we write $\chi^{\langle q\rangle}(x)$ for $(|x|/R)^{2q}\chi^{(q)}(|x|^2/R^2)$, where $\chi^{(q)}$ is the derivative of order~$q$ of~$\chi$. The derivative of~$\chi_R$ in~$\log R$ is $-2\chi^{\langle1\rangle}$.
+
+The length enters~$\mathcal F_R$ through the cutoff and through the kernels. A polynomial gauge variation reproduces the change of the kernels up to terms which vanish after an average over the coordinate planes, and Lemma~\ref{l.ward} reduces it to commutators with the cutoff. What remains is concentrated where the two vertices are at a distance of order~$R$, and there it is an integral of continuum lines and vertices, up to $O(R^{-1}(\log R)^C)$.
+
+\emph{The polynomial generator.} Let $\dot{\mathcal M}$ be the kernel from the fields to the gauge parameters whose value in transport frames, at the displacement~$x$ of a point from a midpoint, is the row
+\begin{equation*}
+\dot{\mathcal M}(x)\coloneqq\frac1{4\pi^2}\Big(\frac{\mathfrak z}2\,(x^\perp)^\top-\mathfrak z^2\Big(\frac{|x|^2}{48}-\frac1{192}\Big)x^\top\Big)\,,
+\end{equation*}
+indexed by the direction of the midpoint. In transport frames the adjoint of a kernel~$F$ is $x\mapsto F(-x)^*$, where $F(-x)^*$ is the transpose in the directions and the adjoint on the Lie algebra, because the transports are orthogonal and commute with~$F$. The adjoint of~$\mathfrak z$ is~$-\mathfrak z$.
+
+\begin{lemma}[The polynomial generator]
+\label{l.polygen}
+The kernel~$\dot{\mathcal M}$ has the symmetries of a pair. Up to the order~$t^2$, $\dot{\mathcal M}\mathcal K=0$ and, in transport frames,
+\begin{equation}
+\label{e.polygen}
+-\mathcal D\dot{\mathcal M}-\dot{\mathcal M}^*\mathcal D^*=\frac1{4\pi^2}\Big(\mathfrak z\,\Omega+\mathfrak z^2\Big(\frac12\,x^\perp(x^\perp)^\top+\frac{|x|^2I+2xx^\top}{24}\Big)\Big)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The kernel is a polynomial in~$\mathfrak z$, it is given in transport frames, and it is odd in~$x$. So it commutes with conjugation by $\exp(sX)$, with the magnetic translations and with the inversion, which changes the sign of the fields and not that of the gauge parameters.
+
+The kernel~$\mathcal D$ has the displacements $\pm\nf12e_i$. By the composition rule of Subsection~\ref{s.kernels} it acts on the first slot of a polynomial in transport frames as $2\sinh(\nf12D^{(1)}_i)=D^{(1)}_i+\nf1{24}(D^{(1)}_i)^3+\dots$, exactly. The function $x^\perp_i$ does not depend on~$x_i$, so $\partial_i$ commutes with it. The term of order~$\mathfrak z$ of $4\pi^2\dot{\mathcal M}$ contributes $D^{(1)}_i(\nf12\mathfrak zx^\perp_j)=-\nf12\mathfrak z\Omega_{ij}-\nf14\mathfrak z^2x^\perp_ix^\perp_j$, and $(D^{(1)}_i)^3$ gives nothing on it up to the order~$\mathfrak z^2$.
+
+The term of order~$\mathfrak z^2$ contributes $-\mathfrak z^2(\nf1{24}x_ix_j+\nf1{48}|x|^2\delta_{ij}-\nf1{192}\delta_{ij})$ through~$D^{(1)}_i$, and $-\nf1{24}\mathfrak z^2\partial_i^3(\nf1{48}|x|^2x_j)=-\nf1{192}\mathfrak z^2\delta_{ij}$ through the cubic term. So the entry $(i,j)$ of $4\pi^2\mathcal D\dot{\mathcal M}$ is $-\nf12\mathfrak z\Omega_{ij}-\mathfrak z^2(\nf14x^\perp_ix^\perp_j+\nf1{24}x_ix_j+\nf1{48}|x|^2\delta_{ij})$. Its adjoint $\dot{\mathcal M}^*\mathcal D^*$ is the same expression, since $\Omega$ is antisymmetric. This proves~\eqref{e.polygen}.
+
+It suffices to show that $\mathcal K\dot{\mathcal M}^*=0$. In transport frames
+\begin{equation*}
+4\pi^2\dot{\mathcal M}^*(x)=\frac{\mathfrak z}2\,x^\perp+\mathfrak z^2\,\partial\Big(\frac{|x|^4}{192}-\frac{|x|^2}{384}\Big)\,.
+\end{equation*}
+On such polynomials, $\mathcal P$ acts as $\mathring{\mathcal P}=-(D^{(1)})^2I-2\mathfrak z\Omega$ up to the order~$\mathfrak z^2$. Indeed, the terms omitted in~\eqref{e.spin} contain four derivatives, or $\mathfrak z$ and two derivatives, or~$\mathfrak z^2$, and these annihilate the linear term times~$\mathfrak z$ and the cubic term times~$\mathfrak z^2$ at the order~$\mathfrak z^2$. As for~\eqref{e.polygen}, $\mathcal D\mathcal D^*$ acts as $-D^{(1)}(D^{(1)})^\top$. So $\mathcal K=\mathcal P-\mathcal D\mathcal D^*$ acts as $-(D^{(1)})^2I+D^{(1)}(D^{(1)})^\top-2\mathfrak z\Omega$.
+
+At the order~$\mathfrak z$ this operator is $-\partial^2I+\partial\partial^\top$, which annihilates gradients and the linear field~$x^\perp$, whose divergence vanishes. At the order~$\mathfrak z^2$ there remain its terms of order~$\mathfrak z$ applied to $\nf12\mathfrak zx^\perp$. With $(D^{(1)})^2=\partial^2-\mathfrak zx^\perp\cdot\partial+\nf14\mathfrak z^2|x^\perp|^2$, they give $\mathfrak z(x^\perp\cdot\partial)x^\perp=\mathfrak z\Omega^2x$ from the first term and $-\nf12\mathfrak z\,\partial|x^\perp|^2=\mathfrak z\Omega^2x$ from the second, while the third gives $-2\mathfrak z\Omega x^\perp=-2\mathfrak z\Omega^2x$. The sum vanishes.
+\end{proof}
+
+\begin{lemma}[Average over the planes]
+\label{l.planes}
+Let $\Sigma$ and~$\mathcal Y$ be the kernels~\eqref{e.cut} of the pair $(\mathcal G_R,\mathcal N_R)$, and let $\chi_R$ act on kernels by multiplying the entry at the displacement~$x$ by~$\chi_R(x)$. Then
+\begin{equation*}
+[t^2]\Big(\frac12\,\mathrm{Tr}\big(\Sigma\,\chi_R(\dot{\mathcal G}+\mathcal D\dot{\mathcal M}+\dot{\mathcal M}^*\mathcal D^*)\big)+\mathrm{Tr}\big(\chi_R\dot{\mathcal N}\,\mathcal Y\big)\Big)=0\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{e.rdot} and~\eqref{e.polygen}, up to the order~$t^2$ the kernel $\dot{\mathcal G}+\mathcal D\dot{\mathcal M}+\dot{\mathcal M}^*\mathcal D^*$ is $\mathfrak z^2$ times the matrix polynomial
+\begin{equation*}
+\frac1{4\pi^2}\Big(\frac{\mathfrak q}{48}\,I-\frac{|x|^2}4\,\Omega^2-\frac12\,x^\perp(x^\perp)^\top-\frac{|x|^2I+2xx^\top}{24}\Big)\,.
+\end{equation*}
+So only the coefficient~$\Sigma^{[0]}$ enters the first term. It is built from the actions at the flat field and from the kernels at $t=0$, so it is invariant under the symmetries of~$\Z^4$ which fix the origin, by part~(iii) of Lemma~\ref{l.kernels}. These symmetries act on the directions by signed permutation matrices~$O$, and $\chi_R$ is radial.
+
+Replacing the displacement~$x$ by~$Ox$ in the trace, we may replace the polynomial by its conjugate by~$O$ at~$Ox$. This is the same polynomial with~$\Omega$ replaced by $O^\top\Omega O$, which is, up to the sign, the matrix of another coordinate plane. The polynomial is even in~$\Omega$, because $\mathfrak q=2|x^\perp|^2-|x|^2$, and the symmetries act transitively on the six coordinate planes. So we may replace the polynomial by its average over the six planes.
+
+Under this average $\mathfrak q$ becomes zero, $\Omega^2$ becomes $-\nf12I$, and $x^\perp(x^\perp)^\top$ becomes $\nf16(|x|^2I-xx^\top)$. The averaged polynomial is $(4\pi^2)^{-1}$ times $\nf18|x|^2I-\nf1{12}(|x|^2I-xx^\top)-\nf1{24}(|x|^2I+2xx^\top)=0$.
+
+In the second term, $\dot{\mathcal N}=\dot{\mathcal S}\mathcal D^*$ is $\mathfrak z^2(192\pi^2)^{-1}$ times the centred differences of~$\mathfrak q$ at the second slot, which are $\mp\partial_i\mathfrak q$ exactly, because $\mathfrak q$ is quadratic. Only $\mathcal Y^{[0]}$ enters, it has the same invariance, and the average of~$\partial\mathfrak q$ over the planes vanishes.
+\end{proof}
+
+\emph{The reduction.} For a bounded function~$\psi$ on~$\R^4$ let $\mathcal F^\psi(\mathcal G,\mathcal N)$ be the second line of~\eqref{e.functional}, with the factor $\chi_R(y-y')$ of the brackets replaced by $\psi(y-y')$. We call its two terms the cubic graph and the ghost graph. Let $\partial\mathcal F^\psi[\delta\mathcal G,\delta\mathcal N]$ be the sum of the terms in which one line of $\mathcal F^\psi(\mathcal G_R,\mathcal N_R)$ is replaced by its variation $\delta\mathcal G$ or~$\delta\mathcal N$, whenever these sums converge absolutely. The commutators of the generator with the cutoff are
+\begin{equation*}
+\mathcal G^\chi\coloneqq\mathcal D(\chi_R\dot{\mathcal M})-\chi_R(\mathcal D\dot{\mathcal M})+\big(\mathcal D(\chi_R\dot{\mathcal M})-\chi_R(\mathcal D\dot{\mathcal M})\big)^*\,,\qquad\mathcal N^\chi\coloneqq-(\chi_R\dot{\mathcal M})\mathcal K\,.
+\end{equation*}
+
+\begin{lemma}[Reduction to an annulus]
+\label{l.reduction}
+Up to an error smaller than every power of~$R^{-1}$, the coefficient $[t^2]\,\partial_{\log R}\mathcal F_R$ is the coefficient of~$t^2$ of
+\begin{equation}
+\label{e.reduction}
+\mathcal F^{-2\chi^{\langle1\rangle}}(\mathcal G_R,\mathcal N_R)+\partial\mathcal F^{\chi_R}[\dot{\mathcal G},\dot{\mathcal N}]-\partial\mathcal F^1[\chi_R\dot{\mathcal G},\chi_R\dot{\mathcal N}]+\partial\mathcal F^1[\mathcal G^\chi,\mathcal N^\chi]\,,
+\end{equation}
+and all the sums in~\eqref{e.reduction} converge absolutely.
+\end{lemma}
+
+\begin{proof}
+At each order in~$t$ the kernels are polynomials in~$\log R$, and the cutoff depends on~$R$ through~$\chi_R$. So $\partial_{\log R}\mathcal F_R$ is the sum of three terms: $\mathcal F^{-2\chi^{\langle1\rangle}}(\mathcal G_R,\mathcal N_R)$, the derivative of the first line of~\eqref{e.functional} along $(\dot{\mathcal G},\dot{\mathcal N})$, and $\partial\mathcal F^{\chi_R}[\dot{\mathcal G},\dot{\mathcal N}]$. In the first line every slot is within an exponentially decaying distance of one vertex, and $\chi_R=1$ on the ball of radius~$R$. So the second term changes by less than every power of~$R^{-1}$ if $(\dot{\mathcal G},\dot{\mathcal N})$ is replaced by $(\chi_R\dot{\mathcal G},\chi_R\dot{\mathcal N})$.
+
+After this replacement, the second term and $\partial\mathcal F^1[\chi_R\dot{\mathcal G},\chi_R\dot{\mathcal N}]$ add up to~\eqref{e.var} for $\delta\mathcal G=\chi_R\dot{\mathcal G}$ and $\delta\mathcal N=\chi_R\dot{\mathcal N}$, which have compact support. By Lemmas \ref{l.ward} and~\ref{l.polygen}, \eqref{e.var} vanishes for the gauge variation by~$\chi_R\dot{\mathcal M}$, because the tadpole vanishes on one lattice. Subtracting it, we obtain~\eqref{e.var} for
+\begin{equation*}
+\delta\mathcal G=\chi_R\big(\dot{\mathcal G}+\mathcal D\dot{\mathcal M}+\dot{\mathcal M}^*\mathcal D^*\big)+\mathcal G^\chi\,,\qquad\delta\mathcal N=\chi_R\dot{\mathcal N}+\mathcal N^\chi\,.
+\end{equation*}
+Here we used that $\chi_R$ is radial, so that $(\chi_R\dot{\mathcal M})^*\mathcal D^*-\chi_R(\dot{\mathcal M}^*\mathcal D^*)$ is the adjoint of $\mathcal D(\chi_R\dot{\mathcal M})-\chi_R(\mathcal D\dot{\mathcal M})$.
+
+By Lemma~\ref{l.planes}, the first parts of~$\delta\mathcal G$ and~$\delta\mathcal N$ contribute nothing to the coefficient of~$t^2$. The entry of $\mathcal D(\chi_R\dot{\mathcal M})-\chi_R(\mathcal D\dot{\mathcal M})$ at the displacement~$x$ vanishes unless $\chi_R$ is not constant on the ball of radius one around~$x$.
+
+Since $\dot{\mathcal M}\mathcal K=0$, the entry of~$\mathcal N^\chi$ at~$x$ is the sum over~$u$ of $(1-\chi_R(u))\dot{\mathcal M}(u)\mathcal K(x-u)$, times transports, and also minus the sum of $\chi_R(u)\dot{\mathcal M}(u)\mathcal K(x-u)$. By the first form it is smaller than every power of~$R^{-1}$ for $|x|\le\nf R2$, and by the second for $|x|\ge3R$.
+
+So the derivative of the first line of~\eqref{e.functional} along $(\mathcal G^\chi,\mathcal N^\chi)$ is smaller than every power of~$R^{-1}$, and the rest of~\eqref{e.var} for $(\mathcal G^\chi,\mathcal N^\chi)$ is the last term of~\eqref{e.reduction}. The sums converge absolutely: in the first two terms of~\eqref{e.reduction} the cutoff bounds the distance of the vertices, and in the last two terms one line has compact support or decays faster than every power.
+\end{proof}
+
+\emph{The commutators.} Their leading parts at large distances are the kernels
+\begin{equation}
+\label{e.insert}
+\begin{aligned}
+4\pi^2\,\mathring{\mathcal G}^\chi(x)&\coloneqq\frac{\chi^{\langle1\rangle}(x)}{|x|^2}\Big(\mathfrak z\big(x(x^\perp)^\top-x^\perp x^\top\big)-\frac{\mathfrak z^2}{12}\,|x|^2xx^\top\Big)\,,\\
+4\pi^2\,\mathring{\mathcal N}^\chi(x)&\coloneqq\frac1{|x|^2}\Big(\mathfrak z\big(6\chi^{\langle1\rangle}(x)+2\chi^{\langle2\rangle}(x)\big)(x^\perp)^\top-\frac{\mathfrak z^2}2\,\chi^{\langle1\rangle}(x)\,|x^\perp|^2x^\top\Big)\,.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[The commutators]
+\label{l.insert}
+In transport frames, $\mathcal G^\chi-\mathring{\mathcal G}^\chi$ and $\mathcal N^\chi-\mathring{\mathcal N}^\chi$ are the values of smooth functions whose coefficients of~$t^j$, for $j\le2$, have derivatives of order~$q$ bounded by $C_qR^{-4+2j-q}$ and by $C_qR^{-5+2j-q}$. For $|x|\le\nf R2$ and for $|x|\ge3R$ these coefficients are smaller than every power of~$R^{-1}$.
+\end{lemma}
+
+\begin{proof}
+On the first slot of a polynomial, $\mathcal D$ acts as $2\sinh(\nf12D^{(1)}_i)$, which is odd in~$D^{(1)}_i$, and $D^{(1)}_i$ commutes with~$\chi_R$ up to the multiplication by $\partial_i\chi_R=2R^{-2}x_i\chi'(|x|^2/R^2)$. So $\mathcal D(\chi_R\dot{\mathcal M})-\chi_R(\mathcal D\dot{\mathcal M})$ is $\partial_i\chi_R$ times~$\dot{\mathcal M}$, up to terms with two more derivatives, each of which gains~$R^{-1}$. Adding the adjoint, we obtain~$\mathring{\mathcal G}^\chi$ plus the kernel $(192\pi^2)^{-1}\mathfrak z^2\chi^{\langle1\rangle}|x|^{-2}xx^\top$, which comes from the term~$\nf1{192}$ of~$\dot{\mathcal M}$ and satisfies the bounds of the lemma.
+
+The adjoint of~$\mathcal N^\chi$ is $-\mathcal K(\chi_R\dot{\mathcal M}^*)$. By the proof of Lemma~\ref{l.polygen}, $\mathcal K$ acts as the operator $\mathring{\mathcal K}=-(D^{(1)})^2I+D^{(1)}(D^{(1)})^\top-2\mathfrak z\Omega$ plus terms of weight at least four. On $\chi_R\dot{\mathcal M}^*$ these terms gain~$R^{-2}$, because a derivative which does not fall on~$\chi_R$ lowers the degree of~$\dot{\mathcal M}^*$, and one which does gains~$R^{-1}$. The gradient part of $\chi_R\dot{\mathcal M}^*$ is again a gradient, since $\chi_R$ is radial, so $\mathring{\mathcal K}$ annihilates it at the order~$\mathfrak z^2$.
+
+Let $\psi$ be a radial function, and $\partial\psi$ its gradient. The field $\psi x^\perp$ has zero divergence, $\partial^2(\psi x^\perp)=(\partial^2\psi)x^\perp+2\Omega\,\partial\psi$, and the computation at the end of the proof of Lemma~\ref{l.polygen} gives
+\begin{equation*}
+\mathring{\mathcal K}(\psi x^\perp)=-\partial^2(\psi x^\perp)-\frac{\mathfrak z}2\,|x^\perp|^2\,\partial\psi
+\end{equation*}
+up to terms with the factor~$\mathfrak z^2$. We take $\psi=(8\pi^2)^{-1}\mathfrak z\chi_R$, so that $\psi x^\perp$ is the term of order~$\mathfrak z$ of $\chi_R\dot{\mathcal M}^*$. With $\partial\chi_R=2R^{-2}\chi'x$ and $\partial^2\chi_R=4R^{-2}(2\chi'+|x|^2R^{-2}\chi'')$, where $\chi'$ and~$\chi''$ are taken at $|x|^2/R^2$, and with $R^{-2}\chi'=|x|^{-2}\chi^{\langle1\rangle}$ and $|x|^2R^{-4}\chi''=|x|^{-2}\chi^{\langle2\rangle}$, we obtain $\mathring{\mathcal K}(\psi x^\perp)=-(\mathring{\mathcal N}^\chi)^*$. The last claim follows from the proof of Lemma~\ref{l.reduction}.
+\end{proof}
+
+\emph{The vertices.} Let $\mathfrak c$ be the trilinear form $(Y,Y',Y'')\mapsto\ip Y{[Y',Y'']}$ on the Lie algebra. It is alternating and invariant under the adjoint action. By means of the inner product we also regard it as an element of the threefold tensor product of the Lie algebra.
+
+Let $e_0$, $e_1$ and~$e_2$ be links in the directions $e_{i_0}$, $e_{i_1}$ and~$e_{i_2}$, with the midpoints $m_0$, $m_1$, $m_2$ and the centre~$y$.
+
+Let $\Phi'''_{e_0e_1e_2}$ be the trilinear form on the Lie algebra obtained from the third derivative of~$W_{\infty,0}$ at~$U^{(t)}$, in the coordinates of Subsection~\ref{s.kernels}, by restricting the slots to the fields supported by these links and composing the slot~$b$ with~$\Upsilon(m_b,y)$. For $k_0,k_1,k_2\in\R^4$ let
+\begin{equation*}
+\hat\Phi'''(k_0,k_1,k_2)\coloneqq\sum_{e_1,e_2}\Phi'''_{e_0e_1e_2}\exp\Big(\mathrm i\sum_{b=0}^2k_b\cdot(m_b-y)\Big)\,,
+\end{equation*}
+where $e_0$ is fixed and $e_1$ and~$e_2$ run over the links in their directions. By the invariance of~$W_{\infty,0}$ under the magnetic translations and under conjugation by $\exp(sX)$, and by the formula for the translates of~$\Upsilon$ in Subsection~\ref{s.kernels}, the summand depends only on the directions and on the offsets $m_b-y$. So $\hat\Phi'''$ does not depend on the choice of~$e_0$, and it does not change under a simultaneous permutation of the slots, the directions and the momenta.
+
+\begin{lemma}[The cubic vertex]
+\label{l.vertex}
+\begin{enumerate}[label=(\roman*)]
+\item At each order in~$t$, the sum over $e_1,e_2$ of $\exp(c\,|m_1-m_0|+c\,|m_2-m_0|)\,|\Phi'''_{e_0e_1e_2}|$ is at most~$C$. Moreover $\hat\Phi'''(0,0,0)=0$, and $\hat\Phi'''$ does not change if the same vector is added to $k_0$, $k_1$ and~$k_2$.
+\item At $t=0$, the part of~$\hat\Phi'''$ which is linear in $(k_0,k_1,k_2)$ is
+\begin{equation*}
+\mathrm i\sum_\sigma\mathrm{sgn}(\sigma)\,\delta_{i_{\sigma(0)}i_{\sigma(2)}}\,(k_{\sigma(0)})_{i_{\sigma(1)}}\,\mathfrak c\,,
+\end{equation*}
+where $\sigma$ runs over the permutations of $\{0,1,2\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We compare with the Wilson action through the gauge identity of Step~1 in the proof of Lemma~\ref{l.ward}. \emph{Step 1.} The bound in~(i) follows from the bound~\eqref{e.derivnorm} for the derivatives of~$W_{\infty,0}$ at the flat field, because by the magnetic translations we may take~$y$ near the origin, where $A^{(1)}$ and the transports grow at most linearly. The inversion maps the links~$e_b$ to links in the same directions with the midpoints~$-m_b$. It fixes~$U^{(t)}$, it changes the sign of the coordinates, and $\Upsilon(-m,-y)=\Upsilon(m,y)$. So it changes the sign of the summands at $k=0$, and $\hat\Phi'''(0,0,0)=0$. The last claim of~(i) holds because $\sum_b(m_b-y)=0$.
+
+The polynomial in~(ii) has the same invariance. Indeed, if the same vector is added to the momenta, the change of the term of~$\sigma$ cancels that of the term of the permutation which exchanges $\sigma(0)$ and~$\sigma(2)$, whose sign is opposite.
+
+\emph{Step 2.} Let $t=0$. Let $\hat\Phi'''_{\mathrm W}$ be defined in the same way for the action $W_{0,0}=\sum_p\rho(U(p))$ of Proposition~\ref{p.perturbative}, and let $\hat\Phi'''_{\mathrm d}=\hat\Phi'''-\hat\Phi'''_{\mathrm W}$. We extend these forms to complex fields, linearly in each slot and with all directions, so that they act on triples $(f_0,f_1,f_2)$ of elements of $\mathbb C^4$ tensored with the complexified Lie algebra.
+
+The two actions are gauge invariant and stationary at the flat field. So the identity $\Phi'''[\mathcal D\phi]=-\mathcal D'_\phi(0)^*\mathcal K-\mathcal K\mathcal D'_\phi(0)$ of Step~1 in the proof of Lemma~\ref{l.ward} holds for both, with $K_\infty$ and with~$K_0$ in place of~$\mathcal K$. By the Baker--Campbell--Hausdorff formula, $\mathcal D'_\phi(0)$ maps a field~$f$ to the field with the components $\nf12[f_e,\phi(x_e)+\phi(x_e+e_i)]$, for both actions.
+
+We apply the identity to $\phi(x)=Ye^{\mathrm ik_0\cdot x}$ and to the plane waves with the amplitudes $f_1$, $f_2$ and the momenta $k_1$, $k_2$, where $k_0+k_1+k_2=0$. Then $\mathcal D\phi$ has the amplitude $\hat{\mathcal D}(k_0)Y$, where $\hat{\mathcal D}$ is the symbol of~$\mathcal D$, and the left side per unit volume is $\hat\Phi'''(k_0,k_1,k_2)(\hat{\mathcal D}(k_0)Y,f_1,f_2)$.
+
+The right sides of the two actions differ by terms which contain $\hat K_\infty-\hat K_0$ at $k_1$ or at~$k_2$. This difference is $O(|k|^4)$, because both forms have the Maxwell coefficient one and are even.
+
+\emph{Step 3.} Let $\hat\Phi'''_{\mathrm d,1}$ be the part of~$\hat\Phi'''_{\mathrm d}$ linear in the momenta. Since $\hat\Phi'''_{\mathrm d}(0,0,0)=0$ and $\hat{\mathcal D}(k_0)=\mathrm ik_0+O(|k_0|^3)$, the part of degree two of the identity gives $\hat\Phi'''_{\mathrm d,1}(k_0,k_1,k_2)(k_0Y,f_1,f_2)=0$ whenever $k_0+k_1+k_2=0$. Here $k_0Y$ is the field with the components $(k_0)_iY$.
+
+On this subspace we write $\hat\Phi'''_{\mathrm d,1}=L_0(k_0)+L_1(k_1)$ with linear maps $L_0$ and~$L_1$. At $k_1=0$ the identity gives $L_0(k_0)(k_0Y,f_1,f_2)=0$, and then $L_1(k_1)(k_0Y,f_1,f_2)=0$ for all $k_0$ and~$k_1$. The fields~$k_0Y$ span all fields, so $L_1=0$.
+
+The same argument with the gradient in the slot~$1$, which is allowed by the symmetry of~$\hat\Phi'''$, gives $L_0(k_0)(f_0,k_1Y,f_2)=0$ for all $k_0$ and~$k_1$, and so $L_0=0$. Hence $\hat\Phi'''_{\mathrm d,1}$ vanishes on the subspace, and everywhere by~(i).
+
+\emph{Step 4.} It remains to compute the linear part of~$\hat\Phi'''_{\mathrm W}$ for $k_0+k_1+k_2=0$. Since $\mathrm{tr}\,Z^3$ is imaginary for $Z$ in the Lie algebra, $\rho(\exp Z)=\nf12|Z|^2+O(|Z|^4)$. For the plaquette~$p$ at~$x$ in the plane of $e_i$ and~$e_j$, with $i<j$, the Baker--Campbell--Hausdorff formula gives $\log U(p)=Z_1+Z_2+O(|A|^3)$. Here $Z_1$ is the lattice curl, and $Z_2$ is half the sum of the commutators of the four signed links, in their order along~$p$.
+
+For constant fields $Z_1=0$ and $Z_2=[A_i,A_j]$. For a plane wave with amplitude~$f$ and momentum~$k$, $Z_1$ is $\mathrm i(k_if_j-k_jf_i)+O(|k|^3)$ times the phase at the centre of~$p$. So the linear part of the third derivative of $\ip{Z_1}{Z_2}$, summed over the planes and the orderings of the slots, is
+\begin{align*}
+&\mathrm i\sum_\sigma\sum_{i<j}\Big\langle(k_{\sigma(0)})_if_{\sigma(0),j}-(k_{\sigma(0)})_jf_{\sigma(0),i}\,,\,\big[f_{\sigma(1),i},f_{\sigma(2),j}\big]\Big\rangle\\
+&\qquad=\mathrm i\sum_\sigma\sum_{i,j}(k_{\sigma(0)})_i\,\big\langle f_{\sigma(0),j},\big[f_{\sigma(1),i},f_{\sigma(2),j}\big]\big\rangle\,,
+\end{align*}
+where $\sigma$ runs over the permutations of $\{0,1,2\}$. The equality follows by exchanging $i$ and~$j$ and the slots $\sigma(1)$ and~$\sigma(2)$ in the second term; the terms with $i=j$ on the right cancel in pairs. For fields in the directions $e_{i_b}$ with the colours~$Y_b$, the right side is the polynomial in~(ii), applied to $(Y_0,Y_1,Y_2)$, because $\mathfrak c$ is alternating.
+\end{proof}
+
+\emph{The continuum integral.} For $x\in\R^4\setminus\{0\}$ we evaluate graphs on \emph{lines} near~$x$. These are functions with values in the $4\times4$ matrices, or in the rows or columns of length four, whose entries are polynomials of degree at most two in~$\mathfrak z$ with smooth coefficients. The entries act on the Lie algebra, and $\ip\cdot\cdot$ also denotes the inner product of the threefold tensor product. For three matrix lines $G_0$, $G_1$ and~$G_2$ let
+\begin{equation}
+\label{e.vgraph}
+\mathfrak V_x(G_0,G_1,G_2)\coloneqq-\frac12\sum_\sigma\mathrm{sgn}(\sigma)\sum_{i,j,i',j'}[t^2]\ip{\mathfrak c}{(L_0\otimes L_1\otimes L_2)\,\mathfrak c}\,.
+\end{equation}
+Here $\sigma$ runs over the permutations of $\{0,1,2\}$, and $L_b$ is the value at~$x$ of the entry $(\ell_b,\ell'_{\sigma(b)})$ of~$G_b$, to which $D^{(1)}_i$ is applied if $b=0$ and $D^{(2)}_{i'}$ if $\sigma(b)=0$, where $(\ell_0,\ell_1,\ell_2)=(j,i,j)$ and $(\ell'_0,\ell'_1,\ell'_2)=(j',i',j')$.
+
+For a column line~$N'$, a matrix line~$G$ and a row line~$N$ let
+\begin{equation}
+\label{e.ggraph}
+\mathfrak N_x(N',G,N)\coloneqq-\frac12\sum_{i,i'}[t^2]\ip{\mathfrak c}{\big(N'_i(x)\otimes G_{ii'}(x)\otimes N_{i'}(x)\big)\,\mathfrak c}\,.
+\end{equation}
+
+The continuum lines are $\mathring{\mathcal G}_R$, the ghost line $\mathring{\mathcal N}_R=D^{(2)}\mathring{\mathcal S}_R$ and its adjoint $\mathring{\mathcal N}_R^*=D^{(1)}\mathring{\mathcal S}_R$, and the kernels~\eqref{e.insert}. The adjoint of~$\mathring{\mathcal N}^\chi$ is the column $y\mapsto\mathring{\mathcal N}^\chi(-y)^*$, which is the row~$\mathring{\mathcal N}^\chi(y)$ transposed, with the sign of its term of order~$\mathfrak z^2$ changed. For $x\ne0$ let $\mathring{\mathcal G}^\chi_x$ be the matrix line $y\mapsto\mathring{\mathcal G}^\chi(y)+(\chi_R(x)-\chi_R(y))\dot{\mathcal G}(y)$, with the polynomial~$\dot{\mathcal G}$ of~\eqref{e.rdot}. We define
+\begin{equation}
+\label{e.integrand}
+\begin{aligned}
+\mathfrak A_R(x)\coloneqq{}&-2\chi^{\langle1\rangle}(x)\Big(\mathfrak V_x\big(\mathring{\mathcal G}_R,\mathring{\mathcal G}_R,\mathring{\mathcal G}_R\big)+\mathfrak N_x\big(\mathring{\mathcal N}_R^*,\mathring{\mathcal G}_R,\mathring{\mathcal N}_R\big)\Big)\\
+&+\mathfrak V_x\big(\mathring{\mathcal G}^\chi_x,\mathring{\mathcal G}_R,\mathring{\mathcal G}_R\big)+\mathfrak V_x\big(\mathring{\mathcal G}_R,\mathring{\mathcal G}^\chi_x,\mathring{\mathcal G}_R\big)+\mathfrak V_x\big(\mathring{\mathcal G}_R,\mathring{\mathcal G}_R,\mathring{\mathcal G}^\chi_x\big)\\
+&+\mathfrak N_x\big((\mathring{\mathcal N}^\chi)^*,\mathring{\mathcal G}_R,\mathring{\mathcal N}_R\big)+\mathfrak N_x\big(\mathring{\mathcal N}_R^*,\mathring{\mathcal G}^\chi,\mathring{\mathcal N}_R\big)+\mathfrak N_x\big(\mathring{\mathcal N}_R^*,\mathring{\mathcal G}_R,\mathring{\mathcal N}^\chi\big)\,.
+\end{aligned}
+\end{equation}
+Every term contains a derivative of~$\chi$ at $|x|^2/R^2$, so $\mathfrak A_R$ is smooth and vanishes outside the annulus $R\le|x|\le2R$.
+
+\begin{lemma}[The annulus]
+\label{l.annulus}
+As $R\to\infty$,
+\begin{equation*}
+[t^2]\,\partial_{\log R}\mathcal F_R=\int_{\R^4}\mathfrak A_R(x)\,\dd x+O\big(R^{-1}(\log R)^3\big)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+We write the graphs of~\eqref{e.reduction} as sums over the configurations of the two vertices and over the separation of their centres, expand the lines around the centres and use Lemma~\ref{l.vertex}. All bounds in this proof are for the coefficient of~$t^2$.
+
+\emph{Step 1.} By Lemma~\ref{l.reduction}, up to an error smaller than every power of~$R^{-1}$, the left side is the coefficient of~$t^2$ of~\eqref{e.reduction}. Its first term is the cubic graph and the ghost graph with the weight $-2\chi^{\langle1\rangle}(x)$, where $x$ is the separation of the centres. The other three terms give, for each line of these graphs in turn, the graph with the weight one in which that line is replaced by the \emph{varied line}. Between labels $z$ and~$z'$ the varied line is $\mathcal G^\chi+(\chi_R(x)-\chi_R(z-z'))\dot{\mathcal G}$ at $(z,z')$, or the same expression with $\mathcal N^\chi$ and~$\dot{\mathcal N}$ or with their adjoints.
+
+The label of one slot of the first vertex runs over one cell. Let $u$ and~$u'$ stand for the offsets of the labels of the two vertices from their centres. The summand does not change if every vertex is composed slotwise with the transports from its centre to its labels, and every line with the inverse transports. The vertices become the forms of Lemma~\ref{l.vertex} and the transported ghost vertices, which depend only on the offsets and the types of the labels and decay exponentially in the offsets.
+
+As in~\eqref{e.lineframe}, the line from the label $y+u$ of the first vertex to the label $y'+u'$ of the second becomes $\Upsilon(y,y')$ times $(e^{u\cdot D^{(1)}}e^{u'\cdot D^{(2)}}F)(x)$, where $F$ is the line in transport frames, and the factors $\Upsilon(y,y')$ cancel.
+
+Every summand contains the weight $\chi^{\langle1\rangle}(x)$, a commutator $\mathcal G^\chi$ or~$\mathcal N^\chi$, or a difference of values of~$\chi_R$. If $|u|+|u'|\le\nf R8$ and $|x|\le\nf R4$ or $|x|\ge4R$, each of these is smaller than every power of~$R^{-1}$, by Lemma~\ref{l.insert}. The summands with $|u|+|u'|>\nf R8$ are smaller than every power of~$R^{-1}$ by the exponential decay of the vertices.
+
+For $\nf R4\le|x|\le4R$ and $|u|+|u'|\le\nf R8$, every displacement~$z$ of a line satisfies $|z|\ge\nf R8$. By Lemma~\ref{l.kernels}, \eqref{e.continuum}, \eqref{e.rdot} and Lemma~\ref{l.insert}, near~$z$ each line is a smooth function whose coefficient of~$t^j$, for $j\le2$, has derivatives of order~$q$ bounded by $C_qR^{a+2j-q}\log R$.
+
+Here $a=-2$ for the lines on the fields and $a=-3$ for the ghost lines, and the same holds for the varied lines. The factor $\chi_R(x)-\chi_R(x+u-u')$ vanishes at $u=u'=0$, and its derivatives of order~$q$ in the offsets are bounded by~$C_qR^{-q}$.
+
+\emph{Step 2.} We expand each line by Taylor's formula in the offsets of its two ends at zero. Since $D^{(1)}$ and~$D^{(2)}$ commute, the term of the degrees $n$ and~$n'$ is $(n!\,n'!)^{-1}((u\cdot D^{(1)})^n(u'\cdot D^{(2)})^{n'}F)(x)$. Expanding the exponential in~$t$, we find that its coefficient of~$t^j$ is bounded by $C(1+|u|+|u'|)^{n+n'+2j}R^{a+2j-n-n'}\log R$. The remainder after the terms with $n+n'\le n_0$ satisfies the bound with $n+n'=n_0+1$.
+
+In the cubic graph the product of the three lines is $O(R^{-2}(\log R)^3)$. We keep its terms of total degree at most two in the offsets. The other terms are $O(R^{-5}(\log R)^3)$ times a power of $1+|u|+|u'|$, and the sum over~$x$ in the region has at most $CR^4$ terms. In the ghost graph the product of the lines is $O(R^{-4}(\log R)^3)$, and we keep only its term of degree zero. A term of positive degree, or a term in which a vertex contributes its coefficient of $t^j$ with $j\ge1$, gains at least~$R^{-1}$. So the omitted terms contribute $O(R^{-1}(\log R)^3)$.
+
+\emph{Step 3.} For fixed configurations of the vertices, every remaining term is the product of the coefficients of the vertices, a polynomial in the offsets and a smooth function~$f$ of~$x$. We multiply~$f$ by a smooth radial function which is one for $\nf R4\le|x|\le4R$ and zero outside $\nf R8\le|x|\le8R$, which changes the sum by less than every power of~$R^{-1}$. The derivatives of order~$q$ of the product are bounded by $C_qR^{-2-q}(\log R)^3$ times a power of $1+|u|+|u'|$.
+
+The separation~$x$ runs over a translate of~$\Z^4$. Poisson summation with six derivatives gives an error $O(R^{-4}(\log R)^3)$, uniformly in that translate, since the sixth derivatives have $L^1$ norm at most $CR^4R^{-8}(\log R)^3$, times a polynomial in the offsets. Thus the sums over~$x$ may be replaced by integrals.
+
+\emph{Step 4.} Now the sums over the configurations and the integral over~$x$ commute. At fixed~$x$, a term of degree zero in the offsets of one cubic vertex vanishes after the sum over the configurations of this vertex with fixed directions, by part~(i) of Lemma~\ref{l.vertex}. So the terms of the cubic graph which remain have the degree one at each vertex. If a vertex contributes its coefficient of~$t^j$ with $j\ge1$, such a term is $O(R^{-2j}(\log R)^3)$.
+
+In the remaining terms, the sum of $\Phi'''_{e_0e_1e_2}$ times the component~$a$ of the offset of the slot~$b$ is the coefficient of $\mathrm i(k_b)_a$ in~$\hat\Phi'''$. By part~(ii) of Lemma~\ref{l.vertex}, the first vertex acts as the sum over~$\sigma$ of $\mathrm{sgn}(\sigma)\mathfrak c$, with the derivative $D^{(1)}_{i_{\sigma(1)}}$ on the line at the slot~$\sigma(0)$ and the factor $\delta_{i_{\sigma(0)}i_{\sigma(2)}}$. The second vertex acts in the same way with a permutation~$\sigma'$ and~$D^{(2)}$.
+
+We number the slots of the first vertex in the order $\sigma(0),\sigma(1),\sigma(2)$ and those of the second in the order $\sigma'(0),\sigma'(1),\sigma'(2)$. The line from the position~$b$ at the first vertex ends at the position $\sigma_0(b)$, where $\sigma_0=\sigma'^{-1}\sigma$. Since $\mathfrak c$ is alternating, writing it in these positions cancels the signs $\mathrm{sgn}(\sigma)$ and~$\mathrm{sgn}(\sigma')$, and the colour sum along the lines is $\mathrm{sgn}(\sigma_0)$ times the contraction in~\eqref{e.vgraph} with the permutation~$\sigma_0$. For each~$\sigma_0$ there are six pairs $(\sigma,\sigma')$, and $-\nf1{12}\cdot6=-\nf12$. So these terms are the graphs~\eqref{e.vgraph}, with the lattice lines expanded at~$x$.
+
+In the ghost graph, the transported vertex~$\mathcal D_i$ at $t=0$ is $\nf12\mathfrak c$ at each of the two endpoints of the link of~$i$, by Step~2 of the proof of Lemma~\ref{l.vertex}. Its slots are the field at the link, the field of~$i$ and the gauge parameter. In~\eqref{e.functional} the trace joins the positions $0,1,2$ of the first vertex to the positions $2,1,0$ of the second, an odd permutation, and the line from the field slot of a vertex to the gauge slot of the other is~$\mathcal N$ or its adjoint. So the term of degree zero is the graph~\eqref{e.ggraph}.
+
+\emph{Step 5.} By Lemma~\ref{l.kernels} and Lemma~\ref{l.insert}, replacing each line by its continuum part changes it by a function whose derivatives gain~$R^{-2}\log R$. Then the varied line of the cubic graph becomes~$\mathring{\mathcal G}^\chi_x$, and the varied lines of the ghost graph at~$x$ become $(\mathring{\mathcal N}^\chi)^*(x)$, $\mathring{\mathcal G}^\chi(x)$ and~$\mathring{\mathcal N}^\chi(x)$. The adjoint of~$\mathcal N_R$ becomes~$\mathring{\mathcal N}_R^*$, since $\mathring{\mathcal S}_R$ is even in~$x$ and in~$\mathfrak z$. The result is the integral of~\eqref{e.integrand}, up to $O(R^{-1}(\log R)^3)$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Evaluation}
+\label{s.table}
+
+In this subsection we compute the integral of~$\mathfrak A_R$ and prove Proposition~\ref{p.twoloop}.
+
+\begin{lemma}[Colour sums]
+\label{l.colour}
+Let $L_b=\sum_{n\le2}[L_b]_n\mathfrak z^n$, for $b\in\{0,1,2\}$, with real numbers~$[L_b]_n$. Then $[t^2]\ip{\mathfrak c}{(L_0\otimes L_1\otimes L_2)\mathfrak c}$ is $4N^4$ times
+\begin{equation*}
+\begin{gathered}
+-[L_0]_2[L_1]_0[L_2]_0-[L_0]_0[L_1]_2[L_2]_0-[L_0]_0[L_1]_0[L_2]_2\\
++\frac12\big([L_0]_1[L_1]_1[L_2]_0+[L_0]_1[L_1]_0[L_2]_1+[L_0]_0[L_1]_1[L_2]_1\big)\,.
+\end{gathered}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The coefficient of~$t^2$ collects the terms with two factors $\mathrm{ad}_X$. The partial contraction of $\mathfrak c\otimes\mathfrak c$ over the last two slots of each factor is the form $(Y,Y')\mapsto-\mathrm{tr}(\mathrm{ad}_Y\mathrm{ad}_{Y'})=2N^2\ip Y{Y'}$, since the inner product is $-N^{-1}\mathrm{Re}\,\mathrm{tr}(YY')$. So $\ip{\mathfrak c}{(\mathrm{ad}_X^2\otimes1\otimes1)\mathfrak c}=2N^2\,\mathrm{tr}(\mathrm{ad}_X^2)=-4N^4$.
+
+The invariance of~$\mathfrak c$ gives $(\mathrm{ad}_X\otimes1\otimes1+1\otimes\mathrm{ad}_X\otimes1+1\otimes1\otimes\mathrm{ad}_X)\mathfrak c=0$. Applying $\mathrm{ad}_X\otimes1\otimes1$ and pairing with~$\mathfrak c$, we find that the two products with one factor $\mathrm{ad}_X$ in the slot~$0$ and one in another slot add up to $4N^4$. They are equal, by the exchange of the slots $1$ and~$2$, under which $\mathfrak c$ changes sign. So each is $2N^4$. The same holds for every pair of slots, by the symmetry of~$\mathfrak c$.
+\end{proof}
+
+\emph{Reduction to the unit sphere.} Let $\varrho>0$. Under the dilation $x\mapsto\varrho x$, $R\mapsto\varrho R$, with $\mathfrak z$ replaced by $\varrho^{-2}\mathfrak z$, the lines of~\eqref{e.integrand} are multiplied by~$\varrho^{-2}$, the ghost lines by~$\varrho^{-3}$, and $D^{(1)}$ and~$D^{(2)}$ by~$\varrho^{-1}$, while $\varsigma$ and the functions~$\chi^{\langle q\rangle}$ are unchanged.
+
+Each graph is therefore multiplied by~$\varrho^{-8}$, and its coefficient of~$t^2$ by~$\varrho^{-4}$. So $\mathfrak A_R(\varrho x)=\varrho^{-4}\mathfrak A_{R/\varrho}(x)$ for $|x|=1$.
+
+At a point~$x$ with $|x|=1$ we write $\varsigma$ and~$\chi^{\langle q\rangle}$ for the values of these functions at~$x$. Near~$x$, with $v=|y|^2-1$ and up to $O(v^3)$,
+\begin{equation*}
+|y|^{-2}=1-v+v^2\,,\qquad\varsigma(y)=\varsigma+\frac v2-\frac{v^2}4\,,\qquad\chi_R(y)-\chi_R(x)=\chi^{\langle1\rangle}v+\frac{\chi^{\langle2\rangle}}2\,v^2\,,
+\end{equation*}
+and $R^{-2}\chi'(|y|^2/R^2)=\chi^{\langle1\rangle}+\chi^{\langle2\rangle}v+\nf12\chi^{\langle3\rangle}v^2$. At most two derivatives act on a line, so these expansions determine $\mathfrak A_R(x)$, which is a polynomial in~$\varsigma$, in the numbers~$\chi^{\langle q\rangle}$ and in the components of~$x$.
+
+In every line the power of~$\mathfrak z$ is at least the number of factors~$\Omega$, including those in~$x^\perp$ and in $\mathfrak q=2|x^\perp|^2-|x|^2$. So $\mathfrak A_R(x)$ is a complete contraction of copies of $x$, $\Omega$ and the identity matrix, of degree at most two in~$\Omega$.
+
+Such a contraction is a product of factors $x^\top\Omega^nx$ and $\mathrm{tr}\,\Omega^n$, and with $n\le2$ these are $|x|^2$, $x^\top\Omega x=0$, $x^\top\Omega^2x=-|x^\perp|^2$, $\mathrm{tr}\,\Omega=0$ and $\mathrm{tr}\,\Omega^2=-2$.
+
+Hence $\mathfrak A_R(x)$ is an affine function of~$|x^\perp|^2$. The mean of $|x^\perp|^2$ on the unit sphere is~$\nf12$, so the mean of~$\mathfrak A_R$ there is the mean of its values at~$e_1$ and at~$e_3$.
+
+\emph{The table.} We number the cubic terms by the word $\sigma(0)\sigma(1)\sigma(2)$ of the permutation in~\eqref{e.vgraph}. For each~$\sigma$, and for the ghost graph, let $\mathfrak m$ be the unchanged graph at a point of the unit sphere, and $\mathfrak m^\chi$ the sum of the graphs with one varied line, as in~\eqref{e.integrand}. Both are computed with the lines multiplied by~$4\pi^2$ and divided by~$4N^4$, with Lemma~\ref{l.colour} and the mixed derivative
+\begin{equation*}
+D^{(1)}_iD^{(2)}_{i'}=-\partial_i\partial_{i'}+\frac{\mathfrak z}2\big(\Omega_{ii'}-x^\perp_{i'}\partial_i+x^\perp_i\partial_{i'}\big)+\frac{\mathfrak z^2}4\,x^\perp_ix^\perp_{i'}\,.
+\end{equation*}
+The table lists the values at $e_1$ and~$e_3$ of~$\mathfrak m$ and of the coefficients~$\mathfrak m^\chi_q$ of~$\chi^{\langle q\rangle}$ in~$\mathfrak m^\chi$. The two words $120$ and~$201$ have the same values, and both are counted in the sum over the seven graphs.
+\begin{equation*}
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{cccccc}
+\hline
+\text{graph}&\text{point}&\mathfrak m&\mathfrak m^\chi_1&\mathfrak m^\chi_2&\mathfrak m^\chi_3\\
+\hline
+\text{ghost}&e_1&-\nf1{24}\varsigma-\nf{15}{32}&6\varsigma+\nf{13}6&2\varsigma+\nf12&0\\
+&e_3&\nf1{24}\varsigma+\nf1{96}&\nf16&0&0\\[0.35em]
+012&e_1&4\varsigma&6\varsigma+\nf{20}3&10\varsigma+\nf{13}6&2\varsigma+\nf16\\
+&e_3&2\varsigma+\nf43&6\varsigma+\nf{16}3&2\varsigma+\nf{11}6&\nf16\\[0.35em]
+021&e_1&\varsigma^2-\nf32\varsigma-\nf12&-4\varsigma-\nf{83}{12}&-10\varsigma-\nf{67}{24}&-2\varsigma-\nf16\\
+&e_3&-\varsigma^2-\nf32\varsigma-\nf23&-6\varsigma-\nf{31}{12}&-2\varsigma-\nf{29}{24}&-\nf16\\[0.35em]
+102&e_1&\nf1{24}\varsigma+\nf{15}{32}&4\varsigma+\nf{25}{12}&2\varsigma+\nf56&0\\
+&e_3&-\nf1{24}\varsigma-\nf1{96}&2\varsigma+\nf{23}{12}&\nf13&0\\[0.35em]
+120\text{ and }201&e_1&-\nf{25}{24}\varsigma-\nf7{32}&-\varsigma-\nf7{12}&\nf23&0\\
+&e_3&\nf1{24}\varsigma+\nf1{96}&\varsigma+\nf1{12}&-\nf13&0\\[0.35em]
+210&e_1&\nf{13}6\varsigma+\nf{17}{24}&\nf13&-\nf53&0\\
+&e_3&\nf{11}6\varsigma-\nf78&-\nf13&\nf13&0\\
+\hline
+\text{sum}&e_1&\varsigma^2+\nf{31}{12}\varsigma-\nf{11}{48}&10\varsigma+\nf{19}6&4\varsigma+\nf38&0\\
+&e_3&-\varsigma^2+\nf{29}{12}\varsigma-\nf3{16}&4\varsigma+\nf{14}3&\nf58&0\\[0.35em]
+\text{mean}&&\nf52\varsigma-\nf5{24}&7\varsigma+\nf{47}{12}&2\varsigma+\nf12&0\\
+\hline
+\end{array}
+\end{equation*}
+
+The rows are computed from the following data. At $|x|=1$ let $w=\nf1{64}|x|^2+\nf1{48}\mathfrak q\varsigma$, so that $4\pi^2\mathring{\mathcal S}_R=|x|^{-2}-\mathfrak z^2w$. In the order of the powers $\mathfrak z^0,\mathfrak z^1,\mathfrak z^2$, the coefficients of the lines at~$x$, multiplied by~$4\pi^2$, are
+\begin{gather*}
+\mathring{\mathcal N}_R^*:\ \Big(-2x,\,-\frac12x^\perp,\,-\partial w\Big)\,,\qquad\mathring{\mathcal N}_R:\ \Big(2x,\,-\frac12x^\perp,\,\partial w\Big)\,,\\
+\mathring{\mathcal G}_R:\ \Big(I,\,-\varsigma\Omega,\,-wI+\Big(\frac\varsigma4-\frac16\Big)\Omega^2+\frac{x^\perp(x^\perp)^\top}{12}\Big)\,,\\
+(\mathring{\mathcal N}^\chi)^*,\ \mathring{\mathcal N}^\chi:\ \Big(0,\,\big(6\chi^{\langle1\rangle}+2\chi^{\langle2\rangle}\big)x^\perp,\,\pm\frac12\chi^{\langle1\rangle}|x^\perp|^2x\Big)\,,\\
+\mathring{\mathcal G}^\chi:\ \Big(0,\,\chi^{\langle1\rangle}\big(x(x^\perp)^\top-x^\perp x^\top\big),\,-\frac{\chi^{\langle1\rangle}}{12}\,xx^\top\Big)\,,
+\end{gather*}
+where the sign~$+$ belongs to the adjoint. For the cubic rows the lines are differentiated before $y=x$ is set, with the expansions above.
+
+\emph{The ghost graph.} Lemma~\ref{l.colour} gives the unchanged graph $2w-2x\cdot\partial w-\nf{19}{48}|x^\perp|^2$ and the sum of the varied graphs
+\begin{equation*}
+\frac12\,|x^\perp|^2\Big(4\chi^{\langle1\rangle}+\chi^{\langle2\rangle}+4\big(3\chi^{\langle1\rangle}+\chi^{\langle2\rangle}\big)\varsigma\Big)+\frac16\,\chi^{\langle1\rangle}\,.
+\end{equation*}
+At~$e_1$ we have $\mathfrak q=1$, $w=\nf1{64}+\nf1{48}\varsigma$ and $x\cdot\partial w=\nf5{96}+\nf1{24}\varsigma$, and at~$e_3$ we have $\mathfrak q=-1$, $w=\nf1{64}-\nf1{48}\varsigma$ and $x\cdot\partial w=\nf1{96}-\nf1{24}\varsigma$. This gives the first two rows.
+
+\emph{The unchanged graph $210$.} In~\eqref{e.vgraph} the sign is~$-1$, and the three lines are $D^{(1)}_i(\mathring{\mathcal G}_R)_{jj'}$, $(\mathring{\mathcal G}_R)_{ii'}$ and $D^{(2)}_{i'}(\mathring{\mathcal G}_R)_{jj'}$. Let $\mathring{\mathcal G}_{(2)}$ be the coefficient of~$\mathfrak z^2$ of $4\pi^2\mathring{\mathcal G}_R$. Since $\partial_i\varsigma=x_i$ and $\partial_i|x|^{-2}=-2x_i$ at $|x|=1$, the coefficients of the first and of the third line, as matrices in $j$ and~$j'$, are
+\begin{gather*}
+\Big(-2x_iI\,,\,-x_i\Omega-\frac12x^\perp_iI\,,\,\partial_i\mathring{\mathcal G}_{(2)}+\frac\varsigma2\,x^\perp_i\Omega\Big)\,,\\
+\Big(2x_{i'}I\,,\,x_{i'}\Omega-\frac12x^\perp_{i'}I\,,\,-\partial_{i'}\mathring{\mathcal G}_{(2)}+\frac\varsigma2\,x^\perp_{i'}\Omega\Big)\,.
+\end{gather*}
+The sums over $j$ and~$j'$ are inner products of matrices, for which $\ip II=4$, $\ip\Omega\Omega=2$ and $\ip I\Omega=0$. With $x\cdot x^\perp=0$, the six terms of Lemma~\ref{l.colour}, summed over $i$ and~$i'$, are in this order
+\begin{equation*}
+-2x\cdot\partial\,\mathrm{tr}\,\mathring{\mathcal G}_{(2)}\,,\quad16\,x^\top\mathring{\mathcal G}_{(2)}x\,,\quad-2x\cdot\partial\,\mathrm{tr}\,\mathring{\mathcal G}_{(2)}\,,\quad2\varsigma|x^\perp|^2\,,\quad-1+\frac12|x^\perp|^2\,,\quad2\varsigma|x^\perp|^2\,.
+\end{equation*}
+The graph is half of their sum. Here $x^\top\mathring{\mathcal G}_{(2)}x=-w-(\nf14\varsigma-\nf16)|x^\perp|^2$ and $x\cdot\partial\,\mathrm{tr}\,\mathring{\mathcal G}_{(2)}=-4x\cdot\partial w-\varsigma+\nf16+\nf16|x^\perp|^2$. With the values of~$w$ and $x\cdot\partial w$ above we obtain $\nf{13}6\varsigma+\nf{17}{24}$ at~$e_1$ and $\nf{11}6\varsigma-\nf78$ at~$e_3$, as in the table.
+
+\emph{The other cubic graphs.} Each is a sum of $4^4$ products of this kind. We evaluated them in exact rational arithmetic with the computer algebra system SymPy. The program \texttt{two-loop-table.py}, which is part of the source of this paper, uses only~\eqref{e.continuum}, \eqref{e.rdot}, \eqref{e.insert}, \eqref{e.vgraph}, \eqref{e.ggraph}, \eqref{e.integrand} and Lemma~\ref{l.colour}, and it prints the table.
+
+\emph{The radial integral.} By the definition~\eqref{e.integrand}, the mean of $(4\pi^2)^3(4N^4)^{-1}\mathfrak A_R$ over the unit sphere is given by the last row of the table. It is the sum of the entries~$\mathfrak m^\chi_q$ times~$\chi^{\langle q\rangle}$, minus $2\chi^{\langle1\rangle}$ times the entry~$\mathfrak m$, that is,
+\begin{equation*}
+\chi^{\langle1\rangle}\Big(2\varsigma+\frac{13}3\Big)+\chi^{\langle2\rangle}\Big(2\varsigma+\frac12\Big)\,.
+\end{equation*}
+
+By the dilation, at radius~$\varrho$ the mean of $(4\pi^2)^3(4N^4)^{-1}\varrho^4\mathfrak A_R$ is the same expression with $\varsigma=\log(\varrho/R)$ and the values of~$\chi^{\langle q\rangle}$ at radius~$\varrho$. The unit sphere has the area~$2\pi^2$, and $\varrho^{-4}\varrho^3\dd\varrho=\dd\varsigma$. As functions of~$\varsigma$, $\dd\chi_R/\dd\varsigma=2\chi^{\langle1\rangle}$ and $\dd\chi^{\langle1\rangle}/\dd\varsigma=2\chi^{\langle1\rangle}+2\chi^{\langle2\rangle}$. So $\int\chi^{\langle1\rangle}\dd\varsigma=-\nf12$, $\int\chi^{\langle2\rangle}\dd\varsigma=\nf12$, and an integration by parts gives $\int\varsigma\chi^{\langle2\rangle}\dd\varsigma=\nf14-\int\varsigma\chi^{\langle1\rangle}\dd\varsigma$. Hence
+\begin{equation*}
+\int_{-\infty}^\infty\Big(\chi^{\langle1\rangle}\Big(2\varsigma+\frac{13}3\Big)+\chi^{\langle2\rangle}\Big(2\varsigma+\frac12\Big)\Big)\dd\varsigma=\frac12-\frac{13}6+\frac14=-\frac{17}{12}\,,
+\end{equation*}
+whatever the function~$\chi$, and
+\begin{equation*}
+\int_{\R^4}\mathfrak A_R(x)\,\dd x=2\pi^2\cdot\frac{4N^4}{(4\pi^2)^3}\cdot\Big(-\frac{17}{12}\Big)=-\frac{17N^4}{96\pi^4}\,.
+\end{equation*}
+
+\begin{proof}[Proof of Proposition~\ref{p.twoloop}]
+Let $\mathcal E_R$ be the energy~\eqref{e.energy}. The first identity is~\eqref{e.endpoints}. By Lemma~\ref{l.annulus} and the last display,
+\begin{equation*}
+R\,\frac{\dd\mathcal E_R}{\dd R}=2\,[t^2]\,\partial_{\log R}\mathcal F_R=-\frac{17N^4}{48\pi^4}+O\big(R^{-1}(\log R)^3\big)\,,
+\end{equation*}
+and the error is $O(R^{-\nf12})$. Moreover $\nf{51}{121}\kappa^2=\nf{51}{121}\cdot\nf{121N^4}{144\pi^4}=\nf{17N^4}{48\pi^4}$. The last statement of the proposition follows from the first two, as shown after its statement.
+\end{proof}

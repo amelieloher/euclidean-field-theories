@@ -1,0 +1,698 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Euclidean field theories"
+  description: >-
+    Lean 4 / Mathlib formalizations of eight papers on five random fields, which are included as PDFs: the four-dimensional
+    φ⁴ model, the long-range φ⁴ model just below its critical dimension, the two-dimensional O(n) model (two papers),
+    four-dimensional lattice Yang–Mills theory, and the two-dimensional KPZ equation (three papers). For each field
+    the papers follow the strength of the interaction over all lengths on which it stays small, and they compute
+    correlations, exponents, correlation lengths or relaxation times from it. Each of the five libraries can be
+    built separately.
+  authors: ["Scott Armstrong", "Amélie Loher"]
+  responsible_maintainers: ["Scott Armstrong", "Amélie Loher"]
+  license: "Apache-2.0"
+  affiliations:
+    - >-
+      Scott Armstrong: CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of
+      Mathematics, Computing, and Data Science, New York University
+    - "Amélie Loher: All Souls College, University of Oxford"
+
+classification:
+  arxiv: ["math-ph", "math.PR", "math.AP"]
+  msc2020: ["82B28", "81T17", "81T25", "82B20", "82C28", "60K37", "60H17", "35B27"]
+
+sources:
+  - title: "The four-dimensional φ⁴ model at weak coupling"
+    authors: ["Scott Armstrong", "Amélie Loher"]
+    type: "article"
+    location: >-
+      phi44/paper/phi44.pdf: Theorems A to E, Propositions 1.1 and 1.3, Corollary 1.2, and the numbered results
+      of Sections 2 to 14
+    relationship: "formalizes"
+    note: "The folder phi44/lean/docs has the correspondence with the paper and the list of differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+  - title: "The long-range φ⁴ model just below its critical dimension"
+    authors: ["Scott Armstrong", "Amélie Loher"]
+    type: "article"
+    location: "phi44ep/paper/phi44eps.pdf: Theorems A to H and A.1, and the numbered results of all sections"
+    relationship: "formalizes"
+    note: "The folder phi44ep/lean/docs has the correspondence with the paper and the list of differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+  - title: "The two-dimensional O(n) model: running stiffness, mobility and mass"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      sigma-model/paper-stiffness/on-model-stiffness-mobility-mass.pdf: Theorems A to G, and the numbered results
+      of all sections
+    relationship: "formalizes"
+    note: "The folder sigma-model/lean/docs has the correspondence with the paper and the list of differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+  - title: "The relaxation time of the two-dimensional O(n) model"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      sigma-model/paper-relaxation/on-model-relaxation-time.pdf: Theorems A to C, and the numbered results of all
+      sections
+    relationship: "formalizes"
+    note: "The folder sigma-model/lean/docs has the correspondence with the paper and the list of differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+  - title: "The weak-coupling renormalization flow of four-dimensional lattice Yang–Mills theory"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      yang-mills/paper/weak-coupling-flow.pdf: Theorems A to F, Corollary 1.1, the two axioms, and the numbered
+      results of all sections except Lemma 13.2
+    relationship: "formalizes"
+    note: "The folder yang-mills/lean/docs has the correspondence with the paper and the list of differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+  - title: "Weak coupling for the KPZ equation in two space dimensions"
+    authors: ["Scott Armstrong", "Amélie Loher"]
+    type: "article"
+    location: "kpz-2d/paper-weak/KPZ-weak.pdf: Theorems A and B, and the numbered results of all sections"
+    relationship: "formalizes"
+    note: "The folder kpz-2d/lean/docs has the correspondence with the paper and the list of differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+  - title: "Strong coupling for the KPZ equation in two space dimensions"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      kpz-2d/paper-strong/KPZ-strong.pdf: Theorems A to C, Corollaries 1.3, 5.22 and 7.3, and the numbered results
+      of all sections except Remark 5.23
+    relationship: "formalizes"
+    note: "The folder kpz-2d/lean/docs has the correspondence with the paper and the list of differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+  - title: "Weak and strong coupling for the critical two-dimensional stochastic heat flow"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      kpz-2d/paper-shf/KPZ-SHF.pdf: Theorems A to F, and the numbered results of all sections except Remark 5.4
+    relationship: "formalizes"
+    note: "The folder kpz-2d/lean/docs has the correspondence with the paper and the list of differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/yang-mills-group/OpenAI-YM-20261028"
+    relationship: "builds-on"
+    note: >-
+      The bridge of the Yang–Mills library takes the construction of the measures and of the block averages from
+      this repository. It is a dependency.
+  - id: "https://github.com/scottnarmstrong/Critical2DKPZ"
+    relationship: "adapts"
+    note: >-
+      The proof of Ehrhard's inequality and the theory of random measures in the KPZ library. It is not a dependency.
+  - id: "https://github.com/scottnarmstrong/CoarseGraining"
+    relationship: "builds-on"
+    note: "A dependency of the library for the O(n) model."
+  - id: "https://github.com/scottnarmstrong/MarkovProcess"
+    relationship: "builds-on"
+    note: "A dependency of the library for the O(n) model."
+
+status:
+  scope: >-
+    Complete. The main theorems of the eight papers are proved, and so are the other numbered results, with the
+    exceptions which the pages of differences list. Not formalized are one sentence of Lemma A.2 of the long-range
+    φ⁴ paper, Lemma 13.2 of the Yang–Mills paper, which is an example, and three remarks and one closing sentence
+    of the KPZ papers. A few auxiliary results of the KPZ papers are weaker than in print. The third KPZ paper concerns
+    a flow which is unique by a theorem of Tsai. This theorem is not formalized. The results are proved for every
+    limit point of the mollified equation, and the assertions which need uniqueness have it as an explicit hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Phi44.Proofs.criticalTwoPoint"
+      file: "phi44/lean/Phi44/Proofs/Closed/ProofsCriticalTwoPoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44.Proofs.susceptibilityAsymptotics"
+      file: "phi44/lean/Phi44/Proofs/Closed/ProofsSusceptibilityAsymptotics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44.Proofs.blockCouplingFlow"
+      file: "phi44/lean/Phi44/Proofs/Closed/ProofsBlockCouplingFlow.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44.Proofs.gaussianCouplingBound"
+      file: "phi44/lean/Phi44/Proofs/Closed/ProofsGaussianCouplingBound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44.Proofs.wassersteinFreeField"
+      file: "phi44/lean/Phi44/Proofs/Closed/ProofsWassersteinFreeField.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44.Proofs.equilibriumDynamics"
+      file: "phi44/lean/Phi44/Proofs/Closed/ProofsEquilibriumDynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44/lean/Comparator/Dynamics/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44.Proofs.finiteLengthStiffnessMobility"
+      file: "phi44/lean/Phi44/Proofs/Closed/ProofsFiniteLengthStiffnessMobility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44/lean/Comparator/Dynamics/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44.Proofs.approxGaussianIBP"
+      file: "phi44/lean/Phi44/Proofs/Closed/ProofsApproxGaussianIBP.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44/lean/Comparator/Dynamics/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.criticalPoint"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremA/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.criticalTwoPoint"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremB/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.fixedPoint"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremC/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.scalingLimit"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremD/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.criticalExponents"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremE/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Static/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.criticalDynamics"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremF/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Dynamics/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.dynamicExponentExists"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremG/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Dynamics/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.dynamicExponentValue"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremH/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Dynamics/comparator.json"
+      literature_dependencies: []
+    - declaration: "Phi44Eps.Proofs.heatBathExponents"
+      file: "phi44ep/lean/Phi44Eps/Proofs/Main/TheoremA1/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "phi44ep/lean/Comparator/Dynamics/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremA.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Main/Closed/TheoremA.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Stiffness/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremB.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Main/Closed/TheoremB.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Stiffness/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremB.lightProof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Main/Closed/TheoremBLight.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Stiffness/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremC.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Main/Closed/TheoremC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Stiffness/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremD.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Main/Closed/TheoremD.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Stiffness/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremE.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Main/Closed/TheoremE.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Stiffness/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremF.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Main/Closed/TheoremF.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Stiffness/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremG.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Main/Closed/TheoremG.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Stiffness/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremGap.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Gap/Assembled/Closed/TheoremGap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Relaxation/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremRange.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Range/Assembled/Closed/TheoremRange.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Relaxation/comparator.json"
+      literature_dependencies: []
+    - declaration: "SigmaModel.TheoremTime.proof"
+      file: "sigma-model/lean/SigmaModel/Proofs/Range/Assembled/Closed/TheoremTime.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "sigma-model/lean/Comparator/Relaxation/comparator.json"
+      literature_dependencies: []
+    - declaration: "YMFlowBridge.theoremA"
+      file: "yang-mills/bridge/YMFlowBridge/TheoremA.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "yang-mills/comparator/Comparator/TheoremA/comparator.json"
+      literature_dependencies: []
+    - declaration: "YMFlowChallenge.main"
+      file: "yang-mills/comparator/Comparator/Main/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "yang-mills/comparator/Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "YMFlowBridge.theoremM1"
+      file: "yang-mills/bridge/YMFlowBridge/TheoremM1.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "yang-mills/comparator/Comparator/TheoremM1/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.Weak.theoremA"
+      file: "kpz-2d/lean/KPZ/Frozen/Weak/TheoremA.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/Weak/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.Weak.theoremB"
+      file: "kpz-2d/lean/KPZ/Frozen/Weak/TheoremB.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/Weak/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.Strong.theoremA"
+      file: "kpz-2d/lean/KPZ/Frozen/Strong/TheoremA.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/Strong/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.Strong.theoremB"
+      file: "kpz-2d/lean/KPZ/Frozen/Strong/TheoremB.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/Strong/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.Strong.allScales"
+      file: "kpz-2d/lean/KPZ/Frozen/Strong/AllScales.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/Strong/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.Strong.theoremC"
+      file: "kpz-2d/lean/KPZ/Frozen/Strong/TheoremC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/Strong/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.Strong.negativeVelocity"
+      file: "kpz-2d/lean/KPZ/Frozen/Strong/NegativeVelocity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/Strong/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.Strong.boxPlane"
+      file: "kpz-2d/lean/KPZ/Frozen/Strong/BoxPlane.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/Strong/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.theoremA"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremA.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHF/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.stationary_partRegularity"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremARegularity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHF/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.theoremB"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremB.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHF/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.theoremC"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFFluct/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.tsai_sizeFunction"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremCSizeFunction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFFluct/comparator.json"
+      literature_dependencies:
+        - statement: >-
+            Any two limit points of the mollified equation with the same parameter have the same finite-dimensional
+            laws. It is an explicit hypothesis of the theorem.
+          source: "L.-C. Tsai, Stochastic heat flow by moments, arXiv:2410.14657"
+    - declaration: "KPZ.SHF.theoremD"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremD.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFFluct/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.theoremD_partExchange"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremDExchange.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFFluct/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.tsai_exchange"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremDExchangeTsai.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFFluct/comparator.json"
+      literature_dependencies:
+        - statement: >-
+            Any two limit points of the mollified equation with the same parameter have the same finite-dimensional
+            laws. It is an explicit hypothesis of the theorem.
+          source: "L.-C. Tsai, Stochastic heat flow by moments, arXiv:2410.14657"
+    - declaration: "KPZ.SHF.tsai_mollifierIndependence"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremDMollifier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFFluct/comparator.json"
+      literature_dependencies:
+        - statement: >-
+            Any two limit points of the mollified equation with the same parameter have the same finite-dimensional
+            laws. It is an explicit hypothesis of the theorem.
+          source: "L.-C. Tsai, Stochastic heat flow by moments, arXiv:2410.14657"
+    - declaration: "KPZ.SHF.theoremE_partLimit"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremELimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFPolymer/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.theoremE"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremE.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFPolymer/comparator.json"
+      literature_dependencies: []
+    - declaration: "KPZ.SHF.theoremF"
+      file: "kpz-2d/lean/KPZ/Frozen/SHF/TheoremF.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "kpz-2d/lean/KPZChallenges/SHFPolymer/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.3-astra", "claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-5"]
+      framework: "Codex and Claude Code, directed by the authors of the repository."
+      tool_setup: >-
+        Lean 4 and Mathlib. The numbered statements of the papers were first stated in Lean and compared with the
+        text, and they were kept fixed while the proofs were developed.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+  notes: >-
+    The Lean code was written by the listed models. Some background files are adapted from earlier formalizations.
+    Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    Each library has a page docs/differences.md, which compares the main theorems with the printed ones. It describes
+    changes of hypotheses, conclusions and constants, and what is left out. The most important difference is described
+    under status: the third KPZ paper.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    Lean checks each proof against its formal statement. The statements were compared with the papers by AI agents
+    who had not written them.
+
+alignment:
+  namespace: "Phi44, Phi44Eps, SigmaModel, YMFlow, YMFlowBridge, KPZ"
+  correspondence_table: >-
+    phi44/lean/docs/correspondence.md; phi44ep/lean/docs/correspondence.md; sigma-model/lean/docs/correspondence.md;
+    yang-mills/lean/docs/correspondence.md; kpz-2d/lean/docs/correspondence-weak.md; kpz-2d/lean/docs/correspondence-strong.md;
+    kpz-2d/lean/docs/correspondence-shf.md
+  statements:
+    - source: "φ⁴ in dimension four, Theorem A (critical point and two-point function)"
+      lean: "Phi44.Proofs.criticalTwoPoint"
+      module: "Phi44.Proofs.Closed.ProofsCriticalTwoPoint"
+      status: "proved"
+    - source: "φ⁴ in dimension four, Proposition 1.1 (susceptibility)"
+      lean: "Phi44.Proofs.susceptibilityAsymptotics"
+      module: "Phi44.Proofs.Closed.ProofsSusceptibilityAsymptotics"
+      status: "proved"
+    - source: "φ⁴ in dimension four, Theorem B (the coupling at a scale)"
+      lean: "Phi44.Proofs.blockCouplingFlow"
+      module: "Phi44.Proofs.Closed.ProofsBlockCouplingFlow"
+      status: "proved"
+    - source: "φ⁴ in dimension four, Theorem C (coupling with a free field)"
+      lean: "Phi44.Proofs.gaussianCouplingBound"
+      module: "Phi44.Proofs.Closed.ProofsGaussianCouplingBound"
+      status: "proved"
+    - source: "φ⁴ in dimension four, Corollary 1.2 (distance to the free field)"
+      lean: "Phi44.Proofs.wassersteinFreeField"
+      module: "Phi44.Proofs.Closed.ProofsWassersteinFreeField"
+      status: "proved"
+    - source: "φ⁴ in dimension four, Theorem D (dynamics)"
+      lean: "Phi44.Proofs.equilibriumDynamics"
+      module: "Phi44.Proofs.Closed.ProofsEquilibriumDynamics"
+      status: "proved"
+    - source: "φ⁴ in dimension four, Proposition 1.3 (stiffness and mobility at a finite length)"
+      lean: "Phi44.Proofs.finiteLengthStiffnessMobility"
+      module: "Phi44.Proofs.Closed.ProofsFiniteLengthStiffnessMobility"
+      status: "proved"
+    - source: "φ⁴ in dimension four, Theorem E (nearly Gaussian integration by parts)"
+      lean: "Phi44.Proofs.approxGaussianIBP"
+      module: "Phi44.Proofs.Closed.ProofsApproxGaussianIBP"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem A (the running coupling)"
+      lean: "Phi44Eps.Proofs.criticalPoint"
+      module: "Phi44Eps.Proofs.Main.TheoremA.Main"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem B (two-point function)"
+      lean: "Phi44Eps.Proofs.criticalTwoPoint"
+      module: "Phi44Eps.Proofs.Main.TheoremB.Main"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem C (the fixed point)"
+      lean: "Phi44Eps.Proofs.fixedPoint"
+      module: "Phi44Eps.Proofs.Main.TheoremC.Main"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem D (the scaling limit)"
+      lean: "Phi44Eps.Proofs.scalingLimit"
+      module: "Phi44Eps.Proofs.Main.TheoremD.Main"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem E (critical exponents)"
+      lean: "Phi44Eps.Proofs.criticalExponents"
+      module: "Phi44Eps.Proofs.Main.TheoremE.Main"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem F (the critical dynamics exists)"
+      lean: "Phi44Eps.Proofs.criticalDynamics"
+      module: "Phi44Eps.Proofs.Main.TheoremF.Main"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem G (the dynamic exponent exists)"
+      lean: "Phi44Eps.Proofs.dynamicExponentExists"
+      module: "Phi44Eps.Proofs.Main.TheoremG.Main"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem H (the dynamic exponent to second order)"
+      lean: "Phi44Eps.Proofs.dynamicExponentValue"
+      module: "Phi44Eps.Proofs.Main.TheoremH.Main"
+      status: "proved"
+    - source: "Long-range φ⁴, Theorem A.1 (heat-bath dynamics of Ising spins)"
+      lean: "Phi44Eps.Proofs.heatBathExponents"
+      module: "Phi44Eps.Proofs.Main.TheoremA1.Main"
+      status: "proved"
+    - source: "O(n) model, first paper, Theorem A (mass and pressure)"
+      lean: "SigmaModel.TheoremA.proof"
+      module: "SigmaModel.Proofs.Main.Closed.TheoremA"
+      status: "proved"
+    - source: "O(n) model, first paper, Theorem B (stiffness)"
+      lean: "SigmaModel.TheoremB.proof"
+      module: "SigmaModel.Proofs.Main.Closed.TheoremB"
+      status: "proved"
+    - source: "O(n) model, first paper, Theorem B in a simpler form"
+      lean: "SigmaModel.TheoremB.lightProof"
+      module: "SigmaModel.Proofs.Main.Closed.TheoremBLight"
+      status: "proved"
+    - source: "O(n) model, first paper, Theorem C (the cost of a rotation)"
+      lean: "SigmaModel.TheoremC.proof"
+      module: "SigmaModel.Proofs.Main.Closed.TheoremC"
+      status: "proved"
+    - source: "O(n) model, first paper, Theorem D (mobility)"
+      lean: "SigmaModel.TheoremD.proof"
+      module: "SigmaModel.Proofs.Main.Closed.TheoremD"
+      status: "proved"
+    - source: "O(n) model, first paper, Theorem E (slow observables)"
+      lean: "SigmaModel.TheoremE.proof"
+      module: "SigmaModel.Proofs.Main.Closed.TheoremE"
+      status: "proved"
+    - source: "O(n) model, first paper, Theorem F (correlations of the spins)"
+      lean: "SigmaModel.TheoremF.proof"
+      module: "SigmaModel.Proofs.Main.Closed.TheoremF"
+      status: "proved"
+    - source: "O(n) model, first paper, Theorem G (the field below the correlation length)"
+      lean: "SigmaModel.TheoremG.proof"
+      module: "SigmaModel.Proofs.Main.Closed.TheoremG"
+      status: "proved"
+    - source: "O(n) model, second paper, Theorem A (the relaxation time)"
+      lean: "SigmaModel.TheoremGap.proof"
+      module: "SigmaModel.Proofs.Gap.Assembled.Closed.TheoremGap"
+      status: "proved"
+    - source: "O(n) model, second paper, Theorem B (the range of the operator)"
+      lean: "SigmaModel.TheoremRange.proof"
+      module: "SigmaModel.Proofs.Range.Assembled.Closed.TheoremRange"
+      status: "proved"
+    - source: "O(n) model, second paper, Theorem C (correlations of a spin in time)"
+      lean: "SigmaModel.TheoremTime.proof"
+      module: "SigmaModel.Proofs.Range.Assembled.Closed.TheoremTime"
+      status: "proved"
+    - source: "Yang–Mills, Theorem A (the correlation length)"
+      lean: "YMFlowBridge.theoremA"
+      module: "YMFlowBridge.TheoremA"
+      status: "proved"
+    - source: "Yang–Mills, Theorems A to F and Corollaries 1.1 and 4.8, with the existence of the construction"
+      lean: "YMFlowChallenge.main"
+      module: "Comparator.Main.Solution"
+      status: "proved"
+    - source: >-
+        Yang–Mills, a lower bound for the correlation length which is weaker than Theorem A and not in the paper
+      lean: "YMFlowBridge.theoremM1"
+      module: "YMFlowBridge.TheoremM1"
+      status: "proved"
+    - source: "KPZ, first paper, Theorem A (the flow of the coupling)"
+      lean: "KPZ.Weak.theoremA"
+      module: "KPZ.Frozen.Weak.TheoremA"
+      status: "proved"
+    - source: "KPZ, first paper, Theorem B (the coupling read from the dynamics)"
+      lean: "KPZ.Weak.theoremB"
+      module: "KPZ.Frozen.Weak.TheoremB"
+      status: "proved"
+    - source: "KPZ, second paper, Theorem A (growth of the fluctuations)"
+      lean: "KPZ.Strong.theoremA"
+      module: "KPZ.Frozen.Strong.TheoremA"
+      status: "proved"
+    - source: "KPZ, second paper, Theorem B (the coupling at large scales)"
+      lean: "KPZ.Strong.theoremB"
+      module: "KPZ.Frozen.Strong.TheoremB"
+      status: "proved"
+    - source: "KPZ, second paper, Corollary 1.3 (the coupling at all scales)"
+      lean: "KPZ.Strong.allScales"
+      module: "KPZ.Frozen.Strong.AllScales"
+      status: "proved"
+    - source: "KPZ, second paper, Theorem C (strong limits)"
+      lean: "KPZ.Strong.theoremC"
+      module: "KPZ.Frozen.Strong.TheoremC"
+      status: "proved"
+    - source: "KPZ, second paper, Corollary 5.22 (the velocity)"
+      lean: "KPZ.Strong.negativeVelocity"
+      module: "KPZ.Frozen.Strong.NegativeVelocity"
+      status: "proved"
+    - source: "KPZ, second paper, Corollary 7.3 (all ends at once)"
+      lean: "KPZ.Strong.boxPlane"
+      module: "KPZ.Frozen.Strong.BoxPlane"
+      status: "proved"
+    - source: "KPZ, third paper, Theorem A (a stationary measure)"
+      lean: "KPZ.SHF.theoremA"
+      module: "KPZ.Frozen.SHF.TheoremA"
+      status: "proved"
+      note: "The joint convergence holds along a further subsequence."
+    - source: "KPZ, third paper, Theorem A, last sentence (regularity)"
+      lean: "KPZ.SHF.stationary_partRegularity"
+      module: "KPZ.Frozen.SHF.TheoremARegularity"
+      status: "proved"
+    - source: "KPZ, third paper, Theorem B (the coupling at every radius)"
+      lean: "KPZ.SHF.theoremB"
+      module: "KPZ.Frozen.SHF.TheoremB"
+      status: "proved"
+    - source: "KPZ, third paper, Theorem C (fluctuations)"
+      lean: "KPZ.SHF.theoremC"
+      module: "KPZ.Frozen.SHF.TheoremC"
+      status: "proved"
+    - source: "KPZ, third paper, Theorem C(a) (the size is a function of the parameter)"
+      lean: "KPZ.SHF.tsai_sizeFunction"
+      module: "KPZ.Frozen.SHF.TheoremCSizeFunction"
+      status: "proved"
+      note: "With the uniqueness in law of the flow as an explicit hypothesis."
+    - source: "KPZ, third paper, Theorem D (free energy)"
+      lean: "KPZ.SHF.theoremD"
+      module: "KPZ.Frozen.SHF.TheoremD"
+      status: "proved"
+    - source: "KPZ, third paper, Theorem D (exchange of limits along a sequence)"
+      lean: "KPZ.SHF.theoremD_partExchange"
+      module: "KPZ.Frozen.SHF.TheoremDExchange"
+      status: "proved"
+    - source: "KPZ, third paper, Theorem D (exchange of limits)"
+      lean: "KPZ.SHF.tsai_exchange"
+      module: "KPZ.Frozen.SHF.TheoremDExchangeTsai"
+      status: "proved"
+      note: "With the uniqueness in law of the flow as an explicit hypothesis."
+    - source: "KPZ, third paper, Theorem D (independence of the mollifier)"
+      lean: "KPZ.SHF.tsai_mollifierIndependence"
+      module: "KPZ.Frozen.SHF.TheoremDMollifier"
+      status: "proved"
+      note: "With the uniqueness in law of the flow as an explicit hypothesis."
+    - source: "KPZ, third paper, Theorem E(a) (convergence of the polymers)"
+      lean: "KPZ.SHF.theoremE_partLimit"
+      module: "KPZ.Frozen.SHF.TheoremELimit"
+      status: "proved"
+      note: "Along sequences for which the kernels converge to the given limit point."
+    - source: "KPZ, third paper, Theorem E(b) to (d) (the polymer)"
+      lean: "KPZ.SHF.theoremE"
+      module: "KPZ.Frozen.SHF.TheoremE"
+      status: "proved"
+    - source: "KPZ, third paper, Theorem F (limits at large times)"
+      lean: "KPZ.SHF.theoremF"
+      module: "KPZ.Frozen.SHF.TheoremF"
+      status: "proved"
+      note: >-
+        The strong limit belongs to a class which is a little larger than in the second paper. The closing sentence
+        is left out.
+
+acknowledgements: "Built on Lean 4 and Mathlib."

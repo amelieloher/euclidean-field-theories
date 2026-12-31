@@ -1,0 +1,30 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=flush center,text=ink,minimum height=1.35cm,text width=4.6cm,inner xsep=5pt,font=\small,fill=white},
+  op/.style={box,fill=orange!12,draw=orange},thm/.style={box,fill=blue!10,draw=blue},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[box,dashed] (Q) at (7,0) {\textbf{Block averages}\\of a gauge field,\\from OpenAI's construction};
+\node[box] (G) at (0,-2.3) {\textbf{The free field}\\its form has a limit,\\its coefficient does not run};
+\node[op] (E) at (7,-2.3) {\textbf{The exact step}\\the new coefficients are\\a mean and a least energy};
+\node[box] (R) at (14,-2.3) {\textbf{Rough places}\\reflection positivity makes\\large plaquettes rare};
+\node[box] (C) at (0,-4.9) {\textbf{Two coefficients}\\$\frac{11N^2}{12\pi^2}$ and $\frac{51}{121}$};
+\node[op] (O) at (7,-4.9) {\textbf{One step, near flat fields}\\solve the equation for the\\free field, bound the rest};
+\node[box] (D) at (14,-4.9) {\textbf{Damping}\\the remainder shrinks\\over many steps};
+\node[box] (F) at (7,-7.4) {\textbf{All steps}\\up to the length $R_e$, with\\errors that can be summed};
+\node[thm] (B) at (0,-9.9) {\textbf{Theorems B, C, F}\\the running coupling,\\local observables};
+\node[thm] (A) at (7,-9.9) {\textbf{Theorem A}\\the correlation length};
+\node[op,fill=blue!10] (T) at (14,-9.9) {\textbf{Theorems D, E}\\the operator in a cube};
+\draw[ar] (Q)--(E);\draw[ar] (Q)-|(G);\draw[ar] (Q)-|(R);\draw[ar] (G)--(C);\draw[ar] (G)--(O);\draw[ar] (E)--(O);\draw[ar] (R)--(O);\draw[ar] (C)--(F);\draw[ar] (O)--(F);\draw[ar] (D)--(F);
+\draw[ar] ([yshift=2mm]O.east)--([yshift=2mm]D.west);\draw[ar] ([yshift=-2mm]D.west)--([yshift=-2mm]O.east);
+\draw[ar] (F)--(B);\draw[ar] (F)--(A);\draw[ar] (F)--(T);
+\end{tikzpicture}
+\end{document}

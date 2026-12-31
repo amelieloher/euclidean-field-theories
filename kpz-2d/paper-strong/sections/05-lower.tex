@@ -1,0 +1,864 @@
+\section{Why the fluctuations grow}\label{s.lower}
+
+In this section we prove the lower bound of Theorem~\ref{t.A}. We work on the plane, in units of~$R_*$, with $0<v\leq V$ and $\eps=e^{-2\pi/v}<1$, so that~\eqref{e.window} holds with $V'=\max(V,1)$; Section~\ref{s.lower.signal} also allows a torus. Constants $C,c>0$ depend only on $V$ and~$\rho$, and on the parameters named in each statement. We use the height $H_{s,t}(x,y)=\log K_{s,t}(x,y)$, the gain $G_{s,t}(x,y)=H_{s,t}(x,y)-\log p_{t-s}(y-x)$ of~\eqref{e.G}, $G_t=G_{0,t}(0,0)$, and the size $A(t)=1+\Var[G_t]^{\nf12}$ of Definition~\ref{d.size}.
+
+\begin{proposition}[The size grows]\label{p.lower}
+There are $\delta\in(0,\nf1{100})$ and $c>0$ such that
+\[
+A(T)\geq c\Bigl(\frac TS\Bigr)^\delta A(S)\qquad\text{for all real }T\geq S\geq2\,.
+\]
+\end{proposition}
+
+If the fluctuations grew too slowly, we could change where a long path crosses a short interval, gaining a multiple of the size inside the interval and losing a small fraction of it outside. This would contradict the mean height of the long path. Lemmas~\ref{l.deficit}, \ref{l.box.upper} and~\ref{l.signal} are used again in later sections.
+
+\subsection{The cost of fixed ends, and the plan}\label{s.lower.plan}
+
+\paragraph{The velocity and the cost of fixed ends.} Joining two intervals at a point drawn from the bridge makes the mean gain nearly superadditive, $\E[G_{s+t}]\geq\E[G_s]+\E[G_t]-C$ (Lemma~\ref{l.deficit}). So the velocity $\gamma=\lim_{t\to\infty}\E[G_t]/t$ exists, $-C\leq\gamma\leq0$ (once the fluctuations are known to grow, $\gamma\leq-c$, Corollary~\ref{c.negative}), and we call $D(t)=\gamma t-\E[G_t]$ ($t\geq2$) the \emph{cost of fixed ends}. We control the fluctuations and this error in the mean together, by $\hat A(t)=\max\{A(t),1+D(t)\}$; $\hat A^*(t)$ is the largest value of~$\hat A$ at the integers in $[4,t]$. A piece of a long path, which chooses where it crosses the piece, gains the velocity: if $Y$ is the path of $H_{0,N}(0,0)$ and $k$ is uniform on the integers of a long range in $[\nf N8,\nf{7N}8]$, then
+\[
+\E_*\bigl[H_{k,k+t}(Y_k,Y_{k+t})\bigr]=\gamma t+O\Bigl(\log N+\frac tN\bigl(\hat A^*(N)+\log N\bigr)\Bigr)
+\]
+(Lemma~\ref{l.sampled}). Consecutive pieces share the height of the path, and the average over~$k$ cancels their contributions except near the ends of the range.
+
+\paragraph{The plan.} Suppose that $\hat A$ does not grow like a power of the time. Then it is flat on a long range of times: there are integers $a<s$, a number~$b$ and a length~$\ell$, as large as we wish, with
+\begin{equation}\label{e.lower.flat}
+b\leq\hat A(s)\,,\qquad \hat A(j)<256\,b\quad(j\in\Z,\ 4\leq j<se^\ell)\,,\qquad \hat A(a)\leq\frac b{16}\,,\qquad \log\frac sa\leq0.55\,\ell+4\,,
+\end{equation}
+together with $\ell+\log N\leq\theta b$ for a small~$\theta$ and a condition on the information that the noise carries about the path (Definition~\ref{d.level}, Lemma~\ref{l.levels}). We show that such a range is impossible. Let $\bar s=\lfloor se^{0.9\ell}\rfloor$, let $Y$ be the path of $H_{0,N}(0,0)$ for a very long time~$N$, and let $k$ be uniform on the integers in $[\nf N3,\nf N2]$. We look at the piece $[k,k+s]$ and at its neighbours $[k-\bar s,k]$ and $[k+s,k+s+\bar s]$. There are four claims.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Concentration} (Lemma~\ref{l.concentration}). $\Var[G_s]^{\nf12}\leq Cb/\sqrt\ell$, which is small compared with~$b$. Then $A(s)<b\leq\hat A(s)$, so that $\hat A(s)=1+D(s)$ and $\E[G_s]\leq\gamma s-b+1$.
+\item \emph{A piece of a long path gains the velocity} (Lemma~\ref{l.sampled}): $\E_*[H_{k,k+s}(Y_k,Y_{k+s})]\leq\gamma s+C\theta b$.
+\item \emph{One attempt} (Lemma~\ref{l.trial}). If $x,y$ lie in one square of side $\sqrt{sb}/16$, then $\P[H_{k,k+s}(x,y)\geq\gamma s+0.085\,b]\geq e^{-0.88\,\ell}$, already for the paths that stay in the disk of radius $2\ell\sqrt{sb}$ about~$x$.
+\item \emph{Room for many attempts} (Lemma~\ref{l.room}). Let $H^{\rm out}_*$ be the sum of the heights of the path~$Y$ on the four pieces outside $[k,k+s]$, and $H^{\rm out}(x,y)$ the largest such sum for a path that crosses the piece from~$x$ to~$y$. There are $n=\lfloor e^{0.89\,\ell}\rfloor$ pairs $(x_j,y_j)$, far apart from each other and functions of~$k$ and of the noise outside $[k,k+s]$, such that $\E[\min_{j\leq n}H^{\rm out}(x_j,y_j)]\geq\E_*[H^{\rm out}_*]-0.01\,b$.
+\end{enumerate}
+\emph{The contradiction} (Lemma~\ref{l.nolevel}). Cutting the long path at its positions at the four times $k-\bar s,k,k+s,k+s+\bar s$, we find $\E[H_{0,N}(0,0)]\leq\E_*[H^{\rm out}_*]+\gamma s+C\theta b$ with~(2). On the other hand we can join through the best of the pairs $(x_j,y_j)$. Given~$k$ and the noise outside $[k,k+s]$, the pairs are fixed and the attempts use the noise of disjoint regions, so they are independent. Since $0.89>0.88$, at least one of them succeeds, except with probability $\exp(-\frac12e^{0.01\,\ell})$. By~(3) and~(4), $\E[H_{0,N}(0,0)]\geq\E_*[H^{\rm out}_*]-0.01\,b+\gamma s+0.08\,b-C$, a contradiction for small~$\theta$ and large~$b$.
+
+\paragraph{The exponents.} The number of attempts is a ratio of areas: in the mean square the path moves at most $C\sqrt{\bar sb}$ during a neighbour and $C\sqrt{sb}$ during the piece, and $\bar s/s\approx e^{0.9\,\ell}$; this is where the dimension enters. One attempt translates the noise of a piece of a long path so that its rounded ends move to given points, and attaches two intervals of length~$a$, at the mean cost $2D(a)\leq b/8$. The translation depends on the noise it translates, so it changes the law of the noise, at a relative entropy at most the information that the noise carries about the rounded ends, $\log(s/a)+C\leq0.55\,\ell+C$. The concave normal score $q(z)=\mathcal N^{-1}(\P[G_s\leq z])$ then extrapolates from the median $\leq\gamma s-0.999\,b$ and the level $\gamma s-0.13\,b$ to $\gamma s+0.09\,b$ (Lemma~\ref{l.trial}).
+
+\paragraph{Flat ranges.} If $\hat A$ grows from~$t_0$ to $t_0T$ at most by the factor~$T^\delta$, it first passes the values $16^ib_0$ at times $t_0\leq t_1\leq\dots$, which may coincide, at most $\delta\log T$ of them below $M\approx t_0T^{0.99}$. With $S_i=\log(t_i/t_{i-1})$ and $L_i=\log(t_{i+2}/t_i)$ we have $\sum_iS_i\leq0.99\log T$ and $\sum_iL_i\geq(1.98-o(1))\log T$, so, since $0.99/0.55<1.98$, the ranges $[t_i,t_{i+2}]$ with $S_i\leq0.55\,L_i$ have a total logarithmic length of order $\log T$. The noise cannot forecast the path (Lemma~\ref{l.forecast}), so it carries at most $(10\,\delta+o(1))\log T$ of information about the position of the path at the finest mesh, and one of the ranges receives at most $\theta\ell$ of it (Lemma~\ref{l.levels}). Table~\ref{t.lower.numbers} lists the numbers of the plan.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lp{0.78\textwidth}@{}}
+\toprule
+number & origin\\
+\midrule
+$16$ & ratio of the values $16^ib_0$ passed by~$\hat A$; it gives $\hat A(a)\leq b/16$, so that two attachments cost $2D(a)\leq b/8$\\
+$256=16^2$ & $\hat A<256\,b$ up to $se^\ell$, the second passage after~$s$; the constant of flatness in Lemma~\ref{l.concentration}\\
+$513=2\cdot256+1$ & the level $\gamma s+513\,b$ that a flat range makes rare (Lemma~\ref{l.concentration})\\
+$\nf1{32}$ & concentration at the scale $\bar s$ uses $\alpha=\ell/32$, and $0.9+\nf3{32}<1$\\
+$0.9$ & length $\bar s=\lfloor se^{0.9\,\ell}\rfloor$ of the neighbours; room for $e^{0.9\,\ell}/\ell^4$ attempts\\
+$0.89$ & number $e^{0.89\,\ell}$ of attempts: less than $0.9$ so that they fit, more than $0.88$ so that one succeeds\\
+$0.88$ & probability $e^{-0.88\,\ell}$ of one attempt, from $1.26^2\cdot0.551<0.88$\\
+$0.55$ & entropy cost $\log(s/a)+C\leq0.55\,\ell+C'$; more than $\nf12$ so that flat ranges exist ($0.99/0.55<1.98$), small enough for $1.26^2\cdot0.551<0.88$\\
+$0.13$, $0.09$, $1.26$ & the level $\gamma s-0.13\,b$ is reached with probability $e^{-0.551\,\ell}$, the level $\gamma s+0.09\,b$ by extrapolation; $(0.999+0.09)/(0.999-0.13)<1.26$\\
+$0.085$, $0.08$, $0.01$ & gain of one attempt; the same after averaging over failures; loss of the outer pieces in Lemma~\ref{l.room}\\
+$\nf1{16}$, $\nf1{256}$ & the ends of an attempt lie in a square of side $\sqrt{sb}/16$, so $-\log p_s(y-x)\leq\log(2\pi s)+b/256$, and $b/256<(0.09-0.085)\,b$\\
+\bottomrule
+\end{tabular}
+\caption{The numbers in the proof of Proposition~\ref{p.lower}.}\label{t.lower.numbers}
+\end{table}
+
+\subsection{Joining and cutting; the mean}\label{s.lower.join}
+
+\paragraph{The kernel of an interval and the kernels of its pieces.} Let $n\geq1$, let $s=r_0<r_1<\dots<r_{n+1}=t$ be times with $r_j-r_{j-1}\geq2$ for $1\leq j\leq n+1$, which we call cut times, let $x,y\in\R^2$, and write $z_0=x_0=x$, $z_{n+1}=x_{n+1}=y$. The kernels $K_{r_{j-1},r_j}$ of the pieces have the noise switched off within the time one of each cut time. Let $\mathcal R$ be the noise during $\bigcup_j[r_{j-1}+1,r_j-1]$, and $\Xi=e^{G_{s,t}(x,y)}/\E[e^{G_{s,t}(x,y)}\,|\,\mathcal R]$ the factor by which the noise near the cut times changes the kernel. Lemma~\ref{l.cuts} gives
+\begin{equation}\label{e.lower.compose}
+e^{H_{s,t}(x,y)}=\Xi\int_{(\R^2)^n}\prod_{j=1}^{n+1}e^{H_{r_{j-1},r_j}(z_{j-1},z_j)}\,dz_1\cdots dz_n\,,
+\end{equation}
+with $\E[|\log\Xi|]\leq Cn$ and $\P[|\log\Xi|>z]\leq Cne^{-z/n}$ for $z\geq0$. Indeed, Lemma~\ref{l.cuts} states the identity with $e^G$ in place of~$e^H$ and with the density $q_0$ of $(X_{r_1},\dots,X_{r_n})$ under the bridge inserted, and $p_{t-s}(y-x)\,q_0(z)$ is the product of the heat kernels $p_{r_j-r_{j-1}}(z_j-z_{j-1})$. Four consequences are used throughout the section.
+\begin{itemize}
+\item \emph{Free join.} Written with the bridge density, \eqref{e.lower.compose} says that $e^{G_{s,t}(x,y)}/\Xi$ is the mean under the bridge of $\exp\sum_jG_{r_{j-1},r_j}(X_{r_{j-1}},X_{r_j})$. By Jensen's inequality
+\begin{equation}\label{e.lower.freejoin}
+G_{s,t}(x,y)\geq\E^{x,y}_{s,t}\Bigl[\sum_{j=1}^{n+1}G_{r_{j-1},r_j}(X_{r_{j-1}},X_{r_j})\Bigr]+\log\Xi\,.
+\end{equation}
+\item \emph{Spread join.} For a probability density~$q$ on $(\R^2)^n$, Jensen's inequality in~\eqref{e.lower.compose} gives
+\begin{equation}\label{e.lower.jensen}
+H_{s,t}(x,y)\geq\int q(z)\Bigl(\sum_{j=1}^{n+1}H_{r_{j-1},r_j}(z_{j-1},z_j)-\log q(z)\Bigr)dz+\log\Xi\,.
+\end{equation}
+For uniform~$q$ on a set~$\mathcal S$, $-\int q\log q=\log|\mathcal S|$; for a large set it compensates for small heat kernels.
+\item \emph{Join at points.} By~\eqref{e.join}, with the same~$\Xi$ for all positions,
+\[
+H_{s,t}(x,y)\geq\sum_{j=1}^{n+1}H_{r_{j-1},r_j}(x_{j-1},x_j)-\frac n6+\log\Xi\qquad\text{for all }x_1,\dots,x_n\in\R^2\,.
+\]
+\item \emph{Cut.} Let $Y$ be the path of $H_{s,t}(x,y)$, and $q$ a probability density on $(\R^2)^n$ that depends only on~$\mathcal R$. By~\eqref{e.cut}, with $\Lambda=H_{s,t}(x,y)-\sum_jH_{r_{j-1},r_j}(Y_{r_{j-1}},Y_{r_j})$,
+\[
+\E_*\bigl[q(Y_{r_1},\dots,Y_{r_n})\,e^{\Lambda}\bigr]=1\,.
+\]
+For the bridge density $q=q_0$ the free parts cancel: the same holds with $G$ in place of~$H$ and $q=1$.
+\end{itemize}
+
+\paragraph{Convexity.} By~\eqref{e.convex}, for $t-s\geq2$,
+\begin{equation}\label{e.lower.convex}
+(x,y)\longmapsto G_{s,t}(x,y)+\tfrac12\bigl(|x|^2+|y|^2\bigr)\quad\text{is convex.}
+\end{equation}
+A consequence: if $Q,Q'$ are closed unit squares with centres $e,e'$, then $G_{s,t}(x,y)+\frac12(|x-e|^2+|y-e'|^2)$ differs from~\eqref{e.lower.convex} by an affine function and is convex as well, and so
+\begin{equation}\label{e.lower.square}
+\max_{x\in Q,\,y\in Q'}G_{s,t}(x,y)\leq\max\bigl\{G_{s,t}(x,y):x,y\text{ vertices of }Q,Q'\bigr\}+1\,.
+\end{equation}
+
+\paragraph{All ends at once.} For $t\geq2$ there is a random variable $\Theta\geq0$ with $\E[e^\Theta]\leq C$ such that
+\begin{equation}\label{e.lower.vertices}
+G_{0,t}(x,y)\leq\E[G_t]+C\,A(t)\bigl(\Theta+\log(2+|x|+|y|)\bigr)\qquad\text{for all }x,y\in\R^2\,.
+\end{equation}
+Indeed, let $c$ be the constant of the exponential moment in Lemma~\ref{l.tails}, and
+\[
+e^\Theta=1+\sum_{x,y\in\Z^2}(2+|x|+|y|)^{-5}\exp\Bigl(c\,\frac{G_{0,t}(x,y)-\E[G_t]}{A(t)}\Bigr)\,.
+\]
+Each $G_{0,t}(x,y)$ has the law of~$G_t$, so $\E[e^\Theta]\leq1+C\sum_{x,y}(2+|x|+|y|)^{-5}\leq C$. At lattice points the bound~\eqref{e.lower.vertices} holds by construction, and~\eqref{e.lower.square} extends it to all points, since $1\leq A(t)$.
+
+\begin{lemma}[The mean]\label{l.deficit}
+For real $s,t\geq2$, $\E[G_{s+t}]\geq\E[G_s]+\E[G_t]-C$. Hence the limit $\gamma=\lim_{t\to\infty}\frac1t\E[G_t]$ exists, $-C\leq\gamma\leq0$, and the cost of fixed ends $D(t)=\gamma t-\E[G_t]$ satisfies
+\[
+-C\leq D(t)\leq Ct^{\nf35}\,,\qquad D(s+t)\leq D(s)+D(t)+C\,.
+\]
+With $\hat A(t)=\max\{A(t),1+D(t)\}$ also $\hat A(s+t)\leq C\bigl(\hat A(s)+\hat A(t)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+We join two intervals at a point chosen by the bridge, which gives the lower bound, and cut at the point chosen by the path, which gives the upper bound on~$D$.
+
+\emph{Step 1: $\E[G_{s+t}]\geq\E[G_s]+\E[G_t]-C$.} By the free join~\eqref{e.lower.freejoin} with the one cut time~$s$,
+\[
+G_{s+t}\geq\E^{0,0}_{0,s+t}\bigl[G_{0,s}(0,X_s)+G_{s,s+t}(X_s,0)\bigr]+\log\Xi\,.
+\]
+For each fixed~$z$ the gains $G_{0,s}(0,z)$ and $G_{s,s+t}(z,0)$ have the laws of $G_s$ and~$G_t$. We take the mean, exchange it with the mean over the bridge, and use $\E[|\log\Xi|]\leq C$.
+
+\emph{Step 2: the velocity.} By Step~1, $a(t)=\E[G_t]-C$ is superadditive on $[2,\infty)$, and $-Ct\leq a(t)\leq0$ by Lemma~\ref{l.rough}. For $u\geq2$ and $t=mu+r$ with an integer~$m$ and $2\leq r<u+2$, $a(t)\geq m\,a(u)-C(u+2)$. So $a(t)/t$ converges to $\gamma=\sup_{u\geq2}a(u)/u\in[-C,0]$. In particular $\gamma u\geq\E[G_u]-C$ for every~$u$, which is $D(u)\geq-C$, and Step~1 is the inequality $D(s+t)\leq D(s)+D(t)+C$.
+
+\emph{Step 3: $D(t)\leq Ct^{\nf35}$.} Let $Y$ be the path of~$G_{2t}$. The cut at the time~$t$ with the bridge density, and Jensen's inequality, give $\E[G_{2t}]\leq\E_*[G_{0,t}(0,Y_t)+G_{t,2t}(Y_t,0)]$, where the positive part on the right is integrable by what follows. By~\eqref{e.lower.vertices} for both pieces, and since $\E_*[|Y_t|^2]\leq CtA(2t)\leq Ct^{\nf32}$ by Lemmas~\ref{l.paths} and~\ref{l.rough},
+\[
+\E[G_{2t}]\leq2\E[G_t]+C\,A(t)\log(2+t)\,,\quad\text{that is,}\quad 2D(t)-D(2t)\leq C\,A(t)\log(2+t)\leq Ct^{\nf35}\,,
+\]
+since $A(t)\leq C\sqrt t$ by Lemma~\ref{l.rough}. Since $D(u)/u\to0$ as $u\to\infty$ by the definition of~$\gamma$, the telescoping sum
+\[
+D(t)=\sum_{j\geq0}2^{-j-1}\bigl(2D(2^jt)-D(2^{j+1}t)\bigr)\leq C\sum_{j\geq0}2^{-j-1}(2^jt)^{\nf35}\leq Ct^{\nf35}
+\]
+gives the claim.
+
+\emph{Step 4: $\hat A(s+t)\leq C(\hat A(s)+\hat A(t))$.} By the free join of Step~1, the negative part of $G_{s+t}-\gamma(s+t)$ is at most
+\[
+\E^{0,0}_{0,s+t}\Bigl[\bigl(G_{0,s}(0,X_s)-\gamma s\bigr)_-+\bigl(G_{s,s+t}(X_s,0)-\gamma t\bigr)_-\Bigr]+|\log\Xi|\,.
+\]
+For fixed~$z$, $\E[(G_{0,s}(0,z)-\gamma s)_-]\leq\E[|G_s-\gamma s|]\leq|D(s)|+A(s)\leq C\hat A(s)$, and the same holds for the second piece. Since $\E[G_{s+t}-\gamma(s+t)]=-D(s+t)\leq C$, the positive part has at most the mean of the negative part plus~$C$, and $\E[|G_{s+t}-\gamma(s+t)|]\leq C(\hat A(s)+\hat A(t))$. The left side bounds $D(s+t)$, and by the second inequality of Lemma~\ref{l.tails} it bounds $A(s+t)\leq C(1+2\E[|G_{s+t}-\gamma(s+t)|])$ as well.
+\end{proof}
+
+\begin{lemma}[Boxes, from above]\label{l.box.upper}
+Let $t\geq4$ and $B\geq1$ with $\hat A(t)+\log t\leq C_0B$, and let $U_1,U_2\subset\R^2$ be closed squares of side at most $\sqrt{tB}$. Then, with $C,c>0$ depending on~$C_0$,
+\[
+\P\Bigl[\max_{x\in U_1,\,y\in U_2}G_{0,t}(x,y)>\gamma t+zB\Bigr]\leq Ce^{-cz}\qquad(z\geq0)\,.
+\]
+\end{lemma}
+
+\begin{proof}
+We place the interval in the middle of an interval three times as long. The outer thirds have ends that do not depend on their noise, so they gain about $\gamma t$ each, while the whole interval gains at most about $3\gamma t$. Let $M$ be the maximum of the gain $G_{t,2t}(x,y)$ of the middle third over $x\in U_1$, $y\in U_2$. We show that for $u\geq0$
+\begin{equation}\label{e.lower.threefold}
+\frac78\,\P\bigl[M>\gamma t+CB+2u\bigr]\leq\P\bigl[G_{3t}\geq3\gamma t+u\bigr]+Ce^{-u/2}\,.
+\end{equation}
+By the invariance under tilts we may assume that both squares are centred at the origin, so that $|x|^2,|y|^2\leq tB/2$ on them. Choose $(x,y)$ at which~$M$ is attained, as a function of the noise during $[t,2t]$. The join at the points $x,y$ gives
+\[
+G_{3t}\geq G_{0,t}(0,x)+M+G_{2t,3t}(y,0)+\log\frac{p_t(x)\,p_t(y-x)\,p_t(y)}{p_{3t}(0)}-\frac13+\log\Xi\,.
+\]
+The free factor is at least $ct^{-2}e^{-3B/2}$, since $|x|^2+|y-x|^2+|y|^2\leq3tB$, and its logarithm is at least $-CB$ because $\log t\leq C_0B$. Given the noise during $[t,2t]$, the points $x,y$ are fixed, and the outer gains $G_{0,t}(0,x)$ and $G_{2t,3t}(y,0)$ have the law of~$G_t$. Their mean is $\gamma t-D(t)\geq\gamma t-C_0B$ and their standard deviation at most $C_0B$, so by Chebyshev's inequality both exceed $\gamma t-5C_0B$ with conditional probability at least~$\nf78$. If moreover $M>\gamma t+CB+2u$ with a large~$C$, then the three gains in the join add up to more than $3\gamma t+2u+CB-10C_0B$, which beats the free factor, and so either $\log\Xi<-u$, which has probability at most $Ce^{-u/2}$ by~\eqref{e.lower.compose}, or $G_{3t}\geq3\gamma t+u$. This proves~\eqref{e.lower.threefold}.
+
+To conclude, $\E[G_{3t}]=3\gamma t-D(3t)\leq3\gamma t+C$, and $A(3t)\leq\hat A(3t)\leq C\hat A(t)\leq CB$ by Lemma~\ref{l.deficit}. The exponential moment of Lemma~\ref{l.tails} bounds the right side of~\eqref{e.lower.threefold} by $Ce^{-cu/B}$. With $u=zB$ this gives $\P[M>\gamma t+(C+2z)B]\leq Ce^{-cz}$, and $M$ has the law of the maximum in the lemma. The claim follows after a change of the constants. We use~\eqref{e.lower.threefold} once more in Section~\ref{s.lower.room}, where $G_{3t}$ is much more concentrated than Lemma~\ref{l.tails} says.
+\end{proof}
+
+\subsection{Tails and relative entropy}\label{s.lower.tails}
+
+\paragraph{Normal scores.} Let $\mathcal N$ be the standard normal distribution function and $\bar{\mathcal N}=1-\mathcal N$. The \emph{normal score} of~$X$ is the function~$q$ with
+\[
+\P[X\leq z]=\mathcal N\bigl(q(z)\bigr)\qquad(z\in\R)\,.
+\]
+By Lemma~\ref{l.tails}, the normal score of a gain $G_{s,t}(x,y)$ with $t-s>2$, and of a maximum of finitely many such gains with deterministic ends plus constants, is finite and concave. If $q$ is finite and concave and $a$ is the slope of a supporting line of~$q$ at the median~$m$, then
+\[
+\P[X\leq m-u]\leq\bar{\mathcal N}(au)\leq\P[X>m+u]\qquad(u\geq0)\,.
+\]
+We use three bounds on the Gaussian tail. The first is $\bar{\mathcal N}(u)\leq e^{-u^2/2}$ for $u\geq0$. The other two follow from $\bar{\mathcal N}(u)\geq\frac u{1+u^2}\,\frac{e^{-u^2/2}}{\sqrt{2\pi}}$ for $u>0$:
+\begin{equation}\label{e.lower.gauss}
+\bar{\mathcal N}(u)\geq\frac{e^{-u^2/2}}{6u}\quad(u\geq1)\,,\qquad \bar{\mathcal N}(u)\geq e^{-u^2}\quad(u\geq2)\,,\qquad \bar{\mathcal N}(u)\geq e^{-4-u^2}\quad(u\geq0)\,.
+\end{equation}
+(For the second, $\frac u{1+u^2}\,\frac{e^{u^2/2}}{\sqrt{2\pi}}$ increases for $u\geq1$ and exceeds one at $u=2$; the third follows from the second and $\bar{\mathcal N}(u)\geq\bar{\mathcal N}(2)$ for $u\leq2$.)
+
+\begin{lemma}[Normal scores]\label{l.quantile}
+Let $X$ be a real random variable whose normal score~$q$ is finite and concave on~$\R$, and let $m$ be its median.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $m\leq x<y\leq z$, $0<p<1$ and $\P[X>y]\geq p$, then $\P[X>z]\geq\bar{\mathcal N}\bigl(\mathcal N^{-1}(1-p)\,\frac{z-x}{y-x}\bigr)$.
+\item If $B>0$, $Q\geq4$ and $\P[X>m+B]\leq e^{-Q}$, then $\P[X\leq m-zB]\leq e^{-Qz^2/2}$ for $z\geq0$, and $\P[X>m+zB]\leq e^{-Qz^2/2}$ for $0\leq z\leq1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A concave function lies below each of its secants outside the interval of the secant, and above it inside. Since $q$ is finite and concave it is continuous, so $X$ has no atoms and $q(m)=0$.
+
+(a) The secant of~$q$ from~$x$ to~$y$, extended to~$z$, gives
+\[
+q(z)\leq q(x)+\bigl(q(y)-q(x)\bigr)\frac{z-x}{y-x}\leq q(y)\,\frac{z-x}{y-x}\,,
+\]
+because $q(x)\geq q(m)=0$ and $\frac{z-x}{y-x}\geq1$. Moreover $\bar{\mathcal N}(q(y))=\P[X>y]\geq p$ means $q(y)\leq\mathcal N^{-1}(1-p)$. Since $\P[X>z]=\bar{\mathcal N}(q(z))$ and $\bar{\mathcal N}$ decreases, the claim follows.
+
+(b) By~\eqref{e.lower.gauss}, $\bar{\mathcal N}(\sqrt Q)\geq e^{-Q}\geq\P[X>m+B]=\bar{\mathcal N}(q(m+B))$, so that $q(m+B)\geq\sqrt Q$. The secant from~$m$ to $m+B$ gives $q(m+zB)\geq z\sqrt Q$ for $0\leq z\leq1$ and $q(m-zB)\leq-z\sqrt Q$ for $z\geq0$. With $\mathcal N(-u)=\bar{\mathcal N}(u)\leq e^{-u^2/2}$ both bounds follow.
+\end{proof}
+
+\paragraph{Relative entropy.} For two laws $\P'$ and~$\P$ of the noise, the relative entropy is
+\[
+\mathrm{KL}(\P'\,\|\,\P)=\E'\Bigl[\log\frac{d\P'}{d\P}\Bigr]
+\]
+if $\P'$ has a density with respect to~$\P$, and $+\infty$ otherwise. It is nonnegative. If $\P'$ is $\P$ conditioned on an event~$E$, then $\mathrm{KL}(\P'\,\|\,\P)=\log(1/\P[E])$. The Donsker--Varadhan inequality~\cite[Section~1.4]{DupuisEllis} says that this is the worst case: for a random variable~$F$,
+\begin{equation}\label{e.lower.DV}
+\E'[F]\leq\mathrm{KL}(\P'\,\|\,\P)+\log\E\bigl[e^F\bigr]\,,\qquad \P'[E]\log\frac1{\P[E]}\leq\mathrm{KL}(\P'\,\|\,\P)+\log2\,.
+\end{equation}
+The second is the first for $F=\indc_E\log(1/\P[E])$, since then $\E[e^F]\leq2$. Relative entropy decreases under maps: if $F$ is a function of the noise, the law of~$F$ under~$\P'$ has relative entropy at most $\mathrm{KL}(\P'\,\|\,\P)$ with respect to its law under~$\P$~\cite[Chapter~2]{CoverThomas}.
+
+\begin{lemma}[Exponential tails]\label{l.exptail}
+Let $X$ be a real function of the noise with median~$m$, let $E$ be an independent exponential variable of mean one, and suppose that $f(z)=-\log\P[X+E\geq z]$ is convex.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\P'$ is a law of the noise with $\mathrm{KL}(\P'\,\|\,\P)\leq J$ and $\E'[|X|]<\infty$, then for $0<\lambda<1$ and $y<x\leq\E'[X]+1$
+\[
+\P[X\geq y]\geq\exp\Bigl(-\frac{J-\log(1-\lambda)}\lambda\Bigr)-e^{-(x-y)}\,.
+\]
+\item If $B>0$, $Q\geq4\log2$ and $\P[X>m+B]\leq e^{-Q}$, then $\P[X\geq m+z(B+Q)]\leq e^{-zQ/2}$ for $z\geq1$.
+\end{enumerate}
+\end{lemma}
+
+By Lemma~\ref{l.tails}, the gain $X=G_{s,t}(x,y)$ satisfies the assumption.
+
+\begin{proof}
+The idea is that $f(X+E)$ is an exponential variable of mean one under~$\P$, to which we apply~\eqref{e.lower.DV} with $F=\lambda f(X+E)$.
+
+(a) We adjoin $E$ to both laws, which does not change their relative entropy. Since $X+E$ has a continuous law, $\P[f(X+E)\geq u]=e^{-u}$ for $u\geq0$, so that $\log\E[e^{\lambda f(X+E)}]=-\log(1-\lambda)$. By Jensen's inequality for the convex function~$f$ and by~\eqref{e.lower.DV}, $\lambda f(\E'[X]+1)\leq\lambda\E'[f(X+E)]\leq J-\log(1-\lambda)$. Since $f$ is nondecreasing and $x\leq\E'[X]+1$, also $f(x)\leq(J-\log(1-\lambda))/\lambda$. Finally $e^{-f(x)}=\P[X+E\geq x]\leq\P[X\geq y]+\P[E\geq x-y]$.
+
+(b) We have $0\leq f(m)\leq\log2$, and $f(m+B+Q)\geq Q-\log2$ because $\P[X+E\geq m+B+Q]\leq\P[X>m+B]+\P[E\geq Q]\leq2e^{-Q}$. The secant of~$f$ from~$m$ to $m+B+Q$, extended, gives for $z\geq1$
+\[
+f\bigl(m+z(B+Q)\bigr)\geq f(m)+z\bigl(Q-\log2-f(m)\bigr)\geq z(Q-2\log2)\geq\frac{zQ}2\,,
+\]
+and $\P[X\geq m+z(B+Q)]\leq e^{-f(m+z(B+Q))}$.
+\end{proof}
+
+\subsection{Concentration on a flat range}\label{s.lower.concentration}
+
+\paragraph{Paths in a region.} For a closed set $U\subset\R^2$ and $t-s\geq2$ let
+\[
+e^{H^U_{s,t}(x,y)}=p_{t-s}(y-x)\,\E^{x,y}_{s,t}\Bigl[\indc\{X_r\in U\text{ for }s+1\leq r\leq t-1\}\exp\Bigl(\int_{s+1}^{t-1}dW_r(X_r)-\frac{w(0)}2(t-s-2)\Bigr)\Bigr]
+\]
+be the kernel~\eqref{e.FK} restricted to the paths that stay in~$U$ while the noise acts (with $\log0=-\infty$), and $G^U_{s,t}(x,y)=H^U_{s,t}(x,y)-\log p_{t-s}(y-x)$. For $U=\R^2$ these are $H_{s,t}(x,y)$ and $G_{s,t}(x,y)$. Then $H^U_{s,t}(x,y)\leq H_{s,t}(x,y)$, and by~\eqref{e.Y}, $1-e^{H^U_{s,t}(x,y)-H_{s,t}(x,y)}$ is the conditional probability, given the noise, that the path of $H_{s,t}(x,y)$ leaves~$U$ during $[s+1,t-1]$. Moreover $H^U_{s,t}(x,y)$ depends on the noise only through $W=\sqrt v\,\eta_\eps*\int\xi\,dt$ on~$U$, that is, on the white noise~$\xi$ within the distance $\nf\eps8<\nf18$ of~$U$. So restricted heights for closed sets at distance at least one from each other are independent.
+
+\begin{lemma}[Concentration]\label{l.concentration}
+There are $C,c,\alpha_0>0$ with the following property. Let $s\geq4$ be an integer, and $b,\alpha$ reals with $\alpha_0\leq\alpha\leq b/C$ such that $\hat A(j)\leq256\,b$ for all integers $4\leq j\leq s+2\lceil se^{3\alpha}\rceil$. Then
+\[
+\P\bigl[G_s>\gamma s+513\,b\bigr]\leq e^{-\alpha}\,,\qquad \P\bigl[|G_s-\operatorname{med}G_s|>zb\bigr]\leq2e^{-c\alpha\min\{z^2,z\}}\quad(z\geq0)\,,
+\]
+and in particular $\Var[G_s]^{\nf12}\leq Cb/\sqrt\alpha$.
+\end{lemma}
+
+\begin{proof}
+Let $h=\gamma s+513\,b$ (two outer pieces lose at most $256\,b$ each) and suppose that $\P[G_s>h]>e^{-\alpha}$. We let a path over the time $2u+s$, with $u=\lceil se^{3\alpha}\rceil$, spend the middle time~$s$ in the best of $e^{2\alpha}$ disjoint disks. Except with probability $p=\exp(-\frac14e^\alpha)$, some disk is successful at the restricted threshold $h-1$, and the outer pieces cost little, so that
+\[
+\E[G_{2u+s}]\geq\gamma(2u+s)+b-Cb\bigl(\sqrt p+e^{-\alpha/2}\bigr)-4\alpha-C\,.
+\]
+This contradicts $D(2u+s)\geq-C$.
+
+\emph{Step 1: the disks.} Let $d=16e^{\alpha/4}\sqrt{sb}$. The lattice $5d\,\Z^2$ has at least $\lceil e^{2\alpha}\rceil$ points within the distance $10de^\alpha$ of the origin. Around each of them we place the closed disk of radius~$2d$. The disks are at distance $d\geq1$ from each other. For a disk~$U$ with centre~$e$ let $P_U$ be the set of pairs $(x,y)$ with $|x-e|,|y-e|\leq\frac12\sqrt s$. The segment from~$x$ to~$y$ then stays at the distance $2d-\frac12\sqrt s\geq d$ from the boundary of~$U$.
+
+\emph{Step 2: each disk succeeds with probability at least $\frac14e^{-\alpha}$.} Let $(x,y)\in P_U$. A path from $(u,x)$ to $(u+s,y)$ that leaves~$U$ moves away from the segment by at least $d\geq e^{\alpha/4}\sqrt{sA(s)}$, since $A(s)\leq256\,b$. By Lemma~\ref{l.paths} this has probability at most $Ce^{-ce^{\alpha/2}}$, and by Markov's inequality $G^U_{u,u+s}(x,y)\leq G_{u,u+s}(x,y)-1$ with probability at most $2Ce^{-ce^{\alpha/2}}$. Since $G_{u,u+s}(x,y)$ has the law of~$G_s$, we get $\P[G^U_{u,u+s}(x,y)>h-1]\geq e^{-\alpha}-2Ce^{-ce^{\alpha/2}}\geq\frac12e^{-\alpha}$ for $\alpha\geq\alpha_0$. Call~$U$ \emph{successful} if $G^U_{u,u+s}>h-1$ on more than the fraction $\frac14e^{-\alpha}$ of the pairs in~$P_U$. (A single pair would cost a free value of order $\log s$, which need not be small compared with~$b$; the area of a set of pairs cancels it.) The fraction has mean at least $\frac12e^{-\alpha}$ and is at most one, so $U$ is successful with probability at least $\frac14e^{-\alpha}$. The disks are independent, so none of them is successful with probability at most $(1-\frac14e^{-\alpha})^{e^{2\alpha}}\leq p$.
+
+\emph{Step 3: the join.} Let $S$ be the set of pairs in~$P_U$ with $G^U_{u,u+s}>h-1$ for the first successful disk~$U$ in a fixed order, and $S=P_{U_1}$ for the first disk~$U_1$ if none is successful. Then $S$ depends only on the noise during $[u,u+s]$, its area is $|S|\geq\frac14e^{-\alpha}(\frac\pi4s)^2$, and on~$S$ we have $|x|,|y|\leq11de^\alpha$ and $|y-x|\leq\sqrt s$. The spread join~\eqref{e.lower.jensen} with the cut times $u,u+s$ and the uniform density on~$S$ gives
+\[
+G_{2u+s}\geq\frac1{|S|}\int_S\bigl(G_{0,u}(0,x)+G_{u,u+s}(x,y)+G_{u+s,2u+s}(y,0)+\phi(x,y)\bigr)\,dx\,dy+\log|S|+\log\Xi\,,
+\]
+with the free term $\phi(x,y)=\log(p_u(x)\,p_s(y-x)\,p_u(y)/p_{2u+s}(0))$. It costs little: since $d^2e^{2\alpha}/u\leq256\,be^{-\alpha/2}$ and $u\leq2se^{3\alpha}$,
+\[
+\log|S|+\phi(x,y)\geq\log\frac{e^{-\alpha}s^2}{Cus}-\frac{(11de^\alpha)^2}u-\frac12\geq-4\alpha-C-Cbe^{-\alpha/2}\,.
+\]
+
+\emph{Step 4: the contradiction.} We take the mean of the join. The set~$S$ is independent of the noise of the outer pieces, so each outer piece contributes $\E[G_u]=\gamma u-D(u)\geq\gamma u-256\,b$. The middle piece contributes at least $h-1$ if a disk is successful. Otherwise it falls short of $h-1$ by at most the mean over~$P_{U_1}$ of $(h-1-G_{u,u+s}(x,y))_+$. By the Cauchy--Schwarz inequality at each pair, this shortfall contributes at most $\sqrt p\,\|G_s-h\|_2\leq\sqrt p\,(A(s)+513\,b+|D(s)|)\leq Cb\sqrt p$ to the mean. With $\E[|\log\Xi|]\leq C$ we obtain the display at the beginning of the proof. For $\alpha\geq\alpha_0$ it gives $\E[G_{2u+s}]\geq\gamma(2u+s)+\frac34b-4\alpha-C$, and for $\alpha\leq b/16$ this is at least $\gamma(2u+s)+\frac b2-C$. Since $D(2u+s)\geq-C$ by Lemma~\ref{l.deficit}, we find $b\leq C$, which is false if $\alpha_0$ and the constant in $\alpha\leq b/C$ are large.
+
+\emph{Step 5: the tails.} Let $m=\operatorname{med}G_s$. By Chebyshev's inequality the median is at least $\E[G_s]-2A(s)\geq\gamma s-768\,b$, since $D(s)\leq256\,b$. With $B=1281\,b$ we have $m+B\geq h$, and so $\P[G_s>m+B]\leq e^{-\alpha}$. The normal score of~$G_s$ is concave (Lemma~\ref{l.tails}), and Lemma~\ref{l.quantile}(b) with $Q=\alpha$ bounds $\P[G_s\leq m-zB]$ for $z\geq0$, and $\P[G_s>m+zB]$ for $0\leq z\leq1$, by $e^{-\alpha z^2/2}$. Lemma~\ref{l.exptail}(b) with $Q=\alpha$ gives $\P[G_s\geq m+z(B+\alpha)]\leq e^{-z\alpha/2}$ for $z\geq1$, and between $m+B$ and $m+B+\alpha\leq m+1282\,b$ we use the bound~$e^{-\alpha}$. Together, $\P[|G_s-m|>zb]\leq2e^{-c\alpha\min\{z^2,z\}}$. Finally
+\[
+\Var[G_s]\leq\E\bigl[(G_s-m)^2\bigr]=2b^2\int_0^\infty z\,\P\bigl[|G_s-m|>zb\bigr]\,dz\leq\frac{Cb^2}\alpha\,.\qedhere
+\]
+\end{proof}
+
+\subsection{A piece of a long path}\label{s.lower.piece}
+
+\paragraph{Setting.} From now on $N\geq64$ is an integer, and $Y$ is the path of $H_{0,N}(0,0)$. For a time interval~$J$ we write $W_J$ for the increments $dW_r$, $r\in J$, of the noise; for disjoint intervals they are independent. A \emph{run} is a set of at least $\nf N8$ consecutive integers in $[\nf N8,\nf{7N}8]$, and $k$ is a time chosen uniformly from a run, independently of the noise and of the path. In Sections~\ref{s.lower.levels}--\ref{s.lower.nolevel} the run is the set of integers in $[\nf N3,\nf N2]$, as in the plan.
+
+\paragraph{The cost of cutting at the path.} Let $n\geq1$ and $0=r_0<r_1<\dots<r_{n+1}=N$ with $r_j-r_{j-1}\geq2$ for $1\leq j\leq n+1$, and let $\Lambda=H_{0,N}(0,0)-\sum_jH_{r_{j-1},r_j}(Y_{r_{j-1}},Y_{r_j})$, as in the cut of Section~\ref{s.lower.join}. Then
+\begin{equation}\label{e.lower.exterior}
+\E_*\bigl[|\Lambda|\bigr]\leq Cn\log N\,.
+\end{equation}
+Indeed, the join at the points $Y_{r_j}$ gives $\Lambda\geq\log\Xi-\frac n6$, whose negative part has mean at most~$Cn$. For the positive part we cut with the density $q(z)=\prod_jg(z_j)$, where $g$ is the centred Gaussian density with variance~$N^2$ in each coordinate. This gives $\E_*[\exp(\Lambda+\sum_j\log g(Y_{r_j}))]=1$, so that $\E_*[(\Lambda+\sum_j\log g(Y_{r_j}))_+]\leq1$. Finally $-\log g(Y_r)=\log(2\pi N^2)+|Y_r|^2/(2N^2)$ has mean at most $C\log N$, because $\E_*[|Y_r|^2]\leq CNA(N)\leq CN^{\nf32}$ by Lemmas~\ref{l.paths} and~\ref{l.rough}. The positive parts of all heights are integrable by~\eqref{e.lower.vertices}, so all means here are finite.
+
+\paragraph{Information.} For a random variable~$X$ with countably many values, the entropy is $\mathrm{Ent}(X)=-\sum_x\P[X=x]\log\P[X=x]$. Given another random variable~$V$, the entropy $\mathrm{Ent}(X\,|\,V)$ is the mean, over~$V$, of the entropy of the conditional law of~$X$. If $\mathrm{Ent}(X\,|\,V)<\infty$, as in all our uses, the \emph{mutual information} of $X$ and~$W$ given~$V$ is
+\[
+\mathrm I(X;W\,|\,V)=\mathrm{Ent}(X\,|\,V)-\mathrm{Ent}(X\,|\,W,V)\geq0\,.
+\]
+It vanishes if $X$ and~$W$ are independent given~$V$, and it equals $\mathrm{Ent}(X\,|\,V)$ if $X$ is a function of $(W,V)$. We use four rules~\cite[Chapter~2]{CoverThomas}. The first two are the \emph{chain rules}
+\[
+\begin{aligned}
+\mathrm I(X,X';W\,|\,V)&=\mathrm I(X;W\,|\,V)+\mathrm I(X';W\,|\,X,V)\,,\\
+\mathrm I(X;W,W'\,|\,V)&=\mathrm I(X;W\,|\,V)+\mathrm I(X;W'\,|\,W,V)\,.
+\end{aligned}
+\]
+The third is \emph{monotonicity}: $\mathrm I(f(X);W\,|\,V)\leq\mathrm I(X;W\,|\,V)$ for every function~$f$. The fourth is the \emph{redraw}: let $W'$ have the conditional law of~$W$ given~$V$, but be independent of~$X$ given~$V$. Then the joint law of $(X,W,V)$ has the relative entropy $\mathrm I(X;W\,|\,V)$ with respect to that of $(X,W',V)$. Since $\mathrm I(X';W\,|\,X,V)\leq\mathrm{Ent}(X'\,|\,X,V)\leq\mathrm{Ent}(X')$, the first chain rule gives
+\begin{equation}\label{e.lower.condition}
+\mathrm I(X,X';W\,|\,V)\leq\mathrm I(X;W\,|\,V)+\mathrm{Ent}(X')\,.
+\end{equation}
+
+\paragraph{Rounded positions.} For $x\in\R^2$ and an integer~$i$ let
+\[
+[x]_i=\bigl(\lfloor2^{-i}x_1\rfloor,\lfloor2^{-i}x_2\rfloor\bigr)\in\Z^2
+\]
+be the index of the square of side~$2^i$ of the lattice $2^i\Z^2$ that contains~$x$. The squares are nested: $[x]_{i+1}$ is a function of~$[x]_i$. Since $|\lfloor r\rfloor-\lfloor r'\rfloor|\leq|r-r'|+1$ for reals $r,r'$, we have $|[y]_i-[x]_i|^2\leq4+2\cdot4^{-i}|y-x|^2$. For a random variable~$Z$ in~$\Z^2$ and $a=1+\E[|Z|^2]$, the entropy is at most the mean of $-\log$ of any probability on~$\Z^2$, and the probability proportional to $e^{-|z|^2/a}$ gives
+\begin{equation}\label{e.lower.lattice}
+\mathrm{Ent}(Z)\leq\frac{\E[|Z|^2]}a+\log\sum_{z\in\Z^2}e^{-|z|^2/a}\leq C+\log\bigl(1+\E\bigl[|Z|^2\bigr]\bigr)\,.
+\end{equation}
+
+\begin{lemma}[A piece of a long path]\label{l.sampled}
+Let $4\leq s\leq\nf N{16}$ be an integer.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\bigl|\E_*\bigl[H_{k,k+s}(Y_k,Y_{k+s})\bigr]-\gamma s\bigr|\leq C\bigl(\log N+\frac sN(\hat A^*(N)+\log N)\bigr)$.
+\item If $i\geq0$ is an integer with $s\log(2+4^{-i}NA(N))\leq N$, then
+\[
+\mathrm I_i:=\mathrm I\bigl([Y_k]_i,[Y_{k+s}]_i\,;W_{[k,k+s]}\bigm|W_{[0,k]},k\bigr)\leq C+\log\bigl(1+4^{-i}\,\E_*\bigl[|Y_{k+s}-Y_k|^2\bigr]\bigr)\,,
+\]
+and the same bound holds with $W_{[k+s,N]}$ in place of $W_{[0,k]}$.
+\end{enumerate}
+\end{lemma}
+
+The information~$\mathrm I_i$ measures how much the noise of the piece tells about where the path crosses it, at the resolution~$2^i$, beyond what the noise before the piece tells.
+
+\begin{proof}
+Both estimates telescope in~$k$. Shifting~$k$ by~$s$ changes little after averaging over a run, which has at least $\nf N8\geq s$ elements.
+
+(i) Let $\phi(r)=\E_*[H_{0,r}(0,Y_r)]$ for integers $4\leq r\leq N-4$, and $B=\hat A^*(N)+\log N$. We first show $|\phi(r)-\gamma r|\leq CB$. Cover the plane by the squares~$Q_j$ of side $\sqrt{rB}$ with centres $\sqrt{rB}\,j$, $j\in\Z^2$. On~$Q_j$ the free value $\log p_r(z)$ is at most $-cB(|j|-1)_+^2$. Lemma~\ref{l.box.upper} with $C_0=1$, applied to a square that contains the origin and to~$Q_j$, gives
+\[
+\E\Bigl[\max_{z\in Q_j}\bigl(H_{0,r}(0,z)-\gamma r\bigr)_+\Bigr]\leq\int_0^\infty\P\Bigl[\max_{z\in Q_j}G_{0,r}(0,z)>\gamma r+cB(|j|-1)_+^2+w\Bigr]dw\leq CBe^{-c|j|^2}\,,
+\]
+and the sum over~$j$ gives $\phi(r)\leq\gamma r+CB$. In the same way $\E_*[H_{r,N}(Y_r,0)]\leq\gamma(N-r)+CB$. The cut~\eqref{e.lower.exterior} at the single time~$r$ and $\E[H_{0,N}(0,0)]=\gamma N-D(N)-\log(2\pi N)$, with $D(N)\leq B$, give the lower bound $\phi(r)\geq\gamma r-CB$.
+
+The cuts at the times $k+s$ and at the times $k,k+s$ share the last piece. Subtracting the two identities that define their~$\Lambda$, and using~\eqref{e.lower.exterior}, we get $\E_*[H_{k,k+s}(Y_k,Y_{k+s})\,|\,k]=\phi(k+s)-\phi(k)+O(\log N)$. In the mean over the run, all values of~$\phi$ cancel except $s$ at either end, and each of them is $\gamma r+O(B)$. So the mean is $\gamma s+O(\log N+sB/N)$.
+
+(ii) Let $U_r=[Y_r]_i$ and $J_r=\mathrm I(U_r;W_{[0,r]})$ for fixed~$r$. At fixed~$k$ the chain rule gives
+\[
+\begin{aligned}
+\mathrm I(U_k,U_{k+s};W_{[k,k+s]}\,|\,W_{[0,k]})&=\mathrm I(U_k,U_{k+s};W_{[0,k+s]})-\mathrm I(U_k,U_{k+s};W_{[0,k]})\\
+&\leq J_{k+s}+\mathrm{Ent}(U_{k+s}-U_k)-J_k\,.
+\end{aligned}
+\]
+Here we used that the pair is a function of $U_{k+s}$ and $U_{k+s}-U_k$, then~\eqref{e.lower.condition}, and monotonicity for the last term. In the mean over the run the terms~$J$ telescope, and since $0\leq J_r\leq\mathrm{Ent}(U_r)$ they contribute at most $\frac{8s}N\max_r\mathrm{Ent}(U_r)\leq\frac{8s}N(C+\log(1+4^{-i}CNA(N)))\leq C$, by~\eqref{e.lower.lattice}, by $\E_*[|Y_r|^2]\leq CNA(N)$ and by the assumption on~$s$. For the displacement we use~\eqref{e.lower.lattice}, the bound $|U_{k+s}-U_k|^2\leq4+2\cdot4^{-i}|Y_{k+s}-Y_k|^2$, and the concavity of the logarithm to take the mean over~$k$ inside. With $W_{[k+s,N]}$ the same argument, with $\mathrm I(U_r;W_{[r,N]})$ in place of~$J_r$, runs from the right.
+\end{proof}
+
+\subsection{Prescribing the ends of a piece}\label{s.lower.ends}
+
+A piece of a long path gains $\gamma s$, but its ends are random. We give it prescribed ends by moving its noise along an affine function of time (the invariance under tilts), at the price of a change of law.
+
+\begin{lemma}[Prescribed ends]\label{l.translate}
+Let $s,i$ be as in Lemma~\ref{l.sampled}\textup{(ii)}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every integer $4\leq s'\leq s$ there is a law~$\P'$ of the noise during $[0,s+2s']$ with $\mathrm{KL}(\P'\,\|\,\P)\leq C+\log(1+4^{-i}\,\E_*[|Y_{k+s}-Y_k|^2])$ and
+\[
+\E'[G_{s+2s'}]\geq\gamma(s+2s')+\frac{\E_*[|Y_{k+s}-Y_k|^2]}{2s}-2D(s')-\frac{4^{i+1}}{s'}-C\Bigl(\log N+\frac sN\bigl(\hat A^*(N)+\log N\bigr)\Bigr)\,.
+\]
+\item If $C_0,b\geq1$, $4^i\leq sb<4^{i+1}$ and $\log N+\frac sN(\hat A^*(N)+\log N)+D(s)+\hat A(3s)\leq C_0b$, then $\E_*[|Y_{k+s}-Y_k|^2]\leq Csb$, with $C$ depending on~$C_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We straighten the sampled piece by translating its noise, and attach two intervals of length~$s'$. Straightening saves $|Y_{k+s}-Y_k|^2/(2s)$, up to the rounding $4^{i+1}/s'$, while the price grows only logarithmically in the displacement; this gives~(ii).
+
+(i) Keep $k$, $W_{[0,k]}$ and the two indices $[Y_k]_i$, $[Y_{k+s}]_i$, and redraw the noise $W_{[k,k+s]}$ independently of them. By the rule of the redraw, the original joint law has the relative entropy~$\mathrm I_i$ of Lemma~\ref{l.sampled}(ii) with respect to the redrawn one, and $\mathrm I_i$ is bounded as stated there.
+
+Let $a,a'$ be the centres of the squares with the indices $[Y_k]_i$ and $[Y_{k+s}]_i$. We build a noise~$\tilde W$ on $[0,s+2s']$: during $[s',s'+s]$ it is the noise $W_{[k,k+s]}$, shifted in time by $s'-k$ and in space along the affine function $r\mapsto a+\frac rs(a'-a)$, that is, $d\tilde W_{s'+r}(z)=dW_{k+r}(z+a+\frac rs(a'-a))$; during $[0,s']$ and $[s'+s,s+2s']$ it is a fresh independent noise. Under the redrawn law the shift is independent of the noise that is shifted, and $\tilde W$ has the law of~$W$. Let $\P'$ be the law of~$\tilde W$ under the original law. Relative entropy decreases under maps, so $\mathrm{KL}(\P'\,\|\,\P)\leq\mathrm I_i$. We write $\E'$ for means under the original law of quantities computed from~$\tilde W$, and mark them with a tilde.
+
+A Brownian bridge plus an affine function of time is a bridge with other ends. So, with $x=Y_k-a$ and $y=Y_{k+s}-a'$, the gain $\tilde G_{s',s'+s}(x,y)$ is $G_{k,k+s}(Y_k,Y_{k+s})$, and
+\[
+\tilde H_{s',s'+s}(x,y)=H_{k,k+s}(Y_k,Y_{k+s})+\frac{|Y_{k+s}-Y_k|^2-|y-x|^2}{2s}\,.
+\]
+We join through $x$ and~$y$ at the times $s'$ and $s'+s$:
+\[
+\tilde H_{0,s+2s'}(0,0)\geq\tilde H_{0,s'}(0,x)+\tilde H_{s',s'+s}(x,y)+\tilde H_{s'+s,s+2s'}(y,0)-\frac13+\log\tilde\Xi\,.
+\]
+The outer noises are fresh, so the outer gains have the mean $\gamma s'-D(s')$ each. Since $|x|^2,|y|^2\leq\frac12 4^i$ and $|y-x|^2\leq2\cdot4^i$, the three quadratic terms $-\frac{|x|^2}{2s'}$, $-\frac{|y|^2}{2s'}$, $-\frac{|y-x|^2}{2s}$ lose at most $4^{i+1}/s'$. The terms $\log(2\pi s')$ and $\log(2\pi(s+2s'))$ from the free parts are at most $C\log N$. By~\eqref{e.lower.DV} with $F=\frac14|\log\tilde\Xi|$ and the tail of~$\Xi$ in~\eqref{e.lower.compose}, $\E'[|\log\tilde\Xi|]\leq4\,\mathrm{KL}(\P'\,\|\,\P)+C\leq C\log N$, since $\E_*[|Y_{k+s}-Y_k|^2]\leq CN^{\nf32}$. Finally Lemma~\ref{l.sampled}(i) gives the mean of $H_{k,k+s}(Y_k,Y_{k+s})$.
+
+(ii) Let $u=\E_*[|Y_{k+s}-Y_k|^2]/(sb)$. Part~(i) with $s'=s$ and $4^{i+1}/s\leq4b$ gives $\E'[G_{3s}]-3\gamma s\geq\frac{ub}2-CC_0b$. On the other hand, \eqref{e.lower.DV} with $F=c(G_{3s}-\E[G_{3s}])/A(3s)$ and the exponential moment of Lemma~\ref{l.tails} give
+\[
+\E'[G_{3s}]\leq\E[G_{3s}]+CA(3s)\bigl(1+\mathrm{KL}(\P'\,\|\,\P)\bigr)\leq3\gamma s+C+CC_0b\bigl(1+\mathrm{KL}(\P'\,\|\,\P)\bigr)\,,
+\]
+since $D(3s)\geq-C$ and $A(3s)\leq\hat A(3s)\leq C_0b$. By~(i), $\mathrm{KL}(\P'\,\|\,\P)\leq C+\log(1+4u)$. Hence $u\leq CC_0(1+\log(1+4u))$, which bounds~$u$.
+\end{proof}
+
+By Lemma~\ref{l.translate}(i), the price of prescribed ends is at most $C+\log(1+Csb/4^i)$ if the path moves by $\sqrt{sb}$, and the rounding costs $4^{i+1}/s'$. To make both small we take short outer intervals of length~$a$ and the mesh $2^i\approx\sqrt{ab}$, so that the price is at most $\log(s/a)+C$.
+
+\begin{lemma}[Short attachments]\label{l.attach}
+Let $C_0\geq1$. There is~$C$, depending on~$C_0$, with the following property. Let $4\leq a\leq\nf s4$ be integers with $s\geq C$, and let $b\geq4$ be a real with $ab\geq4000$ and $\log s+\hat A(j)\leq C_0b$ for all integers $4\leq j\leq3s$. Then there is a law~$\P'$ of the noise during $[0,s]$ with
+\[
+\mathrm{KL}(\P'\,\|\,\P)\leq\log\frac sa+C\,,\qquad \E'[G_s]\geq\gamma s-2D(a)-\frac b{1000}-C\log s\,.
+\]
+\end{lemma}
+
+\begin{proof}
+We apply Lemma~\ref{l.translate} twice, first at the mesh $\sqrt{rb}$ to bound the displacement, then at a mesh comparable to $\sqrt{ab}$ to prescribe the ends. Let $r=s-2a\geq\nf s2$, $N=s^4$, and let $k$ be uniform on the integers in $[\nf N3,\nf N2]$. By Lemmas~\ref{l.deficit} and~\ref{l.rough}, $\hat A(j)\leq Cj^{\nf35}$, so that $\frac rN(\hat A^*(N)+\log N)\leq Cs\cdot s^{-\nf85}\leq C$, and Lemma~\ref{l.sampled}(ii) applies at the length~$r$ for every mesh $2^{i'}\geq1$ if $s$ is large. With $4^{i'}\leq rb<4^{i'+1}$, Lemma~\ref{l.translate}(ii) applies, because $3r\leq3s$ and $\log N=4\log s$, and it gives $\E_*[|Y_{k+r}-Y_k|^2]\leq Crb$.
+
+Now choose the integer $i\geq0$ with $4^i\leq\frac{ab}{4000}<4^{i+1}$. Lemma~\ref{l.translate}(i) at the length~$r$ with $s'=a$, so that $r+2s'=s$, gives the claim, since $4^{i+1}/a\leq b/1000$ and $\mathrm{KL}(\P'\,\|\,\P)\leq C+\log(1+16000\,Crb/(ab))\leq\log\frac sa+C$. The mean under~$\P'$ is finite by~\eqref{e.lower.DV} and Lemma~\ref{l.tails}.
+\end{proof}
+
+\subsection{Levels}\label{s.lower.levels}
+
+We now make the flat ranges~\eqref{e.lower.flat} of the plan precise. Besides the flatness of~$\hat A$, we need that the noise of each neighbour carries little information about where the path crosses the piece. The path is cut at four times, and its positions there are rounded to squares of two sizes:
+\[
+\begin{array}{ccccccc}
+k^-=k-\bar s&|&k&|&k+s&|&k^+=k+s+\bar s\\
+2^{i_2}&&2^{i_1}&&2^{i_1}&&2^{i_2}
+\end{array}
+\]
+The fine mesh $2^{i_1}\approx\frac1{16}\sqrt{sb}$ is the size of an attempt, the coarse mesh $2^{i_2}\approx\sqrt{\bar sb}$ that of the region in which the attempts are placed. We shall move both crossing points of the piece into a translate of the square of~$Y_k$. So the right neighbour must be compared at the squares of both $Y_k$ and~$Y_{k+s}$, and its information~$\mathrm I^+$ below contains both fine positions.
+
+\begin{definition}[Levels]\label{d.level}
+Let $\theta\in(0,1]$. A \emph{$\theta$-level} consists of integers $N,s,a\geq4$ and reals $b\geq1$, $\ell\geq1/\theta$ with the following four properties. Here $\bar s=\lfloor se^{0.9\,\ell}\rfloor$, the integers $i_1\leq i_2$ are given by $4^{i_1}\leq sb/256<4^{i_1+1}$ and $4^{i_2}\leq\bar sb<4^{i_2+1}$, $k$ is uniform on the integers in $[\nf N3,\nf N2]$, and $k^-=k-\bar s$, $k^+=k+s+\bar s$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\hat A(s)\geq b$, $\hat A(a)\leq b/16$, and $\hat A(j)<256\,b$ for all integers $4\leq j<se^\ell$.
+\item $16a\leq s$, $\log(s/a)\leq0.55\,\ell+4$, and $\ell+\log N\leq\theta b$.
+\item $\bar s\leq\min\{\theta,\nf1{16}\}N$, $\bar s\,\hat A^*(N)\leq\theta bN$, and $\bar s\log(2+NA(N)/(sb))\leq\theta N$.
+\item $\mathrm I^-+\mathrm I^+\leq\theta\ell$, where
+\[
+\begin{aligned}
+\mathrm I^-&=\mathrm I\bigl([Y_{k^-}]_{i_2},[Y_k]_{i_1}\,;W_{[k^-,k]}\bigm|W_{[0,k^-]},k\bigr)\,,\\
+\mathrm I^+&=\mathrm I\bigl([Y_k]_{i_1},[Y_{k+s}]_{i_1},[Y_{k^+}]_{i_2}\,;W_{[k+s,k^+]}\bigm|W_{[k^+,N]},k\bigr)\,.
+\end{aligned}
+\]
+\end{enumerate}
+\end{definition}
+
+Clause~(1) is the flat range of the plan, and gives $2D(a)\leq b/8$. Clause~(2) bounds the price $\log(s/a)$ of prescribed ends. Clause~(3) makes the errors in Lemma~\ref{l.sampled} at most~$C\theta b$ and lets Lemma~\ref{l.sampled}(ii) apply at both meshes. Lemma~\ref{l.levels} finds levels with clause~(4). A $\theta$-level is also a $\theta'$-level for $\theta\leq\theta'\leq1$.
+
+\paragraph{Two consequences.} Fix a $\theta$-level with $\theta$ small. First, $G_u$ is concentrated on the scale $b/\sqrt\ell$ for all integers $4\leq u\leq6\bar s$:
+\begin{equation}\label{e.lower.cap}
+\P\bigl[|G_u-\operatorname{med}G_u|>zb\bigr]\leq2e^{-c\ell\min\{z^2,z\}}\,,\qquad |\E[G_u]-\gamma u|\leq256\,b\,,\qquad \Var[G_u]^{\nf12}\leq\frac{Cb}{\sqrt\ell}\,.
+\end{equation}
+Indeed, since $0.9+\frac3{32}<1$ and $\ell\geq1/\theta$ is large, $u+2\lceil ue^{3\ell/32}\rceil\leq18\,se^{(0.9+3/32)\ell}+2<se^\ell$. So clause~(1) gives the assumption of Lemma~\ref{l.concentration} with $\alpha=\ell/32$, and $\alpha\leq\theta b/32$ by clause~(2). The middle bound is $|D(u)|<256\,b$. Second, for $u\in\{s,\bar s\}$ and $k'\in\{k^-,k,k+s\}$,
+\begin{equation}\label{e.lower.displacement}
+\E_*\bigl[|Y_{k'+u}-Y_{k'}|^2\bigr]\leq C\,ub\,.
+\end{equation}
+Indeed, $k'$ is uniform on a run, since $\bar s\leq\nf N{16}$. Let $4^i\leq ub<4^{i+1}$. Then $2+4^{-i}NA(N)\leq4(2+NA(N)/(sb))$, so that clause~(3) and $\bar s\leq N/16$ give $u\log(2+4^{-i}NA(N))\leq N$. Clauses~(1)--(3) give $\log N+\frac uN(\hat A^*(N)+\log N)+D(u)+\hat A(3u)\leq515\,b$, and Lemma~\ref{l.translate}(ii) applies.
+
+\subsection{One attempt}\label{s.lower.trial}
+
+\begin{lemma}[One attempt]\label{l.trial}
+There is $\theta_0>0$ such that at every $\theta$-level with $\theta\leq\theta_0$ the following holds. If $x,y$ lie in one closed square of side $\sqrt{sb}/16$ and $U$ is the closed disk of radius $2\ell\sqrt{sb}$ about~$x$, then
+\[
+\P\bigl[H^U_{0,s}(x,y)\geq\gamma s+0.085\,b\bigr]\geq e^{-0.88\,\ell}\,.
+\]
+\end{lemma}
+
+\begin{proof}
+We find a law~$\P'$ of the noise, at relative entropy at most $0.55\,\ell+C$, under which $\E'[G_s]\geq\gamma s-0.127\,b$, and conclude that $G_s\geq\gamma s-0.13\,b$ with probability $e^{-0.551\,\ell}$. On the other hand, the median of~$G_s$ is at most $\gamma s-0.999\,b$ by concentration. The normal score of~$G_s$ is concave, and its secant through these two levels gives
+\[
+\P\bigl[G_s>\gamma s+0.09\,b\bigr]\geq\bar{\mathcal N}\Bigl(1.26\sqrt{2\cdot0.551\,\ell}\Bigr)\geq2e^{-0.88\,\ell}\,.
+\]
+
+\emph{Step 1: the entropy cost.} By clauses~(1)--(2), $2D(a)\leq2(\hat A(a)-1)\leq b/8$, $16a\leq s$ and $\log s\leq\theta b$. Since $1/\theta^2\leq\ell/\theta\leq b\leq\hat A(s)\leq Cs^{\nf35}$, the time~$s$ is large for small~$\theta$, and $3s<se^\ell$. So Lemma~\ref{l.attach} applies with $C_0=257$, and gives a law~$\P'$ with
+\[
+\mathrm{KL}(\P'\,\|\,\P)\leq0.55\,\ell+C\,,\qquad \E'[G_s]\geq\gamma s-\Bigl(\frac18+\frac1{1000}+C\theta\Bigr)b\geq\gamma s-0.127\,b\,.
+\]
+
+\emph{Step 2: the probability of $\gamma s-0.13\,b$.} The mean $\E'[G_s]$ exceeds the level $\gamma s-0.13\,b$ by $0.003\,b\geq\ell+1$. Lemma~\ref{l.exptail}(a) with $\lambda=1-1/\ell$ and $x=\gamma s-0.13\,b+\ell$, $y=\gamma s-0.13\,b$ gives $\P[G_s\geq\gamma s-0.13\,b]\geq\exp(-\frac{0.55\,\ell+C+\log\ell}{1-1/\ell})-e^{-\ell}\geq e^{-0.551\,\ell}$.
+
+\emph{Step 3: extrapolation.} By~\eqref{e.lower.cap}, $A(s)\leq1+Cb/\sqrt\ell<b\leq\hat A(s)$, so that $D(s)=\hat A(s)-1\geq b-1$. The median~$m$ of~$G_s$ is at most its mean (Lemma~\ref{l.tails}), and so $m\leq\gamma s-b+1\leq\gamma s-0.999\,b$. In Lemma~\ref{l.quantile}(a) we take the levels $m<\gamma s-0.13\,b<\gamma s+0.09\,b$ and $p=e^{-0.551\,\ell}$. Since $\bar{\mathcal N}(u)\leq e^{-u^2/2}$, we have $\mathcal N^{-1}(1-p)\leq\sqrt{2\cdot0.551\,\ell}$, and the ratio $(\gamma s+0.09\,b-m)/(\gamma s-0.13\,b-m)$ is at most $(0.999+0.09)/(0.999-0.13)<1.26$. This gives the display at the beginning of the proof, by~\eqref{e.lower.gauss} and $1.26^2\cdot0.551<0.88$.
+
+\emph{Step 4: ends and confinement.} By the invariance under tilts, $G_{0,s}(x,y)$ has the law of~$G_s$. The segment from~$x$ to~$y$ stays at the distance $\ell\sqrt{sb}\geq\ell\sqrt{sA(s)}$ from the boundary of~$U$. By Lemma~\ref{l.paths} and Markov's inequality, $H^U_{0,s}(x,y)\geq H_{0,s}(x,y)-\log2$ except with probability $Ce^{-c\ell^2}$. The free value is $\log p_s(y-x)\geq-\log(2\pi s)-b/256$, because $|y-x|^2\leq sb/128$. Since $0.09-0.085>\nf1{256}$ and $\log s\leq\theta b$, the two losses leave the gain $\gamma s+0.085\,b$, with probability at least $2e^{-0.88\,\ell}-Ce^{-c\ell^2}\geq e^{-0.88\,\ell}$.
+\end{proof}
+
+\subsection{Room for many attempts}\label{s.lower.room}
+
+At a level, cut the path at the times $k^-,k,k+s,k^+$ of Definition~\ref{d.level}. The four pieces outside $[k,k+s]$ give the \emph{outer height} along the path, and the best outer height of a path that crosses the piece from~$x$ to~$y$:
+\begin{equation}\label{e.lower.outer}
+\begin{aligned}
+H^{\rm out}_*&=H_{0,k^-}(0,Y_{k^-})+H_{k^-,k}(Y_{k^-},Y_k)+H_{k+s,k^+}(Y_{k+s},Y_{k^+})+H_{k^+,N}(Y_{k^+},0)\,,\\
+H^{\rm out}(x,y)&=\max_{x'\in\R^2}\bigl\{H_{0,k^-}(0,x')+H_{k^-,k}(x',x)\bigr\}+\max_{y'\in\R^2}\bigl\{H_{k+s,k^+}(y,y')+H_{k^+,N}(y',0)\bigr\}\,.
+\end{aligned}
+\end{equation}
+The maxima exist, because the free parts decrease quadratically while the gains grow at most logarithmically by~\eqref{e.lower.vertices}. The function $H^{\rm out}$ depends only on~$k$ and on the noise outside $[k,k+s]$; the outer height $H^{\rm out}_*$ depends on the noise of the piece as well, through the path.
+
+\begin{lemma}[Room for many attempts]\label{l.room}
+There is $\theta_0>0$ such that at every $\theta$-level with $\theta\leq\theta_0$ the following holds. There are $n=\lfloor e^{0.89\,\ell}\rfloor$ pairs of points $(x_j,y_j)$, functions of~$k$ and of the noise outside $[k,k+s]$, such that $x_j$ and~$y_j$ lie in one closed square of side $\sqrt{sb}/16$, $|x_j-x_{j'}|>4\ell\sqrt{sb}+1$ for $j\neq j'$, and
+\[
+\E\Bigl[\min_{j\leq n}H^{\rm out}(x_j,y_j)\Bigr]\geq\E_*\bigl[H^{\rm out}_*\bigr]-0.01\,b\,.
+\]
+\end{lemma}
+
+\begin{proof}
+We redraw each neighbour so that the squares of the path at its ends are independent of its noise. By concentration, undoing the redraw costs little; by the invariance under tilts, moving the squares changes the medians by little.
+
+Write $r_1=2^{i_1}$ and $r_2=2^{i_2}$, so that $\frac{sb}{1024}<r_1^2\leq\frac{sb}{256}$ and $\frac{\bar sb}4<r_2^2\leq\bar sb$. Let $J_k$ and~$J_{k+s}$ be the closed squares of side~$r_1$ with the indices $[Y_k]_{i_1}$ and $[Y_{k+s}]_{i_1}$. For a closed square~$J$ let $H^{\rm out}(J)=\max_{x,y\in J}H^{\rm out}(x,y)$. We compare the outer height along the path with $H^{\rm out}(J_k+e)$ for a deterministic offset~$e$ of length up to $r_2/\ell$:
+\begin{equation}\label{e.lower.many}
+\E_*\bigl[\bigl(H^{\rm out}_*-H^{\rm out}(J_k+e)\bigr)_+\bigr]\leq Cb\sqrt\theta\qquad\bigl(e\in r_1\Z^2,\ |e|\leq r_2/\ell\bigr)\,.
+\end{equation}
+
+\emph{Step 1: a neighbour with arbitrary incoming values.} Let $J',J$ be closed squares of side at most~$r_2$, let $f$ be a continuous function on~$J'$, and let $M(J)=\max_{x\in J',\,y\in J}(f(x)+H_{0,\bar s}(x,y))$, with the lower median $m(J)$. We show that, uniformly in $J,J',f$,
+\begin{equation}\label{e.lower.profile}
+\P\bigl[|M(J)-m(J)|>zb\bigr]\leq Ce^{-c\ell\min\{z^2,z\}}\qquad(z\geq0)\,.
+\end{equation}
+First replace $J'\times J$ by a finite set~$F$ that contains a maximiser $(x_0,y_0)$ of $f(x)+\log p_{\bar s}(y-x)$, and let $\hat f$ be the maximum. The maximum~$M_F$ over~$F$ is a maximum of finitely many gains plus constants, so its normal score is concave (Lemma~\ref{l.tails}). It is at least $\hat f+G_{0,\bar s}(x_0,y_0)$, which by~\eqref{e.lower.cap} is below $\hat f+\gamma\bar s-(257+z)b$ with probability at most $2e^{-c\ell\min\{z^2,z\}}$. It is at most $\hat f+M_0$, where $M_0$ is the maximum of $G_{0,\bar s}$ on $J'\times J$. By~\eqref{e.lower.threefold} with $t=\bar s$, $B=b$ and $C_0=257$, and by~\eqref{e.lower.cap} for $G_{3\bar s}$, whose median is at most $3\gamma\bar s+C$,
+\[
+\tfrac78\,\P\bigl[M_0>\gamma\bar s+Cb+2zb\bigr]\leq\P\bigl[G_{3\bar s}\geq3\gamma\bar s+zb\bigr]+Ce^{-zb/2}\leq Ce^{-c\ell z}\qquad(z\geq2)\,,
+\]
+since $b\geq\ell$. So the median of~$M_F$ lies within $Cb$ of $\hat f+\gamma\bar s$, the upper tail of~$M_F$ beyond a fixed multiple of~$b$ above the median is at most $Ce^{-c\ell z}$, and Lemma~\ref{l.quantile}(b) with $Q=c\ell$ gives the rest of~\eqref{e.lower.profile} for~$M_F$. Along increasing finite sets~$F$ that become dense, $M_F$ increases to~$M(J)$, the lower medians increase to~$m(J)$, and Fatou's lemma gives~\eqref{e.lower.profile}.
+
+\emph{Step 2: proof of~\eqref{e.lower.many}.} Let $M^-(J)$ be the maximum of $H_{0,k^-}(0,x')+H_{k^-,k}(x',x)$ over $x\in J$ and $x'$ in the closed square of side~$r_2$ with the index $[Y_{k^-}]_{i_2}$. Let $M^+(J)$ be the maximum of $H_{k+s,k^+}(y,y')+H_{k^+,N}(y',0)$ over $y\in J$ and $y'$ in the square with the index $[Y_{k^+}]_{i_2}$. Then $H^{\rm out}_*\leq M^-(J_k)+M^+(J_{k+s})$ and $M^-(J)+M^+(J)\leq H^{\rm out}(J)$.
+Let $J=J_k+e$. For the left neighbour, redraw its noise $W_{[k^-,k]}$ independently of $k$, $W_{[0,k^-]}$, $[Y_{k^-}]_{i_2}$ and $[Y_k]_{i_1}$. Under the redraw, Step~1 applies to $M^-(J_k)$ and to~$M^-(J)$, with $f=H_{0,k^-}(0,\cdot)$, and we let $m^-(J_k),m^-(J)$ be the lower medians given these data. For the right neighbour, redraw $W_{[k+s,k^+]}$ independently of $k$, $W_{[k^+,N]}$, $[Y_{k^+}]_{i_2}$, $[Y_k]_{i_1}$ and $[Y_{k+s}]_{i_1}$, and define $m^+(J_{k+s}),m^+(J)$ in the same way, with time reversed. By the rule of the redraw and clause~(4), the actual joint law has the relative entropy $\mathrm I^-\leq\theta\ell$, respectively $\mathrm I^+\leq\theta\ell$, with respect to the redrawn one. For each of the four deviations, say $X=|M^-(J)-m^-(J)|/b$, \eqref{e.lower.profile} gives $\E[\exp(c\ell\min\{X^2,X\})]\leq C$ under the redraw, and~\eqref{e.lower.DV} gives
+\[
+\E_*\bigl[\min\{X^2,X\}\bigr]\leq\frac{\theta\ell+C}{c\ell}\leq C\theta\,,\qquad \E_*[X]\leq\E_*\bigl[\min\{X^2,X\}\bigr]^{\nf12}+\E_*\bigl[\min\{X^2,X\}\bigr]\leq C\sqrt\theta\,.
+\]
+It remains to compare the medians at a square and at its translate. By the invariance under tilts, translating the square~$J$ by a vector~$e'$ changes $M^\pm(J)$ in law only through the free value, by at most $\frac{|e'|}{\bar s}\max_{x'\in J',\,x\in J}|x-x'|+\frac{|e'|^2}{2\bar s}$, where $J'$ is the square at the far end of the neighbour, and so the median changes by at most as much. On the left, $e'=e$; on the right, $e'$ moves $J_{k+s}$ to~$J$, and $|e'|\leq r_2/\ell+|Y_{k+s}-Y_k|+3r_1$. The largest distance between points of~$J'$ and of the two squares is at most the displacement across the neighbour plus $|e'|+3r_2$, and by~\eqref{e.lower.displacement} its $L^2(\P_*)$ norm is at most $Cr_2$, while $\|e'\|_{L^2(\P_*)}\leq C(r_2/\ell+r_1)$. Since $r_2^2\leq\bar sb$ and $r_1/r_2\leq Ce^{-0.45\,\ell}$, the mean change of the medians is at most $Cb/\ell\leq Cb\theta$. Together with the four deviations this proves~\eqref{e.lower.many}.
+
+\emph{Step 3: the choice of the pairs.} Take $2n$ offsets $e_1,\dots,e_{2n}\in r_1\Z^2$ of length at most $r_2/\ell$ at mutual distances at least $8\ell\sqrt{sb}$. A square grid of spacing $r_1\lceil8\ell\sqrt{sb}/r_1\rceil\leq9\ell\sqrt{sb}$ in the disk of radius $r_2/\ell$ supplies $cr_2^2/(\ell^4sb)\geq ce^{0.9\,\ell}/\ell^4>2e^{0.89\,\ell}$ of them. For a square~$J_0$ of side~$r_1$ of the lattice $r_1\Z^2$, let $\Phi(J_0)$ be the $n$-th largest of the $2n$ numbers $H^{\rm out}(J_0+e_j)$. The $n$-th largest of $2n$ numbers falls short of any given number by at most twice the mean positive shortfall of the $2n$ numbers. So $\E_*[\Phi(J_k)]\geq\E_*[H^{\rm out}_*]-Cb\sqrt\theta$ by~\eqref{e.lower.many}. Now let $J_0$ maximise~$\Phi$ over all squares of the lattice; the maximum exists since $H^{\rm out}(J)\to-\infty$ as $J$ moves to infinity, and $\Phi(J_0)\geq\Phi(J_k)$. In the $n$ squares $J_0+e_j$ with the largest values we choose pairs $(x_j,y_j)$ at which $H^{\rm out}(J_0+e_j)$ is attained. Then $\min_jH^{\rm out}(x_j,y_j)=\Phi(J_0)$, the pairs depend only on~$k$ and the noise outside $[k,k+s]$, $x_j$ and~$y_j$ lie in a square of side $r_1\leq\sqrt{sb}/16$, and $|x_j-x_{j'}|\geq8\ell\sqrt{sb}-2r_1>4\ell\sqrt{sb}+1$. The lemma follows for $C\sqrt\theta\leq0.01$.
+\end{proof}
+
+\subsection{No level exists}\label{s.lower.nolevel}
+
+\begin{lemma}[No level]\label{l.nolevel}
+There is $\theta_0>0$ such that there is no $\theta$-level with $\theta\leq\theta_0$.
+\end{lemma}
+
+\begin{proof}
+Take a $\theta$-level with small~$\theta$. We compare the mean of $H_{0,N}(0,0)$ with the outer height along the path in two ways:
+\begin{equation}\label{e.lower.above}
+\E\bigl[H_{0,N}(0,0)\bigr]\leq\E_*\bigl[H^{\rm out}_*\bigr]+\gamma s+C\theta b\,,
+\end{equation}
+\begin{equation}\label{e.lower.below}
+\E\bigl[H_{0,N}(0,0)\bigr]\geq\E_*\bigl[H^{\rm out}_*\bigr]+\gamma s+0.07\,b-C\,.
+\end{equation}
+Since $b\geq1/\theta^2$, the two bounds contradict each other for small~$\theta$.
+
+\emph{Upper bound.} Cut the path at the four times $k^-,k,k+s,k^+$. The four outer pieces give $H^{\rm out}_*$ of~\eqref{e.lower.outer}, and by~\eqref{e.lower.exterior} the cut costs at most $C\log N\leq C\theta b$ in the mean. The piece $[k,k+s]$ contributes $\E_*[H_{k,k+s}(Y_k,Y_{k+s})]\leq\gamma s+C\theta b$ by Lemma~\ref{l.sampled}(i), since $\frac sN\hat A^*(N)\leq\theta b$ and $\log N\leq\theta b$ by clauses~(2)--(3). This is~\eqref{e.lower.above}.
+
+\emph{Lower bound.} Take the pairs $(x_j,y_j)$ of Lemma~\ref{l.room}. The join at the four times through $x',x_j,y_j,y'$ holds with the same~$\Xi$ for all positions, so we may maximise over $x'$, $y'$ and~$j$:
+\[
+H_{0,N}(0,0)\geq\min_{j\leq n}H^{\rm out}(x_j,y_j)+\max_{j\leq n}H_{k,k+s}(x_j,y_j)-1+\log\Xi\,.
+\]
+Given $k$ and the noise outside $[k,k+s]$, the pairs are fixed. Let $U_j$ be the closed disk of radius $2\ell\sqrt{sb}$ about~$x_j$. These disks are at distance more than one from each other, so the restricted heights $H^{U_j}_{k,k+s}(x_j,y_j)$ are independent, and by Lemma~\ref{l.trial} each of them exceeds $\gamma s+0.085\,b$ with probability at least $e^{-0.88\,\ell}$. So all of them fail with probability at most $(1-e^{-0.88\,\ell})^n\leq\exp(-\nf12\,e^{0.01\,\ell})$. If one succeeds, the maximum is at least $\gamma s+0.085\,b$. Otherwise we use the first pair, whose height $H_{k,k+s}(x_1,y_1)=G_{k,k+s}(x_1,y_1)+\log p_s(y_1-x_1)$ has conditional $L^2$~distance at most $Cb$ from~$\gamma s$, by~\eqref{e.lower.cap} and $\log p_s(y_1-x_1)\geq-\log(2\pi s)-b/256$. By the Cauchy--Schwarz inequality, the conditional mean of the maximum is at least $\gamma s+0.085\,b-Cb\exp(-\nf14\,e^{0.01\,\ell})\geq\gamma s+0.08\,b$. With Lemma~\ref{l.room} and $\E[|\log\Xi|]\leq C$ we obtain~\eqref{e.lower.below}.
+\end{proof}
+
+\subsection{High values at a record}\label{s.lower.records}
+
+It remains to find levels when $\hat A$ grows slowly, and to pass from~$\hat A$ back to~$A$. Both steps use the times at which $\hat A(j)/j^\delta$ is largest so far. Fix $\delta\in(0,\nf1{100})$. An integer $s\geq4$ is a \emph{record} if $\hat A(s)/s^\delta\geq\hat A(j)/j^\delta$ for all integers $4\leq j\leq s$. At a record, $\hat A(j)\leq\hat A(s)(j/s)^\delta\leq\hat A(s)$ for $4\leq j\leq s$, and $\hat A(s)\geq\hat A(4)(s/4)^\delta\geq(s/4)^\delta$.
+
+\begin{lemma}[High values at a record]\label{l.newmax}
+Let $\delta\in(0,\nf1{100})$ and $z\geq0$. There are $c>0$ and~$s_0$, depending on $\delta$ and~$z$, such that $\P[G_s\geq\gamma s+z\hat A(s)]\geq c$ for every record $s\geq s_0$.
+\end{lemma}
+
+\begin{proof}
+Let $h=\hat A(s)$ and $m=\operatorname{med}G_s$. We find a number $p_0\in(0,\nf12)$, independent of $s$ and~$z$, with $\P[G_s>m+p_0h]\geq p_0$. Then Lemma~\ref{l.quantile}(a), at the levels $m<m+p_0h<m+(3+z)h$, gives $\P[G_s>m+(3+z)h]\geq\bar{\mathcal N}(\frac{3+z}{p_0}\mathcal N^{-1}(1-p_0))$, and this proves the lemma, since $m\geq\E[G_s]-2A(s)\geq\gamma s-3h$.
+
+If $A(s)\geq h/3$, the bound $\P[G_s\in J]\leq C(1+|J|)/A(s)$ of Lemma~\ref{l.tails} gives $\P[m\leq G_s\leq m+p_0h]\leq3C(h^{-1}+p_0)\leq\frac14$ for small~$p_0$ and large~$s$, and so $\P[G_s>m+p_0h]\geq\frac14$.
+
+If $A(s)<h/3$, then $h=1+D(s)$ and $m\leq\E[G_s]=\gamma s-h+1$. Choose an integer $K\geq8$ with $K^{-\delta}\leq\nf1{32}$, and let $a=\lfloor s/K\rfloor$. Since $s$ is a record, $D(a)\leq\hat A(a)\leq hK^{-\delta}\leq h/32$. For $4\leq j\leq3s$ we write~$j$ as a sum of at most three integers in $[4,s]$, and Lemma~\ref{l.deficit} gives $\hat A(j)\leq Ch$. Since $\log s\leq Ch$, Lemma~\ref{l.attach} with $b=h$ applies for large~$s$ and gives a law~$\P'$ with $\mathrm{KL}(\P'\,\|\,\P)\leq\log\frac sa+C\leq C(K)$ and $\E'[G_s]\geq\gamma s-\frac h{16}-\frac h{1000}-C\log s\geq\gamma s-\frac h8$. Lemma~\ref{l.exptail}(a) with $\lambda=\frac12$, $x=\gamma s-\frac h8$ and $y=\gamma s-\frac h4$ gives $\P[G_s\geq\gamma s-\frac h4]\geq\frac14e^{-2C(K)}-e^{-h/8}$. The level $\gamma s-\frac h4$ is above $m+\frac h2$. So both cases hold with a small $p_0$ that depends only on~$\delta$.
+\end{proof}
+
+\subsection{A local test}\label{s.lower.signal}
+
+We seek a centred function~$S$ of the noise during a short time for which $\E[SG]$ detects whether the path follows a prescribed chord, with a prescribed position and velocity. It is used in Lemma~\ref{l.tends}, in Section~\ref{s.lower.forecast} and in Section~\ref{s.measurements}. In this subsection we work on the plane or on a torus of side $L\geq8$, with the periodic noise and the ends lifted to the plane as in Section~\ref{s.setting}; on the torus, $w$ is the sum of $v\rho_\eps$ over the periods.
+
+\paragraph{The gain tested.} Let $s<t'$ be times, $I$ a finite union of intervals in $[s,t']$, and $t$ a time with $[t,t+1]\subset I$. Let $\omega$ be a random probability measure on pairs of ends such that $\omega$ and the noise outside $[t,t+1]$ are independent of the noise during $[t,t+1]$. We test the gain $G=G^I_{s,t'}[\omega]$ of~\eqref{e.G.omega}, assuming $G\in L^2$. Its path~$Y$ is drawn as follows: given the noise and~$\omega$, the ends $(Y_s,Y_{t'})$ have the law $e^{-G}K^I_{s,t'}(x,y)\,p_{t'-s}(y-x)^{-1}\omega(dx,dy)$, and given the ends, $Y$ is the path~\eqref{e.Y}. Let $\mathcal H$ be the $\sigma$-field generated by~$\omega$ and the noise outside $[t+\frac14,t+\frac34]$. For $x,\dot x\in\Z^2$ we say that $Y$ \emph{follows} $(x,\dot x)$ if the chord of~$Y$ over $[t+\frac14,t+\frac34]$ has, at the time $t+\frac38$, a position and a velocity within the distance one of $x$ and~$\dot x$:
+\[
+\Bigl|\frac{3Y_{t+1/4}+Y_{t+3/4}}4-x\Bigr|\leq1\,,\qquad\bigl|2(Y_{t+3/4}-Y_{t+1/4})-\dot x\bigr|\leq1\,.
+\]
+
+\paragraph{The test.} It is the mass that the noise gives to a Brownian particle following the line through~$x$ with the velocity~$\dot x$. Let $X$ be a Brownian motion with generator $\frac12\Delta+\dot x\cdot\nabla$, independent of the noise, which starts at the time $t+\frac38$ at a uniform point of the unit disk~$B_x$ about~$x$, and let
+\begin{equation}\label{e.lower.test}
+M_{x,\dot x}=\E\Bigl[\exp\Bigl(\int_{t+3/8}^{t+5/8}dW_r(X_r)-\frac{w(0)}8\Bigr)\indc\bigl\{X_{t+5/8}\in B_{x+\dot x/4}\bigr\}\Bigm|W\Bigr]\,.
+\end{equation}
+Without noise, $M_{x,\dot x}$ is the probability that the particle ends in~$B_{x+\dot x/4}$, a fixed positive number. It depends only on the noise during $[t+\frac38,t+\frac58]$, and its law does not depend on $(x,\dot x)$.
+
+\begin{lemma}[A local test]\label{l.signal}
+Assume~\eqref{e.window} with a constant $V'\geq1$, on the plane or on a torus of side $L\geq8$. There are $\kappa\in(0,1]$ and $C,c>0$, depending only on $V'$ and~$\rho$, such that the functions $f_{x,\dot x}=\min\{M_{x,\dot x},2\kappa^{-2}\}$ of the noise during $[t+\frac14,t+\frac34]$ have the following property. Let $G$, $Y$ and~$\mathcal H$ be as above, and let $\mathcal K\subset\Z^2\times\Z^2$ be a finite $\mathcal H$-measurable set of pairs $(x,\dot x)$ with at most~$n_1$ positions~$x$, at mutual distances at least one modulo~$L\Z^2$ (on the plane, at mutual distances at least one), and at most~$n_2$ velocities~$\dot x$. Then $S=\sum_{(x,\dot x)\in\mathcal K}\bigl(f_{x,\dot x}-\E[f_{x,\dot x}]\bigr)$ satisfies
+\[
+\E[S\,|\,\mathcal H]=0\,,\qquad \E[S^2\,|\,\mathcal H]\leq Cn_1n_2^2\,,\qquad \E[S\,G]\geq c\,\P_*\bigl[Y\text{ follows some }(x,\dot x)\in\mathcal K\bigr]^4\,.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $J=[t+\frac14,t+\frac34]$, and $\E_J$, $\Cov_J$ for the conditional mean and covariance given~$\mathcal H$, that is, the integral over the noise during~$J$. If a pair of positions $(y_1,y_2)$ of the path at the ends of~$J$ matches $(x,\dot x)$, the normalised kernel $Z(y_1,y_2)$ of the bridge between them and the test~$M_{x,\dot x}$ see the same noise. We show that then
+\begin{equation}\label{e.lower.match}
+\Cov_J\bigl(Z(y_1,y_2),M_{x,\dot x}\bigr)\geq\kappa\,,\qquad \E_J\bigl[Z(y_1,y_2)\,M_{x,\dot x}^2\bigr]\leq\frac1\kappa\,,
+\end{equation}
+and pass from the kernels to their logarithm, the gain, by association.
+
+\emph{Step 1: the noise during~$J$.} Let $G'=G^{I\setminus J}_{s,t'}[\omega]$ be the gain with the noise during~$J$ removed, a function of~$\mathcal H$, and $Z=e^{G-G'}$. Since $J$ is the middle half of $[t,t+1]$, Lemma~\ref{l.removal} gives $\E[Z^2+Z^{-1}]\leq C$, so that $\log Z$ and~$G'$ are in~$L^2$. Let $\nu$ be the law of $(Y_{t+1/4},Y_{t+3/4})$ for the path with the noise during~$J$ removed, a function of~$\mathcal H$, and $Z(y_1,y_2)=K^J_{t+1/4,t+3/4}(y_1,y_2)/p_{1/2}(y_2-y_1)$ the normalised kernel over~$J$. Splitting the paths in~\eqref{e.FK} at the ends of~$J$ gives $Z=\int Z(y_1,y_2)\,\nu(dy_1,dy_2)$, and, given the noise, the pair $(Y_{t+1/4},Y_{t+3/4})$ has the law $Z(y_1,y_2)\,\nu(dy_1,dy_2)/Z$. We say that $(y_1,y_2)$ \emph{matches} $(x,\dot x)$ if $|\frac{3y_1+y_2}4-x|\leq1$ and $|2(y_2-y_1)-\dot x|\leq1$; so $Y$ follows $(x,\dot x)$ if and only if its positions at the ends of~$J$ match $(x,\dot x)$.
+
+\emph{Step 2: moments.} Let $X^0$ be the bridge from $(t+\frac14,y_1)$ to $(t+\frac34,y_2)$, and $X^1,X^2$ independent copies of the particle in~\eqref{e.lower.test}. For fixed paths the stochastic integrals are jointly Gaussian, and as in~\eqref{e.second.moment}, with the periodic~$w$ on the torus,
+\[
+\Cov_J\bigl(Z(y_1,y_2),M_{x,\dot x}\bigr)=\E\Bigl[\Bigl(e^{\int_{t+3/8}^{t+5/8}w(X^0_r-X^1_r)\,dr}-1\Bigr)\indc\{X^1_{t+5/8}\in B_{x+\dot x/4}\}\Bigr]\,,
+\]
+and $\E_J[Z(y_1,y_2)M_{x,\dot x}^2]$ is the mean of the exponential of the three pair interactions $w(X^a_r-X^b_r)$ over $[t+\frac38,t+\frac58]$, with both particles required to end in~$B_{x+\dot x/4}$. We subtract the affine function $x+\dot x(r-t-\frac38)$ from the three paths. This does not change their differences, it removes the drift of $X^1,X^2$, which then start and end in the unit disk~$B_0$, and it turns~$X^0$ into a bridge between $\bar y_1=y_1-x+\frac{\dot x}8$ and $\bar y_2=y_2-x-\frac{3\dot x}8$. For a match, $|\bar y_1|,|\bar y_2|\leq2$.
+
+Before $t+\frac38$ and after $t+\frac58$ only the bridge moves, and its two outer intervals of length~$\frac18$ supply heat kernels. So
+\[
+\E_J\bigl[Z(y_1,y_2)M_{x,\dot x}^2\bigr]=\frac{\bigl\langle p_{1/8}(\cdot-\bar y_1)\otimes\indc_{B_0}\otimes\indc_{B_0}\,,\,P\bigl(p_{1/8}(\bar y_2-\cdot)\otimes\indc_{B_0}\otimes\indc_{B_0}\bigr)\bigr\rangle}{\pi^2\,p_{1/2}(\bar y_2-\bar y_1)}\leq C\,,
+\]
+where $P$ is the semigroup of Lemma~\ref{l.moments} for three particles without drift, at the time~$\frac14$, on the plane or on the torus. Its norm is bounded, the two functions have bounded $L^2$ norms, and the denominator is bounded below.
+
+For the lower bound on the covariance we keep only the central copy $w_0=v\rho_\eps$ of~$w$: on the torus $w\geq w_0\geq0$, and on the plane $w=w_0$. We restrict to the event that $|X^0_{t+3/8}|,|X^0_{t+5/8}|\leq3$ and $X^1_{t+5/8}\in B_0$, which has probability at least~$c$. Given the four positions at $t+\frac38$ and $t+\frac58$, the difference $X^0-X^1$ is a bridge with generator~$\Delta$ over the time $\tau=\frac14$, with ends of norm at most four. We expand
+\[
+e^{\int w_0(X^0_r-X^1_r)\,dr}-1=\sum_{j\geq1}\int_{r_1<\dots<r_j}\prod_{a=1}^jw_0\bigl(X^0_{r_a}-X^1_{r_a}\bigr)\,dr_1\cdots dr_j\,.
+\]
+
+\emph{Step 3: each of the first $1+\lfloor c/v\rfloor$ terms contributes at least~$cv$.} This is where~\eqref{e.window} enters. The function~$w_0$ is supported in the disk of radius $\eps/4\leq\frac14$ and has integral~$v$. We keep only $r_1\in[\frac\tau8,\frac\tau4]$ and $r_j-r_1\leq\frac\tau2$. Then the first and the last heat kernel of the bridge density are bounded below on the support of~$w_0$, and the normalising kernel is bounded above. Between two visits to the support, at the time distance~$u$, the kernel of $X^0-X^1$ is at least $(4\pi u)^{-1}e^{-\eps^2/(16u)}$. Since $\int w_0=v$, the term with $j+1$ visits is at least
+\[
+cv\int_{u_1+\dots+u_j\leq\tau/2}\prod_{a=1}^jm(du_a)\,,\qquad m(du)=\frac v{4\pi u}\,e^{-\eps^2/(16u)}\,du\quad\Bigl(0<u\leq\frac\tau2\Bigr)\,.
+\]
+The substitution $r=\eps^2/(16u)$, $e^{-r}\geq1-r$, and the bound $\frac1v\leq\frac1{2\pi}\log\frac1\eps+V'$ of~\eqref{e.window} give
+\[
+m\Bigl(0,\frac\tau2\Bigr]=\frac v{4\pi}\int_{\eps^2/2}^\infty e^{-r}\,\frac{dr}r\geq\frac v{4\pi}\Bigl(\log\frac2{\eps^2}-1\Bigr)\geq\frac v{2\pi}\log\frac1\eps-v\geq1-(V'+1)v\,.
+\]
+After reducing~$m$ proportionally if its mass exceeds one, the product measure has mass at least $1-j(V'+1)v$. Since $\int u\,m(du)\leq v\tau/(8\pi)$, Markov's inequality shows that the restriction $u_1+\dots+u_j\leq\frac\tau2$ removes at most the mass $jv/(4\pi)$. So the remaining mass is at least~$\frac12$ for $0\leq j\leq c/v$, and the sum of these terms is at least $cv(1+\lfloor c/v\rfloor)\geq c$. This proves~\eqref{e.lower.match}.
+
+\emph{Step 4: truncation and variance.} Since $M-\min\{M,2\kappa^{-2}\}\leq\frac{\kappa^2}2M^2$, \eqref{e.lower.match} gives the covariance $\Cov_J(Z(y_1,y_2),f_{x,\dot x})\geq\kappa-\frac\kappa2=\frac\kappa2$ for matches. The test $f_{x,\dot x}$ is independent of~$\mathcal H$, so $\E[S\,|\,\mathcal H]=0$. Consider two tests with the same velocity, and let $R$ be the distance of their positions $x,x'$ modulo~$L\Z^2$ (on the plane, $R=|x-x'|$). For $R\geq8$ we restrict the particles, before the truncation, to the tubes of radius $R/4$ about their moving centres, $x+\dot x(r-t-\frac38)$ and $x'+\dot x(r-t-\frac38)$. The centres keep the distance~$R$ modulo~$L\Z^2$, so the tubes are at distance at least $R/2\geq4$ modulo~$L\Z^2$, and the restricted tests are independent. A restriction changes a test by at most the free probability of leaving the tube, $Ce^{-cR^2}$ in~$L^1$, since the weight in~\eqref{e.lower.test} has mean one for each path. As the tests are bounded, $|\Cov_J(f_{x,\dot x},f_{x',\dot x})|\leq Ce^{-cR^2}$, also for $R<8$. For fixed~$x$, the representatives of the other positions nearest to~$x$ modulo~$L\Z^2$ are at mutual distances at least one, so the sum of $e^{-cR^2}$ over them is at most~$C$. So for each velocity the sum over the positions has conditional variance at most~$Cn_1$, and the triangle inequality over the $n_2$ velocities gives $\E[S^2\,|\,\mathcal H]\leq Cn_1n_2^2$.
+
+\emph{Step 5: the logarithm.} Assign each pair $(y_1,y_2)$ that matches some element of~$\mathcal K$ to the first such element in a fixed order. Let $E_{x,\dot x}$ be the set of pairs assigned to $(x,\dot x)$, $E$ their union, and $Z_{x,\dot x}=\int_{E_{x,\dot x}}Z(y_1,y_2)\,\nu(dy)$. Given~$\mathcal H$, the functions $Z_{x,\dot x}$, $Z-Z_{x,\dot x}$ and~$f_{x,\dot x}$ of the noise are nondecreasing, because $\eta\geq0$. We subtract $a/Q$ from $\log(a+b)$ to recover the covariance~\eqref{e.lower.match} of the kernels~$a$, and add $(a+b)a/Q^2$ to restore monotonicity, at a cost bounded by the second moment. For $Q>0$ the function $\log(a+b)-\frac aQ+\frac{(a+b)a}{Q^2}$ is nondecreasing in $a,b\geq0$, since $\frac1{a+b}+\frac{a+b}{Q^2}\geq\frac2Q$. Lemma~\ref{l.covariance}(i) with $a=Z_{x,\dot x}$ and $b=Z-Z_{x,\dot x}$, and $0\leq f_{x,\dot x}\leq2\kappa^{-2}$, give
+\[
+\sum_{\mathcal K}\Cov_J\bigl(\log Z,f_{x,\dot x}\bigr)\geq\sum_{\mathcal K}\Bigl(\frac{\kappa\,\nu(E_{x,\dot x})}{2Q}-\frac{2\,\E_J[Z\,Z_{x,\dot x}]}{\kappa^2Q^2}\Bigr)\geq\frac{\kappa\,\nu(E)}{2Q}-\frac{2\,\E_J[Z^2]}{\kappa^2Q^2}\,.
+\]
+Since $\E[S\,|\,\mathcal H]=0$ and $G'$ is a function of~$\mathcal H$, the mean of the left side is $\E[S\log Z]=\E[S\,G]$. Let $p=\P_*[Y\text{ follows some }(x,\dot x)\in\mathcal K]$. By Step~1 and the Cauchy--Schwarz inequality,
+\[
+p^2=\E\Bigl[\frac1Z\int_EZ(y)\,\nu(dy)\Bigr]^2\leq\E\bigl[Z^{-1}\bigr]\,\E\Bigl[\int_EZ(y)\,\nu(dy)\Bigr]=\E\bigl[Z^{-1}\bigr]\,\E\bigl[\nu(E)\bigr]\,,
+\]
+because $\int_EZ(y)\,\nu(dy)\leq Z$ and $\E_J[Z(y)]=1$. Hence $\E[S\,G]\geq c'p^2/Q-C'/Q^2$. For $p>0$ the choice $Q=2C'/(c'p^2)$ gives $\E[S\,G]\geq c'^2p^4/(4C')$; for $p=0$ there is nothing to prove.
+\end{proof}
+
+\begin{lemma}[The size tends to infinity]\label{l.tends}
+$A(T)\geq c(\log T)^{\nf15}$ for all integers $T\geq4$.
+\end{lemma}
+
+\begin{proof}
+For integers $1\leq j\leq T/2$ we apply Lemma~\ref{l.signal} to $G=G_T$, with $t=j$, and with the deterministic set~$\mathcal K_j$ of all pairs $(x,\dot x)\in\Z^2\times\Z^2$ with $|x|\leq d\sqrt{jA(T)}$ and $|\dot x|\leq d\sqrt{A(T)}$. Under the free bridge the chord position $\frac14(3Y_{j+1/4}+Y_{j+3/4})$ and the velocity $2(Y_{j+3/4}-Y_{j+1/4})$ have coordinate variances at most~$2j$ and~$2$. By Lemma~\ref{l.paths}, for a large constant~$d$, the path follows some pair in~$\mathcal K_j$ with probability at least~$\frac12$. The tests $S_j$ have $\E[S_j^2]\leq CjA(T)^3$ and $\E[S_jG_T]\geq c$, and they are independent and centred, since they depend on the noise during disjoint intervals. So
+\[
+c\log T\leq\sum_{j\leq T/2}\frac{\E[S_jG_T]}j\leq\Var[G_T]^{\nf12}\Bigl(\sum_{j\leq T/2}\frac{\E[S_j^2]}{j^2}\Bigr)^{\nf12}\leq CA(T)^{\nf52}(\log T)^{\nf12}\,.\qedhere
+\]
+\end{proof}
+
+\subsection{Forecasts}\label{s.lower.forecast}
+
+A short list of squares, chosen with the knowledge of $W_{[0,k]}$, rarely contains the square of~$Y_k$.
+
+\paragraph{Orthogonal tests.} Let $m\geq1$ be an integer, and for each~$k$ in a run let $S_k$ be a square integrable function of $W_{[0,k+m]}$ with $\E[S_k\,|\,W_{[0,k]}]=0$. If $k'\geq k+m$, conditioning on $W_{[0,k']}$ shows $\E[S_kS_{k'}]=0$. So the tests in each residue class modulo~$m$ are orthogonal, and the Cauchy--Schwarz inequality over the $m$ classes gives
+\begin{equation}\label{e.lower.orth}
+\sum_k\E[G_NS_k]\leq\Var[G_N]^{\nf12}\Bigl(m\sum_k\E\bigl[S_k^2\bigr]\Bigr)^{\nf12}\,.
+\end{equation}
+
+\begin{lemma}[Forecasts]\label{l.forecast}
+Let $\theta>0$ and $\delta\in(0,\nf1{100})$. There are $C$ and~$T_0$, depending on $\theta$ and~$\delta$, with the following property. Let $k$ be uniform on a run in $[\nf N4,\nf{3N}4]$, and for each~$k$ let $\mathcal K_k\subset\Z^2$ be a set of at most~$n'$ elements, a function of $W_{[0,k]}$ and~$k$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\P_*\bigl[[Y_k]_0\in\mathcal K_k\bigr]\leq\theta+C\,\Var[G_N]^{\nf12}\sqrt{n'/N}$.
+\item Suppose that $N=sT$ with integers $s\geq4$ and $T_0\leq T\leq s$, that $s$ is a record with $\hat A(j)/j^\delta\leq\hat A(s)/s^\delta$ for all integers $s\leq j\leq N$, that $4^i\leq s\hat A(s)<4^{i+1}$, and that $n'\leq T$. Then
+\[
+\P_*\bigl[[Y_k]_i\in\mathcal K_k\bigr]\leq\theta+\frac{C\,\Var[G_N]^{\nf12}}{\hat A(s)}\sqrt{\frac{n'}T}\,.
+\]
+\end{enumerate}
+The same bounds hold for sets $\mathcal K_k$ that are functions of $W_{[k,N]}$ and~$k$.
+\end{lemma}
+
+\begin{proof}
+A forecast that is often correct lets us place centred tests correlated with~$G_N$ at every time of the run, and~\eqref{e.lower.orth} bounds their correlation. In~(i) the tests are those of Lemma~\ref{l.signal}; in~(ii) a high crossing of the middle third of an interval of length~$3s$ replaces them.
+
+(i) Let $d\geq1$, and let $\mathcal K'_k$ be the set of pairs $(x,\dot x)\in\Z^2\times\Z^2$ with $|x-p|\leq d+3$ for some $p\in\mathcal K_k$ and $|\dot x|\leq2d+1$. If $[Y_k]_0\in\mathcal K_k$ and the two increments $Y_{k+1/4}-Y_k$ and $Y_{k+3/4}-Y_{k+1/4}$ have total length at most~$d$, then the lattice points nearest to the chord position and velocity of Lemma~\ref{l.signal} form a pair in~$\mathcal K'_k$ that the path follows. The increments are short in the mean. Indeed, let $Q$ be the sum of their squares over the run. Under the reference law
+\[
+d\P'(W,X)=e^{\int_1^{N-1}dW_r(X_r)-w(0)(N-2)/2}\,d\P(W)\,d\P^{0,0}_{0,N}(X)\,,\qquad d\P_*=e^{-G_N}\,d\P'\,,
+\]
+the path~$X$ is a free bridge. By~\eqref{e.lower.DV} with $F=Q/4$ and Lemma~\ref{l.rough}, $\frac14\E_*[Q]\leq-\E[G_N]+2n\log\frac43\leq Cn$, where $n\geq\nf N8$ is the size of the run; for the free bridge the increments are Gaussian with covariance at most that of the Brownian motion. So we can choose $d=d(\theta)$ such that the mean over the run of $p_k=\P_*[Y\text{ follows some pair in }\mathcal K'_k\,|\,k]$ satisfies $\bar p\geq\P_*[[Y_k]_0\in\mathcal K_k]-\frac\theta2$.
+
+Lemma~\ref{l.signal} at the time $t=k$, with~$\mathcal K'_k$, gives tests $S_k$ with $\E[S_k\,|\,W_{[0,k]}]=0$, $\E[S_k^2]\leq C(\theta)n'$ and $\E[S_kG_N]\geq cp_k^4$, and $S_k$ is a function of $W_{[0,k+1]}$. By Jensen's inequality and~\eqref{e.lower.orth} with $m=1$, $c\,\bar p^4\leq\frac1n\sum_k\E[G_NS_k]\leq C(\theta)\Var[G_N]^{\nf12}\sqrt{n'/n}$. If the probability in~(i) exceeds~$\theta$, then $\bar p\geq\theta/2$, and (i) follows on increasing~$C$.
+
+(ii) Write $h=\hat A(s)$, $r=2^i$, so that $\frac{sh}4<r^2\leq sh$, and $H=H_{0,N}(0,0)$. The assumptions give $h\geq(s/4)^\delta$, $\hat A(j)\leq h(j/s)^\delta$ for $4\leq j\leq N$, so that $\hat A^*(N)\leq hT^\delta$, and $\log N\leq2\log s\leq\theta h$ for $T_0$ large. A listed square forecasts a value of~$H$ that is exceeded when the middle third is favourable.
+
+\emph{Step 1: a predictor.} Lemma~\ref{l.sampled}(ii) applies at the length~$3s$ and the mesh~$r$: since $N=sT$ and $4^{-i}NA(N)\leq4T^{1+\delta}$, we have $3s\leq\nf N{16}$ and $3s\log(2+4^{-i}NA(N))\leq N$ for $T_0$ large. Lemma~\ref{l.translate}(ii) applies with $b=r^2/(3s)>h/12$, since $\log N+\nf{3s}N\,(\hat A^*(N)+\log N)\leq\theta h+3hT^{\delta-1}+3\theta h/T$ and $D(3s)+\hat A(9s)\leq\hat A(3s)+\hat A(9s)\leq Ch$. They give
+\[
+\E_*\bigl[|Y_{k+3s}-Y_k|^2\bigr]\leq Cr^2\,,\qquad \mathrm I\bigl([Y_k]_i,[Y_{k+3s}]_i\,;W_{[k,k+3s]}\bigm|W_{[0,k]},k\bigr)\leq C\,.
+\]
+If we redraw $W_{[k,k+3s]}$ independently of~$k$, $W_{[0,k]}$ and the two indices, the maximum of $H_{k,k+3s}$ over the two indexed squares exceeds $3\gamma s+uh$ with probability at most $Ce^{-cu}$, by Lemma~\ref{l.box.upper} with $B=h$. By~\eqref{e.lower.DV} the same event has probability at most $C/u$ under the actual law.
+
+If $n'<1$ there is nothing to prove. Otherwise we fill empty lists with a fixed square. For $d\geq2$ let
+\[
+M=\max\bigl\{H_{0,k}(0,x)+H_{k+3s,N}(y,0)\,:\,x\in J_p,\ |y-e_p|\leq dr,\ p\in\mathcal K_k\bigr\}\,,
+\]
+where $J_p$ is the closed square of side~$r$ with the index~$p$, and $e_p$ its centre. Choose a maximiser $(p,x,y)$ with the noise outside $[k,k+3s]$, and let $\hat H=M+H_{k,k+s}(x,e_p)+\gamma s+H_{k+2s,k+3s}(e_p,y)$. This is what the path could gain by passing through~$x$, staying at~$e_p$ during the middle third with the reference value~$\gamma s$, and leaving through~$y$. If the forecast is correct and $|Y_{k+3s}-Y_k|\leq(d-1)r$, which fails with probability at most $C/d^2$, the outer pieces of the path gain at most~$M$. The cut at the times $k,k+3s$, with~\eqref{e.lower.exterior} and the bound on the middle, gives
+\[
+\P_*\bigl[[Y_k]_i\in\mathcal K_k,\ H>M+3\gamma s+(u+1)h\bigr]\leq C\bigl(d^{-2}+u^{-1}+h^{-1}\log N\bigr)\,.
+\]
+Given the noise outside $[k,k+3s]$, each of the two new pieces in~$\hat H$ is a gain with the law of~$G_s$ plus a free value at least $-C(1+d^2)h$. Since $D(s)\leq h$ and $A(s)\leq h$, Chebyshev's inequality shows that each is at least $\gamma s-(C(1+d^2)+1+u)h$ except with probability~$u^{-2}$. We choose $d$ large, then $u$ large, $\lambda=2C(1+d^2)+3u+3$, and then $T_0$ large, and find $\P_*[[Y_k]_i\in\mathcal K_k,\ H>\hat H+\lambda h]\leq\frac\theta2$.
+
+\emph{Step 2: the test of the middle third.} For $p'\in\mathcal K_k$ let $f_{p'}$ be the indicator that $H^{U}_{k+s,k+2s}(e_{p'},e_{p'})\geq\gamma s+(\lambda+3)h$, where $U$ is the closed disk of radius $d'r$ about~$e_{p'}$. The common mean $\bar f$ of the~$f_{p'}$ is at least a constant $c>0$: Lemma~\ref{l.newmax} at $z=\lambda+5$ gives this before the restriction and the free value, the free value is at least~$-h$, and the restriction loses more than $\log2$ with probability at most $Ce^{-c(d')^2}$ by Lemma~\ref{l.paths}, since $r^2\geq sA(s)/4$. We fix $d'$ large.
+
+Let $S_k=\sum_{p'\in\mathcal K_k}(f_{p'}-\bar f)$, and let $\E_{\rm mid}$, $\Cov_{\rm mid}$ be the conditional mean and covariance given the noise outside the middle third $[k+s,k+2s]$; this fixes the list, $p$, $x$, $y$ and~$\hat H$. The tests and~$H$ are nondecreasing functions of the noise, so by Lemma~\ref{l.covariance}(i) each test has nonnegative covariance with~$H$, and so has $\max\{H,\bar H\}$ for $\bar H=\hat H+(\lambda+1)h$. Keeping only the test at the chosen~$p$,
+\[
+\begin{aligned}
+\E_{\rm mid}[HS_k]&\geq\Cov_{\rm mid}(H,f_p)\geq-\Cov_{\rm mid}\bigl((\bar H-H)_+,f_p\bigr)\\
+&=\bar f\,\E_{\rm mid}\bigl[(\bar H-H)_+\bigr]-\E_{\rm mid}\bigl[f_p\,(\bar H-H)_+\bigr]\,.
+\end{aligned}
+\]
+If $f_p=1$, the join through $x,e_p,e_p,y$ gives $H\geq\hat H+(\lambda+3)h-1+\log\Xi$, so the last term has mean at most $\E[(1-2h-\log\Xi)_+]\leq Ce^{-ch}$. If $H\leq\hat H+\lambda h$, then $(\bar H-H)_+\geq h$. We take the mean, use Step~1, and recall that $H=G_N-\log(2\pi N)$ and $\E[S_k]=0$, so that $\E[HS_k]=\E[G_NS_k]$:
+\[
+\frac1n\sum_k\E[G_NS_k]\geq\bar f\,h\Bigl(\P_*\bigl[[Y_k]_i\in\mathcal K_k\bigr]-\frac\theta2\Bigr)-Ce^{-ch}\,.
+\]
+The test~$S_k$ is a function of $W_{[0,k+2s]}$, so~\eqref{e.lower.orth} applies with $m=2s$. Given the noise outside the middle third, each disk meets at most $C(d')^2$ of the others, and tests in disks at distance at least one are independent, so $\E[S_k^2]\leq C(d')^2n'$. So the left side is at most $C\Var[G_N]^{\nf12}\sqrt{sn'/n}\leq C\Var[G_N]^{\nf12}\sqrt{n'/T}$, since $n\geq\nf N8=\nf{sT}8$. We increase $T_0$ to absorb $Ce^{-ch}/(\bar fh)$ into~$\frac\theta2$, and (ii) follows.
+
+\emph{Reversed time.} Reversing time, $r\mapsto N-r$, maps the noise to a noise with the same law, and the path of $H_{0,N}(0,0)$ to the path of the same height for the reversed noise, by~\eqref{e.FK}. It maps the run to a run in $[\nf N4,\nf{3N}4]$, and a list made from $W_{[k,N]}$ to a list made from the past of the reversed noise. So the bounds hold for such lists as well.
+\end{proof}
+
+\subsection{Levels exist}\label{s.lower.exist}
+
+Levels exist if records are rare (Lemma~\ref{l.levels}). The first step, Lemma~\ref{l.double}, lets $\hat A$ pass the values $16^ib_0$ early enough.
+
+\begin{lemma}[Doubling]\label{l.double}
+There are $P$ and~$s_1$ such that, with $b=\hat A^*(t)$,
+\[
+\hat A^*\bigl(t\,b^P\bigr)>2b\qquad\text{for all real }t\geq s_1\,.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose that $\hat A^*(tb^P)\leq2b$. Then $\hat A$ is flat, the gains are concentrated, and so $\hat A(m)=1+D(m)$ at an integer $m\leq t$ with $\hat A(m)=b$. The cost of fixed ends is nearly additive, and this is incompatible with $D(m)=b-1$. By Lemma~\ref{l.tends}, $b\geq c(\log t)^{\nf15}$ is large.
+
+\emph{Step 1: concentration.} For integers $4\leq s\leq64t$ we apply Lemma~\ref{l.concentration} with $b/128$ in place of~$b$ and $\alpha=\frac P{10}\log b$, which is possible since $64t(1+2b^{3P/10})+2\leq tb^P$ and $\log b\leq\frac b{C}$ for large~$t$. It gives $\Var[G_s]^{\nf12}\leq Cb/\sqrt{P\log b}$, and, since the mean and the median of~$G_s$ differ by at most $2\Var[G_s]^{\nf12}\leq\frac b{128}$,
+\begin{equation}\label{e.lower.flatconc}
+\P\bigl[|G_s-\E[G_s]|>b/32\bigr]\leq2b^{-cP}\leq b^{-10}\qquad(4\leq s\leq64t)
+\end{equation}
+for $P$ large. In particular $A(s)<b$, and at an integer $m\leq t$ with $\hat A(m)=b$ we have $D(m)=b-1$. Since $b\leq Cm^{\nf35}$, $m$ is large.
+
+\emph{Step 2: the cost of fixed ends is additive at most splits.} Let $64\leq s\leq64m$, let $Y$ be the path of~$G_s$, and let $u$ be uniform on the integers in $[\nf s3,\nf{2s}3]$, a run in $[\nf s4,\nf{3s}4]$. We show that
+\begin{equation}\label{e.lower.split}
+D(u)+D(s-u)-D(s)\leq\frac b8+2
+\end{equation}
+for all~$u$ except a fraction at most~$3\theta$, where $\theta>0$ is small and fixed. By Lemma~\ref{l.paths}, $|Y_u|\leq b\sqrt{sb}$ except with probability $Ce^{-cb^2}$. Mark the unit squares of the lattice that meet this disk and in which $G_{0,u}(0,\cdot)$ exceeds $\E[G_u]+\frac b{32}+1$ somewhere. By the invariance under tilts, \eqref{e.lower.square} and~\eqref{e.lower.flatconc}, the expected number of marked squares is at most $Csb^3\cdot b^{-10}$. We list them if there are at most $s/b^4$, which fails with probability at most $Cb^{-3}$, and list none otherwise. The list is a function of $W_{[0,u]}$, and Lemma~\ref{l.forecast}(i) bounds the probability that $[Y_u]_0$ is listed by $\theta+C(\theta)\,b\,b^{-2}$. So $G_{0,u}(0,Y_u)\leq\E[G_u]+\frac b{32}+1$, except with probability $\theta+o(1)$ as $t\to\infty$. In the same way, with reversed time, $G_{u,s}(Y_u,0)\leq\E[G_{s-u}]+\frac b{32}+1$. The cut at~$u$ gives $G_s\leq G_{0,u}(0,Y_u)+G_{u,s}(Y_u,0)+\frac b{32}$, except with probability $e^{-b/32}$, and $G_s\geq\E[G_s]-\frac b{32}$ by~\eqref{e.lower.flatconc}. So, except with probability $2\theta+o(1)$,
+\[
+\E[G_s]-\E[G_u]-\E[G_{s-u}]\leq\frac{4b}{32}+2\,,
+\]
+which is~\eqref{e.lower.split}. Since~\eqref{e.lower.split} depends on~$u$ only, it fails for a fraction at most $2\theta+o(1)\leq3\theta$ of the~$u$.
+
+\emph{Step 3: iteration.} Let $\Sigma_j$ be the sum of $2^j$ independent copies of a variable~$\tau$ that is uniform on the integers in $[\nf m3,\nf{2m}3]$, for $0\leq j\leq4$, and write $\Sigma_j=\Sigma'_{j-1}+\Sigma''_{j-1}$ with two independent copies of~$\Sigma_{j-1}$. For $1\leq j\leq4$ we have $64\leq\Sigma_j\leq64m$, and $\Sigma'_{j-1}$ lies between $\frac13\Sigma_j$ and $\frac23\Sigma_j$. Convolution with a probability measure cannot increase the largest atom, so each value of $\Sigma_{j-1}$ has probability at most that of~$\tau$, at most $C/m$, and each pair $(\Sigma'_{j-1},\Sigma''_{j-1})$ of values has probability at most $C/m^2$. By Step~2 there are at most $C\theta m^2$ pairs at which~\eqref{e.lower.split} fails. There its left side is still at most $4b+C$, since $D\leq\hat A^*(tb^P)\leq2b$ up to the time~$64m$. So
+\[
+2\E\bigl[D(\Sigma_{j-1})\bigr]-\E\bigl[D(\Sigma_j)\bigr]\leq\frac b8+C\theta b+C\qquad(1\leq j\leq4)\,.
+\]
+The sum of these inequalities with the weights $2^{-j}$ telescopes:
+\[
+\E\bigl[D(\tau)\bigr]\leq\frac1{16}\E\bigl[D(\Sigma_4)\bigr]+\frac b8+C\theta b+C\leq\frac b8+\frac b8+C\theta b+C\,.
+\]
+Since $m-\tau$ has the law of~$\tau$, Lemma~\ref{l.deficit} gives $b-1=D(m)\leq2\E[D(\tau)]+C\leq\frac b2+C\theta b+C$, which is false for small~$\theta$ and large~$t$.
+\end{proof}
+
+\begin{lemma}[Long flat ranges]\label{l.levels}
+Suppose that for every $\delta\in(0,\nf1{100})$, every $\alpha\in(0,1)$ and every~$t_{\min}$ there are a strength $v\in(0,V]$ and a real $t\geq t_{\min}$ such that no record $s\leq t$ with $\hat A(s)/s^\delta=\max_{4\leq j\leq t}\hat A(j)/j^\delta$ lies in $[\alpha t,t]$. Then for every $\theta\in(0,1]$ there is a $\theta$-level.
+\end{lemma}
+
+\begin{proof}
+We follow the paragraph on flat ranges in Section~\ref{s.lower.plan}: the ranges $[t_i,t_{i+2}]$ are candidates, and the information~\eqref{e.lower.totalinfo} is shared among them. Fix $\theta$ small, then $\delta\in(0,\nf1{100})$ small depending on~$\theta$, and let $T$ be a large integer; $o(1)$ denotes a quantity that tends to zero as $T\to\infty$ at fixed $\theta$ and~$\delta$.
+
+\emph{Step 1: the start.} There are two cases.
+
+\emph{Case~1: there is no $\zeta>0$ with $\hat A^*(t)\geq t^\zeta$ for all~$v$ and all large~$t$.} Then there are~$v$ and integers~$T$, as large as we wish, with $\hat A^*(T)\leq T^\delta$. We take $N=T$, $i_0=0$, $b_0=(\log T)^2$, and $t_0$ the first integer $j\geq4$ with $\hat A(j)\geq b_0$. By Lemma~\ref{l.double}, starting from the fixed time~$s_1$, the maximum $\hat A^*$ doubles within factors of time at most $(256\,b_0)^P$ as long as it is below $256\,b_0$, so it reaches $256\,b_0$ before the time $\exp(C(\log b_0)^2)=T^{o(1)}$. We shall use Lemma~\ref{l.forecast}(i).
+
+\emph{Case~2: there is $\zeta>0$ with $\hat A^*(t)\geq t^\zeta$ for all~$v$ and all large~$t$.} We take $\delta<\zeta$. By the assumption with $\alpha=1/T$, there are~$v$ and~$t$, as large as we wish, such that the last record $t_0\leq t$ with $\hat A(t_0)/t_0^\delta=\max_{4\leq j\leq t}\hat A(j)/j^\delta$ is less than $t/T$. Let $b_0=\hat A(t_0)$. Comparing with the time at which $\hat A^*(t)\geq t^\zeta$ is attained gives $Ct_0^{\nf35}\geq b_0\geq t_0^\delta t^{\zeta-\delta}$, so $t_0\to\infty$ as $t\to\infty$, and we may require $t_0\geq T$. We take $N=t_0T\leq t$, and $4^{i_0}\leq t_0b_0<4^{i_0+1}$. Then $\hat A(j)\leq b_0(j/t_0)^\delta$ for $4\leq j\leq N$. We shall use Lemma~\ref{l.forecast}(ii) with $s=t_0$ and $i=i_0$. Moreover $\hat A$ reaches $256\,b_0$ before the time $C(\delta)t_0$: otherwise Lemma~\ref{l.concentration} with $b=b_0$ and a large fixed~$\alpha$ would contradict Lemma~\ref{l.newmax} at $z=514$.
+
+Let $M=\lfloor NT^{-0.01}\rfloor$. For $i\geq0$ let $b_i=16^ib_0$, and let $t_i$ be the first integer $j\geq4$ with $\hat A(j)\geq b_i$, or $t_i=M$ if there is none below~$M$; these times may coincide, and for $i=0$ this is the time~$t_0$ above. In both cases, as $T\to\infty$,
+\begin{equation}\label{e.lower.start}
+\begin{gathered}
+t_0\to\infty\,,\qquad \log N=o(b_0)\,,\qquad \log\frac{t_2}{t_0}=o(\log T)\,,\\
+\frac N{t_0}\leq T\,,\qquad \hat A^*(N)\leq b_0T^\delta\,,\qquad 4^{-i_0}NA(N)\leq4T^{1+\delta}\,.
+\end{gathered}
+\end{equation}
+In Case~2 we used $\log N\leq2\log t_0$ and $b_0\geq(t_0/4)^\delta$.
+
+\emph{Step 2: the information at the finest mesh.} Let $k$ be uniform on the integers in $[\nf N3,\nf N2]$. We show
+\begin{equation}\label{e.lower.totalinfo}
+\mathrm I\bigl([Y_k]_{i_0};W_{[0,k]}\bigm|k\bigr)+\mathrm I\bigl([Y_k]_{i_0};W_{[k,N]}\bigm|k\bigr)\leq(10\,\delta+o(1))\log T\,.
+\end{equation}
+By~\eqref{e.lower.lattice}, \eqref{e.lower.start} and $\E_*[|Y_k|^2]\leq CNA(N)$, the entropy of $[Y_k]_{i_0}$ given~$k$ is at most $(1+\delta)\log T+C$. Given $W_{[0,k]}$ and~$k$, list the values of $[Y_k]_{i_0}$ of conditional probability above $T^{-1+3\delta}$. There are at most $T^{1-3\delta}$ of them, and by Lemma~\ref{l.forecast} with~$\delta$ in place of~$\theta$ the probability that $[Y_k]_{i_0}$ is listed is at most $\delta+C(\delta)T^{-\delta/2}$; here $\Var[G_N]^{\nf12}\leq T^\delta$ in Case~1 and $\Var[G_N]^{\nf12}\leq b_0T^\delta$ in Case~2. Outside the list, the negative logarithm of the conditional probability is at least $(1-3\delta)\log T$. So the conditional entropy is at least $(1-4\delta-o(1))\log T$, and the first information in~\eqref{e.lower.totalinfo} is at most $(5\delta+o(1))\log T$. The second is bounded in the same way with lists made from $W_{[k,N]}$.
+
+\emph{Step 3: candidates.} Consider the indices $i\geq1$ with $t_i<M$. There are at most $\delta\log T$ of them, since $16^ib_0\leq\hat A^*(N)\leq b_0T^\delta$. Let $S_i=\log(t_i/t_{i-1})$ and $L_i=\log(t_{i+2}/t_i)$. We have $\log(M/t_0)=(0.99-o(1))\log T$, since $t_0=T^{o(1)}$ and $N=T$ in Case~1, and $N=t_0T$ in Case~2. The sums telescope, the last two times are~$M$, and by~\eqref{e.lower.start}
+\[
+\sum_iS_i\leq\log\frac M{t_0}\leq0.99\log T\,,\qquad \sum_iL_i=\log\frac{M^2}{t_1t_2}=2\log\frac M{t_0}-\log\frac{t_1t_2}{t_0^2}\geq(1.98-o(1))\log T\,.
+\]
+We retain the indices with $S_i\leq0.55\,L_i$ and $L_i\geq1/\theta$. The others contribute at most $\frac{0.99}{0.55}\log T+\frac\delta\theta\log T$ to the second sum, so the retained~$L_i$ sum to at least $0.1\log T$ if $\delta\leq\theta/20$. This is where $0.55>\frac{0.99}{1.98}$ is needed. For a retained index we take $s=t_i$, $b=b_i$, $\ell=L_i$ and $a=\lfloor t_{i-1}/16\rfloor$, so that $se^\ell=t_{i+2}$. Clause~(1) of Definition~\ref{d.level} holds because $\hat A(s)\geq b$, $a<t_{i-1}$, and no integer $j\geq4$ before $t_{i+2}$ has $\hat A(j)\geq256\,b$. Clause~(2) holds because $\log(s/a)\leq S_i+\log32$ and $\ell+\log N\leq2\log N=o(b_0)$. Clause~(3) holds because $\bar s/N\leq M/N\leq T^{-0.01}$, $\hat A^*(N)/b\leq T^\delta$, $NA(N)/(sb)\leq T^{1+\delta}$, and $\delta<0.01$.
+
+\emph{Step 4: the information of the candidates.} Let~$i$ be retained, and write $P_1,P_2,P_3,P_4$ for the indices of $Y_{k^-},Y_k,Y_{k+s},Y_{k^+}$ at the coarse mesh~$2^{i_2}$, and $P'_2,P'_3$ for those of $Y_k,Y_{k+s}$ at the fine mesh~$2^{i_1}$. Let $\mathcal V^-=(W_{[0,k^-]},k)$. Since $P_2$ is a function of~$P'_2$, the chain rule gives
+\[
+\mathrm I^-=\mathrm I(P_2;W_{[k^-,k]}\,|\,\mathcal V^-)+\mathrm I(P'_2;W_{[k^-,k]}\,|\,P_2,\mathcal V^-)+\mathrm I(P_1;W_{[k^-,k]}\,|\,P'_2,\mathcal V^-)\,.
+\]
+The first term is at most $\mathrm I(P_1,P_2;W_{[k^-,k]}\,|\,\mathcal V^-)\leq C$ by Lemma~\ref{l.sampled}(ii) at the length~$\bar s$ and~\eqref{e.lower.displacement}, which use only clauses~(1)--(3). The last term is at most $\mathrm{Ent}(P_1-P_2)\leq C$ by~\eqref{e.lower.lattice} and~\eqref{e.lower.displacement}. By the chain rule in the noise, the middle term is at most $\mathrm I(P'_2;W_{[0,k]}\,|\,P_2,k)$. On the right, $(P'_2,P'_3,P_4)$ is a function of $(P_2,P'_2,P'_3-P'_2,P_4-P_2)$, and with $W'=W_{[k+s,k^+]}$ and $\mathcal V^+=(W_{[k^+,N]},k)$ the chain rule and~\eqref{e.lower.condition} give
+\[
+\mathrm I^+\leq\mathrm I(P_3,P_4;W'\,|\,\mathcal V^+)+\mathrm{Ent}(P_2-P_3)+\mathrm I(P'_2;W'\,|\,P_2,\mathcal V^+)+\mathrm{Ent}(P'_3-P'_2)+\mathrm{Ent}(P_4-P_2)\,.
+\]
+The first term is bounded by Lemma~\ref{l.sampled}(ii), the entropies by~\eqref{e.lower.lattice} and~\eqref{e.lower.displacement}, since $4^{i_1}>sb/1024$, and the third term is at most $\mathrm I(P'_2;W_{[k,N]}\,|\,P_2,k)$. So
+\[
+\mathrm I^-\leq C+\mathrm I\bigl([Y_k]_{i_1};W_{[0,k]}\bigm|[Y_k]_{i_2},k\bigr)\,,\qquad \mathrm I^+\leq C+\mathrm I\bigl([Y_k]_{i_1};W_{[k,N]}\bigm|[Y_k]_{i_2},k\bigr)\,.
+\]
+Now we sum over the retained indices of one parity. If $j\geq i+2$, then $t_jb_j/256\geq t_{i+2}b_i\geq\bar sb$, with $\bar s$ and~$b$ of the index~$i$, so that $i_1(j)\geq i_2(i)$, and also $i_1(i)\geq i_0$; in Case~2 because $t_1\geq t_0\,16^{1/\delta}$. So the ranges of meshes $[i_1(i),i_2(i))$ of the indices of one parity are disjoint and above~$i_0$. Since the rounded positions are nested, the chain rule gives
+\[
+\sum_i\mathrm I\bigl([Y_k]_{i_1(i)};W\bigm|[Y_k]_{i_2(i)},k\bigr)\leq\mathrm I\bigl([Y_k]_{i_0};W\bigm|k\bigr)
+\]
+for $W=W_{[0,k]}$ and for $W=W_{[k,N]}$. With~\eqref{e.lower.totalinfo} and the number of indices, the sum of $\mathrm I^-+\mathrm I^+$ over the retained indices is at most $C\delta\log T+2(10\,\delta+o(1))\log T$, with $C$ independent of~$\delta$. Since the retained~$L_i$ sum to at least $0.1\log T$, some retained index has $\mathrm I^-+\mathrm I^+\leq\theta L_i$ if $\delta$ is small and $T$ is large. It is a $\theta$-level.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{p.lower} and Corollary~\ref{c.growth}}\label{s.lower.proof}
+
+By Lemmas~\ref{l.nolevel} and~\ref{l.levels}, records are frequent. It remains to pass from~$\hat A$ to~$A$.
+
+\begin{lemma}[Fluctuations after a record]\label{l.after}
+Let $\delta\in(0,\nf1{100})$. There are $c>0$ and~$s_0$, depending on~$\delta$, such that $A(t)\geq c\hat A(s)$ for every record $s\geq s_0$ and every real $t\geq2s$.
+\end{lemma}
+
+\begin{proof}
+Let $h=\hat A(s)$, and assume $A(t)\leq h$. We replace the noise during $[t-s,t]$ by an independent copy. At a record, the new last piece is high with a probability bounded from below (Lemma~\ref{l.newmax}), and the path can reach it from the old first piece, so the gain changes by at least~$h$.
+
+Under the free bridge the position at the time $t-s$ has coordinate variances at most~$s$. By Lemma~\ref{l.paths}, the disk~$U$ of radius $d\sqrt{sh}$ about the origin contains $Y_{t-s}$ with probability at least $0.95$, for a large constant~$d$. Let $S=\max_{x\in U}H_{0,t-s}(0,x)$. By Lemma~\ref{l.box.upper} with $B=4d^2h$, the maximum of $H_{t-s,t}(\cdot,0)$ on~$U$ exceeds $\gamma s+C'h$ with probability at most $0.05$, for a constant $C'$ that depends on~$d$. The cut at the time $t-s$ with the uniform density on~$U$, Markov's inequality at~$e^h$, and $\log|U|\leq h$ for large~$s$ give $\P[H_{0,t}(0,0)\leq S+\gamma s+(C'+2)h]\geq\frac34$. Choose a maximiser~$\hat x$ for~$S$, a function of the noise during $[0,t-s]$. Replace the noise during $[t-s,t]$ by an independent copy, and mark the new heights with a tilde. Given the original noise, Lemma~\ref{l.newmax} at $z=C'+6+\frac12d^2$ and the invariance under tilts give $\P[\tilde H_{t-s,t}(\hat x,0)\geq\gamma s+(C'+5)h\,|\,W]\geq c$, since the free value is at least $-\frac12d^2h-\log(2\pi s)$. The join through~$\hat x$ loses more than~$h$ with probability at most $Ce^{-h}$. Hence $\tilde H_{0,t}(0,0)-H_{0,t}(0,0)\geq h$ with probability at least $\frac34c-Ce^{-h}\geq\frac c2$ for large~$s$. The two heights have the same law, so $2\Var[G_t]^{\nf12}\geq\|\tilde H_{0,t}(0,0)-H_{0,t}(0,0)\|_2\geq h\sqrt{c/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.lower}]
+We take a record $m$ of order~$T$ before $T/2$; its defining inequality controls the earlier sizes. By Lemma~\ref{l.nolevel} there is no $\theta_0$-level. By Lemma~\ref{l.levels} there are $\delta\in(0,\nf1{100})$, $\alpha\in(0,1)$ and~$t_{\min}$, independent of~$v$, such that for every $t\geq t_{\min}$ some record $m\leq t$ with $\hat A(m)/m^\delta=\max_{4\leq j\leq t}\hat A(j)/j^\delta$ lies in $[\alpha t,t]$.
+
+Let $T\geq2t_{\min}$, and let $m$ be such a record for $t=T/2$. By Lemma~\ref{l.after}, $A(T)\geq c\hat A(m)$ if $T$ is large. Let $2\leq S\leq T$. If $S\geq6$, we write $\lfloor S\rfloor-2$ as a sum of at most three integers in $[4,T/2]$, and the remainder $S-\lfloor S\rfloor+2$ lies in $[2,3)$. At each of the integers~$j$ we have $\hat A(j)\leq\hat A(m)(j/m)^\delta\leq\hat A(m)(S/m)^\delta$ by the choice of~$m$, and on $[2,3)$ we have $\hat A\leq C$. Repeated use of Lemma~\ref{l.deficit} gives $\hat A(S)\leq C(1+\hat A(m)(S/m)^\delta)$, also for $2\leq S<6$. Since $\hat A(m)\geq(m/4)^\delta$ and $m\geq\alpha T/2$, this gives
+\begin{equation}\label{e.lower.Ahat}
+A(S)\leq\hat A(S)\leq C\,A(T)\Bigl(\frac ST\Bigr)^\delta\qquad(2\leq S\leq T)\,.
+\end{equation}
+For $T$ below a constant, \eqref{e.lower.Ahat} holds as well, since then $A(T)\geq1$ and $\hat A(S)\leq C$ by Lemma~\ref{l.deficit}. This is Proposition~\ref{p.lower}.
+\end{proof}
+
+\begin{corollary}[The mean and high values]\label{c.growth}
+$|\E[G_T]-\gamma T|\leq CA(T)$ for $T\geq2$, and there is~$T_0$ with
+\[
+\P\bigl[G_T>\gamma T+zA(T)\bigr]\geq e^{-C(1+z)^2}\qquad(T\geq T_0,\ z\geq0)\,.
+\]
+\end{corollary}
+
+\begin{proof}
+By~\eqref{e.lower.Ahat} at $S=T$, $1+D(T)\leq\hat A(T)\leq CA(T)$, and $D(T)\geq-C$, which gives the first bound. So the median~$m$ of~$G_T$ satisfies $m\geq\E[G_T]-2A(T)\geq\gamma T-C'A(T)$. By Proposition~\ref{p.lower}, $A(T)\geq c(T/2)^\delta$. Let $p_0>0$ be small. The bound $\P[G_T\in J]\leq C(1+|J|)/A(T)$ of Lemma~\ref{l.tails} gives $\P[m\leq G_T\leq m+p_0A(T)]\leq\frac14$ for $T\geq T_0$, and so $\P[G_T>m+p_0A(T)]\geq\frac14\geq p_0$. Since $m+(C'+z)A(T)\geq\gamma T+zA(T)$, Lemma~\ref{l.quantile}(a) at the levels $m<m+p_0A(T)<m+(C'+z)A(T)$ and~\eqref{e.lower.gauss} give
+\[
+\P\bigl[G_T>\gamma T+zA(T)\bigr]\geq\bar{\mathcal N}\Bigl(\frac{C'+z}{p_0}\,\mathcal N^{-1}(1-p_0)\Bigr)\geq e^{-C(1+z)^2}\,.\qedhere
+\]
+\end{proof}
+
+\paragraph{The velocity is negative.} Since $\E[e^{G_T}]=1$, the values of~$G_T$ above $\gamma T$ by a multiple of $A(T)$ cannot be too frequent. Corollary~\ref{c.growth} says that they are not rare, and Theorem~\ref{t.A} that $A(T)$ tends to infinity. Together they force $\gamma<0$, with a bound that is uniform in~$v$.
+
+\begin{corollary}[The velocity]\label{c.negative}
+There is $c>0$, depending only on $V$ and~$\rho$, such that $-C\leq\gamma\leq-c$ for all $0<v\leq V$.
+\end{corollary}
+
+\begin{proof}
+The lower bound is Lemma~\ref{l.deficit}. Let $C_1$ and~$T_0$ be the constants of Corollary~\ref{c.growth}, let $T\geq T_0$ and $z\geq0$. Since $\E[e^{G_T}]=1$,
+\[
+1\geq\E\bigl[e^{G_T}\indc_{\{G_T>\gamma T+zA(T)\}}\bigr]\geq e^{\gamma T+zA(T)}\,e^{-C_1(1+z)^2}\,,
+\]
+and so $\gamma T\leq C_1(1+z)^2-zA(T)\leq2C_1+2C_1z^2-zA(T)$. With $z=A(T)/(4C_1)$ this gives
+\[
+\gamma T\leq2C_1-\frac{A(T)^2}{8C_1}\,.
+\]
+By Theorem~\ref{t.A} with $S=1$, $A(T)\geq C_2^{-1}T^\delta$ with $C_2$ and~$\delta$ depending only on $V$ and~$\rho$. Choose $T_1\geq T_0$, depending only on $V$ and~$\rho$, with $A(T_1)^2\geq32C_1^2$. Then $2C_1\leq A(T_1)^2/(16C_1)$, and so $\gamma\leq-A(T_1)^2/(16C_1T_1)\leq-2C_1/T_1$, a negative number that depends only on $V$ and~$\rho$.
+\end{proof}
+
+\begin{remark}[A second proof]\label{r.negative}
+By Lemma~\ref{l.tails} with one term, $\P[G_T\leq z]=\mathcal N(q(z))$ with a concave function~$q$, so $G_T$ has the law of $q^{-1}(Z)$ for a standard normal variable~$Z$, and $q^{-1}$ is convex and nondecreasing. Its exponential moments are finite, since $w$ is bounded, and $\E[e^{G_T}]=1$. The Gaussian convexity inequality of Chen, in the form of~\cite[Lemma~3.2]{CriticalKPZ} (see also~\cite{LiuXie}), then gives $\Var[G_T]\leq-2\E[G_T]$. With $|\E[G_T]-\gamma T|\leq C_3A(T)$ (Corollary~\ref{c.growth}) and $\gamma\leq0$ this reads
+\[
+\bigl(A(T)-1\bigr)^2\leq2|\gamma|\,T+2C_3A(T)\,,
+\]
+so $\gamma<0$ as soon as $A(T)>2C_3+2$, and Theorem~\ref{t.A} gives the bound $\gamma\leq-c$ again. This proof uses the bound on the mean instead of the high values.
+\end{remark}
+

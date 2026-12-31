@@ -1,0 +1,551 @@
+\section{The linearised block average}
+\label{s.linear}
+
+This section studies the Gaussian step of Section~\ref{s.perturbative}, which is the leading order of the exact step of Section~\ref{s.hs}. In this step $K_{m+1}$ is the coarse-grained matrix and $J_m$ is the link. The conditional law of the fine field is Gaussian with the covariance~$\Gamma_m$ on the fields which vanish on the tree~$\mathcal T$. In the Euclidean metric its Helffer--Sj\"ostrand operator acts on the constant vector fields by~$\Gamma_m^{-1}$, and $\Gamma_m$ inverts it there: the energy~\eqref{e.hsform} of a constant vector field~$\mathsf X$ is $\ip{\mathsf X}{\Gamma_m^{-1}\mathsf X}$. The metric defined by~$\Gamma_m^{-1}$, which Sections \ref{s.results} and~\ref{s.byparts} use, gives the same energy on these fields.
+
+Lemma~\ref{l.fluctuation} shows that $\Gamma_m$ and~$J_m$ have exponentially decaying kernels, and that one step replaces the covariance~$C$ of the Gaussian field with energy $\nf12\ip A{KA}$ by $1+TCT^*$, up to gradients; iterated, this gives~\eqref{e.gausscov}, from which Lemma~\ref{l.km} obtains the bounds of part~(ii) of Definition~\ref{d.admissible} for~$K_m$, uniformly in~$m$. The products $J_mJ_{m+1}\cdots$ of the links over many steps are estimated in Lemmas \ref{l.lift} and~\ref{l.scaling}, and at the end we prove Lemma~\ref{l.maxwell}.
+
+\subsection{Fourier symbols}
+
+The numbers $b$, $r$ and $R_0$ of Axiom~\ref{a.average} depend only on~$N$, and so do the constants $c$, $C$ and the rates~$\nu$ below unless a further dependence is written.
+
+Except for the forms of degree $l\ge3$, all operators of this section act in the same way on each component of a field in an orthonormal basis of the Lie algebra, and for them we consider real valued fields. For links $e=(x,i)$ and $e'=(x',i')$ we write $|e-e'|$ for $|x-x'|$, and $|e-be'|$ for $|x-bx'|$ if $e'$ is a link of the coarse lattice. The field~$1_e$ is one at~$e$ and zero elsewhere.
+
+Let $l\ge1$. A \emph{form of degree~$l$} is an $l$-linear function of finitely supported fields on~$\Z^4$ with values in the Lie algebra. Its coefficient $F(e_1,\ldots,e_l)$ at the links $e_1,\ldots,e_l$ is a multilinear function of $l$ elements of the Lie algebra, and for $\nu\ge0$
+\begin{equation}
+\label{e.formnorm}
+\|F\|_\nu\coloneqq\sup_{e}\max_{1\le i\le l}\ \sum_{e_1,\ldots,e_l\,:\,e_i=e}\exp\big(\nu\,\mathrm{diam}\{e_1,\ldots,e_l\}\big)\,|F(e_1,\ldots,e_l)|\,,
+\end{equation}
+where the diameter is the largest distance $|e_s-e_t|$. Forms in plaquette fields are treated in the same way. A form \emph{vanishes on gradients} if it vanishes whenever one argument is the gradient of a finitely supported function.
+
+For a square summable field~$A$ let $\hat A_i(k)=\sum_xA_{(x,i)}e^{-\mathrm ik\cdot x}$ for $k\in[-\pi,\pi]^4$, where the series converges in the mean square. A translation invariant operator~$Y$ maps the plane wave $e^{\mathrm ik\cdot x}v$, with $v\in\mathbb C^4$, to $e^{\mathrm ik\cdot x}\hat Y(k)v$, and $\hat Y$ is its \emph{symbol}. A translation invariant quadratic form has the symbol of the symmetric operator which defines it. Integrals over~$k$ are over $[-\pi,\pi]^4$. The gradient has the symbol~$h$ with $h_i(k)=e^{\mathrm ik_i}-1$, and
+\begin{equation*}
+|h(k)|^2=\sum_{i=1}^44\sin^2\frac{k_i}2\,,\qquad\hat K_0=|h|^2-hh^*\,.
+\end{equation*}
+We use $c|k|\le|h(k)|\le|k|$ without comment. For $k\ne0$ let $\Pi(k)$ be the orthogonal projection onto the complement of~$h(k)$, and let $\Pi$ also denote the operator with this symbol. For a square summable field~$A$, the field $A-\Pi A$ has vanishing curl, so it is a gradient.
+
+Let $\check h_i(k)=2\sin(k_i/2)$, so that $h_i=\mathrm ie^{\mathrm ik_i/2}\check h_i$. For a matrix~$\hat Y(k)$ let $\check Y(k)$ have the entries $e^{-\mathrm i(k_i-k_{i'})/2}\hat Y(k)_{ii'}$. In~$\check Y$ the component at a link carries the phase of its midpoint, and $\check K_0=|\check h|^2-\check h\check h^{\mathrm T}$.
+
+A \emph{test field} is a field $f$ with $|f_e|\le Ce^{-c|e|}$ for some $c,C>0$ and $\ip f{\nabla\phi}=0$ for every finitely supported~$\phi$. Then $h^*\hat f=0$. For example, $\curl^*q$ is a test field if the plaquette field~$q$ has finite support.
+
+Let $K$ be a bounded translation invariant quadratic form with continuous symbol which vanishes on gradients, and let $\ip A{KA}\ge\eta\|\curl A\|^2$ for some $\eta>0$. For $k\ne0$ the \emph{transverse inverse} $C_K(k)$ is the matrix which vanishes on~$h(k)$ and inverts $\hat K(k)$ on its complement. Then $C_K\le\eta^{-1}|h|^{-2}\Pi$, and for every test field~$f$
+\begin{equation}
+\label{e.legendre}
+\sup_A\big\{2\ip fA-\ip A{KA}\big\}=\frac1{(2\pi)^4}\int\hat f(k)^*C_K(k)\hat f(k)\dd k\,,
+\end{equation}
+where $A$ runs over the square summable fields. Indeed, by Plancherel's identity the expression in braces is $(2\pi)^{-4}$ times the integral of $2\re\hat f^*\hat A-\hat A^*\hat K\hat A$. Its largest value at~$k$ is $\hat f^*C_K\hat f$, which is integrable, and the supremum is approached by $\hat A=C_K\hat f$ outside small balls around zero and $\hat A=0$ inside.
+
+In particular the transverse inverse $C_m$ of~$\hat K_m$ is the covariance of Section~\ref{s.perturbative}: the right side of~\eqref{e.legendre} is the variance of $\ip fA$ for the Gaussian field~$A$ with energy $\nf12\ip A{K_mA}$. We denote it by $\ip f{C_mf}$.
+
+Since $w$ is invariant under the symmetries of~$\Z^4$, the block average~$T$ commutes with those which map $b\Z^4$ to itself. Let $\ell_j=b^j$. For a coarse momentum $k\in[-\pi,\pi]^4$, the fine momenta whose product with~$\ell_j$ equals~$k$ modulo~$2\pi$ are
+\begin{equation*}
+k_z\coloneqq\frac{k+2\pi z}{\ell_j}\,,\qquad z\in\Z^4\,,\ k_z\in(-\pi,\pi]^4\,.
+\end{equation*}
+
+\begin{lemma}[Symbols of the block average]
+\label{l.symbols}
+Let $j\ge0$. The operator $T^j$ maps $e^{\mathrm ik\cdot x}v$ to $e^{\mathrm i\ell_jk\cdot y}\hat T_j(k)v$, where $\hat T_j(k)$ is diagonal with
+\begin{equation}
+\label{e.tj}
+\hat T_j(k)_{ii}=\hat w_j(k)\sum_{n=0}^{\ell_j-1}e^{\mathrm ink_i}\,,\qquad\hat w_j(k)=\prod_{\alpha=1}^4\bigg(\frac{\sin(\ell_jk_\alpha/2)}{\ell_j\sin(k_\alpha/2)}\bigg)^r\,.
+\end{equation}
+Here, and in~\eqref{e.zeroterm} below, the quotient $\sin(\ell_jx/2)/(\ell_j\sin(x/2))$ is read as its limit where the denominator vanishes, that is, as the trigonometric polynomial $\ell_j^{-1}\sum_{|n|\le(\ell_j-1)/2}e^{\mathrm inx}$.
+For all $k$ and~$z$,
+\begin{equation}
+\label{e.alias}
+|\hat T_j(k_z)|\le2^{4r}\ell_j\prod_{\alpha=1}^4(1+|z_\alpha|)^{-r}\,,\qquad|k_z|\ge\frac{\pi|z|}{\ell_j}\,,\qquad|\hat T_j(k_0)_{ii}|\ge\Big(\frac2\pi\Big)^{4r+1}\ell_j\,.
+\end{equation}
+Let $Y$ be a translation invariant operator whose symbol is continuous for $k\ne0$ and at most $C|k|^{-2}$. Then $T^jY(T^*)^j$ has the symbol
+\begin{equation}
+\label{e.conj}
+\ell_j^{-4}\sum_z\hat T_j(k_z)\hat Y(k_z)\hat T_j(k_z)^*\,,
+\end{equation}
+which is at most $C\ell_j^{-2}\sup|\hat Y|$. Moreover $\Pi(\ell_jk)\hat T_j(k)\Pi(k)=\Pi(\ell_jk)\hat T_j(k)$. The symbol of $T^jG_0(T^*)^j$ is diagonal, it lies between $c|h|^{-2}$ and $C|h|^{-2}$, and it differs from $|h|^{-2}$ by at most~$C$.
+\end{lemma}
+
+\begin{proof}
+For $j=1$, \eqref{e.tj} follows from Axiom~\ref{a.average}: $\hat w_1$ is the Fourier transform of~$w$, and the sum comes from the $b$ links in the direction~$i$. Moreover $\hat T_j(k)=\prod_{s<j}\hat T_1(b^sk)$. In this product the factors~$\hat w_1$ telescope, and the product of the sums is $\sum_{n<\ell_j}e^{\mathrm ink_i}$ by the expansion of~$n$ in base~$b$.
+
+At $k_z$ the numerators in~\eqref{e.tj} are $\pm\sin(k_\alpha/2)$. If $z_\alpha\ne0$, then $\ell_j|\sin(k_{z,\alpha}/2)|\ge\ell_j|k_{z,\alpha}|/\pi\ge|z_\alpha|$. If $z_\alpha=0$, the factor lies between $2/\pi$ and~$1$. The sum over~$n$ is at most~$\ell_j$, and at least $2\ell_j/\pi$ if $z=0$. This gives~\eqref{e.alias}.
+
+The formula~\eqref{e.conj} follows from Plancherel's identity, since the plane waves with the momenta~$k_z$ are those which $T^j$ maps to plane waves with the momentum~$k$, and the bound follows from~\eqref{e.alias}. Since $T^j$ maps gradients to gradients, $\hat T_j(k)h(k)$ is a multiple of $h(\ell_jk)$, which gives the identity for~$\Pi$. Its adjoint says that $\hat T_j(k)^*$ maps the complement of $h(\ell_jk)$ into that of~$h(k)$.
+
+For $Y=G_0$ the terms with $z\ne0$ are at most $C|z|^{-2}\prod_\alpha(1+|z_\alpha|)^{-2r}$. Let $\mathcal P_j(k)\coloneqq\ell_j^2\sum_i4\sin^2(k_i/2\ell_j)$, which is $\ell_j^2|h(k_0)|^2$ for real~$k$ and an entire function of~$k$. The term with $z=0$ is
+\begin{equation}
+\label{e.zeroterm}
+\frac{\hat w_j(k_0)^2}{\mathcal P_j(k)}\,\frac{\sin^2(k_i/2)}{\ell_j^2\sin^2(k_i/2\ell_j)}\,.
+\end{equation}
+Here the second factor and $\hat w_j(k_0)$ lie between $(2/\pi)^{4r+2}$ and~$1$ and differ from one by at most $C|k|^2$, and $c|k|^2\le\mathcal P_j\le|k|^2$ and $|\mathcal P_j-|k|^2|\le C|k|^4$, uniformly in~$j$. The last claims follow.
+\end{proof}
+
+\begin{lemma}[Quadratic forms]
+\label{l.quadratic}
+Let $F$ be a symmetric quadratic form which vanishes on gradients and is invariant under translations, the symmetries of~$\Z^4$ and conjugation by constants, and suppose that
+\begin{equation*}
+\|F\|_{(4)}\coloneqq\sup_e\sum_{e'}\big(1+|e-e'|\big)^4\,|F(e,e')|<\infty\,.
+\end{equation*}
+Then its Maxwell coefficient $\pi(F)$ satisfies
+\begin{equation*}
+|\pi(F)|\le C\,\|F\|_{(4)}\,,\qquad\big|\hat F(k)-\pi(F)\hat K_0(k)\big|\le C\,\|F\|_{(4)}\,|k|^4\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Since the Lie algebra is irreducible, $F$ acts in the same way on each component, and $\check F\check h=0$. The reflection $x\mapsto-x$ reverses every link and maps its midpoint to the negative of the midpoint. Since $F$ is invariant, $\check F$ is even, and since $F$ is real, $\check F$ is real.
+
+Differentiating the Fourier series we see that $\check F$ has four continuous derivatives, which are bounded by $C\|F\|_{(4)}$. The odd derivatives vanish at zero. Since $\check h(k)=k+O(|k|^3)$, the value at zero vanishes as well, and the part $\check F_2$ of order two of the Taylor polynomial satisfies $\check F_2(k)k=0$.
+
+The part $\check F_2$ is invariant under the reflections $k_\alpha\mapsto-k_\alpha$, which also change the sign of the component~$\alpha$, and under the permutations. So its diagonal entries are $a'k_i^2+a''\sum_{\alpha\ne i}k_\alpha^2$ and the others $a'''k_ik_{i'}$. Then $\check F_2(k)k=0$ gives $a'=0$ and $a'''=-a''$, so $\check F_2=a''(|k|^2-kk^{\mathrm T})$, the part of order two of~$\check K_0$.
+
+Hence $\pi(F)=a''$, which gives the first bound. By Taylor's formula $\check F-a''\check K_0$ is at most $C\|F\|_{(4)}|k|^4$ for $|k|\le1$, and for $|k|\ge1$ this follows from the bounds for $\check F$ and~$a''$.
+\end{proof}
+
+For every $\nu>0$ we have $\|F\|_{(4)}\le C(\nu)\|F\|_\nu$. The bounds with $\|F\|_{(4)}$ are needed for forms which decay exponentially with a rate that is not bounded below.
+
+\subsection{One step}
+
+Let $\ell^2_{\mathcal T}$ be the space of square summable fields which vanish on~$\mathcal T$. The derivative~$\bar T$ of Section~\ref{s.perturbative} commutes with the translations by~$b\Z^4$, and $\bar T\nabla\phi=\nabla(\phi(b\,\cdot))$ by part~(iv) of Axiom~\ref{a.average}. Let $0<\eta\le1$ and $\nu>0$. We consider translation invariant quadratic forms~$K$ with
+\begin{equation}
+\label{e.class}
+\|K\|_\nu\le\eta^{-1}\,,\qquad\eta\,\|\curl A\|^2\le\ip A{KA}\le\eta^{-1}\|\curl A\|^2
+\end{equation}
+for all finitely supported~$A$. For such~$K$ we use $\Gamma$, $J$, $Z$ and~$K'$ as defined after~\eqref{e.linearstep}, with the minimum taken on~$\ell^2_{\mathcal T}$.
+
+\begin{lemma}[One step]
+\label{l.fluctuation}
+Let $K$ satisfy~\eqref{e.class}. The constants below depend only on $N$, $\eta$ and~$\nu$.
+\begin{enumerate}[label=(\roman*)]
+\item $\Gamma$ exists, $c\le\Gamma\le C$ on~$\ell^2_{\mathcal T}$, the minimum in~\eqref{e.linearstep} is attained at the single field $JB=\Gamma\bar T^*B$, and
+\begin{equation*}
+|\Gamma(e,e')|\le Ce^{-c|e-e'|}\,,\qquad|J(e,e')|\le Ce^{-c|e-be'|}\,,\qquad\|K'\|_c\le C\,.
+\end{equation*}
+Moreover, for $A\in\ell^2_{\mathcal T}$ and every square summable~$B$,
+\begin{equation}
+\label{e.square}
+\ip A{KA}+\|B-\bar TA\|^2=\ip{A-JB}{\Gamma^{-1}(A-JB)}+\ip B{K'B}\,,\qquad K'=1-\bar TJ\,.
+\end{equation}
+\item For $k\ne0$ the transverse inverse of~$\hat K'$ is
+\begin{equation}
+\label{e.covstep}
+C_{K'}=\Pi\big(1+(TC_KT^*)^\wedge\big)\Pi\,,
+\end{equation}
+where $C_K$ also denotes the operator with this symbol. The form $K'$ satisfies~\eqref{e.class} with $\eta$ and~$\nu$ replaced by some $c>0$. If $|\hat K-\hat K_0|\le\eta^{-1}|k|^3$, then $|\hat K'-\hat K_0|\le C|k|^3$.
+\item $K'$ depends neither on~$\mathcal T$ nor on~$\psi$, and it is invariant under the symmetries of~$\Z^4$ if $K$ is. For finitely supported~$B$,
+\begin{equation}
+\label{e.pij}
+\Pi JB=C_KT^*K'B\,.
+\end{equation}
+\item If $|\phi(y)|\le C(1+|y|)^n$ for some~$n$, then $J\nabla\phi=\nabla\bar\phi$, where $\bar\phi(x)=\phi(y)$ for $x\in by+\{0,\ldots,b-1\}^4$.
+
+\item If $\tilde K$ also satisfies~\eqref{e.class}, then $\Gamma-\tilde\Gamma$, $J-\tilde J$ and $K'-\tilde K'$ satisfy the bounds of~(i) with the additional factor $\|K-\tilde K\|_\nu$.
+
+\item Consider a torus whose side is a multiple of~$b$, and replace $K$ by the form $K(e,e'')$, summed over the translates~$e''$ of~$e'$ by the periods. The operators $\Gamma$, $J$ and~$K'$ of the torus are obtained from those of~$\Z^4$ in the same way. They satisfy~\eqref{e.square} and the bounds of~(i) with the distances on the torus, uniformly in its side.
+\end{enumerate}
+\end{lemma}
+
+We use the estimate of Combes and Thomas~\cite{combes-thomas} in the following form, with the same proof. Let $Y$ be a bounded symmetric operator on~$\ell^2_{\mathcal T}$ with $Y\ge1$, and let $\nu'>0$ be such that
+\begin{equation}
+\label{e.ct}
+\sum_{e'}|Y(e,e')|\big(e^{\nu'|e-e'|}-1\big)\le\nf12\qquad\text{for every link $e$.}
+\end{equation}
+Then $|Y^{-1}(e,e')|\le2e^{-\nu'|e-e'|}$.
+
+\begin{proof}[Proof of Lemma~\ref{l.fluctuation}]
+A field in~$\ell^2_{\mathcal T}$ is determined, link by link, by its curls and its image under~$\bar T$; this bounds $\Gamma^{-1}$ from below, and the estimate of Combes and Thomas gives the decay. The equation for the minimiser, projected onto the complement of the gradients, gives both~\eqref{e.pij} and~\eqref{e.covstep}, and the bounds for~$K'$ follow from~\eqref{e.covstep}.
+
+\emph{Step 1.} We show $\|A\|^2\le C(\|\curl A\|^2+\|\bar TA\|^2)$ for $A\in\ell^2_{\mathcal T}$. Let $e=(x,i)\notin\mathcal T$, with $x$ in the cell of~$by$ and $x+e_i$ in the cell of~$by'$, where $y'=y$ or $y'=y+e_i$.
+
+Consider the path from~$by$ to~$x$ in the tree of the cell, then through~$e$, and then to~$by'$ in the tree. Since $A$ vanishes on the tree, the sum of~$A$ along this path is~$A_e$.
+
+If $y'=y$, the path is closed, so this sum vanishes on gradients. If $y'=y+e_i$, then the sum minus $(\bar TA)_{(y,i)}$ vanishes on gradients, since both terms equal $\phi(by')-\phi(by)$ for $A=\nabla\phi$.
+
+A finitely supported field~$f$ with $\ip f{\nabla\phi}=0$ for all~$\phi$ is a cycle, and since a cube is contractible, $f=\curl^*q$ for a plaquette field~$q$ in a cube which contains the support of~$f$. So $A_e$ is $\ip q{\curl A}$ or $\ip q{\curl A}+(\bar TA)_{(y,i)}$, with $q$ in the cube of side~$C$ around~$by$. Up to translations there are finitely many~$q$, and summing the squares over~$e$ gives the claim.
+
+\emph{Step 2.} By Step~1 and~\eqref{e.class}, there is $c>0$, depending only on $N$ and~$\eta$, with $c\le\Gamma^{-1}\le C$ on~$\ell^2_{\mathcal T}$. Completing the square in~\eqref{e.linearstep} gives~\eqref{e.square} with $J=\Gamma\bar T^*$.
+
+The kernel of~$\bar T$ has a range bounded by~$C$. For $\nu'\le\nu/2$ we have $e^{\nu't}-1\le2\nu'\nu^{-1}e^{\nu t}$ for $t\ge0$, so the left side of~\eqref{e.ct} for $Y=c^{-1}\Gamma^{-1}$ is at most $c^{-1}(2\nu'\nu^{-1}\eta^{-1}+C(e^{C\nu'}-1))$. This is at most $\nf12$ for a small~$\nu'$, which gives the bound for~$\Gamma$. The bounds for~$J$ and $K'=1-\bar TJ$ follow.
+
+\emph{Step 3.} Let $\phi$ be finitely supported, and let $\bar\phi$ be as in~(iv). The field $\nabla\bar\phi$ vanishes inside the cells, hence on~$\mathcal T$, and $\bar T\nabla\bar\phi=\nabla\phi$ and $K\nabla\bar\phi=0$. So the expression in~\eqref{e.linearstep} for $B=\nabla\phi$ vanishes at $A=\nabla\bar\phi$. Hence $J\nabla\phi=\nabla\bar\phi$, and $K'$ vanishes on gradients. For $\phi$ of polynomial growth we replace $\phi$ by its product with the indicator of a large cube and use the decay of~$J$. This proves~(iv).
+
+\emph{Step 4.} We prove~\eqref{e.pij}, \eqref{e.covstep} and~(iii). Let $B$ be finitely supported. The field $JB$ minimises the expression in~\eqref{e.linearstep} on~$\ell^2_{\mathcal T}$, and $B-\bar TJB=K'B$. So the field $KJB-\bar T^*K'B$ is orthogonal to~$\ell^2_{\mathcal T}$, that is, it vanishes outside~$\mathcal T$.
+
+The field $KJB-\bar T^*K'B$ is also orthogonal to the gradients~$\nabla\chi$ of the finitely supported functions~$\chi$ with $\chi=0$ on~$b\Z^4$, because $K$ vanishes on gradients and $\bar T\nabla\chi=\nabla(\chi(b\,\cdot))=0$. On the links of the tree of a cell these gradients take all values, so $KJB=\bar T^*K'B$. By Step~3 the form~$K'$ vanishes on gradients, so $\ip{\nabla\psi_A}{K'B}=0$ for every~$A$, and $\bar T^*K'B=T^*K'B$. Since $C_KK=\Pi$, we obtain~\eqref{e.pij}.
+
+By Lemma~\ref{l.symbols} with $j=1$, $\Pi T=\Pi T\Pi$, and $\Pi\bar T=\Pi T$ since $\Pi$ annihilates gradients. As $K'$ vanishes on gradients, $\Pi K'=K'$. Applying~$\Pi$ to $B=K'B+\bar TJB$ and using~\eqref{e.pij}, we find
+\begin{equation*}
+\Pi B=K'B+\Pi TC_KT^*K'B\,.
+\end{equation*}
+Let $C^\circ$ denote the right side of~\eqref{e.covstep}. We take for~$B$ the four fields which are one at one link at the origin and zero elsewhere. By~\eqref{e.conj} for $Y=C_K$, whose symbol is at most $\eta^{-1}|h|^{-2}$, the identity says that $\Pi(k)=C^\circ(k)\hat K'(k)$ for almost every~$k$, and by continuity for every $k\ne0$.
+
+The Hermitian matrix $\hat K'(k)$ vanishes on~$h(k)$, so it maps the three-dimensional complement of~$h(k)$ to itself, and there $C^\circ(k)\hat K'(k)$ is the identity. Hence $\hat K'(k)$ is invertible on this complement, and its inverse there is~$C^\circ(k)$, which vanishes on~$h(k)$. So $C_{K'}$ exists and equals~$C^\circ$, which is~\eqref{e.covstep}.
+
+The matrix~$C^\circ$ depends only on $K$ and~$T$, and it determines~$\hat K'$, which vanishes on~$h$. So $K'$ depends neither on~$\mathcal T$ nor on~$\psi$. The symmetries of~$\Z^4$ which fix the origin commute with~$T$, so $K'$ is invariant under them if $K$ is. This proves~(iii).
+
+\emph{Step 5.} We prove the rest of~(ii). By~\eqref{e.class}, $\eta|h|^2\le\hat K\le\eta^{-1}|h|^2$ on the complement of~$h$, so $C_K$ lies between $\eta|h|^{-2}\Pi$ and $\eta^{-1}|h|^{-2}\Pi$. The sum~\eqref{e.conj} preserves inequalities between symbols. Since $\Pi T\Pi=\Pi T$, the projection inside $\Pi T(|h|^{-2}\Pi)T^*\Pi$ may be omitted, and $\Pi(TG_0T^*)^\wedge\Pi$ lies between $c|h|^{-2}\Pi$ and $C|h|^{-2}\Pi$ by Lemma~\ref{l.symbols}. With~\eqref{e.covstep} and $|h|^2\le16$ we obtain
+\begin{equation*}
+c\eta|h|^{-2}\Pi\le C_{K'}\le C\eta^{-1}|h|^{-2}\Pi\,.
+\end{equation*}
+Inverting on the complement of~$h$, and using $\hat K_0=|h|^2\Pi$, we find $c\eta\hat K_0\le\hat K'\le C\eta^{-1}\hat K_0$. With the bound for~$K'$ in Step~2, the form~$K'$ satisfies~\eqref{e.class} with other constants.
+
+Let $|\hat K-\hat K_0|\le\eta^{-1}|k|^3$. On the complement of~$h$ we have $C_K-|h|^{-2}=-C_K(\hat K-\hat K_0)|h|^{-2}$, so $|C_K-|h|^{-2}\Pi|\le C|k|^{-1}$. The part $|h|^{-2}\Pi$ of~$C_K$ contributes $\Pi(TG_0T^*)^\wedge\Pi$ to~\eqref{e.covstep}, since the projections inside drop out, and this differs from $|h|^{-2}\Pi$ by at most~$C$.
+
+The rest of~$C_K$ contributes at most $Cb^{-2}|k_0|^{-1}\le C|k|^{-1}$ for $z=0$ and at most~$C$ for $z\ne0$. So $|C_{K'}-|h|^{-2}\Pi|\le C|k|^{-1}$, and on the complement of~$h$
+\begin{equation*}
+\big|\hat K'-\hat K_0\big|=\big|\hat K'\big(C_{K'}-|h|^{-2}\Pi\big)\hat K_0\big|\le C|k|^3\,.
+\end{equation*}
+
+\emph{Step 6.} On~$\ell^2_{\mathcal T}$, $\Gamma-\tilde\Gamma=-\Gamma(K-\tilde K)\tilde\Gamma$. By~(i) for $K$ and~$\tilde K$, the kernel of this operator is at most $C\|K-\tilde K\|_\nu e^{-c|e-e'|}$. The claims for $J-\tilde J=(\Gamma-\tilde\Gamma)\bar T^*$ and $K'-\tilde K'=-\bar T(J-\tilde J)$ follow.
+
+We prove~(vi). Fields on the torus are periodic fields on~$\Z^4$, and on these the kernels act by absolutely convergent sums, which give the kernels of the torus. The identities $\Gamma\Gamma^{-1}=1$ on~$\ell^2_{\mathcal T}$, $J=\Gamma\bar T^*$ and $K'=1-\bar TJ$ therefore hold for the kernels of the torus as well. Summing the bounds in~(i) over the translates gives the bounds.
+\end{proof}
+
+Thus $\psi$ enters~$J$ and~$Z$ only through gradients, and it does not enter~$K'$.
+
+\subsection{The forms \texorpdfstring{$K_m$}{K\_m}}
+
+For $m\ge0$ let $G_m$ be the operator in~\eqref{e.gausscov}; for $m=0$ it is the Green function~$G_0$. By Lemma~\ref{l.symbols} its symbol~$\hat G_m$ is a diagonal matrix.
+
+\begin{lemma}[The forms $K_m$]
+\label{l.km}
+There are $c,\nu>0$ and~$C$ such that the following holds for all $m,n\ge0$.
+\begin{enumerate}[label=(\roman*)]
+\item The covariance is $C_m=\Pi\hat G_m\Pi$, and
+\begin{equation*}
+c\,|h|^{-2}\le\hat G_m\le C|h|^{-2}\,,\qquad\big|\hat G_m-|h|^{-2}\big|\le C\,,\qquad\big|\hat G_{m+n}-\hat G_m\big|\le Cb^{-2m}\,.
+\end{equation*}
+\item The form $K_m$ satisfies~\eqref{e.class} with $\eta=c$ and the rate~$\nu$, and $|\hat K_m(k)-\hat K_0(k)|\le C|k|^4$. The function~$\check K_m$ extends to an analytic function on $\{k\in\mathbb C^4:|\mathrm{Im}\,k_\alpha|<4\nu\}$ which is bounded by~$C$. The form $K_m$ is invariant under the symmetries of~$\Z^4$, and its Maxwell coefficient is one.
+\item $\|K_{m+n}-K_m\|_\nu\le Cb^{-m}$.
+\item The limit $K_\infty$ satisfies (i) and~(ii), with the limit~$\hat G_\infty$ of the symbols~$\hat G_m$, and $(K_\infty)'=K_\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The formula for~$C_m$ follows from~\eqref{e.covstep} by induction, and the bounds from Lemma~\ref{l.symbols}. Bounds on the symbol alone do not give an exponential decay of the kernel, uniformly in~$m$. We separate the pole of the term with $j=m$ and $z=0$ and continue the symbol analytically into a strip.
+
+\emph{Step 1.} Lemma~\ref{l.fluctuation}, applied $m$ times, shows that $K_m$ satisfies~\eqref{e.class} for some constants which may depend on~$m$, and that $C_{m+1}=\Pi(1+(TC_mT^*)^\wedge)\Pi$. If $C_m=\Pi\hat G_m\Pi$, then the inner projections drop out by Lemma~\ref{l.symbols}, and $C_{m+1}=\Pi\hat G_{m+1}\Pi$, because $G_{m+1}=1+TG_mT^*$. This proves the formula by induction.
+
+By Lemma~\ref{l.symbols} the symbol of $T^j(T^*)^j$ is at most $C\ell_j^{-2}$, and that of $T^mG_0(T^*)^m$ has the bounds claimed for~$\hat G_m$. This gives the first two bounds. The difference $G_{m+n}-G_m$ is $T^m(G_n-G_0)(T^*)^m$, whose symbol is at most $C\ell_m^{-2}$ by the second bound.
+
+\emph{Step 2.} By~(i), $c|h|^{-2}\Pi\le C_m\le C|h|^{-2}\Pi$, which is equivalent to $c\hat K_0\le\hat K_m\le C\hat K_0$. On the complement of~$h$, $\hat K_m-\hat K_0=-\hat K_m(C_m-|h|^{-2}\Pi)\hat K_0$ and $\hat K_{m+n}-\hat K_m=-\hat K_{m+n}(C_{m+n}-C_m)\hat K_m$. So $|\hat K_m-\hat K_0|\le C|k|^4$, and the Maxwell coefficient is one, and $|\hat K_{m+n}-\hat K_m|\le Cb^{-2m}|k|^4$. The symmetries leave~$K_m$ invariant by Lemma~\ref{l.fluctuation}(iii).
+
+\emph{Step 3.} We prove the analytic extension. Since $\hat G_m$ is diagonal and positive, the matrix which vanishes on~$h$ and inverts $\Pi\hat G_m\Pi$ on the complement is $\hat G_m^{-1}-\hat G_m^{-1}hh^*\hat G_m^{-1}/(h^*\hat G_m^{-1}h)$. So for real $k\ne0$
+\begin{equation}
+\label{e.kcheck}
+\check K_m=\hat G_m^{-1}-\frac{\hat G_m^{-1}\check h\check h^{\mathrm T}\hat G_m^{-1}}{\check h^{\mathrm T}\hat G_m^{-1}\check h}\,.
+\end{equation}
+By~\eqref{e.conj} and~\eqref{e.tj}, the entries of~$\hat G_m$ are sums over $j\le m$ and~$z$ of
+\begin{equation*}
+\ell_j^{-4}\,\frac{\sin^2(k_i/2)}{\sin^2(k_{z,i}/2)}\prod_{\alpha=1}^4\bigg(\frac{\sin(k_\alpha/2)}{\ell_j\sin(k_{z,\alpha}/2)}\bigg)^{2r}\,,
+\end{equation*}
+divided by $\sum_i4\sin^2(k_{z,i}/2)$ if $j=m$. We let $z$ run over the aliases with $|z_\alpha|\le(\ell_j-1)/2$. For $|\re k_\alpha|<3\pi/2$ and $|\mathrm{Im}\,k_\alpha|<c$ the terms with $z\ne0$ are analytic, and the bounds of Lemma~\ref{l.symbols} hold for them with other constants.
+
+Let $\hat G^{\mathrm s}_m$ be the term with $j=m$ and $z=0$, which is~\eqref{e.zeroterm} for $j=m$. Then $\hat G^{\mathrm r}_m\coloneqq\hat G_m-\hat G^{\mathrm s}_m$ is analytic and bounded by~$C$ on $\{|\re k_\alpha|<3\pi/2,\ |\mathrm{Im}\,k_\alpha|<c\}$, uniformly in~$m$. Near $k=0$ we use the identity
+\begin{equation*}
+\check h^{\mathrm T}\big(\mathcal P_m\hat G^{\mathrm s}_m\big)^{-1}\check h=\hat w_m(k_0)^{-2}\,\mathcal P_m\,,
+\end{equation*}
+which holds because $\check h_i(k)\,\ell_m\sin(k_i/2\ell_m)/\sin(k_i/2)=2\ell_m\sin(k_i/2\ell_m)$. The functions $\mathcal P_m\hat G^{\mathrm s}_m$ and $\hat w_m(k_0)$ are analytic for $|k_\alpha|<1$ and differ from one by at most $C|k|^2$, and $|\mathcal P_m|\le C|k|^2$ there, uniformly in~$m$.
+
+So there is $\varrho>0$ such that on the polydisc $\{|k_\alpha|<\varrho\}$ the matrix $(\mathcal P_m\hat G_m)^{-1}=(\mathcal P_m\hat G^{\mathrm s}_m+\mathcal P_m\hat G^{\mathrm r}_m)^{-1}$ is analytic and bounded by two. Since $\hat G_m^{-1}=\mathcal P_m(\mathcal P_m\hat G_m)^{-1}$, the resolvent identity turns~\eqref{e.kcheck} into
+\begin{equation*}
+\check K_m=\mathcal P_m\big(\mathcal P_m\hat G_m\big)^{-1}-\frac{(\mathcal P_m\hat G_m)^{-1}\check h\check h^{\mathrm T}(\mathcal P_m\hat G_m)^{-1}}{\hat w_m(k_0)^{-2}-\check h^{\mathrm T}(\mathcal P_m\hat G^{\mathrm s}_m)^{-1}\hat G^{\mathrm r}_m(\mathcal P_m\hat G_m)^{-1}\check h}\,,
+\end{equation*}
+whose denominator differs from one by at most $\nf12$ on the polydisc if $\varrho$ is small. So $\check K_m$ is analytic there and bounded by~$C$.
+
+For real~$k$ with $|k|\ge\varrho/2$ the matrix $\hat G_m$ and the number $\check h^{\mathrm T}\hat G_m^{-1}\check h$ are bounded from above and below by constants depending on~$\varrho$.
+
+Moreover $\hat G_m$ is analytic and bounded for $|\mathrm{Re}\,k|\ge\varrho/4$, $|\re k_\alpha|<3\pi/2$ and $|\mathrm{Im}\,k_\alpha|\le c\varrho$, since the real part of~$\mathcal P_m$ is at least $c\varrho^2$ there. By Cauchy's estimates, \eqref{e.kcheck} is analytic and bounded in a neighbourhood of the real~$k$ with $|k|\ge\varrho/2$ and $|k_\alpha|\le\pi$, of a width which depends only on~$\varrho$. Together with the polydisc and the periodicity of~$\hat K_m$ this gives a strip $\{|\mathrm{Im}\,k_\alpha|<4\nu\}$. Shifting the contour of the Fourier integral for the kernel gives $|K_m(e,e')|\le Ce^{-3\nu|e-e'|}$, hence $\|K_m\|_\nu\le C$.
+
+\emph{Step 4.} By Step~2 the kernel of $K_{m+n}-K_m$ is at most $Cb^{-2m}$, by Step~3 at most $Ce^{-3\nu|e-e'|}$, and the geometric mean gives~(iii). For~(iv), the bounds of (i) and~(ii) pass to the limit, and the transverse inverse of~$\hat K_\infty$ is $\Pi\hat G_\infty\Pi$. Since the sum~\eqref{e.conj} is finite, \eqref{e.covstep} gives
+\begin{equation*}
+C_{(K_\infty)'}=\Pi\big(1+(TC_{K_\infty}T^*)^\wedge\big)\Pi=\lim_{m\to\infty}\Pi\big(1+(TC_mT^*)^\wedge\big)\Pi=\lim_{m\to\infty}C_{m+1}=C_{K_\infty}\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{lemma}[Stability]
+\label{l.stability}
+Let $0<\eta\le1$ and $\nu>0$, let $\tilde K_0=K_0$, and let $\tilde K_1,\tilde K_2,\ldots$ satisfy~\eqref{e.class}. Let
+\begin{equation*}
+\eps_m\coloneqq\sup_{k\ne0}|k|^{-4}\big|\hat{\tilde K}_{m+1}(k)-(\tilde K_m)'{}^\wedge(k)\big|\,.
+\end{equation*}
+Then, with constants which depend only on $N$, $\eta$ and~$\nu$, for all $m\ge0$
+\begin{equation*}
+\big|\hat{\tilde K}_m(k)-\hat K_m(k)\big|\le C|k|^4\sum_{i<m}b^{-2(m-1-i)}\eps_i\,,
+\end{equation*}
+and the kernel of $\tilde K_m-K_m$ is at most $C$ times the minimum of this sum and $e^{-c|e-e'|}$. If $\tilde K_{m+1}$ and $(\tilde K_m)'$ are symmetric, invariant under the symmetries of~$\Z^4$ and have the same Maxwell coefficient, then $\eps_m\le C\|\tilde K_{m+1}-(\tilde K_m)'\|_{(4)}$, with the norm of Lemma~\ref{l.quadratic}.
+\end{lemma}
+
+\begin{proof}
+For $k\ne0$ let $\tilde C_i=C_{\tilde K_i}$. By Lemma~\ref{l.fluctuation}(ii), on the complement of~$h$,
+\begin{equation*}
+\big|\tilde C_{i+1}-C_{(\tilde K_i)'}\big|=\big|\tilde C_{i+1}\big(\hat{\tilde K}_{i+1}-(\tilde K_i)'{}^\wedge\big)C_{(\tilde K_i)'}\big|\le C\eps_i\,,
+\end{equation*}
+and by~\eqref{e.covstep}, $C_{(\tilde K_i)'}-C_{i+1}=\Pi(T(\tilde C_i-C_i)T^*)^\wedge\Pi$. Since $\tilde K_0=K_0$ and the inner projections drop out, induction gives
+\begin{equation*}
+\tilde C_m-C_m=\sum_{i<m}\Pi\Big(T^{m-1-i}\big(\tilde C_{i+1}-C_{(\tilde K_i)'}\big)(T^*)^{m-1-i}\Big)^\wedge\Pi\,.
+\end{equation*}
+By Lemma~\ref{l.symbols}, $|\tilde C_m-C_m|\le C\sum_{i<m}b^{-2(m-1-i)}\eps_i$, with a constant which does not depend on the number of steps. On the complement of~$h$, $\hat{\tilde K}_m-\hat K_m=-\hat{\tilde K}_m(\tilde C_m-C_m)\hat K_m$. The kernel of $\tilde K_m-K_m$ is at most the integral of the norm of its symbol, which gives the bound by the sum. Each of the two kernels is at most $Ce^{-c|e-e'|}$, by~\eqref{e.class} and by Lemma~\ref{l.km}. The last claim is Lemma~\ref{l.quadratic}.
+\end{proof}
+
+\subsection{Several steps}
+
+For $m,j\ge0$ let $J_{m,j}\coloneqq J_mJ_{m+1}\cdots J_{m+j-1}$, with $J_{m,0}=1$, the product of the links of $j$ Gaussian steps, which maps fields at scale~$\ell_{m+j}$ to fields at scale~$\ell_m$. Let $J_\infty$, $\Gamma_\infty$ and~$Z_\infty$ be the objects of Lemma~\ref{l.fluctuation} for~$K_\infty$, and $J_{\infty,j}=J_\infty^j$. By Lemmas \ref{l.fluctuation} and~\ref{l.km} there are $c,C>0$ such that for all $m\in\{0,1,\ldots,\infty\}$
+\begin{equation}
+\label{e.uniform}
+|\Gamma_m(e,e')|\le Ce^{-c|e-e'|}\,,\qquad|J_m(e,f)|\le Ce^{-c|e-bf|}\,.
+\end{equation}
+By~\eqref{e.uniform} and Lemma~\ref{l.fluctuation}(iv), $J_m^*$ maps test fields to test fields.
+
+\begin{lemma}[Fluctuations over several scales]
+\label{l.covariance}
+Let $m,j\ge0$. If $Z_m,\ldots,Z_{m+j-1}$ are independent, then the Gaussian field $Z_{m,j}\coloneqq\sum_{i<j}J_{m,i}Z_{m+i}$ satisfies, for every test field~$f$,
+\begin{equation*}
+\ip f{C_mf}=\var\big[\ip f{Z_{m,j}}\big]+\ip{J_{m,j}^*f}{C_{m+j}J_{m,j}^*f}\,.
+\end{equation*}
+There is a centred Gaussian field $\tilde Z_{m,j}$ which differs from~$Z_{m,j}$ by a gradient, whose values are limits in mean square of finite linear combinations of the values of $Z_m,\ldots,Z_{m+j-1}$, and whose values have variance at most~$C$. Moreover $\var[\ip g{\tilde Z_{m,j}}]\le\ip g{C_mg}$ for every finitely supported field~$g$.
+\end{lemma}
+
+\begin{proof}
+The kernel of~$J_{m,i}$ decays exponentially by~\eqref{e.uniform}, so the sums defining $J_{m,i}Z_{m+i}$ converge almost surely. Let $j=1$. By~\eqref{e.legendre}, and since every square summable field is the sum of a field in~$\ell^2_{\mathcal T}$ and of a gradient,
+\begin{equation*}
+\ip f{C_mf}=\sup_{A\in\ell^2_{\mathcal T},\,B}\big\{2\ip fA-\ip A{K_mA}-\|B-\bar TA\|^2\big\}\,.
+\end{equation*}
+By~\eqref{e.square} and the substitution $A=J_mB+A'$, the right side is the sum of $\sup_B\{2\ip{J_m^*f}B-\ip B{K_{m+1}B}\}$ and $\sup_{A'}\{2\ip f{A'}-\ip{A'}{\Gamma_m^{-1}A'}\}$. The first is $\ip{J_m^*f}{C_{m+1}J_m^*f}$ by~\eqref{e.legendre}, and the second is $\ip f{\Gamma_mf}=\var[\ip f{Z_m}]$. The general case follows by induction, applied to the test fields $J_{m,i}^*f$ and the independent fields~$Z_{m+i}$.
+
+So $\var[\ip f{Z_{m,j}}]\le\ip f{C_mf}$ for test fields~$f$, and by Lemma~\ref{l.km} the symbol of $\curl C_m\curl^*$ is bounded. For a link~$e$ the plaquette field $q_e=\curl G_01_e$ is square summable, its Fourier transform being at most $C|k|^{-1}$, and $\curl^*q_e=\Pi1_e$.
+
+Let $q_{e,n}$ be finitely supported with $q_{e,n}\to q_e$ in~$\ell^2$. Then $\ip{\curl^*q_{e,n}}{Z_{m,j}}$ converges in mean square, and we let $\tilde Z_{m,j}(e)$ be the limit. Its variance is at most $C\|q_e\|^2\le C$. For a plaquette~$p$, the sum of $\pm q_e$ over the links of~$p$ minus $1_p$ is a square summable field whose image under $\curl^*$ vanishes. By the bound above, $(\curl\tilde Z_{m,j})(p)=\ip{\curl^*1_p}{Z_{m,j}}=(\curl Z_{m,j})(p)$ almost surely. So $\tilde Z_{m,j}-Z_{m,j}$ is a gradient.
+
+Finally, for finitely supported~$g$ let $q=\sum_eg_eq_e$. Then $\curl^*q=\Pi g$, and $\ip g{\tilde Z_{m,j}}$ is the limit in mean square of $\ip{\curl^*q_n}{Z_{m,j}}$ for finitely supported $q_n\to q$. Its variance is at most $\ip{\Pi g}{C_m\Pi g}=\ip g{C_mg}$.
+\end{proof}
+
+\begin{lemma}[Long steps]
+\label{l.lift}
+Let $m\in\{0,1,\ldots,\infty\}$, $j\ge0$, and let $B$ be a finitely supported field at scale $\ell_{m+j}$.
+\begin{enumerate}[label=(\roman*)]
+\item The field $A=\Pi J_{m,j}B$ differs from $J_{m,j}B$ by a gradient, and
+\begin{equation}
+\label{e.longlift}
+\hat A(k)=C_m(k)\hat T_j(k)^*\hat K_{m+j}(\ell_jk)\hat B(\ell_jk)\,.
+\end{equation}
+\item $\sup_e|A_e|\le Cb^{-j}\sum_e|B_e|$ and $\sup_{x,i,i'}|A_{(x+e_{i'},i)}-A_{(x,i)}|\le Cb^{-2j}\sum_e|B_e|$.
+\item $|J_{m,j}(e,f)|\le C^j\exp(-c|e-\ell_jf|/\ell_j)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l.fluctuation}(iv), $J_m$ maps square summable gradients to gradients, since their potentials grow at most like $|x|^{\nf12}$. So $\Pi J_m=\Pi J_m\Pi$, and~\eqref{e.pij} gives
+\begin{equation*}
+\Pi J_{m,j}B=C_mT^*K_{m+1}C_{m+1}T^*\cdots C_{m+j-1}T^*K_{m+j}B\,.
+\end{equation*}
+Here $K_{m+i}C_{m+i}=\Pi$, and these projections drop out, since by Lemma~\ref{l.symbols} the adjoint~$T^*$ maps fields whose symbols are orthogonal to~$h$ to such fields. This gives~\eqref{e.longlift}.
+
+For~(ii) let $B=1_f$. By~\eqref{e.longlift}, Lemma~\ref{l.km} and~\eqref{e.alias},
+\begin{equation*}
+|\hat A(k_z)|\le C|k_z|^{-2}\,\ell_j\prod_{\alpha=1}^4(1+|z_\alpha|)^{-r}\,|k|^2\le C\ell_j^3\prod_{\alpha=1}^4(1+|z_\alpha|)^{-r}\,.
+\end{equation*}
+The change of variables from the fine momentum to $k$ and~$z$ in the integral of $|\hat A|$ gives the factor~$\ell_j^{-4}$, so $|A_e|\le C\ell_j^{-1}$. A difference carries the additional factor $|h(k_z)|\le(|k|+2\pi|z|)/\ell_j$, and the sum over~$z$ is again finite since $r\ge4$.
+
+For~(iii) we use induction on~$j$. Since $|e-\ell_{j+1}g|\le|e-\ell_jf|+\ell_j|f-bg|$,
+\begin{equation*}
+\frac{|e-\ell_jf|}{\ell_j}+|f-bg|\ge\frac{|e-\ell_{j+1}g|}{\ell_{j+1}}+\frac{|f-bg|}2\,,
+\end{equation*}
+and the sum over~$f$ in $J_{m,j+1}(e,g)=\sum_fJ_{m,j}(e,f)J_{m+j}(f,g)$ is bounded by~\eqref{e.uniform}.
+\end{proof}
+
+\subsection{Forms of higher degree}
+
+For a translation invariant form~$F$ of degree~$l$ and momenta with $k_1+\cdots+k_l=0$, let $\hat F(k_1,\ldots,k_l)$ be the multilinear function of $v_1,\ldots,v_l\in\mathbb C^4$ with
+\begin{equation*}
+\hat F(k_1,\ldots,k_l)(v_1,\ldots,v_l)=\sum F(e_1,\ldots,e_l)\,v_{1,i_1}\cdots v_{l,i_l}\,e^{\mathrm i(k_2\cdot x_2+\cdots+k_l\cdot x_l)}\,,
+\end{equation*}
+the sum over the links $e_s=(x_s,i_s)$ with $x_1=0$. If the norm~\eqref{e.formnorm} of~$F$ is finite, $\hat F$ is analytic in $(k_2,\ldots,k_l)$ for $|\mathrm{Im}\,k_{s,\alpha}|<\nu/8l$ and bounded there by~$C\|F\|_\nu$, with $C$ depending only on~$l$.
+
+Conversely, shifting contours shows that a function with these properties for a rate~$\nu''$ is the transform of a form with $\|F\|_c\le C\sup|\hat F|$, where $c$ and~$C$ depend on $l$ and~$\nu''$.
+
+By Plancherel's identity,
+\begin{equation*}
+F(A_1,\ldots,A_l)=\frac1{(2\pi)^{4(l-1)}}\int\hat F(k_1,\ldots,k_l)\big(\hat A_1(k_1),\ldots,\hat A_l(k_l)\big)\dd k_1\cdots\dd k_{l-1}\,.
+\end{equation*}
+If $l\ge2$, Schur's test shows that $F$ is continuous in each argument in~$\ell^2$ if the others are square summable. The finitely supported gradients are dense in the square summable gradients, so a form which vanishes on gradients vanishes if one argument is a square summable gradient. The same holds for forms with $\sum_e|F(e_1,\ldots,e_l)|<\infty$ and $l\ge1$.
+
+\begin{lemma}[Factorisation through the curl]
+\label{l.curls}
+Let $l\ge2$ and $\nu>0$, and let $F$ be a translation invariant form of degree~$l$ with $\|F\|_\nu<\infty$ which vanishes on gradients. If $l=2$, suppose also that $|\hat F(k,-k)|\le C|k|^2$ near $k=0$, which holds if $F$ is invariant under $x\mapsto-x$, by the proof of Lemma~\ref{l.quadratic}. Then there is a translation invariant form~$\mathcal F$ of degree~$l$ in plaquette fields, depending linearly on~$F$, with
+\begin{equation*}
+F(A_1,\ldots,A_l)=\mathcal F(\curl A_1,\ldots,\curl A_l)
+\end{equation*}
+for finitely supported~$A_s$, and $\|\mathcal F\|_{\nu'}\le C\|F\|_\nu$, where $\nu'>0$ and~$C$ depend only on $l$ and~$\nu$. If $F$ has real coefficients or is invariant under conjugation by constants, then so is~$\mathcal F$.
+\end{lemma}
+
+\begin{proof}
+In Fourier variables, the condition that $F$ vanishes on gradients says that contractions with~$h$ annihilate~$\hat F$, and we invert these contractions with the homotopy of the Koszul complex. The momenta of the slots are coupled by their vanishing sum, which leads to an induction on the number of slots.
+
+\emph{Step 1.} We regard each argument of~$\hat F$ as a slot of degree one. More generally we consider functions~$u$ of momenta $k_1,\ldots,k_l$ with sum zero, analytic in a strip, with values in the tensor product over~$s$ of the exterior powers $\bigwedge^{d_s}\mathbb C^4$, where $d_s$ is the degree of the slot~$s$.
+
+Let $\partial_s$ be the contraction with~$h(k_s)$ in the slot~$s$. Then $\partial_s^2=0$, and contractions in different slots commute if the tensor product is taken without signs. By hypothesis $\partial_s\hat F=0$ for all~$s$. Since $\widehat{\curl A}=h\wedge\hat A$, we need~$\hat{\mathcal F}$ of degree two in every slot with $\hat F=\partial_1\cdots\partial_l\hat{\mathcal F}$.
+
+For one slot with momentum $k\in\mathbb C^4$, regarded as an independent variable, and $0\le a\le4$, let $u^{(a)}$ be the restriction of~$u$ to $k_1=\cdots=k_a=0$ on the components without $e_1,\ldots,e_a$, and zero on the other components. Let
+\begin{equation*}
+\mathcal D_\alpha u\coloneqq\frac{u-u|_{k_\alpha=0}}{e^{\mathrm ik_\alpha}-1}\,,\qquad\mathcal Qu\coloneqq\sum_{\alpha=1}^4e_\alpha\wedge\mathcal D_\alpha u^{(\alpha-1)}\,.
+\end{equation*}
+Then $\partial\mathcal Qu+\mathcal Q\partial u=u-u^{(4)}$, where $u^{(4)}$ is the value at $k=0$ in degree zero and vanishes in higher degree.
+
+To verify this, let $h_\beta=e^{\mathrm ik_\beta}-1$ be the components of~$h(k)$, and let $\iota_\beta$ be the contraction with~$e_\beta$, so that $\partial=\sum_\beta h_\beta\iota_\beta$ and $\iota_\beta(e_\alpha\wedge w)=\delta_{\alpha\beta}w-e_\alpha\wedge\iota_\beta w$. We check the identity one direction~$\alpha$ at a time.
+
+First, the map $u\mapsto u^{(\alpha-1)}$ commutes with~$\partial$: both $\partial(u^{(\alpha-1)})$ and $(\partial u)^{(\alpha-1)}$ are equal to the sum of $h_\beta\iota_\beta u^{(\alpha-1)}$ over $\beta\ge\alpha$. Indeed, for $\beta<\alpha$ the contraction~$\iota_\beta$ annihilates $u^{(\alpha-1)}$, which has no component with the factor~$e_\beta$, and $h_\beta$ vanishes at $k_\beta=0$. For $\beta\ge\alpha$ the contraction~$\iota_\beta$ commutes with the restriction and with the projection which define this map.
+
+Let $v=u^{(\alpha-1)}$. By the first step, the term with the index~$\alpha$ of $\partial\mathcal Qu+\mathcal Q\partial u$ is $\partial(e_\alpha\wedge\mathcal D_\alpha v)+e_\alpha\wedge\mathcal D_\alpha\partial v$. For $\beta\ne\alpha$ the operator $h_\beta\iota_\beta$ anticommutes with $e_\alpha\wedge$ and commutes with~$\mathcal D_\alpha$, so its contributions to the two terms cancel. We write $v=v_0+e_\alpha\wedge v_1$, where $v_0$ and~$v_1$ have no component with the factor~$e_\alpha$. Since $\mathcal D_\alpha(h_\alpha w)=w$ for every~$w$, the remaining contributions are
+\begin{equation*}
+h_\alpha\iota_\alpha(e_\alpha\wedge\mathcal D_\alpha v)+e_\alpha\wedge\mathcal D_\alpha(h_\alpha\iota_\alpha v)=h_\alpha\mathcal D_\alpha v_0+e_\alpha\wedge v_1=v_0-v_0|_{k_\alpha=0}+e_\alpha\wedge v_1\,.
+\end{equation*}
+This is $u^{(\alpha-1)}-u^{(\alpha)}$, because $u^{(\alpha)}=v_0|_{k_\alpha=0}$. The sum over~$\alpha$ is $u-u^{(4)}$.
+
+By the maximum principle in~$k_\alpha$, $\mathcal D_\alpha$ maps functions which are analytic and bounded by~$1$ in a strip to functions bounded by~$C$ in the strip of half the width, where $C$ depends on the width, and it maps functions which are $O(|k|^i)$ at $k=0$ to functions which are $O(|k|^{i-1})$. The homotopy~$\mathcal Q_s$ in the slot~$s$ commutes with~$\partial_{s'}$ if the momentum of the slot~$s'$ does not depend on~$k_s$.
+
+\emph{Step 2.} \emph{Claim: let $n\ge1$, and let $u$ be a function of $n$ momenta with $\partial_su=0$ for all~$s$, of degree one in the slots $s<n$ and of a degree $d_n\ge1$ with $d_n+2(n-1)>4$ in the slot~$n$.}
+
+\emph{Then there is~$u_1'$, of degree $d_n+1$ in the slot~$n$ and one elsewhere, with $\partial_nu_1'=u$ and $\partial_su_1'=0$ for $s<n$.} It depends linearly on~$u$ and is bounded by $C$ times the bound of~$u$ on a narrower strip. We use induction on~$n$. If $d_n>4$, then $u=0$; this includes $n=1$.
+
+Let $n\ge2$ and $d_n\le4$. With $k_2,\ldots,k_n$ as independent variables, let $u_1=\mathcal Q_nu$, $u_2=\partial_1u_1$ and $u_3=\mathcal Q_nu_2$. Then $\partial_nu_1=u$, $\partial_nu_2=\partial_1u=0$ and $\partial_nu_3=u_2$, and $u_1$, $u_2$, $u_3$ are closed in the slots $1<s<n$.
+
+The restriction of~$u_3$ to $k_1=0$ has degree $d_n+2$ in the slot~$n$, and its contraction~$\partial_n$ vanishes, since $u_2=\partial_1u_1$ vanishes at $k_1=0$.
+
+As $(d_n+2)+2(n-2)>4$, the induction hypothesis gives a function of $k_2,\ldots,k_{n-1}$ whose contraction~$\partial_n$ is this restriction and which is closed in the slots $1<s<n$. Let $u_4$ be this function, regarded as a function of $k_1,\ldots,k_n$ which depends only on $k_2,\ldots,k_{n-1}$. At $k_1=0$ its contraction~$\partial_nu_4$ is the restriction of~$u_3$.
+
+Then $u_5=u_3-\partial_nu_4$ vanishes at $k_1=0$ and $\partial_nu_5=u_2$. With $k_1,\ldots,k_{n-1}$ as independent variables, $u_6=\mathcal Q_1u_5$ satisfies $\partial_1u_6=u_5$ and is closed in the slots $1<s<n$. Then $u_1'=u_1-\partial_nu_6$ satisfies $\partial_nu_1'=u$, $\partial_1u_1'=u_2-\partial_nu_5=0$, and $\partial_su_1'=0$ for $1<s<n$.
+
+\emph{Step 3.} For $l\ge3$, the claim with $n=l$ and $d_l=1$ gives~$u_1'$ with $\partial_lu_1'=\hat F$, closed in the other slots. With $k_1,\ldots,k_{l-1}$ as independent variables, $\hat{\mathcal F}=\mathcal Q_{l-1}\cdots\mathcal Q_1u_1'$ satisfies $\partial_1\cdots\partial_{l-1}\hat{\mathcal F}=u_1'$.
+
+For $l=2$ we follow the proof of the claim with $n=2$ and $d_2=1$. Then $u_1=O(|k|)$ and $u_2=O(|k|^2)$ at zero, and $u_3$ vanishes at zero, so we may take $u_4=0$, and $\hat{\mathcal F}=\mathcal Q_1u_1'$.
+
+The construction uses finitely many homotopies, restrictions and integer linear changes of variables, so $\hat{\mathcal F}$ is analytic and bounded by $C\|F\|_\nu$ in a strip, and $\|\mathcal F\|_{\nu'}\le C\|F\|_\nu$. In position space $\mathcal D_\alpha$ has integer coefficients, as $(e^{\mathrm ink}-1)/(e^{\mathrm ik}-1)=\sum_{j=0}^{n-1}e^{\mathrm ijk}$ for $n\ge1$, and all operations act only on the indices of the slots.
+\end{proof}
+
+For a complex $N\times N$ matrix~$V$ let $\mathrm{pr}(V)\coloneqq\nf12(V-V^*)-(2N)^{-1}\tr(V-V^*)I$, the orthogonal projection of~$V$ onto the Lie algebra for the real inner product $N^{-1}\re\tr(V^*V')$. Then $\mathrm{pr}(gVg^{-1})=g\,\mathrm{pr}(V)g^{-1}$, $\mathrm{pr}(1)=0$, and the derivative of $\mathrm{pr}(\exp(tX))$ at $t=0$ is~$X$.
+
+\begin{lemma}[Local actions with given derivatives]
+\label{l.completion}
+Let $l\ge2$ and $\nu>0$, and let $F$ be a symmetric form of degree~$l$ with $\|F\|_\nu<\infty$ which vanishes on gradients and is invariant under translations, the symmetries of~$\Z^4$ and conjugation by constants. 
+
+There is a local action~$W$, depending linearly on~$F$, whose derivatives of the orders $1,\ldots,l-1$ at the flat field vanish and whose derivative of order~$l$ is~$F$. Its functions~$a_X$ can be chosen such that $\sum_X\exp(\nu'd(X))\,\|a_X\|_{C^j}\le C(N,l,j,\nu)\,\|F\|_\nu$ for every~$j$, with $\nu'=\nu'(N,l,\nu)>0$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal F$ be the form of Lemma~\ref{l.curls}. For a plaquette~$p$ with lowest corner~$x_p$, let $U(p)$ be its holonomy based at~$x_p$, and $U[0,x_p]$ the product of the field along the path from~$0$ to~$x_p$ which changes the coordinates one after the other. Then $\mathrm{pr}_p(U)\coloneqq U[0,x_p]\,\mathrm{pr}(U(p))\,U[0,x_p]^{-1}$ is conjugated by~$g(0)$ under a gauge transformation~$g$. Let $W_0(U)=\sum_xa(\theta_xU)$, where
+\begin{equation*}
+a(U)=\frac1{l!}\sum_{p_1\,:\,x_{p_1}=0}\ \sum_{p_2,\ldots,p_l}\mathcal F(p_1,\ldots,p_l)\big(\mathrm{pr}_{p_1}(U),\ldots,\mathrm{pr}_{p_l}(U)\big)\,.
+\end{equation*}
+
+Since $\mathcal F$ is invariant under conjugation, $a$ is gauge invariant. Each~$\mathrm{pr}_p$ vanishes at the flat field, and the derivative of $\mathrm{pr}_p(\exp(tA))$ at $t=0$ is $(\curl A)(p)$. So the derivatives of~$W_0$ of order less than~$l$ vanish at the flat field.
+
+The derivative of order~$l$ is the average over the permutations~$\pi$ of $\mathcal F(\curl A_{\pi(1)},\ldots,\curl A_{\pi(l)})=F(A_{\pi(1)},\ldots,A_{\pi(l)})$, which is $F(A_1,\ldots,A_l)$. Let $W$ be the average of the functions $U\mapsto W_0(SU)$ over the $384$ symmetries~$S$ of~$\Z^4$ which fix the origin. Since $F$ is invariant, $W$ has the same derivatives.
+
+A term of~$a$ whose plaquettes have the diameter~$d$ depends on the links of a set~$X$ with at most $C(1+d)$ elements and $d(X)\le d+2$. Its derivatives of order at most~$j$ are sums of at most $C(1+d)^j$ products of bounded factors, so its norm in~$C^j$ is at most $C(N,l,j)(1+d)^j|\mathcal F(p_1,\ldots,p_l)|$. Summing with the weight $e^{\nu'(d+2)}$ gives the bound if $2\nu'$ is at most the rate in Lemma~\ref{l.curls}.
+\end{proof}
+
+\begin{lemma}[Scaling]
+\label{l.scaling}
+Let $l\ge1$ and $\nu>0$, let $F$ be a form of degree~$l$ which vanishes on gradients, let $m\in\{0,1,\ldots,\infty\}$ and $j\ge0$, and let
+\begin{equation*}
+J_{m,j}^*F(B_1,\ldots,B_l)\coloneqq F(J_{m,j}B_1,\ldots,J_{m,j}B_l)\,.
+\end{equation*}
+There are $c,\nu'>0$ and~$C$, depending only on $N$, $l$ and~$\nu$, such that the following holds. The assumptions on~$F$ in each part imply that the sums which define $J_{m,j}^*F$ converge absolutely.
+
+\begin{enumerate}[label=(\roman*)]
+\item If $l\ge3$, $F$ is translation invariant and $\|F\|_\nu<\infty$, then $\|J_{m,j}^*F\|_{\nu'}\le Ce^{-cj}\|F\|_\nu$, and the Fourier transform of $J_{m,j}^*F$ is at most $Cb^{j(4-2l)}\|F\|_\nu$.
+
+\item Let $l=2$, and let $F$ be symmetric and invariant under translations, the symmetries of~$\Z^4$ and conjugation by constants, with $\|F\|_\nu<\infty$. Then $J_{m,j}^*F$ has these properties and the same Maxwell coefficient as~$F$. If this coefficient vanishes, then $\|J_{m,j}^*F\|_{\nu'}\le Ce^{-cj}\|F\|_\nu$ and the symbol of $J_{m,j}^*F$ is at most $Cb^{-2j}|k|^4\|F\|_{(4)}$, with $C$ depending only on~$N$. The last bound and the claim on the Maxwell coefficient also hold if, instead of $\|F\|_\nu<\infty$, only $\|F\|_{(4)}<\infty$ is assumed.
+
+\item If $\sum_{e_1,\ldots,e_l}\exp(\nu\max_i|e_i|)\,|F(e_1,\ldots,e_l)|\le1$, then $|J_{m,j}^*F(f_1,\ldots,f_l)|\le Cb^{-jl}$ for all links, and
+\begin{equation*}
+\sum_{f_1,\ldots,f_l}\exp\big(\nu'\max_i|f_i|\big)\,\big|J_{m,j}^*F(f_1,\ldots,f_l)\big|\le Ce^{-cj}\,.
+\end{equation*}
+
+\item The kernel of $J_m-J_\infty$ is at most $Cb^{-m}e^{-c|e-bf|}$, and if $\|F\|_\nu<\infty$, then $\|J_m^*F-J_\infty^*F\|_{\nu'}\le Cb^{-m}\|F\|_\nu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The Fourier bounds follow from~\eqref{e.longlift}. A bound for the norms which grows like $C^j$ follows from one step, and we interpolate.
+
+\emph{Step 1.} By~\eqref{e.uniform} and Lemmas \ref{l.fluctuation}(v) and~\ref{l.km}(iii) there is $\nu_0>0$ with $|J_m(e,f)|\le Ce^{-4\nu_0|e-bf|}$ and $|(J_m-J_\infty)(e,f)|\le Cb^{-m}e^{-4\nu_0|e-bf|}$ for all $m\le\infty$. Let $\nu''\le\nu_0$.
+
+For coarse links $f_s$ and fine links~$e_s$, the diameter of $\{f_s\}$ is at most that of $\{e_s\}$ plus $2\sum_s|e_s-bf_s|$, and $\max_s|f_s|\le\max_s|e_s|+\sum_s|e_s-bf_s|$. The coefficients of $J_m^*F$ are $\sum_{e_1,\ldots,e_l}F(e_1,\ldots,e_l)\prod_sJ_m(e_s,f_s)$, and $\sum_f|J_m(e,f)|e^{2\nu''|e-bf|}$ and $\sum_e|J_m(e,f)|e^{2\nu''|e-bf|}$ are bounded.
+
+Hence $\|J_m^*F\|_{\nu''}\le C^l\|F\|_{\nu''}$, the same holds for the weighted sums in~(iii), and $\|J_{m,j}^*F\|_{\nu''}\le C^{lj}\|F\|_{\nu''}$. For every form~$G$ and integer $n\ge1$, the bound $|G|\le\min\{\sup|G|,\|G\|_{\nu''}e^{-\nu''\mathrm{diam}}\}$ gives
+\begin{equation}
+\label{e.interpolate}
+\|G\|_{\nu''/2n}\le C(l,\nu''/n)\,\big(\sup|G|\big)^{1-1/n}\,\|G\|_{\nu''}^{1/n}\,,
+\end{equation}
+and the same holds for the weighted sums in~(iii).
+
+\emph{Step 2.} Let $F$ be translation invariant and $k_1+\cdots+k_l=0$. By~\eqref{e.longlift}, Plancherel's identity and the change of variables to the momenta $k_{s,z}$ in the slot~$s$, the form $J_{m,j}^*F$ is translation invariant, and
+\begin{equation*}
+\widehat{J_{m,j}^*F}(k_1,\ldots,k_l)(v_1,\ldots,v_l)=\ell_j^4\sum\hat F(k_{1,z_1},\ldots,k_{l,z_l})(v_{1,z_1},\ldots,v_{l,z_l})\,,
+\end{equation*}
+the sum over $z_1+\cdots+z_l\equiv0$ modulo~$\ell_j$, with $v_{s,z}=\ell_j^{-4}C_m(k_{s,z})\hat T_j(k_{s,z})^*\hat K_{m+j}(k_s)v_s$. Here we used that $F$ vanishes on the gradients $J_{m,j}B_s-\Pi J_{m,j}B_s$. As in the proof of Lemma~\ref{l.lift}, the symbol~$\hat c$ of the curl satisfies $|\hat c(k_{s,z})v_{s,z}|\le C\ell_j^{-2}\prod_\alpha(1+|z_\alpha|)^{-r}|v_s|$.
+
+\emph{Step 3.} We prove~(i). By Lemma~\ref{l.curls}, with $|\hat{\mathcal F}|\le C\|F\|_\nu$,
+\begin{equation*}
+\hat F(k_1,\ldots,k_l)(v_1,\ldots,v_l)=\hat{\mathcal F}(k_1,\ldots,k_l)\big(\hat c(k_1)v_1,\ldots,\hat c(k_l)v_l\big)\,.
+\end{equation*}
+By Step~2 each slot contributes $C\ell_j^{-2}$ times a summable function of~$z_s$. So the Fourier transform is at most $C\ell_j^{4-2l}\|F\|_\nu\le C\ell_j^{-2}\|F\|_\nu$, and so are the coefficients.
+
+By~\eqref{e.interpolate} with $\nu''=\min\{\nu_0,\nu\}$ we obtain $\|J_{m,j}^*F\|_{\nu''/2n}\le C(b^{-2(1-1/n)}C^{l/n})^j\|F\|_\nu$. We choose $n$ with $b^{-2(1-1/n)}C^{l/n}\le b^{-1}$, and let $\nu'=\nu''/2n$.
+
+\emph{Step 4.} We prove~(ii). Since $F$ vanishes on gradients, $J_{m,j}^*F(B,B)=F(A,A)$ with $A=\Pi J_{m,j}B$. By~\eqref{e.longlift} and~\eqref{e.conj}, the symbol of $J_{m,j}^*F$ is $\hat K_{m+j}(T^jC_mFC_m(T^*)^j)^\wedge\hat K_{m+j}$, where $C_mFC_m$ has the symbol $C_m\hat FC_m$. If $\pi(F)=0$, then $|C_m\hat FC_m|\le C\|F\|_{(4)}$ by Lemmas \ref{l.km} and~\ref{l.quadratic}, and Lemma~\ref{l.symbols} gives the bound $Cb^{-2j}|k|^4\|F\|_{(4)}$. The norm follows as in Step~3.
+
+For $F=K_0$, $C_m\hat K_0C_m-C_m=C_m(\hat K_0-\hat K_m)C_m$ is bounded. Moreover $G_{m+j}=\sum_{i<j}T^i(T^*)^i+T^jG_m(T^*)^j$, and the inner projections drop out, so
+\begin{equation*}
+\hat K_{m+j}\big(T^jC_m(T^*)^j\big)^\wedge\hat K_{m+j}=\hat K_{m+j}C_{m+j}\hat K_{m+j}-\hat K_{m+j}\Big(\sum_{i<j}T^i(T^*)^i\Big)^\wedge\hat K_{m+j}=\hat K_{m+j}+O(|k|^4)\,.
+\end{equation*}
+So $J_{m,j}^*K_0$ has the Maxwell coefficient one, and by linearity $J_{m,j}^*F$ has the Maxwell coefficient~$\pi(F)$. By~\eqref{e.longlift}, $\Pi J_{m,j}$ commutes with the symmetries of~$\Z^4$ which fix the origin, so $J_{m,j}^*F$ is invariant. The other properties are inherited directly.
+
+\emph{Step 5.} We prove~(iii). In each slot we may replace $J_{m,j}1_f$ by $\Pi J_{m,j}1_f$, since their difference is a square summable gradient and the coefficients of~$F$ are absolutely summable. Lemma~\ref{l.lift}(ii) bounds every coefficient by $Cb^{-jl}$, by the assumption on the sum of the absolute values of the coefficients of~$F$. Step~1 bounds the exponentially weighted sum by~$C^{lj}$. Applying~\eqref{e.interpolate} to that weighted sum, exactly as in Step~3, proves the asserted decay.
+
+\emph{Step 6.} We prove~(iv). The bound for the kernel is part of Step~1. The form $J_m^*F-J_\infty^*F$ is the sum over $s=1,\ldots,l$ of the forms with $J_m$ in the slots before~$s$, $J_m-J_\infty$ in the slot~$s$ and $J_\infty$ in the slots after~$s$. Step~1 bounds each of them in the norm with the rate $\min\{\nu_0,\nu\}\ge\nu'$.
+\end{proof}
+
+\subsection{Maxwell covariance at large distance}
+
+\begin{proof}[Proof of Lemma~\ref{l.maxwell}]
+We compare the integrand with a function whose Fourier integral is a Gaussian integral, which we compute at every point~$x$ near~$Re_4$. The difference has an integrable fifth derivative, uniformly in~$m$, and five integrations by parts bound its contribution by $CR^{-5}$.
+
+\emph{Step 1.} For $x\in\Z^4$ let $p+x$ be the translate of~$p$ by~$x$. The field $f=\curl^*1_p$ is a test field with $\hat f=(-\bar h_2,\bar h_1,0,0)$, orthogonal to~$h$. By~\eqref{e.legendre}, polarisation and Lemma~\ref{l.km}(i), the covariance of $(\curl A)(p)$ and $(\curl A)(p+x)$ is
+\begin{equation*}
+\frac1{(2\pi)^4}\int\mathcal I_m(k)\,e^{\mathrm ik\cdot x}\dd k\,,\qquad\mathcal I_m\coloneqq\check h_2^2\,(\hat G_m)_{11}+\check h_1^2\,(\hat G_m)_{22}\,.
+\end{equation*}
+
+\emph{Step 2.} In this proof $|k|$ and~$|x|$ are the Euclidean norms of $k,x\in\R^4$. Let $\mathcal I(k)\coloneqq(k_1^2+k_2^2)|k|^{-2}e^{-|k|^2}$. Since $|k|^{-2}e^{-|k|^2}=\int_1^\infty e^{-t|k|^2}\dd t$, Gaussian integrals give
+\begin{equation*}
+\frac1{(2\pi)^4}\int_{\R^4}\frac{e^{-|k|^2}}{|k|^2}\,e^{\mathrm ik\cdot x}\dd k=\int_1^\infty\frac{e^{-|x|^2/4t}}{16\pi^2t^2}\dd t=\frac{1-e^{-|x|^2/4}}{4\pi^2|x|^2}\,,
+\end{equation*}
+by the substitution of $|x|^2/4t$ for~$t$. The operator $-(\partial_1^2+\partial_2^2)$ in~$x$ multiplies the integrand by $k_1^2+k_2^2$. Since $\partial_j^2|x|^{-2}=-2|x|^{-4}+8x_j^2|x|^{-6}$, and the derivatives of $|x|^{-2}e^{-|x|^2/4}$ are at most $Ce^{-|x|^2/8}$ for $|x|\ge1$, we obtain for $|x|\ge1$
+\begin{equation*}
+\frac1{(2\pi)^4}\int_{\R^4}\mathcal I(k)\,e^{\mathrm ik\cdot x}\dd k=\frac1{\pi^2|x|^4}\Big(1-\frac{2(x_1^2+x_2^2)}{|x|^2}\Big)+O\big(e^{-|x|^2/8}\big)\,.
+\end{equation*}
+For $x=Re_4$ the main term is $1/(\pi^2R^4)$. Let $|x_i|\le R/8$ for $i\le3$ and $|x_4-R|\le R/8$. Then $x_1^2+x_2^2\le2R^2/64$ and $49R^2/64\le x_4^2\le|x|^2\le84R^2/64$, so the bracket is at least $45/49$, and the main term is at least $(45/49)(64/84)^2(\pi^2R^4)^{-1}>(2\pi^2R^4)^{-1}$. For $x\in\Z^4$ the left side is the integral over $[-\pi,\pi]^4$ of $(2\pi)^{-4}e^{\mathrm ik\cdot x}$ times the periodic function $\sum_{n\in\Z^4}\mathcal I(k+2\pi n)$.
+
+\emph{Step 3.} Let $\mathcal I^0_m$ be the difference of $\check h_2^2(\hat G^{\mathrm s}_m)_{11}+\check h_1^2(\hat G^{\mathrm s}_m)_{22}$ and $(k_1^2+k_2^2)|k|^{-2}$, for $0<|k|<\varrho$, with $\varrho$ as in the proof of Lemma~\ref{l.km}. Then every derivative~$\partial$ of order $i\le5$ satisfies
+\begin{equation*}
+|\partial\,\mathcal I^0_m(k)|\le C|k|^{2-i}\,,
+\end{equation*}
+uniformly in~$m$. Indeed, $\mathcal P_m\hat G^{\mathrm s}_m$ is analytic, so the first term is $\mathcal P_m^{-1}$ times an analytic function $k_1^2+k_2^2+O(|k|^4)$, and $\mathcal P_m=|k|^2+O(|k|^4)$ is analytic. The difference is a quotient whose numerator is analytic and vanishes to order six and whose denominator $\mathcal P_m|k|^2$ is analytic and at least $c|k|^4$ for real~$k$. Cauchy's estimates on polydiscs of radius $c|k|$ give the bounds.
+
+Let $D_m\coloneqq\mathcal I_m-\sum_n\mathcal I(\cdot+2\pi n)$, a periodic function. We may assume that $\varrho\le1$. We show that its derivatives of order $i\le5$ satisfy $|\partial D_m(k)|\le C|k|^{-3}$ on $[-\pi,\pi]^4\setminus\{0\}$, uniformly in~$m$.
+
+For $0<|k|<\varrho$ the function $D_m-\mathcal I^0_m$ is the sum of $\check h_2^2(\hat G^{\mathrm r}_m)_{11}+\check h_1^2(\hat G^{\mathrm r}_m)_{22}$, which is analytic and bounded near zero uniformly in~$m$ by Step~3 of that proof, of $(k_1^2+k_2^2)|k|^{-2}(1-e^{-|k|^2})$, which is $k_1^2+k_2^2$ times an entire function of~$|k|^2$, and of $-\sum_{n\ne0}\mathcal I(k+2\pi n)$, which is smooth near zero. So the derivatives of $D_m-\mathcal I^0_m$ of order at most five are bounded by a constant which depends only on~$N$, and with the bound for~$\mathcal I^0_m$ we obtain $|\partial D_m|\le C|k|^{2-i}+C\le C|k|^{-3}$.
+
+For $|k|\ge\varrho/2$ in $[-\pi,\pi]^4$, the function~$\mathcal I_m$ is analytic and bounded in a complex neighbourhood of a width which depends only on~$\varrho$, uniformly in~$m$, by Step~3 of that proof, and $\sum_n\mathcal I(k+2\pi n)$ is smooth there. So by Cauchy's estimates the derivatives of~$D_m$ of order at most five are bounded there by a constant which depends only on~$N$.
+
+\emph{Step 4.} Let $x\in\Z^4$ with $x_4\ge1$, and let $0<\eps<\varrho$. We integrate $D_m(k)e^{\mathrm ik\cdot x}$ by parts five times in~$k_4$, over the set of the $k\in[-\pi,\pi]^4$ with $|k|\ge\eps$. The boundary terms at $k_4=\pm\pi$ cancel, since $D_m$ and $e^{\mathrm ik\cdot x}$ are periodic.
+
+On the sphere $|k|=\eps$ the derivatives of~$D_m$ of order at most four are at most $C\eps^{-2}$, by Step~3, so the boundary terms there are at most $C\eps$. As $\eps\to0$ they vanish. Since $|k|^{-3}$ is integrable in four dimensions, we obtain
+\begin{equation*}
+\Big|\int D_m(k)\,e^{\mathrm ik\cdot x}\dd k\Big|\le x_4^{-5}\int\big|\partial_4^5D_m(k)\big|\dd k\le C\,x_4^{-5}\,.
+\end{equation*}
+
+By Steps 1 and~2, the covariance of $(\curl A)(p)$ and $(\curl A)(p+x)$ is therefore the integral computed in Step~2, up to an error of at most $Cx_4^{-5}$. For $x=Re_4$ with an integer $R\ge1$ this gives the bound of the lemma, since $e^{-R^2/8}\le CR^{-5}$.
+
+If $|x_i|\le R/8$ for $i\le3$ and $|x_4-R|\le R/8$, then $x_4\ge R/2$ and $x_4^{-5}\le32R^{-5}$, and $|x|\ge7R/8$. So the covariance is at least $(2\pi^2R^4)^{-1}-Ce^{-R^2/16}-CR^{-5}$, which is at least $(4\pi^2R^4)^{-1}$ if $R\ge R_*$, for a number~$R_*$ which depends only on~$N$. This proves the lower bound in the lemma, with $\eps_*=\nf18$.
+\end{proof}

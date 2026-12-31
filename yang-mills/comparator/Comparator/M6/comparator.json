@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.M6.Challenge",
+  "solution_module": "Comparator.M6.Solution",
+  "theorem_names": [
+    "YMFlowChallenge.rootM6"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,127 @@
+\section{The perturbative flow}
+\label{s.perturbative}
+
+In this section the energy of a field is a formal series of local functions in powers of~$\beta^{-1}$. The block average turns such a series into another one, which is computed by Laplace's method. We define this operation and state what happens if it is iterated, starting from Wilson's energy. In Section~\ref{s.strategy} the true energies of the blocked fields are compared with the series obtained here.
+
+\subsection{Local actions}
+
+A \emph{local action} is a formal sum
+\begin{equation*}
+W(U)=\sum_{x\in\Z^4}\sum_Xa_X(\theta_xU)\,,
+\end{equation*}
+where the functions~$a_X$ are as in part~(i) of Definition~\ref{d.admissible} and vanish at the flat field, and $W$ is invariant under the symmetries of~$\Z^4$. On a torus the sum over~$x$ is over the points of the torus, and $U$ is regarded as a periodic field on~$\Z^4$. For fields on~$\Z^4$ we only use the derivatives of $W$ with respect to given links, of order at least one. These are absolutely convergent sums. Two local actions with the same derivatives are identified. An example is Wilson's action $\sum_p\rho(U(p))$.
+
+The second derivative of $W$ at the flat field is a quadratic form $\ip A{KA}$ in the fields~$A$ with values in the Lie algebra. It vanishes if $A$ is a gradient, by gauge invariance. It acts in the same way on each of the $N^2-1$ components of~$A$, because the Lie algebra is irreducible under conjugation. Up to a factor, $\hat K_0(k)$ is the only expression of order $|k|^2$ which is compatible with the symmetries of the lattice and vanishes on gradients. Hence there is a unique number~$\pi(W)$, which we call the \emph{Maxwell coefficient} of~$W$, with
+\begin{equation*}
+\big|\hat K(k)-\pi(W)\,\hat K_0(k)\big|\le C|k|^3\,.
+\end{equation*}
+In these Fourier symbols the component $A_{(x,i)}$ carries the phase $e^{\mathrm ik\cdot x}$ for every~$i$. For Wilson's action $K=K_0=\curl^*\curl$, and the Maxwell coefficient is one.
+
+\subsection{The linearised block average}
+
+The block average is $V_e=\zeta_eQ_e(U,\omega)$. By part~(iii) of Axiom~\ref{a.average}, the noiseless map~$Q$ does not depend on~$\omega$ near the flat field, and by part~(iv) its derivative at the flat field is $\bar TA\coloneqq TA+\nabla\psi_A$, where we write $\psi_A$ for the function~$\psi$ of the axiom. Every field is the sum of a field that vanishes on the tree~$\mathcal T$ of Section~\ref{s.hs} and of a gradient $\nabla\phi$ with $\phi=0$ on~$b\Z^4$, and such a gradient does not contribute to~$\bar TA$.
+
+Let $K$ be a quadratic form which satisfies the two bounds by multiples of $\|\curl A\|^2$ in part~(ii) of Definition~\ref{d.admissible}, with some positive constants. For a square summable field~$B$ on the coarse lattice we define
+\begin{equation}
+\label{e.linearstep}
+\frac12\ip B{K'B}\coloneqq\min_A\Big\{\frac12\ip A{KA}+\frac12\,\|B-\bar TA\|^2\Big\}\,,
+\end{equation}
+where the minimum is over the square summable fields $A$ which vanish on~$\mathcal T$. By the lower bound for~$K$, the quadratic part in~$A$ of the expression in braces is at least $c(\|\curl A\|^2+\|\bar TA\|^2)$. On these fields this is at least $c\|A\|^2$: Step~1 of the proof of Lemma~\ref{l.fluctuation} shows that $\|A\|^2\le C(\|\curl A\|^2+\|\bar TA\|^2)$ when $A$ vanishes on~$\mathcal T$. So the quadratic part is strictly positive with a bounded inverse, and the minimum is attained at exactly one field.
+
+Let $\Gamma$ be the inverse of the form $\ip A{KA}+\|\bar TA\|^2$ on the fields which vanish on~$\mathcal T$, extended by zero to~$\mathcal T$, and let $Z$ be the centred Gaussian field with covariance~$\Gamma$. Completing the square, we find that the minimiser is $JB=\Gamma\bar T^*B$, and that $K'=1-\bar TJ$.
+
+Starting from $K_0=\curl^*\curl$, we define $K_{m+1}\coloneqq(K_m)'$ for $m\ge0$, and we write $\Gamma_m$, $J_m$ and~$Z_m$ for $\Gamma$, $J$ and~$Z$ with $K=K_m$.
+
+These objects describe one step for Gaussian fields. A Gaussian field $A$ with energy $\nf12\ip A{K_mA}$ is defined only up to a gradient: the linear function $\ip fA$ has a law if $f$ has finite support and is orthogonal to the gradients, and its variance is then $\ip f{K_m^{-1}f}$.
+
+Let $B$ be the sum of $\bar TA$ and of independent Gaussian noise with variance one in each component. Then $B$ has the energy $\nf12\ip B{K_{m+1}B}$, and given $B$, the field $A$ is $J_mB+Z_m$ up to a gradient. The form $K_{m+1}$ does not depend on the choice of the tree, while a different tree changes $J_mB$ and $Z_m$ by a gradient.
+
+This Gaussian step is the leading order of the exact step of Section~\ref{s.hs}, on a finite torus, in the tree gauge, and in the coordinates $A$ and~$B$ with $U_m=\exp(\beta_m^{-\nf12}A)$ and $U_{m+1}=\exp(\beta_m^{-\nf12}B)$. Its transition energy is $\tre=\nf12\|B-\bar TA\|^2$, so that $\Hess_B\tre(C,C)=\|C\|^2$ and $\partial_C\tre-\E[\partial_C\tre\,|\,B]=-\ip{\bar T^*C}{A-J_mB}$ for a direction~$C$. For the law of $J_mB+Z_m$ the constant vector field~$J_mC$ is a gradient with the divergence $\ip{\Gamma_m^{-1}(A-J_mB)}{J_mC}=\ip{\bar T^*C}{A-J_mB}$. So it is the link, $\cJ_BC=J_mC$, and the proof of Proposition~\ref{p.exactstep} gives the coarse-grained matrix
+\begin{equation*}
+\|C\|^2-\ip{J_mC}{\Gamma_m^{-1}J_mC}=\ip C{(1-\bar T\Gamma_m\bar T^*)C}=\ip C{K_{m+1}C}\,.
+\end{equation*}
+In the coordinates of the group the energies carry the factor~$\beta_m$. So the coarse-grained matrix~$\cgm_{m+1}$ of the true step is $\beta_mK_{m+1}$ to leading order, at the nearly flat fields of Corollary~\ref{c.matrix}. Let $\bar S_{m+1}$ be the function of Section~\ref{s.strategy} which is obtained from~$S_{m+1}$ by omitting the terms~$E_X$ of large diameter, regarded as a sum over~$\Z^4$. Its Maxwell coefficient is~$\beta_{m+1}$, since that of~$W$ is one and the retained~$E_X$ do not contribute. The difference $\beta_{m+1}-\beta_m$ is of relative order~$\beta_m^{-1}$. It comes from the next terms of the expansion below, and it is the flow of the coupling.
+
+Iterating the Gaussian step, we find that the field with energy $\nf12\ip A{K_mA}$ has, up to gradients, the covariance
+\begin{equation}
+\label{e.gausscov}
+T^mG_0(T^*)^m+\sum_{j=0}^{m-1}T^j(T^*)^j\,,
+\end{equation}
+where $G_0$ is the Green function of $-\Delta$ on~$\Z^4$, acting on each component. The first term comes from the Maxwell field at the lattice scale and the sum from the noise of the $m$ steps.
+
+For small momenta $k$ the first term is close to $|k|^{-2}$ at every scale. Indeed, the momentum at the lattice scale is $k/\ell_m$, where the Green function is close to $\ell_m^2|k|^{-2}$. The factors $T^m$ and $(T^*)^m$ contribute about $\ell_m$ each, and the passage to a lattice with $\ell_m^4$ times fewer points contributes $\ell_m^{-4}$. The sum in~\eqref{e.gausscov} stays bounded.
+
+In Section~\ref{s.linear} we deduce from~\eqref{e.gausscov} that the bounds in part~(ii) of Definition~\ref{d.admissible} hold for~$K_m$ uniformly in~$m$, and that $K_m$ converges exponentially fast. The kernel of $J_m$ and the covariance of $Z_m$ decay exponentially with the distance, uniformly in~$m$. So $J_mB$ is also defined for bounded fields~$B$. On the fields which vanish on~$\mathcal T$, the covariance of $Z_m$ is bounded from above and from below by positive multiples of the identity, whereas the covariance~\eqref{e.gausscov} of~$A$ decays only like the inverse square of the distance.
+
+\subsection{The block average of a formal series}
+
+Let $W_0,\ldots,W_q$ be local actions such that the second derivative $K$ of $W_0$ at the flat field satisfies the bounds in part~(ii) of Definition~\ref{d.admissible}. We define the block average, with parameter~$\beta$, of the formal energy $\sum_{h=0}^q\beta^{1-h}W_h$. Consider first a torus whose side is a multiple of~$b$. If a field $U$ had this energy, then the density of its block average at a field~$V$ on the coarse torus would be, up to a factor which does not depend on~$V$, the integral over $U$ of the mean over~$\omega$ of the following expression, with $Q_e(U,\omega)$ in place of~$Q_e(U)$:
+\begin{equation}
+\label{e.laplace}
+\exp\bigg(-\sum_{h=0}^q\beta^{1-h}W_h(U)-\beta\sum_e\rho\big(V_eQ_e(U)^{-1}\big)\bigg)\,.
+\end{equation}
+This function does not change if $U$ is transformed by a gauge transformation which is one at the points of the coarse torus. We may therefore fix $U_e=1$ on~$\mathcal T$ and integrate over the other links. We integrate only over the fields with $|U_e|\le c$ on these links, where $c$ is so small that part~(iii) of Axiom~\ref{a.average} applies, and $Q_e$ is the function in this part. If $c$ is small, $V=1$ and $\beta$ is large, the flat field is the only maximum of~\eqref{e.laplace} in this region, and it is nondegenerate. So we define the contribution of the fields near the flat one. About the rest of the integral over~$U$ we claim nothing.
+
+We fix a field~$B$ on the coarse torus, let $V=\exp(\beta^{-\nf12}B)$, and write $U=\exp(\beta^{-\nf12}A)$. As $\beta\to\infty$ with $A$ and $B$ fixed, the exponent in~\eqref{e.laplace} converges to minus the expression in braces in~\eqref{e.linearstep}. This is a quadratic polynomial in~$A$ with a positive definite quadratic part. By Laplace's method, minus the logarithm of the integral has an asymptotic expansion
+\begin{equation}
+\label{e.series}
+\frac12\ip B{K'B}+\sum_{j\ge1}\beta^{-\nf j2}P_j(B)
+\end{equation}
+in powers of~$\beta^{-\nf12}$, up to a term which does not depend on~$B$. Here $P_j$ is a polynomial of degree at most $j+2$ with $P_j(-B)=(-1)^jP_j(B)$. Its coefficients are sums over connected graphs. The lines are entries of the covariance of the Gaussian field in the limit, and the vertices are derivatives at the flat field of $W_h$, $Q_e$, $\rho$ and the density of Haar measure. All of these decay exponentially with the distance of the links. So the coefficient of $B_{e_1}\cdots B_{e_l}$ decays exponentially in the diameter of $\{e_1,\ldots,e_l\}$.
+
+At links in a common cube whose side is at most half that of the smaller torus, the coefficients on two tori differ only through terms in which the lines of a graph, lifted to~$\Z^4$, wind around a torus or reach another periodic image of an external link. These terms are exponentially small in the side, since in each of them the lengths of the lines and the diameters of the vertices add up to at least half the side (Lemma~\ref{l.graphs}(iv), and Lemma~\ref{l.fluctuation}(vi) for the quadratic term). As the side tends to infinity the coefficients converge, and we keep the notation~\eqref{e.series} for the limit, which is a formal series in the fields on~$\Z^4$. We do not claim that the expansion is uniform in the side of the torus. This series is the \emph{block average with parameter~$\beta$} of the formal energy $\sum_{h=0}^q\beta^{1-h}W_h$.
+
+\begin{proposition}[The perturbative flow]
+\label{p.perturbative}
+Let $q\ge1$. There are numbers $a_{m,1},\ldots,a_{m,q}$ and local actions $W_{m,0},\ldots,W_{m,q}$, for $m\ge0$, with the following properties.
+
+\begin{enumerate}[label=(\roman*)]
+\item $W_{0,0}$ is Wilson's action, and the other actions $W_{0,h}$ vanish.
+\item The second derivative of $W_{m,0}$ at the flat field is $K_m$, and its Maxwell coefficient is one. For $1\le h\le q$ the Maxwell coefficient of $W_{m,h}$ vanishes.
+\item Let $\beta'\coloneqq\beta+\sum_{h=1}^qa_{m,h}\,\beta^{1-h}$. The block average with parameter~$\beta$ of the formal energy $\sum_{h=0}^q\beta^{1-h}W_{m,h}$ is a formal series in~$\beta^{-\nf12}$, as defined above. Its coefficients up to the order $\beta^{-q-\nf12}$ are those of the expansion of
+\begin{equation*}
+\sum_{h=0}^q(\beta')^{1-h}\,W_{m+1,h}\big(\exp(\beta^{-\nf12}B)\big)\,.
+\end{equation*}
+\item The bounds in part~(i) of Definition~\ref{d.admissible} hold for the actions $W_{m,h}$, and those in part~(ii) for~$K_m$, with constants which do not depend on~$m$. The numbers $a_{m,h}$, and the derivatives of every order of $W_{m,h}$ at the flat field, converge exponentially fast as $m\to\infty$.
+\end{enumerate}
+The numbers $a_{m,h}$ are determined by these properties and do not depend on~$q$. Of the actions $W_{m,h}$, only the derivatives at the flat field which enter in~(iii) are determined.
+\end{proposition}
+
+\emph{Why it holds.} If the energy is changed by a small function~$F$, then to first order the new energy changes by $\E[F(J_mB+Z_m)]$. Let $F$ be a translation invariant $l$-linear form which vanishes if one of its arguments is a gradient. The part of degree~$l$ of the new form is $F(J_mB,\ldots,J_mB)$. We estimate it for fields which vary slowly. Since $T$ sums a field along $b$ links, the values of $J_mB$ are, up to a gradient, smaller than those of $B$ by the factor~$b^{-1}$, and the curl is smaller by the factor~$b^{-2}$. The form can be written in terms of the curls of its arguments, and the sum over the positions on the fine lattice has $b^4$ times as many terms. So the form is multiplied by a factor of order $b^{4-2l}$.
+
+For $l\ge3$ this factor is at most~$b^{-2}$. For $l=2$ it is of order one, and the Maxwell coefficient is reproduced exactly. If the Maxwell coefficient of a quadratic form vanishes, then by the symmetries of the lattice its symbol is of order $|k|^4$, and the two additional derivatives give the factor~$b^{-2}$. In Section~\ref{s.linear} we prove that $j$ steps multiply such forms by at most $Cb^{j(4-2l)}$ and $Cb^{-2j}$, with constants which do not depend on~$j$.
+
+The $l$-th derivative of $\beta^{1-h}W_{m,h}$ enters~\eqref{e.series} at the order $\beta^{-\nf j2}$ with $j=l-2+2h$. At this order the output depends linearly on the terms of the same order in the input, as described above, and otherwise only on terms of lower order. The expectation over $Z_m$ lowers the degree by an even number. So the derivatives can be found one after the other, for increasing~$j$, and for fixed~$j$ by decreasing~$l$. A derivative of a gauge invariant function need not vanish on gradients if lower derivatives are present. We therefore first subtract an invariant local action with the lower derivatives found before. Each of them satisfies a linear recursion in~$m$ with a contracting homogeneous part and an inhomogeneous term which converges. At the end we choose local actions with these derivatives.
+
+The exception is the Maxwell coefficient for $h\ge1$. It is reproduced, and it would grow linearly in~$m$, because in each step it receives a contribution~$a_{m,h}$. We therefore subtract $a_{m,h}$ times the second derivative of~$W_{m+1,0}$, whose Maxwell coefficient is one. This amounts to changing the parameter from $\beta$ to~$\beta'$. The proof is in Section~\ref{s.formal}.
+
+\begin{proposition}[The first two coefficients]
+\label{p.coefficients}
+As $m\to\infty$, $a_{m,1}\to-\kappa\log b$ and $a_{m,2}\to-\nf{51}{121}\,\kappa^2\log b$.
+\end{proposition}
+
+By part~(iv) of Proposition~\ref{p.perturbative} the convergence is exponentially fast. So the sequences
+\begin{equation*}
+s_m\coloneqq-\sum_{i<m}\big(a_{i,1}+\kappa\log b\big)\,,\qquad s'_m\coloneqq-\sum_{i<m}\Big(a_{i,2}+\frac{51}{121}\,\kappa^2\log b\Big)
+\end{equation*}
+converge as $m\to\infty$. We have $s_0=s'_0=0$, and for every $m\ge0$
+\begin{align}
+\label{e.oneloop}
+a_{m,1}&=-\kappa\log b+s_m-s_{m+1}\,,\\
+\label{e.twoloop}
+a_{m,2}&=-\frac{51}{121}\,\kappa^2\log b+s'_m-s'_{m+1}\,.
+\end{align}
+
+\emph{Why it holds.} To compute the limits we may replace the actions $W_{m,h}$ by their limits as $m\to\infty$, for which the actions before and after a step agree. We evaluate them at a uniform magnetic field.
+
+Let $X$ be an element of the Lie algebra with $|X|=1$, and let $U_{(x,2)}=\exp(tx_1X)$ and $U_{(x,i)}=1$ for $i\ne2$. The plaquettes in the plane of $e_1$ and $e_2$ are all equal to $\exp(tX)$, and the others are equal to one. Up to gauge transformations this field is invariant under translations. The Maxwell coefficient of a local action is the second derivative in~$t$, at $t=0$, of its value per lattice point.
+
+Here we omit the noise and consider the function $Q_e$ of part~(iii) of Axiom~\ref{a.average}. For small~$t$ it takes the field with parameter $b^{-2}t$ to the field with parameter~$t$. We only use its Taylor coefficients at $t=0$.
+
+For the first coefficient we expand~\eqref{e.laplace} around these fields. Up to a constant, the term of order~$\beta^0$ in the energy of the new field is the value of~$W_{m,1}$ at the fine field where the exponent is largest, plus one half of the logarithm of a determinant, that of the second derivative of minus the exponent there, in the links outside~$\mathcal T$. The action $W_{m,1}$ contributes nothing, since its Maxwell coefficient vanishes. To second order in~$t$ the determinant is the quotient of two others, each with its gauge fixing and divided by the square of a ghost determinant (Lemma~\ref{l.determinant}). One describes the fluctuations of the fine field in the magnetic field~$b^{-2}t$, the other those of the coarse field in the magnetic field~$t$.
+
+We introduce an infrared cutoff at distance~$R$ on the fine lattice, in the form of a mass~$1/R$. The second derivative in~$t$ of one half of the logarithm of the determinant for the fine field, divided by the square of its ghost determinant, is $-\kappa\log R$ plus a constant, up to a term which vanishes as $R\to\infty$. On the coarse lattice the same cutoff is at distance $R/b$, and the constant is the same. So the quotient contributes $-\kappa\log R+\kappa\log(R/b)=-\kappa\log b$. The number $\kappa$ is $N^2/(4\pi^2)$ times $\nf{11}3=4-\nf13$. Here $4$ comes from the magnetic moment of the components of~$A$ which do not commute with~$X$, and $-\nf13$ from their orbital motion.
+
+The second coefficient is the term of order $\beta^{-1}$. It is the second derivative in~$t$ of a vacuum energy with two loops, which contains the cubic and quartic terms of $W_{m,0}$ and one insertion of~$W_{m,1}$. We compare again the fine and the coarse field, now with a cutoff on the distance of two vertices, at the same physical distance. The fine energy with cutoff~$bR$ is the limit of $a_{m,2}$ plus the coarse energy with cutoff~$R$, up to an error which vanishes as $R\to\infty$. The derivative of the energy in~$\log R$ is localised: gauge invariance makes the contributions of all distances much smaller than $R$ cancel, and only pairs of vertices at a distance of order~$R$ remain. There the lattice propagators and vertices may be replaced by those of the continuum. The derivative is then an explicit integral with the value $-\nf{51}{121}\,\kappa^2$, and integrating it from $R$ to $bR$ we obtain the claim.
+
+The numbers $\kappa$ and $\nf{51}{121}\,\kappa^2$ agree with those found by Gross and Wilczek~\cite{gross-wilczek} and Politzer~\cite{politzer}, and by Caswell~\cite{caswell} and Jones~\cite{jones}, in the perturbation theory of the continuum. We do not use these results. In Section~\ref{s.coefficients} and Appendix~\ref{s.twoloop} both coefficients are computed for the block average itself.

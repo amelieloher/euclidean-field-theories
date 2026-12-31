@@ -1,0 +1,27 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,nicefrac,microtype,enumitem,xcolor,booktabs,mathrsfs,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[margin=1.05in]{geometry}\usepackage[colorlinks,allcolors=blue!40!black]{hyperref}
+\numberwithin{equation}{section}
+\input{macros}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{theoremA}{Theorem}\renewcommand{\thetheoremA}{\Alph{theoremA}}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\emergencystretch=2em
+\title{\Large Weak and strong coupling for the critical two-dimensional stochastic heat flow}
+\author{}\date{}
+\begin{document}
+\maketitle
+\input{sections/00-abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\input{sections/01-introduction}
+\input{sections/02-setting}
+\input{sections/03-junction}
+\input{sections/04-stationary}
+\input{sections/05-coupling}
+\input{sections/06-fluctuations}
+\input{sections/07-polymer}
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

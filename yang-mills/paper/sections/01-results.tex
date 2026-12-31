@@ -1,0 +1,304 @@
+\section{Introduction}
+\label{s.results}
+
+For $N\ge2$ we consider fields $U=(U_e)$ which assign an element of $\SU$ to each link~$e$ of a four-dimensional discrete torus of side~$L$, with Wilson's law
+\begin{equation}
+\label{e.wilson}
+\dd\mu(U)\propto\exp\bigg(-\beta\sum_{p}\rho(U(p))\bigg)\prod_{e}\dd U_e\,,\qquad\rho(V)\coloneqq1-\frac1N\re\tr V\,.
+\end{equation}
+The sum is over the plaquettes~$p$, each counted once, the matrix $U(p)$ is the ordered product of $U$ around~$p$, with the inverse for a link traversed backwards, and $\mathrm dU_e$ is the Haar probability measure. The parameter $\beta$ is large. In terms of the bare coupling $g_{\mathrm{bare}}$ of the physical literature, $\beta=2N/g_{\mathrm{bare}}^2$.
+
+We use coarse-graining of the Helffer--Sj\"ostrand operator to do the infrared renormalization of Yang--Mills theory in four dimensions.
+
+The Helffer--Sj\"ostrand operator~$\cH$ of a law with smooth energy~$H$ acts on vector fields, which assign to every field an element of the Lie algebra of~$\SU$ on each link. It is the sum of the connection Laplacian of the product of the groups, weighted by the law, of a multiple of the identity which comes from their curvature, and of the Hessian $\Hess H$ of the energy, which we call the matrix of the operator. Its inverse gives the covariances of the law~\cite{helffer-sjostrand}: if $\partial F$ denotes the gradient of a function~$F$ of the field, then $\cov[F,F']=\E\ip{\partial F}{\cH^{-1}\partial F'}$.
+
+We observe the field at the scales $\ell_m\coloneqq b^m$, where $b\ge3$ is an odd integer which depends only on~$N$. The observation $U_0$ is the field~$U$, and $U_{m+1}$ is an average of~$U_m$ over blocks of side~$b$, multiplied by an independent noise on each link. The law of~$U_m$ has a density $e^{-H_m}$ with respect to Haar measure.
+
+The operators which we coarse-grain are those of the laws of the observed fields. The matrix of the operator of the law of~$U_{m+1}$ is obtained from the operator of the law of~$U_m$ given~$U_{m+1}$ by a minimisation. A variation of~$U_{m+1}$ is prescribed, and the energy of the operator is minimised over the variations of~$U_m$, together with two terms which come from the transition density from $U_m$ to~$U_{m+1}$: a mean second derivative in the prescribed variation, and a coupling of the two variations. The minimum is a quadratic form in the prescribed variation, the coarse-grained matrix~$\cgm_{m+1}$, and it is the Hessian $\Hess H_{m+1}$, that is, the matrix of the operator at the next scale. We compute this matrix by expanding conditional cumulants with the explicit solution of the Helffer--Sj\"ostrand equation of the Gaussian approximation to the conditional law, and we bound the errors by integration by parts and by an estimate for large plaquettes. We use no spectral or homogenisation theorem for these operators.
+
+At the flat field~$1$, whose links all equal the identity, the coarse-grained matrix at the scale~$\ell_m$ acts on variations which vary slowly in space approximately as a multiple $\bar a_m$ of the Hessian at~$1$ of Wilson's action $\sum_p\rho(U(p))$. The number $\bar a_m$ is defined in~\eqref{e.measuremaxwell} as a moment of one row of this matrix, and we call it the \emph{coarse-grained coefficient} at scale~$\ell_m$. Its inverse is a coupling, and $\bar a_0=\beta$. For a Gaussian field on~$\Z^4$ with linear averages, $\bar a_m$ would be equal to~$\beta$ at every scale, because in four dimensions the linearised block average preserves the coefficient of the quadratic part of Wilson's action on slowly varying fields.
+
+The nonlinearity of the group makes $\bar a_m$ decrease by about $\kappa\log b$ in each step, where $\kappa\coloneqq11N^2/(12\pi^2)$. Theorem~\ref{t.maxwellflow} proves this decrease to two loops, from the lattice scale up to the scale at which the inverse of the coefficient no longer tends to zero as $\beta\to\infty$. The running coupling~$g_m$ of Theorem~\ref{t.flow} is read from the fluctuations of one plaquette, and it is given by a second coarse-grained quantity: up to a normalising factor and two corrections, $1/g_m$ is the square root of the least energy of a vector field which changes the mean of the plaquette at unit rate. Its flow is the same.
+
+The first theorem concerns Wilson's measure in infinite volume. An \emph{infinite-volume limit}~$\mu_\beta$ is a weak limit of the laws~\eqref{e.wilson}, regarded as laws of periodic fields on~$\Z^4$, as $L\to\infty$ along the sides specified in Theorem~\ref{t.flow}. It is reflection positive, and the translation by one step in a coordinate direction is represented by a positive transfer operator on the Hilbert space which reflection positivity defines from the gauge invariant functions of the links in a half-space~\cite{osterwalder-seiler,luscher77} (Step~4 of the proof of Theorem~\ref{t.xi}). The \emph{correlation length} $\xi(\beta)\in[0,\infty]$ is defined by the condition that $e^{-1/\xi(\beta)}$ is the largest point of the spectrum of this operator on the orthogonal complement of the constants. This complement is not zero: it contains the centred function $\rho(U(p))$ of a plaquette~$p$ in the hyperplane $\{x_4=0\}$, which the reflection fixes, so that its norm is its standard deviation, which is positive.
+
+\begin{theoremA}[Correlation length]
+\label{t.xi}
+There are $c>0$ and $\bar\beta<\infty$, depending only on~$N$, such that for every $\beta\ge\bar\beta$ and every infinite-volume limit~$\mu_\beta$,
+\begin{equation*}
+\xi(\beta)\ge c\,\beta^{-\nf{51}{121}}\exp\Big(\frac{12\pi^2}{11N^2}\,\beta\Big)\,.
+\end{equation*}
+\end{theoremA}
+
+To our knowledge, Theorem~\ref{t.xi} is the first lower bound for the correlation length of a four-dimensional lattice gauge theory with a compact nonabelian Lie group which grows with~$\beta$. Physicists expect that the quotient of the two sides converges to a positive number as $\beta\to\infty$; see~\cite[(3.5)]{alles}. An upper bound of the same form would contain the mass gap. We do not prove one.
+
+A \emph{gauge transformation} is a function~$g$ from the points to~$\SU$. It replaces $U_e$ by $g(x)\,U_e\,g(y)^{-1}$ on the link~$e$ from~$x$ to~$y$, and the law~\eqref{e.wilson} is invariant under it. The block averages are gauge covariant in law: a gauge transformation of~$U_m$ changes the law of~$U_{m+1}$ by a gauge transformation of the coarse torus. So the laws of all observations are gauge invariant. For a field~$A$ of real numbers or of elements of the Lie algebra, $(\curl A)(p)$ is the sum of~$A$ over the links around~$p$, with a minus sign for the links which are traversed backwards.
+
+The \emph{Maxwell field with coefficient~$\beta$} is the centred Gaussian field~$A$ of real numbers on the links of~$\Z^4$ with the energy $\nf\beta2\,\sum_p(\curl A)(p)^2$. It is defined up to a gradient, as explained before~\eqref{e.gausscov}. For large~$\beta$ and near a typical point, $U$ is equal to $\exp(A)$ up to a gauge transformation, where the $N^2-1$ components of~$A$ behave to leading order like independent Maxwell fields with coefficient~$\beta$. Theorems~\ref{t.typical} and~\ref{t.expansion} below give precise forms of this for the matrix of the operator and for the covariances of local functions. Perturbation theory predicts that the effective coupling grows with the distance, and that at distances of order
+\begin{equation}
+\label{e.Re}
+R_e\coloneqq\delta\,\beta^{-\nf{51}{121}}\exp\Big(\frac{12\pi^2}{11N^2}\,\beta\Big)\,,
+\end{equation}
+it no longer tends to zero as $\beta\to\infty$. Here $\delta>0$ depends only on~$N$, and it is chosen so small that the coupling at the distance~$R_e$, although bounded below, is as small as the proofs require. We call $R_e$ the \emph{exit radius}. The exponential comes from the one-loop coefficient of the beta function and the power of $\beta$ from the two-loop coefficient. Theorem~\ref{t.xi} says that $\xi(\beta)$ is at least a constant times~$R_e$.
+
+The other theorems concern the observations up to the exit radius, on tori of a suitable side. Let $M$ be the largest integer with $\ell_M\le R_e$. We call the sides~$L$ which are multiples of $L_1\ell_M$ \emph{allowed}, where $L_1$ is a multiple of four which depends only on~$N$. All theorems and the corollary of this section use the same $\delta$, $L_1$ and~$\bar\beta$. They are chosen in this order in Corollary~\ref{c.exit}, after one lower bound on~$\beta_M$ which depends only on~$N$ and serves all of them.
+
+\subsection{The coarse-grained matrix}
+
+The observations, and a first description of their laws, come from the construction~\cite{ym-construction}, from which we take two statements as axioms (Section~\ref{s.axioms}). The block average from $U_m$ to~$U_{m+1}$ has a parameter~$\beta_m$, a number given by the construction with $\beta_0=\beta$, and the noise on each link has a density proportional to $\exp(-\beta_m\rho)$ with respect to Haar measure. The variables of each step are independent of the earlier fields. The recursion which defines the fields stops if $\beta_m$ leaves a prescribed range, and the number of its steps is chosen in Corollary~\ref{c.exit}.
+
+The field $U_m$ lives on a torus of side $L/\ell_m$. We write $\mu_m$ for its law, and $\P_m$, $\E_m$, $\var_m$, $\cov_m$ and $\sd_m$ for the probability, the expectation, the variance, the covariance and the standard deviation under~$\mu_m$.
+
+\emph{The operator.} A \emph{vector} at a field~$U$ is a family $B=(B_e)$ of elements of the Lie algebra indexed by the links, where the Lie algebra carries the inner product $-N^{-1}\re\tr(XY)$. We write $\|B\|^2=\sum_e|B_e|^2$, and $|B|$ for the largest of the norms~$|B_e|$.
+
+The vector gives the variation $e^{tB}U$ of~$U$, link by link. For a function~$F$ of the field, $\partial_BF(U)$ and $\Hess F(U)(B,B)$ are the first and the second derivative of $F(e^{tB}U)$ at $t=0$, and the gradient $\partial F(U)$ is the vector with $\ip{\partial F(U)}B=\partial_BF(U)$.
+
+Let $\mu$ be a probability measure on the fields of a torus whose density with respect to the product of the Haar measures lies between two positive constants. A \emph{vector field} is a measurable map~$\mathsf X$ from fields to vectors with $\E_\mu\|\mathsf X\|^2<\infty$, and $\partial_{\mathsf X}F$ is the function $U\mapsto\partial_{\mathsf X(U)}F(U)$. The divergence $\partial^*\mathsf X$ is defined by $\E_\mu[\partial_{\mathsf X}F]=\E_\mu[F\,\partial^*\mathsf X]$ for smooth~$F$, and $\mathrm d\mathsf X$ is the exterior derivative. On the space $\fd(\mu)$ of the vector fields whose divergence and exterior derivative are square integrable, the energy
+\begin{equation*}
+\ip{\mathsf X}{\cH\mathsf X}=\E_\mu\big[|\partial^*\mathsf X|^2+|\mathrm d\mathsf X|^2\big]
+\end{equation*}
+is a closed quadratic form, bounded below at fixed volume by a positive multiple of $\E_\mu\|\mathsf X\|^2$ (Section~\ref{s.hs}). Its self-adjoint operator~$\cH$ is the \emph{Helffer--Sj\"ostrand operator} of~$\mu$. If $\mu$ has a smooth energy~$H$, then Bochner's formula~\cite{bakry-gentil-ledoux} gives
+\begin{equation*}
+\cH=\nabla_\mu^*\nabla+\frac{N^2}2+\Hess H\,,
+\end{equation*}
+where $\nabla$ is the Levi-Civita connection of the product of the groups, $\nabla_\mu^*$ is its adjoint in~$L^2(\mu)$, and $\nf{N^2}2$ is their Ricci curvature. We call $\Hess H$ the \emph{matrix} of the operator.
+
+By Lemma~\ref{l.hs}, $\cov_\mu[F,F']=\E_\mu\ip{\partial F}{\cH^{-1}\partial F'}$ for $F,F'\in H^1(\mu)$. If moreover $\var_\mu[F]>0$, then
+\begin{equation*}
+\frac1{\var_\mu[F]}=\min\Big\{\ip{\mathsf X}{\cH\mathsf X}:\mathsf X\in\fd(\mu),\ \E_\mu[\partial_{\mathsf X}F]=1\Big\}\,.
+\end{equation*}
+For smooth~$F$ the constraint says that the mean of~$F$ moves at unit rate if every field~$U$ is moved to $e^{t\mathsf X(U)}U$. So the inverse of the variance is the least energy of a vector field which does this.
+
+\emph{The coarse-grained matrix.} It measures the least energy with which the original field can follow a prescribed variation~$B$ of the observed field $U_m=V$. For $m\ge1$ the \emph{transition energy} $\tre_{0,m}(U,V)$ is minus the logarithm of the density, with respect to the product of the Haar measures, of the law of~$U_m$ given $U_0=U$, at~$V$. The law $\mu^{(0)}_V$ of~$U_0$ given $U_m=V$ has a density proportional to $e^{-H_0(U)-\tre_{0,m}(U,V)}$, which is Wilson's law tilted by the likelihood of the observation.
+
+We write $\E^{(0)}_V$ and~$\cH^{(0)}_V$ for its expectation and its Helffer--Sj\"ostrand operator, and the derivatives $\partial_B$ and~$\Hess_V$ act on~$V$. The \emph{coarse-grained matrix} at scale~$\ell_m$ and at~$V$ is the quadratic form
+\begin{equation}
+\label{e.wholeminimum}
+\cgm_m(V)(B,B)\coloneqq\E^{(0)}_V\big[\Hess_V\tre_{0,m}(B,B)\big]+\min_{\mathsf X\in\fd(\mu^{(0)}_V)}\Big\{\ip{\mathsf X}{\cH^{(0)}_V\mathsf X}+2\,\E^{(0)}_V\big[\partial_B\tre_{0,m}\,\partial^*\mathsf X\big]\Big\}\,,
+\end{equation}
+and for the original field $\cgm_0(V)\coloneqq\Hess H_0(V)$ is the Hessian of Wilson's energy.
+
+In braces are the energy of the variation~$\mathsf X$ of the original field and its coupling to~$B$ through the transition energy. If $\tre_{0,m}$ were differentiable in~$U$, the coupling term would be twice the mean of the mixed derivative $\partial_{\mathsf X}\partial_B\tre_{0,m}$. The block average is only measurable at fields which are far from flat, so~\eqref{e.wholeminimum} never differentiates $\tre_{0,m}$ in~$U$. By Lemma~\ref{l.hs} the minimum is minus the conditional variance of $\partial_B\tre_{0,m}$.
+
+Section~\ref{s.hs} proves that $\cgm_m(V)=\Hess H_m(V)$ for every field~$V$ (Proposition~\ref{p.composed}). It also proves that the same quadratic form is given by the formula~\eqref{e.cgm}, with a minimum over the variations of~$U_{m-1}$ alone, for the law of~$U_{m-1}$ given $U_m=V$. Hence the Helffer--Sj\"ostrand operator of the law of~$U_m$ is
+\begin{equation*}
+\cH_m=\nabla_{\mu_m}^*\nabla+\frac{N^2}2+\cgm_m\,,
+\end{equation*}
+and the coarse-grained matrix is the matrix of the operator at the scale~$\ell_m$.
+
+\emph{The linear model.} In the \emph{linear model with coefficient~$\beta$} the field~$U$ on~$\Z^4$ is $\exp(A)$, where the components of~$A$ are independent Maxwell fields with coefficient~$\beta$, and the block averages are replaced by their linearisations, with independent Gaussian noise of variance~$\beta^{-1}$ in each component. The linearisation~$\bar T$ of the block average at the flat field is a linear map from the fields on the fine lattice to the fields on the coarse one. Up to a gradient, it sums the field along the $b$ links of a straight path and smooths the result (part~(iv) of Axiom~\ref{a.average}).
+
+In this model the field at the scale~$\ell_m$ is $\exp(A)$, where $A$ is a centred Gaussian field with the energy $\nf\beta2\,\ip A{K_mA}$, defined up to a gradient. Here $K_0=\curl^*\curl$, and for square summable~$B$ the form $K_{m+1}$ is given by the minimum~\eqref{e.linearstep} over the square summable fields~$A$:
+\begin{equation*}
+\ip B{K_{m+1}B}=\min_A\Big\{\ip A{K_mA}+\|B-\bar TA\|^2\Big\}\,.
+\end{equation*}
+The forms $K_m$ act in the same way on each component of the field. They converge exponentially fast as $m\to\infty$, and their Fourier symbols differ from that of $\curl^*\curl$ by at most $C|k|^3$ (Section~\ref{s.linear}). In the coordinates~$A$, the energy at the scale~$\ell_m$ has the Hessian $\beta K_m$ at every field.
+
+\emph{The coarse-grained coefficient.} The law~$\mu_m$ is invariant under the constant gauge transformations, which fix the flat field, and the adjoint representation of~$\SU$ is irreducible even after complexification. So for two links $e$ and~$f$ the block of $\cgm_m(1)$ at $(e,f)$ is a multiple $\cgm_m(1)(e,f)$ of the identity of the Lie algebra. We write $(x,i)$ for the link from~$x$ to $x+e_i$. The \emph{coarse-grained coefficient} at scale~$\ell_m$ is
+\begin{equation}
+\label{e.measuremaxwell}
+\bar a_m\coloneqq-\frac12\sum_x|x_1|^2\,\cgm_m(1)\big((0,2),(x,2)\big)\,,
+\end{equation}
+where the sum is over the points~$x$ of the torus of~$U_m$ and $|x_1|$ is the distance of the first coordinate of~$x$ from zero on this torus.
+
+The number $\bar a_m$ is the second moment, in the direction~$e_1$, of a row of $\cgm_m(1)$ at a link in the direction~$e_2$. For a translation invariant matrix on~$\Z^4$ the same moment is the coefficient of the squared momentum in the energy of a variation in the direction~$e_2$ which varies slowly in the direction~$e_1$. For the second derivative at the flat field of a local action on~$\Z^4$ (Section~\ref{s.perturbative}) we call this moment its Maxwell coefficient.
+
+The factor $-\nf12$ gives the Hessian of Wilson's action at the flat field the coefficient one, so $\bar a_0=\beta$, and in the linear model with coefficient~$\beta$ the coefficient is~$\beta$ at every scale. Unlike the parameter~$\beta_m$ of the construction, $\bar a_m$ is defined by the law~$\mu_m$ alone.
+
+\begin{theoremA}[Flow of the coarse-grained coefficient]
+\label{t.maxwellflow}
+There are positive constants $\delta$, $\bar\beta$, $L_1$, $c$ and~$C$, depending only on~$N$, such that the following holds for $\beta\ge\bar\beta$. Let $M$ be the largest integer with $\ell_M\le R_e$, and let $L$ be a multiple of~$L_1\ell_M$. Then the observations up to this scale are defined, the coarse-grained coefficient decreases from $\bar a_0=\beta$ to a number $\bar a_M\in[3,C]$, and for every $m<M$
+\begin{equation*}
+\bigg|\bar a_{m+1}-\bar a_m+\kappa\log b+\frac{51}{121}\,\frac{\kappa^2\log b}{\bar a_m}\bigg|\le C\big(\bar a_m^{-2}+e^{-cm}\big)\,.
+\end{equation*}
+\end{theoremA}
+
+\emph{Why it holds.} The side of the torus of~$U_m$ is at least exponentially large in~$\beta_m$, and so the coefficient~\eqref{e.measuremaxwell} differs from the number~$\beta_m$ by less than every power of~$\beta_m^{-1}$. Theorem~\ref{t.energy} gives the change of~$\beta_m$ in one step to every order in~$\beta_m^{-1}$, and Proposition~\ref{p.coefficients} gives the limits of its first two coefficients. The term $e^{-cm}$ accounts for their differences from these limits at the first scales.
+
+\subsection{The running coupling}
+
+Let $p$ be the plaquette at the origin in the plane of $e_1$ and~$e_2$. The coarse-grained quantity which measures its fluctuations is the least energy
+\begin{equation*}
+\cgm_{*,m}\coloneqq\min\Big\{\ip{\mathsf X}{\cH_m\mathsf X}:\mathsf X\in\fd(\mu_m),\ \E_m\big[\partial_{\mathsf X}\rho(U(p))\big]=1\Big\}
+\end{equation*}
+of a vector field which moves the mean of $\rho(U(p))$ at unit rate. By Lemma~\ref{l.hs} it is the inverse of $\var_m[\rho(U_m(p))]$.
+
+The number $\sigma_m>0$ of~\eqref{e.normalising} is the standard deviation of $\nf12|(\curl A)(p)|^2$, where $\exp(A)$ is the field at the scale~$\ell_m$ in the linear model with coefficient one. In the linear model with coefficient~$\beta$, $\sigma_m/\beta$ is the standard deviation of the quadratic part of~$\rho(U_m(p))$. The first derivative of~$\rho(U(p))$ vanishes at the flat field, so in this model its fluctuations are of order $\beta^{-1}$ and not $\beta^{-\nf12}$. This is why a square appears in the relation between the two coarse-grained quantities,
+\begin{equation}
+\label{e.responsevalue}
+\cgm_{*,m}=\frac1{\var_m[\rho(U_m(p))]}=\frac{\bar a_m^2}{\sigma_m^2}\,\big(1+O(\bar a_m^{-1})\big)\,,
+\end{equation}
+which holds uniformly for $m\le M$ in the setting of Theorem~\ref{t.maxwellflow} (Section~\ref{s.coupling}).
+
+The \emph{coupling at scale~$\ell_m$} is the function of $\cgm_{*,m}$ given by
+\begin{equation}
+\label{e.gm}
+\frac1{g_m}\coloneqq\sigma_m\cgm_{*,m}^{\nf12}+c_m+\frac{c'_m}{\sigma_m\cgm_{*,m}^{\nf12}}\,.
+\end{equation}
+Since $\cgm_{*,m}^{\nf12}$ is the inverse of $\sd_m[\rho(U_m(p))]$, the coupling is a function of this standard deviation. The numbers $c_m$ and~$c'_m$ are the only ones for which, for each fixed~$m$, as $\beta\to\infty$ and uniformly in the allowed sides~$L$,
+\begin{equation*}
+\frac1{g_m}=\beta-m\kappa\log b-\frac{51}{121}\,\frac{m\kappa^2\log b}\beta+O_m(\beta^{-2})\,.
+\end{equation*}
+This follows from Theorem~\ref{t.flow} below. The numbers $\sigma_m$, $c_m$ and $c'_m$ depend only on $N$, on the block average and on~$m$, they converge as $m\to\infty$, and their formulas are in~\eqref{e.normalising}. So $g_0$ is close to~$1/\beta$, and $2Ng_m$ is the square of the coupling in the physical normalisation, to leading order.
+
+\begin{theoremA}[The flow of the coupling]
+\label{t.flow}
+There are positive constants $\delta$, $\bar\beta$, $L_1$ and $C$, depending only on~$N$, such that the following holds for $\beta\ge\bar\beta$. Let $M$ be the largest integer with $\ell_M\le R_e$, where $R_e$ is defined in~\eqref{e.Re}, and let $L$ be a multiple of~$L_1\ell_M$. Then $|g_0^{-1}-\beta|\le C\beta^{-2}$ and, for every $m<M$,
+\begin{equation}
+\label{e.flow}
+\bigg|\frac1{g_{m+1}}-\frac1{g_m}+\kappa\log b+\frac{51}{121}\,\kappa^2\log b\;g_m\bigg|\le Cg_m^2\,.
+\end{equation}
+\end{theoremA}
+
+\emph{Why it holds.} Let $s_m$ and~$s'_m$ be minus the sums over the steps before~$m$ of the differences of the first two coefficients of the flow from their limits (Proposition~\ref{p.coefficients}). The expansion of the variance of a plaquette, \eqref{e.responsevalue} and the choice of $c_m$ and~$c'_m$ in~\eqref{e.gm} give $1/g_m=\bar a_m+s_m+s'_m/\bar a_m+O(\bar a_m^{-2})$. The addition of $s_m$ and~$s'_m$ turns the flow of Theorem~\ref{t.maxwellflow} into~\eqref{e.flow}, without the term $e^{-cm}$, from the first scale on. Since $g_m\le2/\beta_m$ is small up to the exit radius (Section~\ref{s.coupling}), \eqref{e.flow} shows that $g_m^{-1}$ decreases in each step by at least $\nf12\,\kappa\log b$, so the sum of the errors over all $m<M$ is at most~$Cg_M$. This gives a formula for the coupling at every scale up to the exit radius.
+
+\begin{corollary}[The coupling at scale $\ell_m$]
+\label{c.clock}
+In the setting of Theorem~\ref{t.flow}, for every $m\le M$,
+\begin{equation*}
+\bigg|\frac1{\kappa g_m}-\frac{51}{121}\log\frac1{g_m}-\log\frac{R_e}{\delta\,\ell_m}\bigg|\le Cg_m\,.
+\end{equation*}
+In particular $g_M$ lies between two positive numbers which depend only on~$N$.
+\end{corollary}
+
+So the coupling depends on $\beta$ and~$m$ only through $R_e/\ell_m$, up to the error, and at the scale~$R_e$ it does not tend to zero as $\beta\to\infty$.
+
+\subsection{The matrix near a given point and the energy in a cube}
+
+Theorem~\ref{t.maxwellflow} concerns the matrix at the flat field. A typical field is nearly flat near a given point only after a gauge transformation, and the matrices $\cgm_m(V)$ and~$K_m$ transform differently. If $V$ is changed by a gauge transformation~$g$, the block of $\cgm_m(V)$ at a pair of links which start at $x$ and~$y$ is multiplied by $\mathrm{Ad}_{g(x)}$ from the left and by $\mathrm{Ad}_{g(y)}^{-1}$ from the right, where $\mathrm{Ad}_WB\coloneqq WBW^{-1}$. We therefore transport~$K_m$ by the field.
+
+For two points $x$ and~$y$ we fix a shortest path of links from $x$ to~$y$ along the coordinate directions, and we use the reverse path from $y$ to~$x$. For a field~$V$ let $V[x,y]$ be the ordered product of~$V$ along this path. For links $e$ and~$f$ which start at $x$ and~$y$ let
+\begin{equation*}
+K_m[V](e,f)\coloneqq K_m^{\Lambda_m}(e,f)\,\mathrm{Ad}_{V[x,y]}\,,
+\end{equation*}
+where $K_m^{\Lambda_m}$ is the scalar kernel of~$K_m$, summed over the periodic images on the torus~$\Lambda_m$ of~$U_m$. Both matrices now transform in the same way. For a cube~$Y$ we write $[\,\cdot\,]_Y$ for the restriction of a matrix to the links with both endpoints in~$Y$, and $\|\cdot\|$ for the operator norm in~$\ell^2$.
+
+\begin{theoremA}[The matrix near a given point]
+\label{t.typical}
+In the setting of Theorem~\ref{t.maxwellflow}, for every $D\ge1$ there is $C=C(N,D)$ such that for $0\le m\le M$ and every fixed cube~$Y$ of side at most $\min\{\bar a_m^D,L/\ell_m-1\}$ in the torus of~$U_m$,
+\begin{equation*}
+\P_m\bigg[\Big\|\Big[\bar a_m^{-1}\cgm_m(U_m)-K_m[U_m]\Big]_Y\Big\|>C\,\frac{\log\bar a_m}{\sqrt{\bar a_m}}\bigg]\le C\exp\big(-c(N)(\log\bar a_m)^2\big)\,.
+\end{equation*}
+\end{theoremA}
+
+\emph{Why it holds.} Outside an event of the probability in the theorem, all plaquettes of~$U_m$ near~$Y$ are at most $\beta_m^{-\nf12}\log\beta_m$ by~\eqref{e.tail}, and the Hessian of the difference between~$H_m$ and its description near flat fields is small on~$Y$ by~\eqref{e.smoothenergy}. In a gauge given by a tree the field is then nearly flat near each link, and the local terms of the energy are compared with their values at the flat field. The cube cannot be replaced by the whole torus. If one link of~$V$ is $zI$, with $z=\exp(2\pi\mathrm i\lfloor\nf N2\rfloor/N)$, and the other links are one, then $\cgm_0(V)(B,B)=6\beta\re z\,\|B\|^2<0$ for every nonzero vector~$B$ supported on this link, while $\ip B{K_0[V]B}=6\|B\|^2$. At fixed~$\beta$, as $L\to\infty$, with probability tending to one the field agrees approximately with this one on the plaquettes around some link, and the matrix is negative there as well (Lemma~\ref{l.wholetorus}).
+
+The minimum $\cgm_{*,m}$ admits vector fields on the whole torus. The next theorem says how much more energy is needed if the vector field must vanish outside a cube. For an integer $R\ge2$ with $2R+1<L/\ell_m$, let $\cgm^{\rm D}_{m,R}$ be the least energy $\ip{\mathsf X}{\cH_m\mathsf X}$ among the $\mathsf X\in\fd(\mu_m)$ with $\E_m[\partial_{\mathsf X}\rho(U(p))]=1$ which vanish outside the internal links of $[-R,R]^4$, the links with both endpoints in this cube, and depend only on these links. Both minimisers are invariant under gauge transformations, so the two minima do not change if the vector fields are required to be gauge invariant.
+
+In the language of homogenisation, these minima give two energies and their duality defect. For real $u$ and~$v$ let
+\begin{equation*}
+\nu_{m,R}(u)\coloneqq\frac12\cgm^{\rm D}_{m,R}u^2\,,\qquad\nu^*_m(v)\coloneqq\frac{v^2}{2\cgm_{*,m}}\,,\qquad\mathbf J_{m,R}(u,v)\coloneqq\nu_{m,R}(u)+\nu^*_m(v)-uv\,.
+\end{equation*}
+The Dirichlet energy $\nu_{m,R}(u)$ is half the least energy of a vector field in the cube for the prescribed response~$u$ of the mean. The dual energy $\nu^*_m(v)$ is the largest value of $v\,\E_m[\partial_{\mathsf X}\rho(U(p))]-\nf12\ip{\mathsf X}{\cH_m\mathsf X}$ over all $\mathsf X\in\fd(\mu_m)$, without restriction. The defect $\mathbf J_{m,R}$ is nonnegative, and at $u=1$ twice its least value over~$v$ is $\cgm^{\rm D}_{m,R}-\cgm_{*,m}$.
+
+\begin{theoremA}[The energy in a cube]
+\label{t.cubeenergy}
+In the setting of Theorem~\ref{t.maxwellflow} there are $\theta,c,C>0$, depending only on~$N$, such that $2\le\bar a_m^\theta<\nf12(L/\ell_m-1)$ for every $0\le m\le M$. For every such~$m$ and every integer $2\le R\le\bar a_m^\theta$,
+\begin{equation*}
+cR^{-8}\le\frac{\cgm^{\rm D}_{m,R}}{\cgm_{*,m}}-1\le CR^{-8}\,.
+\end{equation*}
+\end{theoremA}
+
+\emph{Why it holds.} Let $f$ be the centred plaquette function multiplied by~$\beta_m$, so that its variance is close to~$\sigma_m^2$. Up to a bounded factor, the relative excess is the squared distance, in the energy, between the solution of the Helffer--Sj\"ostrand equation whose source is~$f$ and the vector fields in the cube. For the upper bound we construct the gradient of a quadratic function of the Lie algebra projections of the links in a tree gauge on the cube, whose divergence approximates~$f$. In the linear model, in Fourier variables, this function has two momenta. The part of the source which it misses has a Fourier transform which decays fast as soon as one of the two momenta exceeds a constant times~$1/R$. The region where both are smaller has a volume of order~$R^{-8}$ in the eight momentum coordinates, and the variance of this part is at most~$CR^{-8}$.
+
+For the lower bound we use the square of a normalised sum of plaquette variables at a distance of order~$R$ outside the cube. Its covariance with $\bar a_m\rho(U_m(p))$ is at least of order~$R^{-4}$, and it is orthogonal to the divergences of all vector fields in the cube. By Theorem~\ref{t.cubeenergy} and~\eqref{e.responsevalue}, $\sigma_m(\cgm^{\rm D}_{m,R})^{\nf12}$ and $\sigma_m\cgm_{*,m}^{\nf12}$ both approximate~$\bar a_m$, with relative errors at most $C(R^{-8}+\bar a_m^{-1})$. Theorem~\ref{t.maxwellflow} is proved in Section~\ref{s.coarsecoefficient}, and Theorems~\ref{t.typical} and~\ref{t.cubeenergy} are proved in Section~\ref{s.cube}.
+
+\Needspace{14\baselineskip}
+\subsection{The inverse on local functions}
+
+The last theorem tests the inverse of the operator~$\cH_m$ on the gradients of local functions. By Lemma~\ref{l.hs} the pairing $\E_m\ip{\partial F}{\cH_m^{-1}\partial F'}$ is the covariance $\cov_m[F,F']$, so the theorem says that up to the exit radius the covariances of smooth gauge invariant local functions, divided by~$g_m^2$, have an expansion in the coupling to every order.
+
+\begin{theoremA}[Expansion of the inverse on local functions]
+\label{t.expansion}
+In the setting of Theorem~\ref{t.flow}, let $q\ge0$ be an integer and let $F,F'$ be smooth gauge invariant functions of finitely many links of~$\Z^4$, evaluated at the periodic extension of the field. There are numbers $v_{m,0},\ldots,v_{m,q}$, which do not depend on $\beta$ and~$L$ and converge as $m\to\infty$, and a constant $C$ depending on $N$, $q$, $F$ and~$F'$, such that for $m\le M$
+\begin{equation*}
+\bigg|\,g_m^{-2}\,\E_m\ip{\partial F}{\cH_m^{-1}\partial F'}-\sum_{j=0}^qv_{m,j}\,g_m^j\bigg|\le Cg_m^{q+1}\,.
+\end{equation*}
+The number $v_{m,0}$ is the covariance of the quadratic parts of $F$ and~$F'$ at the scale~$\ell_m$ in the linear model with coefficient one, where the quadratic part of~$F$ is the quadratic term of $A\mapsto F(\exp A)$ at zero.
+\end{theoremA}
+
+\emph{Why it holds.} The covariance is expanded in powers of~$\beta_m^{-1}$ by Proposition~\ref{p.local}, applied to $F$, $F'$ and~$FF'$. It begins at the order~$\beta_m^{-2}$, because the first derivatives of $F$ and~$F'$ vanish at the flat field. The same expansion for the plaquette changes the variable from $\beta_m^{-1}$ to~$g_m$. Theorems~\ref{t.xi}, \ref{t.flow} and~\ref{t.expansion} are proved in Section~\ref{s.mainproofs}.
+
+\subsection{How the coarse-graining does the renormalization}
+
+\emph{What the construction gives.} Where all plaquettes of~$U_m$ are below a threshold, which exceeds their typical size $\beta_m^{-\nf12}$ by a factor larger than every power of $\log\beta_m$, the energy~$H_m$ is, up to a constant, $\beta_m$ times a local function plus a smaller function. The quadratic term of the local function at the flat field is, to leading order at small momenta, the energy of $N^2-1$ Maxwell fields. At large plaquettes the axioms give only lower bounds for~$H_m$. They also say that $\beta_m$ decreases in each step by a number between $\nf34\,\kappa\log b$ and $\nf54\,\kappa\log b$. This is not precise enough, because the number of steps is of order~$\beta$. The theorems need the change of~$\beta_m$ in each step up to errors whose sum over all steps is bounded.
+
+\emph{One exact step.} Let $\mu_V$ be the law of~$U_m$ given $U_{m+1}=V$, and let $\tre$ be the transition energy of the step. By Propositions~\ref{p.exactstep} and~\ref{p.composed}, $\cgm_{m+1}(V)$ is also given by~\eqref{e.cgm}, which is the formula~\eqref{e.wholeminimum} for the law~$\mu_V$, its Helffer--Sj\"ostrand operator~$\cH_V$ and the transition energy~$\tre$. So the matrix at the coarser scale is the mean second derivative of the transition energy plus a minimum over the variations of the finer field. The quantity which is minimised is the energy of the operator at the finer scale, with the observation fixed, plus the coupling to the prescribed variation~$B$. This minimisation is one step of the coarse-graining. Its minimiser is a gradient vector field $\cJ_VB$, which we call the \emph{link}. By~\eqref{e.link}, for every function~$F$ in~$H^1$ of the fine field,
+\begin{equation*}
+\partial_B\E\big[F(U_m)\,\big|\,U_{m+1}=V\big]=\E\big[\ip{\partial F(U_m)}{\cJ_VB}\,\big|\,U_{m+1}=V\big]\,.
+\end{equation*}
+So the link carries a derivative in a direction of the coarse field to a derivative of the fine field. Over several steps the product of the links does the same~\eqref{e.manylinks}.
+
+\emph{The leading order.} To leading order the step is that of the linear model. Near the flat field we write $U_m=\exp(\beta_m^{-\nf12}A)$ and $U_{m+1}=\exp(\beta_m^{-\nf12}B)$, and we fix the gauge by the condition $A=0$ on a spanning tree~$\mathcal T$ of each cell of side~$b$. Up to terms of order $\beta_m^{-\nf12}$, the conditional law of~$A$ given~$B$ then has the energy
+\begin{equation*}
+\frac12\ip A{K_mA}+\frac12\,\|B-\bar TA\|^2\,,
+\end{equation*}
+the quadratic part of the energy of~$U_m$ plus the energy of the noise. For this energy $A=J_mB+Z_m$, where $J_m=\Gamma_m\bar T^*$, the covariance~$\Gamma_m$ is the inverse of $K_m+\bar T^*\bar T$ on the fields which vanish on~$\mathcal T$, and $Z_m$ is the centred Gaussian field with covariance~$\Gamma_m$ (Section~\ref{s.perturbative}).
+
+The Helffer--Sj\"ostrand equation of this Gaussian law, for the metric defined by~$\Gamma_m^{-1}$, is solved explicitly. For a coarse direction~$C$ the link is the constant vector field~$J_mC$, and the coarse-grained matrix of the step is
+\begin{equation*}
+\|C\|^2-\ip{J_mC}{\Gamma_m^{-1}J_mC}=\ip C{K_{m+1}C}\,.
+\end{equation*}
+In the coordinates of the group the energies carry the factor~$\beta_m$. So to leading order the coarse-grained matrix at the scale~$\ell_{m+1}$ is $\beta_mK_{m+1}$, that of the linear model. The kernels of $J_m$ and~$\Gamma_m$ decay exponentially with the distance, uniformly in~$m$ (Section~\ref{s.linear}).
+
+\emph{The residual.} Near flat fields, and up to errors of high order, the energy of the true conditional law differs from the Gaussian one by local terms with factors $\beta_m^{-\nf j2}$, $j\ge1$, from Taylor expansions, and by the remainder, the difference between the local part of the energy of~$U_m$ and its perturbative expansion. The volume is at least exponentially large in~$\beta_m$, so the integral over the fine field cannot be expanded directly. Instead we expand the conditional cumulants of the local functions which occur in the derivatives of~$H_{m+1}$, and for this we use the Helffer--Sj\"ostrand equation.
+
+For a local function~$f$ of the fine field, the Gaussian law has an explicit solution~$\mathsf X^f$ of its equation, a gradient vector field obtained by interpolation between $A$ and $J_mB+Z_m$, whose divergence for the Gaussian law is $f-\E[f(J_mB+Z_m)]$ (Section~\ref{s.byparts}). For the true law its divergence contains in addition the \emph{residual}, the derivative in the direction of~$\mathsf X^f$ of the terms by which the energy differs from the Gaussian one. Lemma~\ref{l.hsequation} proves this by integration by parts in one link at a time, in a weak form: tested against local functions, with a cutoff where the field is far from flat, on average over an event of the coarse field, and up to an error of high order. The residual is smaller than~$f$ by a factor $\beta_m^{-\nf12+\eps}$, and the identity is applied to it again. This expands the conditional cumulants in powers of $\beta_m^{-\nf12}$, and with them the coarse-grained matrix~\eqref{e.cgm} near flat fields. The terms without the remainder form the perturbative flow of Section~\ref{s.perturbative}, the block average of a formal series of local actions computed by Laplace's method, whose coefficients $a_{m,h}$ give the change of~$\beta_m$ (Proposition~\ref{p.perturbative}).
+
+\emph{The damping by the links.} The remainder~$\mathcal R_m$ of order~$q$ is the difference, near flat fields and as a function of the scaled field~$A$, between the local part~$\bar S_m$ of the energy of~$U_m$ (Section~\ref{s.strategy}) and the first $q+1$ terms of its perturbative expansion. In the coordinates of the step, one step carries it to the function $B\mapsto\E[\mathcal R_m(J_mB+Z_m)]$, up to an error of higher order and a multiple of~$K_{m+1}$ which accounts for the change of~$\beta_m$ (Proposition~\ref{p.onestep}).
+
+The pullback by the Gaussian links damps the forms of degree at least three and the quadratic forms without Maxwell coefficient. Up to a gradient, the product of $j$ Gaussian links carries a field~$B$ on finitely many links to one whose values are smaller by a factor of order~$b^{-j}$, because $\bar T$ sums the field along $b$ links, and whose curl is smaller by a factor of order~$b^{-2j}$ (Lemma~\ref{l.lift}). So the pullback of a translation invariant form of degree~$l$ in the curls of its arguments has a Fourier transform which is at most of order $b^{(4-2l)j}$, where $b^{4j}$ is the number of fine points per coarse point, and this is at most of order~$b^{-2j}$ for $l\ge3$ (Lemma~\ref{l.scaling}). A quadratic form without Maxwell coefficient has a Fourier symbol of order~$|k|^4$, by the symmetries of the lattice, and the symbol of its pullback is at most of order~$b^{-2j}|k|^4$.
+
+The Maxwell coefficient is reproduced exactly. Its change in each step is included in the next coefficient~$\beta_{m+1}$, and this change is the flow of the coupling. The remainder is not a homogeneous form, and its terms decay only at distances of order $(\log\beta_m)^2$. Averaging over~$Z_m$ creates quadratic terms from terms of higher degree, so its third derivative is treated first: over each block of many steps it is at least halved, up to a smaller error. Then its second derivative at the flat field is treated (Proposition~\ref{p.contraction}). An error which is made at one scale is damped at the following ones, and the errors do not accumulate. This gives Theorem~\ref{t.energy}: near flat fields, the first three derivatives of the local part of the energy agree with those of the perturbative expansion to every order in~$\beta_m^{-1}$, uniformly in~$m$, and
+\begin{equation*}
+\Big|\beta_{m+1}-\beta_m-\sum_{h=1}^qa_{m,h}\,\beta_m^{1-h}\Big|\le C(N,q)\,\beta_m^{-q}\,.
+\end{equation*}
+
+\emph{The two coefficients.} By Proposition~\ref{p.coefficients}, $a_{m,1}\to-\kappa\log b$ and $a_{m,2}\to-\nf{51}{121}\,\kappa^2\log b$ as $m\to\infty$, exponentially fast. Both are read from the energy of a uniform magnetic field. The first comes from a quotient of two determinants, those of the fluctuations of the fine and of the coarse field. With an infrared cutoff at the same physical distance~$R$, it is $-\kappa\log R+\kappa\log(R/b)=-\kappa\log b$. The second is a vacuum energy with two loops. Both are computed in full for the block average in Section~\ref{s.coefficients} and Appendix~\ref{s.twoloop}.
+
+\emph{Large plaquettes.} The side of the torus is at least exponentially large in~$\beta$, and somewhere on it the field can be far from flat. Proposition~\ref{p.large} is the only place where large plaquettes are treated. It bounds the probability that a given plaquette of~$U_m$ is large by~\eqref{e.tail}. For this it applies the chessboard estimate for Wilson's law~\cite{fils} to conditional expectations given~$U$ of functions of~$U_m$, which depend only on the links of~$U$ in blocks, because the block averages have a finite range and independent variables. It also bounds the derivatives of orders one to five of the difference between~$H_m$ and its description near flat fields in $L^D(\mu_m)$ by $C(N,D)\exp(-(\log\beta_m)^D)$, for every~$D$~\eqref{e.smoothenergy}. These bounds hold on average, whereas the expansion of one step is needed at every nearly flat field. We therefore condition on the event that the observed field, after a gauge transformation, is close to the given one in a cube whose side is a power of $\log\beta_m$. By Lemma~\ref{l.smallball} its probability is at least $\exp(-(\log\beta_m)^{D'})$ for some~$D'$, and~\eqref{e.smoothenergy} is used with an exponent larger than~$D'$.
+
+\emph{From the energy to the theorems.} For the coupling we expand the expectations of local functions of~$U_m$ in powers of~$\beta_m^{-1}$ by conditioning on the fields at larger scales (Proposition~\ref{p.local}). Section~\ref{s.local} expands the conditional expectations as polynomials in the scaled logarithms of the coarse links in a tree gauge on a cube, whose derivatives contain the product of the Gaussian links~$J_i$ in place of the product~\eqref{e.manylinks}. Apart from its constant term such a polynomial becomes smaller over many steps, exponentially in their number (Lemma~\ref{l.localcoeff}), and the constant terms add up to the expansion. This gives~\eqref{e.responsevalue} and Theorems~\ref{t.flow} and~\ref{t.expansion}.
+
+Theorem~\ref{t.xi} follows from the proofs of Theorems~\ref{t.flow} and~\ref{t.expansion}. By the expansion~\eqref{e.covexp} which gives Theorem~\ref{t.expansion}, with $q=0$, two plaquettes of~$U_M$ at a fixed distance, chosen large depending only on~$N$, have a correlation which is bounded below. Given~$U$ they depend on disjoint sets of the independent variables of the block averages, so their conditional expectations given~$U$ have the same covariance. These depend only on the links of~$U$ in two cubes of side~$C\ell_M$. If $\xi(\beta)$ were much smaller than~$\ell_M$, this covariance would be small, by reflection positivity. So reflection positivity of Wilson's law enters through the estimate for large plaquettes in Proposition~\ref{p.large} and through the transfer operator in the proof of Theorem~\ref{t.xi}.
+
+\subsection{Earlier work}
+\label{s.earlier}
+
+The law~\eqref{e.wilson} was introduced by Wilson~\cite{wilson}. The one-loop coefficient of the beta function was found by Gross and Wilczek~\cite{gross-wilczek,gross-wilczek-long} and by Politzer~\cite{politzer}; its earlier appearances, among them~\cite{khriplovich69}, are described in~\cite{thooft99,gross99,shifman01}. The two-loop coefficient was found by Caswell~\cite{caswell} and by Jones~\cite{jones}, later in an arbitrary gauge~\cite{egorian-tarasov} and, with a background field, by Abbott~\cite{abbott} and by Capper and MacLean~\cite{capper-maclean82}. The next coefficients, which depend on the definition of the coupling, are treated in~\cite{vanritbergen97,bornsen}.
+
+On the lattice, the relation between~$\beta$ and the couplings of the continuum was computed to one loop in~\cite{hasenfratz80,hasenfratz81,dashen-gross,weisz81,kawai,gonzalez}, and to two loops by L\"uscher and Weisz~\cite{luscher-weisz-2loop-letter,luscher-weisz-2loop}. The logarithms agree with the two coefficients known from the continuum. Reisz proved that the lattice theory is renormalisable to all orders of perturbation theory~\cite{reisz}; the case with a background field is in~\cite{luscher-weisz-bg}. The first correction, of relative order $1/\beta$, to the perturbative relation between~$\beta$ and the lattice spacing, whose leading terms give the formula for~$R_e$, was computed in~\cite{alles}. Narayanan and Wolff found the second coefficient numerically from lattice Feynman diagrams alone, for $N=2$~\cite{narayanan-wolff95}.
+
+The idea of following a lattice gauge field from one scale to a larger one by an explicit recursion goes back to Migdal~\cite{migdal75}, who used an approximate recursion. Morris and Rosten derived both coefficients from an exact renormalization group equation in the continuum which respects the gauge symmetry~\cite{morris-rosten,arnone-morris-rosten07}. Simulations of the theory at large~$\beta$ began with Creutz~\cite{creutz,creutz-prl}. With block averages, deviations from the two-loop formula for the bare coupling were observed in~\cite{petcher86,akemi93}, and Lepage and Mackenzie explained such deviations by the poor convergence of expansions in the bare coupling~\cite{lepage-mackenzie93}. L\"uscher, Weisz and Wolff proposed to define a coupling in a box, with the side of the box as the length scale, and to follow it numerically from one side to the next~\cite{lww}. For gauge theories this was carried out in~\cite{lnww92,lsww93,lsww}, and on small boxes the two-loop formula describes the measured coupling well. Theorem~\ref{t.flow} is the corresponding statement for block averages, with a proof.
+
+We do not know of an earlier computation of the second coefficient for a block average of lattice fields. Ours is carried out in full in Section~\ref{s.coefficients} and Appendix~\ref{s.twoloop}. Nothing in it is taken from perturbation theory in the continuum.
+
+On the rigorous side, Ba\l aban proved the ultraviolet stability of lattice gauge theories in four dimensions in a finite volume~\cite{balaban87,balaban88,balaban88c,balaban89a,balaban89b}; his method is explained for a scalar field in~\cite{dimock,dimock2}. Magnen, Rivasseau and S\'en\'eor constructed the continuum theory for $\mathrm{SU}(2)$ with a fixed infrared cutoff~\cite{mrs}; see also~\cite{federbush}. These works follow the coupling towards short distances. Here we start from a fixed lattice and follow it towards large distances, until it no longer tends to zero as $\beta\to\infty$. For the group $\mathrm U(N)$ the leading term of the free energy at weak coupling was found by Chatterjee~\cite{chatterjee-free}, whose survey~\cite{chatterjee-survey} describes the open problems.
+
+At strong coupling the correlation length is finite, with explicit conditions in~\cite{szz}. At weak coupling the answer depends on the group. Correlations of gauge invariant functions decay exponentially for finite groups~\cite{adhikari-cao}, and the theory with the group $\mathrm U(1)$ has a massless phase~\cite{frohlich-spencer}.
+
+Some two-dimensional models are also asymptotically free. The Gross--Neveu model was constructed in~\cite{gk-gn,fmrs}. For the $\mathrm O(n)$ models with $n\ge3$, a mass gap was proved at each temperature for large~$n$ in~\cite{kupiainen1980}, and the continuum limit of a hierarchical version was constructed in~\cite{gk-hier1986}. Exponential decay at every temperature is stated in the preprint~\cite{ding-huang-yang2026}. For $n=4$, lower and upper bounds for the mass which agree up to a constant factor, with the exponential and the power of~$\beta$ predicted by perturbation theory, are stated in the preprint~\cite{openai-o4}. We do not use these results.
+
+\emph{The Helffer--Sj\"ostrand operator.} Helffer and Sj\"ostrand~\cite{helffer-sjostrand} introduced the operator~$\cH$ and the formula $\cov[F,F']=\E\ip{\partial F}{\cH^{-1}\partial F'}$ for models with a convex energy. Naddaf and Spencer~\cite{naddaf-spencer} homogenised it and found the scaling limit of gradient perturbations of the massless free field. The corresponding random walk in a dynamic random environment gave large deviations and concentration for gradient interface models~\cite{deuschel-giacomin-ioffe} and their equilibrium fluctuations~\cite{giacomin-olla-spohn}. Armstrong and Wu~\cite{armstrong-wu} applied quantitative homogenisation to the Helffer--Sj\"ostrand equation and proved that the surface tension is twice differentiable, and Armstrong and Dario~\cite{armstrong-dario} obtained quantitative hydrodynamic limits in the same way. In these works the energy is convex. The operator is then the sum of minus the generator of a dynamics of the field and of an elliptic operator in space whose coefficients depend on the field and are bounded below, and it is homogenised as an elliptic operator in a dynamic random environment. Here the variables lie in a compact group, the matrix need not be positive, and we prove no lower bound for the operator which is uniform in the volume. The operator is not homogenised: each step replaces it by the operator of the law at the next scale.
+
+\emph{Coarse-grained matrices in homogenisation.} In the variational theory of quantitative homogenisation~\cite{akm,armstrong-kuusi-book}, an elliptic operator $-\nabla\cdot\mathbf c\nabla$ with a random symmetric coefficient field~$\mathbf c$, which is stationary, uniformly elliptic and of finite range of dependence, is described in a cube~$\square$ by two energies. The first, $\nu(\square,\xi)$, is the least mean over~$\square$ of $\nf12\nabla w\cdot\mathbf c\nabla w$ among the functions~$w$ which are equal on the boundary to an affine function with slope~$\xi$. The second, $\nu^*(\square,\eta)$, is the largest mean over the same cube of $\eta\cdot\nabla w-\nf12\nabla w\cdot\mathbf c\nabla w$ among all functions~$w$, without a boundary condition. They are quadratic forms in $\xi$ and in~$\eta$, and their matrices, the second one inverted, are the coarse-grained matrices of the cube. The sum $\nu(\square,\xi)+\nu^*(\square,\eta)-\xi\cdot\eta$ is nonnegative, so the two matrices are ordered.
+
+Both energies are subadditive over a division of the cube into smaller cubes, so their expectations are monotone along a sequence of cubes each of which is tiled by translates of the preceding one. With the finite range of dependence one proves that the duality defect for matched slope and flux tends to zero as the cube grows, and then both matrices converge to the homogenised matrix. Armstrong and Kuusi~\cite{armstrong-kuusi-hc,armstrong-kuusi-icm} proved elliptic estimates in which coarse-grained ellipticity constants take the place of the uniform ones. Armstrong, Bou-Rabee and Kuusi used them to compute the large-scale diffusivity of a Brownian particle, scale by scale, in a random incompressible drift~\cite{abk-clt,abk} and in a log-correlated potential~\cite{abk-log}. In~\cite{abk} the coefficient field is a multiple of the identity plus an antisymmetric stream matrix, and the stream matrix is a sum of independent layers, one for each scale. With a fixed infrared cutoff, the expected coarse-grained matrices of nested triadic cubes are monotone in the size of the cube, by subadditivity. The recursion follows the effective diffusivity from scale to scale, and the layers are added in blocks of several scales.
+
+The quantities of this paper are of the same kind. The coarse-grained matrix~$\cgm_m(V)$ is given by a minimisation of the energy of the Helffer--Sj\"ostrand operator of a finer law for a prescribed variation of the observed field, with the two terms of~\eqref{e.wholeminimum} from the transition energy. In the same way the first energy of a cube is a minimum for a prescribed slope. The energies $\nu_{m,R}$ and~$\nu^*_m$ defined before Theorem~\ref{t.cubeenergy} correspond to the two energies of a cube, except that the dual energy is taken over the whole torus and not over the cube, and that theorem bounds the minimum over~$v$ of their duality defect $\mathbf J_{m,R}(1,v)$, relative to~$\cgm_{*,m}$, above and below by multiples of~$R^{-8}$. As in~\cite{abk}, one number per scale is followed through all scales. Here it is the coefficient~$\bar a_m$, and the errors of its recursion in Theorem~\ref{t.maxwellflow} have a bounded sum.
+
+Three things are different. First, there is no subadditivity. The divergence $\partial^*\mathsf X$ is a sum over the links, and the square of it in the energy $\E[|\partial^*\mathsf X|^2+|\mathrm d\mathsf X|^2]$ contains cross terms between the components of~$\mathsf X$ at different links. So the energies of vector fields in disjoint cubes need not add. The only monotonicity is that of~$\cgm^{\rm D}_{m,R}$, which does not increase with~$R$, because the vector fields admitted for one cube are admitted for every larger one. Second, there are no boundary values. The variation~$B$ of the observed field enters through the transition energy, and the variation of the finer field is free on the whole torus.
+
+Third, the law changes with the scale. In~\cite{abk} the law of the coefficient field is fixed once the cutoff is fixed, and the coarse-grained matrices are taken over growing cubes. Here each step replaces the law~$\mu_m$ by~$\mu_{m+1}$, the matrix $\cgm_{m+1}$ is the exact matrix of the new operator at every field, and $\bar a_m$ is a moment of the matrix at the flat field, not a limit over growing cubes. Unlike a coefficient field, the matrix can be negative, as the example after Theorem~\ref{t.typical} shows. Finally, the contraction which closes the induction in~\cite{abk} is the decrease of a homogenisation error. Here it is the damping by the Gaussian links~$J_m$.
+
+\Needspace{12\baselineskip}
+\subsection{Sources, and the use of artificial intelligence}
+
+The construction~\cite{ym-construction}, from which the two axioms are taken, is a formal proof in the Lean proof assistant. The theorems of this paper, with the results on which they rest, have been proved in Lean as well, and the two axioms have been derived there from the theorems of the construction. The formal proofs, and a guide to this paper, are available at
+\begin{center}
+\url{https://github.com/amelieloher/euclidean-field-theories/tree/main/yang-mills}\,.
+\end{center}
+%
+
+The proofs were developed, and the paper was written, by AI agents, building on the work of Armstrong and Loher~\cite{phi44}.
+%

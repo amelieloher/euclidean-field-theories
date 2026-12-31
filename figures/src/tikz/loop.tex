@@ -1,0 +1,24 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=center,text=ink,minimum height=1.75cm,text width=5cm,inner xsep=5pt,font=\small,fill=white},
+  op/.style={box,fill=orange!12,draw=orange},thm/.style={box,fill=blue!10,draw=blue},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.9pt,draw=line},x=1cm,y=1cm]
+\node[box] (F) at (0,0) {\textbf{The field at the length $\ell$}\\with the energy $H$};
+\node[op] (O) at (7.6,0) {\textbf{Its operator}\\$\partial^{*}\partial+H''(\varphi)$\\[1pt]elliptic, with random coefficients};
+\node[op] (M) at (7.6,-3.5) {\textbf{Least energy of the operator}\\among all responses to a change\\of the observed field};
+\node[thm] (N) at (0,-3.5) {\textbf{Coefficients at the length $b\ell$}\\$H_1''(\varphi')$: stiffness, coupling, mass};
+\draw[ar] (F)--(O) node[midway,above,font=\small,text=ink]{field = medium};
+\draw[ar] (O)--(M) node[midway,right=3pt,font=\small,text=ink,align=left]{observe averages\\over blocks};
+\draw[ar] (M)--(N) node[midway,above,font=\small,text=ink]{exact formula};
+\draw[ar] (N)--(F) node[midway,left=3pt,font=\small,text=ink,align=right]{the observed field\\is the next field};
+\end{tikzpicture}
+\end{document}

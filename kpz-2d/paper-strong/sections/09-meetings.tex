@@ -1,0 +1,525 @@
+\section{Optimal paths meet}\label{s.meetings}
+
+Throughout this section $(\cL,h)$ is a strong limit (Theorem~\ref{t.limit}), and
+\[
+\cG_{s,t}(x,y)=\cL_{s,t}(x,y)+\frac{|x-y|^2}{2(t-s)}
+\]
+is its gain. The number $\cL_{s,t}(x,y)$ is the value of the best path from $(s,x)$ to $(t,y)$, and ${-|x-y|^2/(2(t-s))}$ is the value of the straight path when there is no noise. So the gain is the improvement of the best value over the straight path without noise, and it vanishes for the deterministic field $\cL_{s,t}(x,y)={-|x-y|^2/(2(t-s))}$. By Theorem~\ref{t.limit}\textup{(iii)} the law of $\cG_{s,t}(x,y)$ depends only on $t-s$.
+
+A continuous path $X:[s,t]\to\R^2$ is \emph{optimal} (Definition~\ref{d.optimal}) if
+\[
+\cL_{s,t}(X_s,X_t)=\sum_{i=1}^k\cL_{s_{i-1},s_i}(X_{s_{i-1}},X_{s_i})\qquad\text{for all }s=s_0<s_1<\dots<s_k=t\,,
+\]
+that is, if the maxima in~\eqref{e.max} are attained along~$X$ at all times. Its gain is $\cG_{s,t}(X_s,X_t)$. The restriction of an optimal path to a subinterval $[a,b]$ is optimal: a subdivision of $[a,b]$, completed by the points $s$ and~$t$, is a subdivision of $[s,t]$, and comparing it with the subdivision $s<a<b<t$ gives the identity on $[a,b]$. Between any two points of space-time at times $s<t$ there is an optimal path (Lemma~\ref{l.optimal}). Two paths \emph{meet} if they take the same value at some time at which both are defined.
+
+\subsection{What is proved, and the idea}\label{s.meetings.idea}
+
+The only result of this section that is used later is the following lemma, in Section~\ref{s.uniqueness}, where two optimal paths that meet exchange their pieces after the meeting point (Section~\ref{s.strategy.uniqueness}). It concerns the size $q(r)=\lim_{T}A(rT)/A(T)$ of the gain over the time~$r$, from Proposition~\ref{p.limit.units}, and the length $d=\sqrt{rq(r)}$ at which the kinetic energy $d^2/r$ equals~$q(r)$. By~\eqref{e.r} this length is the limit of $\rr(rT)/\rr(T)$.
+
+\begin{lemma}[Good scales]\label{l.good.scales}
+There are $C,c>0$ such that the following holds for every strong limit and $r_0>0$. For $i\geq0$ let $r_i=8^ir_0$, and call~$i$ \emph{good} if any two optimal paths, from $(s,y)$ to~$(t,x)$ and from $(s',y')$ to~$(t',x')$, with
+\begin{equation}\label{e.good}
+s,s'\leq-8r_i\,,\qquad \frac{|y|}{|s|},\frac{|y'|}{|s'|}\leq\sqrt{\frac{q(r_i)}{r_i}}\,,\qquad -\tfrac14r_i\leq t,t'\leq0\,,\qquad |x|,|x'|\leq\sqrt{r_iq(r_i)}\,,
+\end{equation}
+meet at some time in $[-2r_i,-r_i]$. Then $\P[\text{no $i$ with $i_0\leq i<i_0+m$ is good}]\leq Ce^{-cm}$ for all $i_0\geq0$ and $m\geq1$.
+\end{lemma}
+
+\paragraph{One scale.} By Proposition~\ref{p.limit.units} the strong limit read in the units of~$r_i$ is again a strong limit (Section~\ref{s.meetings.scales}). In these units the scale is one, and the conditions~\eqref{e.good} read $s\leq-8$, $|y|\leq|s|$, $-\nf14\leq t\leq0$ and $|x|\leq1$: the paths start long before the time zero in the cone $|y|\leq|s|$ about the time axis, and end near the origin shortly before the time zero. The scale is good if every two of these paths meet at some time in $[-2,-1]$, each pair at its own time. Let
+\[
+p(z)=\P\bigl[\cG_{-2,-1}(0,0)\geq z\bigr]=\P\bigl[\cG_{0,1}(0,0)\geq z\bigr]
+\]
+be the probability that the gain at the origin over a unit time interval is at least~$z$. It decreases from one to zero as $z$ runs from $-\infty$ to~$\infty$. We show $e^{-Cz^2}\leq p(z)\leq Ce^{-z/C}$ for $z\geq1$ in~\eqref{e.meetings.tails}. For the lower bound, the gain over $[0,1]$ is at least the sum of the gains at the origin over $n$ intervals of length~$\nf1n$, which are independent and at least $q(\nf1n)\geq cn^{-\nf12+\delta}$ with probability at least~$c$ each; so $p(cn^{\nf12+\delta})\geq c^n$.
+
+\paragraph{A large gain attracts the paths.} Suppose that $\cG_{-2,-1}(0,0)\geq z$ for a large level~$z$. Let $X$ be an optimal path from $(s,y)$ to $(t,x)$, with ends as above. By~\eqref{e.max}, the path may go through the origin at the times $-2$ and~$-1$:
+\[
+\cL_{s,t}(y,x)\geq\cL_{s,-2}(y,0)+\cG_{-2,-1}(0,0)+\cL_{-1,t}(0,x)\,.
+\]
+The left side is the sum of the values of~$X$ before, during and after $[-2,-1]$. We write each value as a gain minus a kinetic energy. The kinetic price of the detour through the origin is at most a constant times one plus the square of the slope of~$X$, however far back $X$ starts. So, if the gains before $-2$ and after $-1$ are not exceptional, $X$ crosses $[-2,-1]$ with a gain of at least $0.99\,z$.
+
+When $s$ is far in the past, the gains before $-2$ may be large; we then apply the comparison from the times $-S$, for $S$ from $|s|$ down to~$8$ through the powers of~$8$, and find that the slope of~$X$ changes little from one~$S$ to the next (Section~\ref{s.meetings.through}). The same comparison shows that $X_{-2}$ and~$X_{-1}$ are near the origin, provided that no crossing of $[-2,-1]$ gains much more than~$z$, since a path that leaves the straight line pays kinetic energy that only a larger gain could make up for.
+
+\paragraph{Two alternatives.} Two such paths cross $[-2,-1]$ near the origin with gains of at least $0.99\,z$, and their restrictions to $[-2,-1]$ are optimal. So either they meet during $[-2,-1]$, or there are two optimal paths on $[-2,-1]$ that do not meet, with ends near the origin and gains of at least $0.99\,z$. Before the limit two such crossings use the noise of disjoint regions, and the second alternative has a probability of at most about $e^{C\sqrt z}p(0.98\,z)^2$ (Lemma~\ref{l.disjoint}), where the factor counts the choices of the ends on a grid, while the large gain at the origin has the probability~$p(z)$. At a level~$z$ with $p(0.98\,z)\leq p(z)^{\nf34}$ (Lemma~\ref{l.level}) it is much less likely, since $e^{C\sqrt z}p(z)^{\nf32}\ll p(z)$.
+
+\paragraph{Meeting intervals.} So, with a probability bounded from below, $[-2,-1]$ is a \emph{meeting interval} at the level~$z$ (Lemma~\ref{l.meeting}): the gain at the origin is at least~$z$, $\cG_{-2,-1}(x,y)\leq(1+\zeta)z+(1+|x|+|y|)^{\nf\delta6}$ for all ends, with a small $\zeta>0$, and any two crossings near the origin with gains of at least $0.99\,z$ meet. If, in addition, the gains outside $[-2,-1]$ satisfy the bounds~\eqref{e.meetings.blocks}, then every two optimal paths with the ends above meet during $[-2,-1]$ (Lemma~\ref{l.through} and Figure~\ref{f.meetings}). The meeting intervals of the scales~$r_i$ use the noise of disjoint time intervals. The bounds outside them connect a scale with its neighbours, and Section~\ref{s.meetings.scales} shows that a large gain at one scale spoils only a few scales nearby.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=0.72cm,>=stealth]
+\fill[orange!12] (-2,-3) rectangle (-1,3);
+\fill[orange!55] (-1.5,0) ellipse (0.48 and 0.32);
+\draw[->] (-11.2,-3.3) -- (0.9,-3.3) node[right] {time};
+\foreach \t in {-8,-2,-1,0} {\draw (\t,-3.38) -- (\t,-3.22);}
+\node[below] at (-8,-3.38) {$-8$}; \node[below] at (-2,-3.38) {$-2$}; \node[below] at (-1,-3.38) {$-1$}; \node[below] at (0,-3.38) {$0$};
+\draw[densely dotted] (-8,-3) -- (-8,3);
+\draw[dashed] (-0.25,-1) rectangle (0,1);
+\draw[thick,blue!60!black] plot[smooth,tension=0.55] coordinates {(-10.6,2.7) (-8,2.0) (-5.5,1.15) (-3.4,0.45) (-2.2,0.1) (-1.5,0) (-0.95,0.08) (-0.5,0.35) (-0.18,0.62)};
+\draw[thick,red!60!black] plot[smooth,tension=0.55] coordinates {(-9.4,-2.25) (-7,-1.8) (-4.6,-1.05) (-3,-0.42) (-2.1,-0.1) (-1.5,0) (-0.95,-0.1) (-0.45,-0.4) (-0.07,-0.62)};
+\fill (-1.5,0) circle (1.7pt);
+\fill (-10.6,2.7) circle (1.3pt) node[above] {$(s,y)$};
+\fill (-9.4,-2.25) circle (1.3pt) node[above] {$(s',y')$};
+\fill (-0.18,0.62) circle (1.3pt); \node[right] at (0.05,0.62) {$(t,x)$};
+\fill (-0.07,-0.62) circle (1.3pt); \node[right] at (0.05,-0.62) {$(t',x')$};
+\node[orange!40!black] at (-1.5,2.4) {$\cG_{-2,-1}(0,0)\geq z$};
+\draw[->,orange!40!black] (-1.5,2.05) -- (-1.5,0.4);
+\end{tikzpicture}
+\caption{A meeting interval at the scale one, drawn schematically with one space dimension upwards. During $[-2,-1]$ (shaded) the gain at the origin is at least~$z$ (dark region). Two optimal paths that start before $-8$ with slope at most one and end in the dashed box are drawn towards the dark region; they meet during the shaded interval, here at the dot.}\label{f.meetings}
+\end{figure}
+
+\paragraph{Conventions.} The constants $C,c>0$ depend only on $V$ and~$\rho$, through the exponent~$\delta\in(0,\nf14)$ of Theorem~\ref{t.A} and the constants of Sections~\ref{s.products} to~\ref{s.limits}, and on the parameters named in each statement. They never depend on the strong limit or on~$r_0$. The identities~\eqref{e.max} hold almost surely (Theorem~\ref{t.limit}\textup{(i)}), and we use them without further mention.
+
+\paragraph{Events about optimal paths.} Several events below say that optimal paths with given properties exist, or that any two of them meet. They involve uncountably many paths. We complete the probability space. After the paths are parametrised by $[0,1]$, partitions by rational times suffice to test optimality, since $\cL$ and the paths are continuous. So an event that asserts the existence of optimal paths during a time interval~$I$ has the form $\{(\cL_{s,t})_{s<t,\,s,t\in I}\in\mathcal A\}$, where $\mathcal A$ is the projection of a Borel set. Such a set is universally measurable~\cite[Theorem~21.10]{Kechris}. Hence these events have probabilities, and Theorem~\ref{t.limit}\textup{(ii)} applies to them.
+
+\subsection{Two disjoint optimal paths}\label{s.meetings.disjoint}
+
+Let $M\geq1$ and $z\in\R$. We bound the probability that there are two optimal paths on the time interval $[0,1]$, with end points of norm at most~$M$, which do not meet and whose gains are both at least~$z$. Lemma~\ref{l.disjoint} bounds it by the square of the probability that the supremum of the gain over ends of norm less than $M+1$ is at least $z-1$.
+
+\paragraph{Disjoint occurrence.} Let $\xi_1,\dots,\xi_N$ be independent random variables with values in arbitrary measurable spaces. For each element~$\mathbf x$ of a finite set let $J(\mathbf x)\subset\{1,\dots,N\}$, and let $E_{\mathbf x}$ be an event that is determined by the variables $(\xi_a)_{a\in J(\mathbf x)}$. Then
+\begin{equation}\label{e.meetings.bk}
+\P\bigl[E_{\mathbf x}\cap E_{\mathbf x'}\text{ for some $\mathbf x,\mathbf x'$ with }J(\mathbf x)\cap J(\mathbf x')=\emptyset\bigr]\leq\P\Bigl[\,\bigcup_{\mathbf x}E_{\mathbf x}\Bigr]^2\,.
+\end{equation}
+The event on the left says that the event $\bigcup_{\mathbf x}E_{\mathbf x}$ occurs twice, for reasons that use disjoint sets of variables. For one pair $\mathbf x,\mathbf x'$ with $J(\mathbf x)\cap J(\mathbf x')=\emptyset$ the inequality is independence, $\P[E_{\mathbf x}\cap E_{\mathbf x'}]=\P[E_{\mathbf x}]\,\P[E_{\mathbf x'}]$. The point of~\eqref{e.meetings.bk} is that the number of pairs does not enter: the square on the right bounds the union over all of them. It is the inequality of van den Berg and Kesten~\cite{vandenBergKesten} and Reimer~\cite{Reimer}, in the form of Goldstein and Rinott~\cite[Theorem~1.2(a)]{GoldsteinRinott}, which allows independent variables of any kind. Their functional inequality, applied with both of its families of functions equal to the indicators of the events~$E_{\mathbf x}$, is~\eqref{e.meetings.bk}: its left side is $\E[\max\indc_{E_{\mathbf x}}\indc_{E_{\mathbf x'}}]$, the maximum over the pairs with $J(\mathbf x)\cap J(\mathbf x')=\emptyset$, and its right side is $\E[\max_{\mathbf x}\indc_{E_{\mathbf x}}]^2$.
+
+\paragraph{Why before the limit, and on the torus.} Restrictions of the strong limit to disjoint time intervals are independent (Theorem~\ref{t.limit}\textup{(ii)}). Two crossings of $[0,1]$ use the same time interval, and Theorem~\ref{t.limit} gives no independence in space to which~\eqref{e.meetings.bk} could be applied. Before the limit, $\cL^T$ of~\eqref{e.rescaled} is a function of the white noise, and the part of a kernel that comes from the paths in a disk depends only on the noise near this disk. So we approximate the two crossings by two chains of short steps, restrict each step to a small disk about its start, so that two chains that stay apart use the noise of disjoint regions, apply~\eqref{e.meetings.bk}, and then pass to the limit. The strong limit is built from the periodic noise of the torus~$\T_L$ (Section~\ref{s.intro.limits}), so the regions have to be disjoint on the torus, and this holds because $L/\rr(T)\to\infty$. The restriction to disks is needed: for free energies of disjoint polymers, which depend on all of the noise, a direct analogue of~\eqref{e.meetings.bk} is not expected~\cite{GangulyHegdeZhang}.
+
+\paragraph{The kernel restricted to a disk.} Let $D\subset\R^2$ be a disk, $b-a\geq2$ and $x,y\in\R^2$. With the Feynman--Kac formula~\eqref{e.FK} let
+\[
+K_{a,b}(x,y;D)=p_{b-a}(y-x)\;\E^{x,y}_{a,b}\Bigl[\indc_{\{X_r\in D\text{ for }a\leq r\leq b\}}\exp\Bigl(\int_{a+1}^{b-1}dW_r(X_r)-\frac{w(0)}2(b-a-2)\Bigr)\Bigr]\,.
+\]
+This is the part of the kernel $K_{a,b}(x,y)$ that comes from the paths that stay in~$D$. By~\eqref{e.Y},
+\[
+\frac{K_{a,b}(x,y;D)}{K_{a,b}(x,y)}=\P_*\bigl[Y_r\in D\text{ for }a\leq r\leq b\,\big|\,W\bigr]\,,
+\]
+where $Y$ is the path of $H_{a,b}(x,y)$. Without noise the ratio is the probability that the Brownian bridge from $(a,x)$ to $(b,y)$ stays in~$D$. The function~$\eta_\eps$ vanishes outside the disk of radius $\nf\eps8$ about the origin, so the stochastic integral along a path in~$D$ depends only on the white noise at the points within distance $\nf\eps8$ of~$D$. Integrating over the bridges that stay in~$D$, we find that $K_{a,b}(x,y;D)$ has a version that is a function of the white noise in the set
+\[
+[a+1,b-1]\times\bigl\{\text{points of $\T_L$ within distance $\nf\eps8$ of the image of $D$ in }\T_L\bigr\}\,,
+\]
+which we call its \emph{region}. We use these versions, which changes the events below by null sets.
+
+\begin{lemma}[Two disjoint optimal paths]\label{l.disjoint}
+Let $(\cL,h)$ be a strong limit, $M\geq1$ and $z\in\R$. The probability that there are two optimal paths on $[0,1]$ with end points of norm at most~$M$, which do not meet and whose gains are at least~$z$, is at most
+\[
+\P\Bigl[\sup_{|x|,|y|<M+1}\cG_{0,1}(x,y)\geq z-1\Bigr]^2\,.
+\]
+\end{lemma}
+
+\begin{proof}
+The idea is to apply~\eqref{e.meetings.bk} before the limit. We sample the two paths at the times $\nf in$, round their positions to a fine grid, and pass to the torus, where a step of a chain is the logarithm of a kernel over the time $\nf Tn$. The path of this kernel deviates from the segment joining its ends by about $\rr(\nf Tn)\leq Cn^{-(1+\delta)/2}\rr(T)$, by Theorem~\ref{t.A}. So a step keeps at least half of its kernel when the paths are restricted to a small disk about its start, except with probability at most $C\exp(-cn^{1+\delta})$. This is small even after multiplication by the number $Cne^{4n}$ of steps, and then every chain keeps half of each of its kernels.
+
+\emph{Step 1.} It suffices to bound, for each integer $j\geq1$, the probability of the event~$\mathcal O_j$ that there are two optimal paths $X,X'$ as in the lemma which satisfy in addition
+\[
+|X_r|,|X'_r|\leq M+j\qquad\text{and}\qquad|X_r-X'_r|\geq\frac2j\qquad(0\leq r\leq1)\,.
+\]
+Indeed, continuous paths on $[0,1]$ are bounded, and two of them that do not meet are at a positive distance from each other. So the event of the lemma is the union of the increasing events~$\mathcal O_j$. We fix~$j$.
+
+\emph{Step 2.} Two such paths give two separated chains with large values. Let $n\geq1$. A \emph{chain} is a list $\mathbf x=(x_0,\dots,x_n)$ of points of the grid $e^{-n}\Z^2$ with
+\[
+|x_i|\leq M+j+\tfrac12\,,\qquad |x_0|,|x_n|\leq M+\tfrac12\,,\qquad |x_i-x_{i-1}|\leq\frac1{16j}\,,
+\]
+and two chains $\mathbf x,\mathbf x'$ are \emph{separated} if $|x_i-x'_i|\geq\nf1j$ for $0\leq i\leq n$. The \emph{value} of a chain is
+\[
+\mathcal S(\mathbf x)=\sum_{i=1}^n\cL_{\frac{i-1}n,\frac in}(x_{i-1},x_i)+\frac12|x_n-x_0|^2\,.
+\]
+It is the value of the best path through the points~$x_i$ at the times $\nf in$, measured as a gain over $[0,1]$. Without noise
+\[
+\mathcal S(\mathbf x)=\frac12|x_n-x_0|^2-\frac n2\sum_{i=1}^n|x_i-x_{i-1}|^2\leq0\,,
+\]
+with equality if the points are equally spaced on a line. By~\eqref{e.max}, $\mathcal S(\mathbf x)\leq\cG_{0,1}(x_0,x_n)$, with equality if the points lie on an optimal path.
+
+Let $\mathcal R_n$ be the event that there are two separated chains whose values exceed $z-\nf12$. We show that almost surely on~$\mathcal O_j$ the event~$\mathcal R_n$ occurs for all large~$n$.
+
+On~$\mathcal O_j$ let $x_i$ and~$x'_i$ be points of the grid nearest to $X_{i/n}$ and~$X'_{i/n}$, at distance at most $e^{-n}$ from them. The paths are uniformly continuous, so for large~$n$ the two lists are separated chains. Since $X$ is optimal, $\mathcal S(X_0,X_{1/n},\dots,X_1)=\cG_{0,1}(X_0,X_1)\geq z$.
+
+It remains to bound the change of the value in the rounding. Let $U$ be the random variable of Lemma~\ref{l.window} for the interval $[0,1]$ and the exponent $\nf\delta6$. By its modulus of continuity, on a time interval of length~$\nf1n$, moving ends of norm at most~$n$ by a total distance $d\leq1$ changes~$\cL$ by at most $(Un)^Cd^{\nf\delta6}$. For $n\geq M+j+1$ the ends of the $n$ steps have norm at most~$n$ and move by at most $2e^{-n}$ in the rounding. So
+\[
+\bigl|\mathcal S(\mathbf x)-\cG_{0,1}(X_0,X_1)\bigr|\leq n\,(Un)^C(2e^{-n})^{\nf\delta6}+4(M+1)e^{-n}\,,
+\]
+where the last term bounds the change of the parabola. The right side tends to zero, so $\mathcal S(\mathbf x)>z-\nf12$ for large~$n$, and the same holds for~$\mathbf x'$.
+
+\emph{Step 3.} We show that, with $C,c$ depending on $M$ and~$j$ but not on~$n$,
+\begin{equation}\label{e.meetings.Rn}
+\P[\mathcal R_n]\leq\P\Bigl[\sup_{|x|,|y|<M+1}\cG_{0,1}(x,y)\geq z-1\Bigr]^2+C\,n\,e^{4n}\exp\bigl(-cn^{1+\delta}\bigr)\,.
+\end{equation}
+Let $(\cL^T,h^T)$ converge to $(\cL,h)$ in law along a sequence $T\to\infty$ with $v\leq V$ and $L/\rr(T)\to\infty$. The event~$\mathcal R_n$ is open in the finitely many values $\cL_{(i-1)/n,i/n}(x,y)$ at points of the grid. Let $\mathcal R^T_n$ be the same event for~$\cL^T$. By the portmanteau theorem, $\P[\mathcal R_n]\leq\liminf_T\P[\mathcal R^T_n]$. By~\eqref{e.rescaled}, for $T\geq2n$,
+\[
+A(T)\,\cL^T_{\frac{i-1}n,\frac in}(x,y)=\log K_{\frac{T(i-1)}n,\frac{Ti}n}\bigl(\rr(T)x,\rr(T)y\bigr)-\frac{\gamma T}n\,,
+\]
+with the kernel of the noise of the torus.
+
+\emph{The restriction keeps half of each kernel.} Consider a step of a chain, that is, $1\leq i\leq n$ and two points $x,y$ of the grid with $|y-x|\leq\nf1{16j}$. Let $D$ be the disk of radius $\rr(T)/(8j)$ about $\rr(T)x$, and write $K$ and $K(D)$ for the kernel and the restricted kernel from $(T(i-1)/n,\rr(T)x)$ to $(Ti/n,\rr(T)y)$. We show that, for large~$T$,
+\begin{equation}\label{e.meetings.half}
+\P\bigl[K(D)<\tfrac12K\bigr]\leq C\exp\bigl(-cn^{1+\delta}/j^2\bigr)\,.
+\end{equation}
+The segment from $\rr(T)x$ to $\rr(T)y$ lies in the disk of radius $\rr(T)/(16j)$ about $\rr(T)x$. So a path that stays within the distance $\rr(T)/(16j)$ of this segment stays in~$D$. Let $Y$ be the path of the kernel, and $G_{T/n}=G_{0,T/n}(0,0)$ the gain over the time~$\nf Tn$ for the noise of the torus. By the tilts of Section~\ref{s.setting} and the invariance of the noise under translations, the gain of the kernel has the law of~$G_{T/n}$. By Markov's inequality and Lemma~\ref{l.paths} on the torus,
+\[
+\P\bigl[K(D)<\tfrac12K\bigr]\leq2\,\E\Bigl[1-\frac{K(D)}K\Bigr]=2\,\P_*\bigl[Y\text{ leaves }D\bigr]\leq C\exp\Bigl(-\frac{c\,\rr(T)^2}{j^2\,(T/n)\,\bigl(1+\Var[G_{T/n}]^{\nf12}\bigr)}\Bigr)\,.
+\]
+By Theorem~\ref{t.A}, $\rr(\nf Tn)\leq C\rr(T)$, so $L\geq C\rr(\nf Tn)$ for large~$T$, and Lemma~\ref{l.box} at $x=y=0$ gives $1+\Var[G_{T/n}]^{\nf12}\leq CA(\nf Tn)$. With $\rr(T)^2=T\,A(T)$ and the lower bound $A(T)/A(\nf Tn)\geq cn^\delta$ of Theorem~\ref{t.A},
+\[
+\frac{\rr(T)^2}{(T/n)\,A(T/n)}=\frac{n\,A(T)}{A(T/n)}\geq c\,n^{1+\delta}\,,
+\]
+and~\eqref{e.meetings.half} follows.
+
+\emph{Restricted values.} For a chain~$\mathbf x$ let $\mathcal S^T(\mathbf x)$ be its value for~$\cL^T$, and let $\mathcal S^T_\circ(\mathbf x)$ be the same sum with each kernel replaced by the kernel restricted to the disk of radius $\rr(T)/(8j)$ about $\rr(T)x_{i-1}$. Since the restricted kernel is at most the kernel, $\mathcal S^T_\circ(\mathbf x)\leq\mathcal S^T(\mathbf x)$. There are at most $C\,n\,e^{4n}$ steps. By~\eqref{e.meetings.half}, outside an event of probability at most $C\,n\,e^{4n}\exp(-cn^{1+\delta}/j^2)$ each step keeps at least half of its kernel, and then
+\[
+\mathcal S^T_\circ(\mathbf x)\geq\mathcal S^T(\mathbf x)-\frac{n\log2}{A(T)}>\mathcal S^T(\mathbf x)-\frac12\qquad\text{for every chain }\mathbf x\text{ and large }T\,.
+\]
+So on~$\mathcal R^T_n$, outside this event, there are two separated chains whose restricted values exceed $z-1$.
+
+\emph{Separated chains use the noise of disjoint regions.} The region of the restricted kernel of the $i$th step of a chain~$\mathbf x$ is
+\[
+\Bigl[\frac{T(i-1)}n+1,\frac{Ti}n-1\Bigr]\times\Bigl\{\text{points of $\T_L$ within the distance }\frac{\rr(T)}{8j}+\frac\eps8\text{ of }\rr(T)x_{i-1}\Bigr\}\,.
+\]
+Steps with different indices~$i$ have disjoint sets of times. Let $\mathbf x$ and~$\mathbf x'$ be separated. For large~$T$ we have $L\geq4(M+j+1)\rr(T)$, so the distance of $\rr(T)x_{i-1}$ and $\rr(T)x'_{i-1}$ on the torus is their distance in the plane, which is at least $\rr(T)/j$. In units of~$R_*$ we have $\eps<1$ by~\eqref{e.units}, while $\rr(T)\to\infty$. So $2(\rr(T)/(8j)+\eps/8)<\rr(T)/j$ for large~$T$, and the regions of the two steps with index~$i$ are disjoint.
+
+\emph{Disjoint occurrence.} The regions of all steps of all chains are finitely many sets. They generate a finite algebra of sets whose atoms are disjoint, so the restrictions~$\xi_a$ of the white noise to the atoms~$a$ are independent. Each restricted kernel is a function of the~$\xi_a$ for the atoms~$a$ in its region. For a chain~$\mathbf x$ let $J(\mathbf x)$ be the set of atoms contained in the regions of its steps. Then $\mathcal S^T_\circ(\mathbf x)$ is a function of $(\xi_a)_{a\in J(\mathbf x)}$, and $J(\mathbf x)\cap J(\mathbf x')=\emptyset$ if $\mathbf x$ and~$\mathbf x'$ are separated, since an atom in both sets would lie in two disjoint regions. By~\eqref{e.meetings.bk} with the events $E_{\mathbf x}=\{\mathcal S^T_\circ(\mathbf x)>z-1\}$,
+\begin{align*}
+\P\bigl[\mathcal S^T_\circ(\mathbf x)>z-1\text{ and }\mathcal S^T_\circ(\mathbf x')>z-1\text{ for two separated chains}\bigr]&\leq\P\Bigl[\max_{\mathbf x}\mathcal S^T_\circ(\mathbf x)>z-1\Bigr]^2\\
+&\leq\P\Bigl[\max_{\mathbf x}\mathcal S^T(\mathbf x)\geq z-1\Bigr]^2\,.
+\end{align*}
+
+\emph{Back to the limit.} We have shown that for large~$T$
+\[
+\P[\mathcal R^T_n]\leq C\,n\,e^{4n}\exp\bigl(-cn^{1+\delta}/j^2\bigr)+\P\Bigl[\max_{\mathbf x}\mathcal S^T(\mathbf x)\geq z-1\Bigr]^2\,.
+\]
+The event in the last probability is closed in finitely many values of~$\cL^T$. By the portmanteau theorem the upper limit of its probability as $T\to\infty$ is at most $\P[\max_{\mathbf x}\mathcal S(\mathbf x)\geq z-1]$. Since $\mathcal S(\mathbf x)\leq\cG_{0,1}(x_0,x_n)$ and $|x_0|,|x_n|\leq M+\nf12$, this is at most the probability in~\eqref{e.meetings.Rn}. With $\P[\mathcal R_n]\leq\liminf_T\P[\mathcal R^T_n]$ this proves~\eqref{e.meetings.Rn}, where $j$ is absorbed into the constant~$c$.
+
+\emph{Conclusion.} By Step~2 and Fatou's lemma, $\P[\mathcal O_j]\leq\P[\mathcal R_n\text{ for all large }n]\leq\liminf_n\P[\mathcal R_n]$. By~\eqref{e.meetings.Rn} the right side is at most the square in the lemma, since $n\,e^{4n}\exp(-cn^{1+\delta})\to0$. Step~1 completes the proof.
+\end{proof}
+
+\subsection{The choice of the level}\label{s.meetings.level}
+
+Let $p(z)=\P[\cG_{0,1}(0,0)\geq z]$ be the tail of the gain at the origin over $[0,1]$, as in Section~\ref{s.meetings.idea}. Two disjoint crossings near the origin with gains of at least $0.99\,z$ have, by Lemma~\ref{l.disjoint}, a probability of at most about $p(0.98\,z)^2$; the step from $0.99$ to~$0.98$ leaves room for the approximations. This has to be much smaller than the probability~$p(z)$ of the large gain at the origin. A crossing that gains $(1+\zeta)z$, for a small $\zeta>0$, has to be much less likely than~$p(z)$ as well, since otherwise a larger gain elsewhere could outweigh the kinetic energy of a long detour. With $\varphi=-\log p$, we look for a level~$z$ with
+\[
+\varphi(0.98\,z)\geq\tfrac34\,\varphi(z)\qquad\text{and}\qquad\varphi\bigl((1+\tfrac\zeta2)z\bigr)\geq\bigl(1+\tfrac\zeta8\bigr)\varphi(z)\,,
+\]
+that is, $p(0.98\,z)\leq p(z)^{\nf34}$ and $p((1+\nf\zeta2)z)\leq p(z)^{1+\nf\zeta8}$. The first condition says that~$p$ decreases slowly just below~$z$, the second that it decreases fast just above~$z$. Then $p(0.98\,z)^2\leq p(z)^{\nf32}$, which is much smaller than~$p(z)$; the exponent~$\nf34$ has to exceed~$\nf12$ because the bound of Lemma~\ref{l.disjoint} is a square.
+
+For the model tails $p(z)=e^{-z^2}$ and $p(z)=e^{-z}$ both conditions hold at every level, since $0.98^2\geq\nf34$ and $1+\nf\zeta2\geq1+\nf\zeta8$. The first condition fails at~$z$ when $\varphi$ grows by more than the factor~$\nf43$ between $0.98\,z$ and~$z$, the second when it grows by less than the factor $1+\nf\zeta8$ on $[z,(1+\nf\zeta2)z]$. The following elementary lemma finds a level at which neither happens, using only that $\varphi$ grows at least linearly and at most quadratically.
+
+\begin{lemma}[Choice of the level]\label{l.level}
+Let $C_0\geq1$ and $0<\zeta\leq\nf1{100}$, and let $p:[1,\infty)\to(0,1]$ satisfy $e^{-C_0u^2}\leq p(u)\leq C_0e^{-u/C_0}$ for $u\geq1$. There is~$C$, depending only on~$C_0$, such that for every $z_0\geq C$ there is $z\in[z_0,z_0^8]$ with
+\[
+p(0.98\,z)\leq p(z)^{\nf34}\qquad\text{and}\qquad p\bigl((1+\tfrac\zeta2)z\bigr)\leq p(z)^{1+\nf\zeta8}\,.
+\]
+\end{lemma}
+
+\begin{proof}
+We compare $\varphi=-\log p$ with the function
+\[
+g(u)=\min\bigl\{u^4,\,z_0^7\sqrt u\bigr\}\,,
+\]
+which joins a power larger than two to a power smaller than one at~$z_0^2$, so that $\varphi/g$ is small at~$z_0^2$ and large outside $[z_0,z_0^8]$. If one of the two conditions fails at a level~$u$, then the ratio $\varphi/g$ is smaller by a fixed factor at the level $0.98\,u$ or $(1+\nf\zeta2)u$. Starting from $z_0^2$ and moving in this way, the ratio decreases geometrically. It is bounded from below, so the moves stop, at a level where both conditions hold.
+
+\emph{Bounds on the ratio.} By hypothesis $u/C_0-\log C_0\leq\varphi(u)\leq C_0u^2$. Let $C$ be so large that $z_0\geq C$ implies $\varphi(u)\geq u/(2C_0)$ for $u\geq\nf{z_0}2$, and $z_0>2C_0^2$. Since $g(u)=u^4$ for $u\leq z_0^2$ and $g(u)=z_0^7\sqrt u$ for $u\geq z_0^2$,
+\[
+\frac{\varphi(u)}{g(u)}\geq\frac1{2C_0u^3}\quad\Bigl(\frac{z_0}2\leq u\leq z_0^2\Bigr)\,,\qquad\frac{\varphi(u)}{g(u)}\geq\frac{\sqrt u}{2C_0z_0^7}\quad\bigl(u\geq z_0^2\bigr)\,.
+\]
+Hence $\varphi/g\geq1/(2C_0z_0^6)$ on $[\nf{z_0}2,\infty)$, and $\varphi/g\geq1/(2C_0z_0^3)$ on $[\nf{z_0}2,z_0)$ and on $(z_0^8,\infty)$. At the start of the moves,
+\[
+\frac{\varphi(z_0^2)}{g(z_0^2)}\leq\frac{C_0z_0^4}{z_0^8}=\frac{C_0}{z_0^4}<\frac1{2C_0z_0^3}\,,
+\]
+the last because $z_0>2C_0^2$. So every $u\geq\nf{z_0}2$ with $\varphi(u)/g(u)\leq C_0/z_0^4$ lies in $[z_0,z_0^8]$.
+
+\emph{One move.} Since $0.98^{\nf12}\geq0.98^4$ and $(1+\nf\zeta2)^4\geq(1+\nf\zeta2)^{\nf12}$, the definition of~$g$ gives
+\[
+g(0.98\,u)\geq0.98^4\,g(u)\,,\qquad g\bigl((1+\tfrac\zeta2)u\bigr)\geq\bigl(1+\tfrac\zeta2\bigr)^{\nf12}g(u)\qquad(u>0)\,.
+\]
+If the first condition fails at~$u$, that is $\varphi(0.98\,u)<\nf34\,\varphi(u)$, then
+\[
+\frac{\varphi(0.98\,u)}{g(0.98\,u)}<\frac34\cdot\frac1{0.98^4}\cdot\frac{\varphi(u)}{g(u)}\leq0.82\,\frac{\varphi(u)}{g(u)}\,.
+\]
+If the second condition fails at~$u$, that is $\varphi((1+\nf\zeta2)u)<(1+\nf\zeta8)\varphi(u)$, then
+\[
+\frac{\varphi((1+\zeta/2)u)}{g((1+\zeta/2)u)}<\frac{1+\zeta/8}{(1+\zeta/2)^{1/2}}\cdot\frac{\varphi(u)}{g(u)}\leq\Bigl(1-\frac\zeta{10}\Bigr)\frac{\varphi(u)}{g(u)}\,,
+\]
+because $(1-\nf\zeta{10})(1+\nf\zeta2)^{\nf12}\geq(1-\nf\zeta{10})(1+\nf\zeta4-\nf{\zeta^2}{32})\geq1+\nf\zeta8$ for $\zeta\leq\nf1{100}$. Since $0.82\leq1-\nf\zeta{10}$, in both cases the ratio decreases at least by the factor $1-\nf\zeta{10}$.
+
+\emph{The moves.} Let $u_0=z_0^2$. Suppose that $u_k\in[z_0,z_0^8]$ and $\varphi(u_k)/g(u_k)\leq C_0/z_0^4$. If both conditions hold at~$u_k$ we stop. Otherwise let $u_{k+1}=0.98\,u_k$ if the first condition fails, and $u_{k+1}=(1+\nf\zeta2)u_k$ if only the second fails. Then $u_{k+1}\geq0.98\,z_0\geq\nf{z_0}2$, and by the previous paragraph
+\[
+\frac{\varphi(u_{k+1})}{g(u_{k+1})}\leq\Bigl(1-\frac\zeta{10}\Bigr)\frac{\varphi(u_k)}{g(u_k)}\leq\frac{C_0}{z_0^4}\,,
+\]
+so $u_{k+1}\in[z_0,z_0^8]$ by the bounds on the ratio. By induction
+\[
+\frac1{2C_0z_0^6}\leq\frac{\varphi(u_k)}{g(u_k)}\leq\Bigl(1-\frac\zeta{10}\Bigr)^k\frac{C_0}{z_0^4}
+\]
+as long as we have not stopped. Hence we stop after finitely many moves, at a level $z=u_k\in[z_0,z_0^8]$ at which both conditions hold. Exponentiating them gives the lemma.
+\end{proof}
+
+\subsection{A meeting interval}\label{s.meetings.interval}
+
+Let $0<\zeta\leq\nf1{100}$ and let~$z$ be a level. The time interval $[0,1]$ is a \emph{meeting interval} at the level~$z$ if
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\cG_{0,1}(0,0)\geq z$;
+\item $\cG_{0,1}(x,y)\leq(1+\zeta)z+(1+|x|+|y|)^{\nf\delta6}$ for all $x,y\in\R^2$;
+\item any two optimal paths on $[0,1]$ with end points of norm at most~$z^4$ and gains of at least $0.99\,z$ meet.
+\end{enumerate}
+More generally, $[a,a+1]$ is a meeting interval if clauses~(1)--(3) hold for the field $(s,t,x,y)\mapsto\cL_{s+a,t+a}(x,y)$.
+
+Clause~(1) is the large gain at the origin, which attracts the paths. Clause~(2) says that no crossing gains much more than~$z$; the weight $(1+|x|+|y|)^{\nf\delta6}$ lets the bound grow with the ends, as the bound of Lemma~\ref{l.limit.tails} on $|\cG_{0,1}(x,y)|/(1+|x|+|y|)^\alpha$ does. Clause~(3) excludes the second alternative of Section~\ref{s.meetings.idea}; the radius~$z^4$ leaves room for the bound $C(1+\sqrt{\zeta z})$ on the ends of the crossings found in Section~\ref{s.meetings.through}. The next lemma says that every strong limit has a meeting interval with a probability bounded from below, at a level in a given range.
+
+\begin{lemma}[A meeting interval]\label{l.meeting}
+Let $0<\zeta\leq\nf1{100}$. There is~$C$, depending only on~$\zeta$, and for each $z_0\geq C$ a number $c_0>0$, depending only on $\zeta$ and~$z_0$, such that every strong limit has a level $z\in[z_0,z_0^8]$ at which clauses \textup{(1)}, \textup{(2)} and~\textup{(3)} hold together with probability at least~$c_0$.
+\end{lemma}
+
+\begin{proof}
+We take the level~$z$ of Lemma~\ref{l.level}. Clause~(1) has the probability~$p(z)$. Outside an event of probability at most $p(z)^2/16$, clause~(2) can fail only if the gain between one of $e^{C\sqrt z}$ pairs of grid points is at least $(1+\zeta)z-1$, and for each pair this has a probability of at most $p((1+\zeta)z-1)\leq p(z)^{1+\nf\zeta8}$. The extra power absorbs the number of pairs, since $e^{C\sqrt z}p(z)^{\nf\zeta8}\to0$. By Lemma~\ref{l.disjoint}, clause~(3) fails with at most the square of a probability of order $e^{C\sqrt z}p(0.98\,z)\leq e^{C\sqrt z}p(z)^{\nf34}$, and $p(z)^{\nf32}$ absorbs $e^{2C\sqrt z}$.
+
+\emph{Step 1.} We show that there is $C\geq1$ such that for every strong limit
+\begin{equation}\label{e.meetings.tails}
+e^{-Cu^2}\leq p(u)\leq Ce^{-u/C}\qquad(u\geq1)\,.
+\end{equation}
+The upper bound follows from the bound $\E[\exp(c|\cG_{0,1}(0,0)|)]\leq C$ of Proposition~\ref{p.limit.units} and Markov's inequality. For the lower bound let $n\geq1$. By~\eqref{e.max},
+\[
+\cG_{0,1}(0,0)=\cL_{0,1}(0,0)\geq\sum_{i=1}^n\cL_{\frac{i-1}n,\frac in}(0,0)\,.
+\]
+By Theorem~\ref{t.limit}\textup{(ii)} and~\textup{(iii)} the terms are independent, with the law of $\cL_{0,1/n}(0,0)=\cG_{0,1/n}(0,0)$. Proposition~\ref{p.limit.units}, applied to the strong limit in the units of $\nf1n$, gives $\P[\cG_{0,1/n}(0,0)\geq q(\nf1n)]\geq c$, and $q(\nf1n)\geq c\,n^{-\nf12+\delta}$ by~\eqref{e.q} and $q(1)=1$. So with probability at least~$c^n$ all $n$ terms are at least $c\,n^{-\nf12+\delta}$, and
+\[
+p\bigl(c\,n^{\nf12+\delta}\bigr)\geq c^n\,.
+\]
+Given $u\geq1$ let $n$ be the least integer with $c\,n^{\nf12+\delta}\geq u$. Then $n\leq Cu^2$, because $(\nf12+\delta)^{-1}<2$, and $p(u)\geq c^n\geq e^{-Cu^2}$, since $p$ is nonincreasing.
+
+\emph{Step 2.} We fix the level, and reduce to ends near the origin and then to a grid. Let $C_0$ be the constant of~\eqref{e.meetings.tails}, let $z_0$ be at least the constant of Lemma~\ref{l.level} for~$C_0$, and let $z\in[z_0,z_0^8]$ be the level of that lemma. Below we assume that $z$ is larger than a constant depending on~$\zeta$, which holds if $z_0$ is large. Let $U$ be the random variable of Lemma~\ref{l.window} for the interval $[0,1]$ and the exponent $\nf\delta{12}$, half the exponent of clause~(2). Its tail $\P[U>u]\leq C\exp(-u^c)$ and~\eqref{e.meetings.tails} give
+\[
+\P\bigl[U>e^{\sqrt z}\bigr]\leq C\exp\bigl(-e^{c\sqrt z}\bigr)\leq\frac{p(z)^2}{16}\,.
+\]
+On the event $U\leq e^{\sqrt z}$ Lemma~\ref{l.window} gives $|\cG_{0,1}(x,y)|\leq e^{\sqrt z}(1+|x|+|y|)^{\nf\delta{12}}$, which is at most $(1+|x|+|y|)^{\nf\delta6}$ if $1+|x|+|y|\geq e^{12\sqrt z/\delta}$. So only ends of norm at most $e^{12\sqrt z/\delta}$ matter, and we show that for every $a\in\R$
+\begin{equation}\label{e.meetings.grid}
+\P\Bigl[\sup_{|x|,|y|\leq e^{12\sqrt z/\delta}}\cG_{0,1}(x,y)\geq a\Bigr]\leq\frac{p(z)^2}{16}+e^{C\sqrt z}\,p(a-1)\,.
+\end{equation}
+Let $\kappa\geq1$ be the exponent in the modulus of continuity of Lemma~\ref{l.window}, let $M=e^{12\sqrt z/\delta}+1$, and round each point of norm at most $M-1$ to a nearest point of the grid $\eta\Z^2$ with $\eta=(e^{\sqrt z}M)^{-12\kappa/\delta}$. On the event $U\leq e^{\sqrt z}$ the modulus, with $s=s'=0$ and $t=t'=1$, bounds the change of $\cL_{0,1}(x,y)$ by $(e^{\sqrt z}M)^\kappa(2\eta)^{\nf\delta6}\leq2(e^{\sqrt z}M)^{-\kappa}$, and the parabola $|x-y|^2/2$ changes by at most $4M\eta$. Both are at most~$\nf12$, so rounding changes $\cG_{0,1}(x,y)$ by at most one.
+
+There are at most $(2M/\eta+1)^4\leq e^{C\sqrt z}$ pairs of grid points of norm at most~$M$. By Theorem~\ref{t.limit}\textup{(iii)}, with the translation by~$x$ and the tilt $e=y-x$, the gain $\cG_{0,1}(x,y)$ at each pair has the law of $\cG_{0,1}(0,0)$. A union bound gives~\eqref{e.meetings.grid}.
+
+\emph{Step 3.} Clause~(2) fails with probability at most $p(z)/4$. By Step~2, if clause~(2) fails on the event $U\leq e^{\sqrt z}$, then $\cG_{0,1}(x,y)>(1+\zeta)z$ for some $x,y$ of norm at most $e^{12\sqrt z/\delta}$. Since $(1+\zeta)z-1\geq(1+\nf\zeta2)z$ and $p$ is nonincreasing, \eqref{e.meetings.grid} with $a=(1+\zeta)z$ and the choice of the level bound the probability that clause~(2) fails by
+\[
+\frac{p(z)^2}{16}+\frac{p(z)^2}{16}+e^{C\sqrt z}\,p\bigl((1+\tfrac\zeta2)z\bigr)\leq\frac{p(z)^2}8+e^{C\sqrt z}\,p(z)^{1+\nf\zeta8}\leq\frac{p(z)}4\,.
+\]
+For the last inequality we used $e^{C\sqrt z}p(z)^{\nf\zeta8}\leq C\exp(C\sqrt z-\zeta z/(8C))\leq\nf18$, by~\eqref{e.meetings.tails}.
+
+\emph{Step 4.} Clause~(3) fails with probability at most $p(z)/4$. If it fails, there are two optimal paths on $[0,1]$ with end points of norm at most~$z^4$ which do not meet and whose gains are at least $0.99\,z$. By Lemma~\ref{l.disjoint} with $M=z^4$ and the level $0.99\,z$, and by~\eqref{e.meetings.grid} with $a=0.99\,z-1$, since $z^4+1\leq e^{12\sqrt z/\delta}$, this has probability at most
+\[
+\P\Bigl[\sup_{|x|,|y|<z^4+1}\cG_{0,1}(x,y)\geq0.99\,z-1\Bigr]^2\leq\Bigl(\frac{p(z)^2}{16}+e^{C\sqrt z}p(0.99\,z-2)\Bigr)^2\leq\Bigl(2e^{C\sqrt z}p(z)^{\nf34}\Bigr)^2\,.
+\]
+Here $p(0.99\,z-2)\leq p(0.98\,z)\leq p(z)^{\nf34}$ for $z\geq200$, by the choice of the level. The right side is $4e^{2C\sqrt z}p(z)^{\nf32}$, which is at most $p(z)/4$ by~\eqref{e.meetings.tails}.
+
+\emph{Conclusion.} Clause~(1) has the probability~$p(z)$. So the three clauses hold together with probability at least $p(z)-p(z)/4-p(z)/4=p(z)/2$. By~\eqref{e.meetings.tails} and $z\leq z_0^8$ this is at least $c_0=\exp(-C_0z_0^{16})/2$.
+\end{proof}
+
+\subsection{Paths through a meeting interval}\label{s.meetings.through}
+
+In this subsection $[-2,-1]$ is a meeting interval at the level~$z$: clauses~(1)--(3) of Section~\ref{s.meetings.interval} hold with $[0,1]$ replaced by $[-2,-1]$. We show that every optimal path from $(s,y)$ to $(t,x)$ with
+\begin{equation}\label{e.meetings.far}
+s\leq-8\,,\qquad|y|\leq|s|\,,\qquad-\tfrac14\leq t\leq0\,,\qquad|x|\leq1
+\end{equation}
+crosses $[-2,-1]$ near the origin with a gain of at least $0.99\,z$. The path starts long before the meeting interval with a slope of at most about one, and ends near the origin shortly after it. Then clause~(3) makes two such paths meet. For this we need bounds on the gains outside $[-2,-1]$.
+
+\paragraph{Blocks.} Let $k_0\geq0$ be an integer. The points $-2$ and $-8^k$, $k\geq-k_0$, cut the times $(-\infty,0]$ into the meeting interval $[-2,-1]$ and the \emph{blocks}
+\[
+J_k=[-8^{k+1},-8^k]\quad(k\geq1\text{ or }-k_0\leq k\leq-1)\,,\qquad J_0=[-8,-2]\,,\qquad J_{-k_0-1}=[-8^{-k_0},0]\,.
+\]
+The blocks with $k\geq0$ lie before the meeting interval, those with $k<0$ after it, and they become shorter towards the time zero. The last block ends at the time zero; in Section~\ref{s.meetings.scales}, at the scale~$i$, the blocks after the meeting interval are the intervals of the scales below~$i$, and $k_0=i$. For a number $\bar U\geq1$ we consider the bounds
+\begin{equation}\label{e.meetings.blocks}
+|\cG_{s,t}(x,y)|\leq\begin{cases}\bar U\,8^{3k/4}\,(1+|x|+|y|)^{\nf\delta6}&(k\geq0)\,,\\ \bar U\,8^{\delta k/2}\,(1+|x|+|y|)^{\nf\delta6}&(k<0)\,,\end{cases}\qquad\text{for $s<t$ in~$J_k$ and $x,y\in\R^2$.}
+\end{equation}
+Before the meeting interval the gain over the block~$J_k$, of length at most~$8^{k+1}$, may be as large as~$8^{\nf{3k}4}$, more than its typical size $q(8^{k+1})\leq C8^{(\nf12-\delta)k}$ and much less than the length. The time weights~$8^{\nf{3k}4}$ of the blocks between the times $-S$ and~$-2$ add up to at most $CS^{\nf34}$, while a path that starts at the time~$-S$ and leaves a straight line by the distance~$d$ pays the kinetic energy $d^2/(2S)$ at least. So the gains can make up only for deviations much smaller than~$S$; the factors $(1+|x|+|y|)^{\nf\delta6}$ are handled in the proof.
+
+After the meeting interval the gain over~$J_k$, of length at most~$8^{k+1}$, may be as large as~$8^{\nf{\delta k}2}$, more than its typical size $q(8^{k+1})\leq C8^{\delta k}$, and these weights have a sum at most~$C$, however large $k_0$ is.
+
+\begin{lemma}[Paths through a meeting interval]\label{l.through}
+Let $\bar U\geq1$. There is~$C$, depending only on~$\bar U$, such that the following holds for every strong limit, every integer $k_0\geq0$, every $\zeta\in(0,1/(200C)]$ and every $z\geq C$. Almost surely, if~\eqref{e.meetings.blocks} holds and $[-2,-1]$ is a meeting interval at the level~$z$, then any two optimal paths whose ends $(s,y)$ and $(t,x)$ satisfy~\eqref{e.meetings.far} meet at some time in $[-2,-1]$.
+\end{lemma}
+
+\begin{proof}
+Fix one of the two paths and call it~$X$. We show that
+\[
+\cG_{-2,-1}(X_{-2},X_{-1})\geq z-C(1+\zeta z)\qquad\text{and}\qquad|X_{-2}|,|X_{-1}|\leq C\bigl(1+\sqrt{\zeta z}\bigr)\,.
+\]
+For this we compare~$X$ on $[-S,t]$, for $8\leq S\leq|s|$, with the path through the origin at the times $-2$ and~$-1$. Since the gains before~$-2$ may grow with~$S$, we first bound the kinetic energy of~$X$ on $[-S,t]$, minus that of the straight line between its ends, by $2\zeta z+CS^{\nf78}(1+|e_S|^2)$, where $e_S$ is the slope of this line. Then the slopes change little from one power of~$8$ to the next, and at $S=8$ the comparison gives the display.
+
+\emph{The comparison of values.} For $8\leq S\leq|s|$ the restriction of~$X$ to $[-S,t]$ is optimal. Let $\mathcal P_S$ be the partition of $[-S,t]$ by the times $-2$ and $-8^k$ ($k\geq-k_0$) that lie in $(-S,t)$. Each interval of~$\mathcal P_S$ other than $[-2,-1]$ lies in one block~$J_k$ with $8^k<S$, and each block contains at most one of these intervals.
+
+For the points~$u$ of~$\mathcal P_S$ let $X^\circ_u$ be the position at the time~$u$ on the polygon from $(-S,X_{-S})$ through $(-2,0)$ and $(-1,0)$ to $(t,x)$. By the optimality of~$X$ on $[-S,t]$, and by~\eqref{e.max} for the optimal values between the consecutive positions~$X^\circ_u$,
+\[
+\sum_{[u,u']\in\mathcal P_S}\cL_{u,u'}(X_u,X_{u'})=\cL_{-S,t}(X_{-S},x)\geq\sum_{[u,u']\in\mathcal P_S}\cL_{u,u'}(X^\circ_u,X^\circ_{u'})\,.
+\]
+The term of $[-2,-1]$ on the right is the large gain $\cG_{-2,-1}(0,0)$.
+
+\emph{The straight line and the excess.} Let
+\[
+e_S=\frac{X_{-S}-x}{S+t}\,,
+\]
+so that $u\mapsto x+(t-u)e_S$ is the straight line from $(-S,X_{-S})$ to $(t,x)$, and $e_S$ is its slope backwards in time. At $S=|s|$ this line joins the ends of~$X$, and $|e_{|s|}|=|y-x|/(|s|+t)\leq(|s|+1)/(|s|-\nf14)\leq2$. The \emph{excess} of~$X$ is
+\[
+\Upsilon_S=\sum_{[u,u']\in\mathcal P_S}\frac{|X_{u'}-X_u|^2}{2(u'-u)}-\frac{(S+t)|e_S|^2}2\,,
+\]
+the kinetic energy of~$X$, read at the points of~$\mathcal P_S$, minus that of the straight line. For a straight path it vanishes. Let $D_u=X_u-x-(t-u)e_S$ be the deviation from the line, with $D_{-S}=D_t=0$. The increment of the line over $[u,u']$ is $-(u'-u)e_S$, and the increments of~$D$ add up to zero, so the mixed terms cancel and
+\[
+\Upsilon_S=\sum_{[u,u']\in\mathcal P_S}\frac{|D_{u'}-D_u|^2}{2(u'-u)}\geq0\,.
+\]
+By the Cauchy--Schwarz inequality, $|D_u|^2\leq2(u+S)\Upsilon_S$ at each point~$u$ of~$\mathcal P_S$, so
+\begin{equation}\label{e.meetings.dev}
+\bigl|X_u-x-(t-u)e_S\bigr|\leq\sqrt{2S\,\Upsilon_S}\qquad(u\in\mathcal P_S)\,.
+\end{equation}
+
+\emph{The comparison of gains.} The positions~$X^\circ_u$ lie on straight lines on $[-S,-2]$ and on $[-1,t]$, and vanish at $-2$ and~$-1$. So their kinetic energy at the points of~$\mathcal P_S$ is $|X_{-S}|^2/(2(S-2))+|x|^2/(2(t+1))$. With each value written as a gain minus a kinetic energy, the comparison of values says that the kinetic energy of~$X$ at the points of~$\mathcal P_S$ is at most that of~$X^\circ$ plus $\sum_{\mathcal P_S}[\cG_{u,u'}(X_u,X_{u'})-\cG_{u,u'}(X^\circ_u,X^\circ_{u'})]$. Subtracting $(S+t)|e_S|^2/2$ we obtain
+\begin{equation}\label{e.meetings.compare}
+\begin{aligned}
+\Upsilon_S\leq{}&\Bigl[\cG_{-2,-1}(X_{-2},X_{-1})-\cG_{-2,-1}(0,0)\Bigr]+\Bigl[\frac{|X_{-S}|^2}{2(S-2)}+\frac{|x|^2}{2(t+1)}-\frac{(S+t)|e_S|^2}2\Bigr]\\
+&+\sum_{[u,u']\in\mathcal P_S,\,[u,u']\neq[-2,-1]}\Bigl[\cG_{u,u'}(X_u,X_{u'})-\cG_{u,u'}(X^\circ_u,X^\circ_{u'})\Bigr]\,.
+\end{aligned}
+\end{equation}
+The first bracket compares the gain of~$X$ in the meeting interval with the gain at the origin. By clauses~(1) and~(2) it is at most $\zeta z$ plus a small term. The second bracket is the kinetic price of the detour through the origin. With $X_{-S}=x+(S+t)e_S$, $|x|\leq1$, $t+1\geq\nf34$, $0<t+2\leq2$ and $S-2\geq\nf{3S}4$, we have $(S+t)^2-(S+t)(S-2)=(S+t)(t+2)\leq2S$, and so
+\begin{equation}\label{e.meetings.detour}
+\frac{|X_{-S}|^2}{2(S-2)}+\frac{|x|^2}{2(t+1)}-\frac{(S+t)|e_S|^2}2\leq\frac1{12}+\frac43|e_S|+\frac43|e_S|^2+\frac23\leq2\bigl(1+|e_S|^2\bigr)\,,
+\end{equation}
+however large~$S$ is. The sum in~\eqref{e.meetings.compare} collects the gains outside the meeting interval, which are bounded by~\eqref{e.meetings.blocks}.
+
+\emph{Step 1.} We show that the excess is at most
+\begin{equation}\label{e.meetings.excess}
+\Upsilon_S\leq2\zeta z+CS^{\nf78}\bigl(1+|e_S|^2\bigr)\qquad(8\leq S\leq|s|)\,.
+\end{equation}
+At the points~$u$ of~$\mathcal P_S$ we have $|X_u|\leq1+S|e_S|+\sqrt{2S\Upsilon_S}$ by~\eqref{e.meetings.dev}, and $|X^\circ_u|\leq1+S|e_S|$, since $X^\circ_u$ lies on the segments from $X_{-S}$ to the origin and from the origin to~$x$. So the factors $1+|x|+|y|$ in clause~(2) and~\eqref{e.meetings.blocks}, at the ends of the intervals of~$\mathcal P_S$, are at most $3(1+S|e_S|+\sqrt{2S\Upsilon_S})$ for both lists of positions.
+
+By clauses~(1) and~(2) the first bracket in~\eqref{e.meetings.compare} is at most $\zeta z+3(1+S|e_S|+\sqrt{2S\Upsilon_S})^{\nf\delta6}$. The time weights of~\eqref{e.meetings.blocks} for the blocks~$J_k$ with $8^k<S$ add up to
+\[
+\sum_{0\leq k<\log_8S}8^{\nf{3k}4}+\sum_{k<0}8^{\nf{\delta k}2}\leq CS^{\nf34}\,.
+\]
+With~\eqref{e.meetings.detour} and $(a+b+c)^{\nf\delta6}\leq a^{\nf\delta6}+b^{\nf\delta6}+c^{\nf\delta6}$, the comparison~\eqref{e.meetings.compare} therefore gives
+\[
+\Upsilon_S\leq\zeta z+2\bigl(1+|e_S|^2\bigr)+C\bar U S^{\nf34}\Bigl(1+S^{\nf\delta6}|e_S|^{\nf\delta6}+(S\Upsilon_S)^{\nf\delta{12}}\Bigr)\,.
+\]
+By Young's inequality with the exponents $\nf{12}\delta$ and $\nf{12}{(12-\delta)}$,
+\[
+C\bar US^{\nf34}(S\Upsilon_S)^{\nf\delta{12}}\leq\frac12\Upsilon_S+CS^{(3/4+\delta/12)/(1-\delta/12)}\leq\frac12\Upsilon_S+CS^{\nf78}\,,
+\]
+since $\delta<\nf14$. Also $S^{\nf34+\nf\delta6}|e_S|^{\nf\delta6}\leq S^{\nf78}(1+|e_S|^2)$. Moving $\Upsilon_S/2$ to the left side gives~\eqref{e.meetings.excess}.
+
+\emph{Step 2.} We show that the slope at the time $-8$ satisfies $|e_8|\leq C(1+\sqrt{\zeta z})$. If $|s|=8$ this is $|e_{|s|}|\leq2$.
+
+Otherwise we compare the slopes at consecutive powers of~$8$. Let $S$ be $|s|$ or a power of~$8$ in $(8,|s|)$, and let $S'$ be the largest power of~$8$ less than~$S$. Then $\nf S8\leq S'<S$, and $-S'$ is a point of~$\mathcal P_S$. The lines of slopes $e_S$ and~$e_{S'}$ both end at $(t,x)$, so
+\[
+e_{S'}-e_S=\frac{X_{-S'}-x-(S'+t)e_S}{S'+t}
+\]
+is the deviation of~$X$ from the line of slope~$e_S$ at the time~$-S'$, divided by $S'+t\geq\nf S8-\nf14\geq\nf{3S}{32}$. By~\eqref{e.meetings.dev} and~\eqref{e.meetings.excess},
+\[
+|e_{S'}-e_S|\leq\frac{32}{3S}\sqrt{2S\Upsilon_S}\leq22\sqrt{\frac{\zeta z}S}+CS^{-\nf1{16}}\bigl(1+|e_S|\bigr)\,,
+\]
+that is, $1+|e_{S'}|\leq(1+CS^{-\nf1{16}})(1+|e_S|)+22\sqrt{\zeta z/S}$. We apply this from $S=|s|$ down to $S'=8$. The numbers~$S$ are $|s|$ and distinct powers of~$8$, so the sums of $S^{-\nf1{16}}$ and of $S^{-\nf12}$ over them are bounded by geometric series. With $1+a\leq e^a$ and $|e_{|s|}|\leq2$,
+\[
+1+|e_8|\leq\exp\Bigl(C\sum_SS^{-\nf1{16}}\Bigr)\Bigl(1+|e_{|s|}|+22\sqrt{\zeta z}\sum_SS^{-\nf12}\Bigr)\leq C\bigl(1+\sqrt{\zeta z}\bigr)\,.
+\]
+
+\emph{Step 3.} The path crosses the meeting interval near the origin with nearly the full gain. Let $S=8$. The interior points of~$\mathcal P_8$ are $-2$, $-1$ and the points $-8^k$ with $-k_0\leq k\leq-1$ that are less than~$t$. By~\eqref{e.meetings.dev}, \eqref{e.meetings.excess} and Step~2, at all points of~$\mathcal P_8$
+\[
+|X_u|\leq1+8|e_8|+4\sqrt{\Upsilon_8}\leq C\bigl(1+\sqrt{\zeta z}\bigr)\,,
+\]
+and also $|X^\circ_u|\leq1+8|e_8|$. Since $\Upsilon_8\geq0$, the comparison~\eqref{e.meetings.compare} and~\eqref{e.meetings.detour} give
+\[
+\cG_{-2,-1}(X_{-2},X_{-1})\geq\cG_{-2,-1}(0,0)-2\bigl(1+|e_8|^2\bigr)-\sum_{[u,u']\neq[-2,-1]}\Bigl(|\cG_{u,u'}(X_u,X_{u'})|+|\cG_{u,u'}(X^\circ_u,X^\circ_{u'})|\Bigr)\,.
+\]
+The intervals of~$\mathcal P_8$ other than $[-2,-1]$ lie in~$J_0$ and in blocks~$J_k$ with $k<0$, whose weights in~\eqref{e.meetings.blocks} have a sum at most~$C$. With clause~(1) and Step~2 we obtain
+\[
+\cG_{-2,-1}(X_{-2},X_{-1})\geq z-C(1+\zeta z)-C\bar U\bigl(1+\sqrt{\zeta z}\bigr)^{\nf\delta6}\geq z-C(1+\zeta z)\,,
+\]
+with a constant~$C$ that depends only on~$\bar U$. If $\zeta\leq1/(200C)$ and $z\geq200C$ for this constant, then $C(1+\zeta z)\leq z/100$, and the gain of~$X$ on $[-2,-1]$ is at least $0.99\,z$. Moreover $|X_{-2}|,|X_{-1}|\leq C(1+\sqrt{\zeta z})\leq z^4$ once $z\geq C$. We take the constant of the lemma so large that these conditions hold. Then the restrictions of the two paths to $[-2,-1]$ are optimal, with end points of norm at most~$z^4$ and gains of at least $0.99\,z$, and they meet by clause~(3).
+\end{proof}
+
+\subsection{Good scales}\label{s.meetings.scales}
+
+We prove Lemma~\ref{l.good.scales}. Let $r_0>0$ and $r_i=8^ir_0$; the scales $i$, $i_0$ and the number~$m$ are integers.
+
+\paragraph{The strong limit in the units of~$r$.} For $r>0$ let
+\[
+\cL^{(r)}_{s,t}(x,y)=\frac{\cL_{rs,rt}\bigl(\sqrt{rq(r)}\,x,\sqrt{rq(r)}\,y\bigr)}{q(r)}\,.
+\]
+Time is measured in units of~$r$, heights in units of~$q(r)$, the size of the gain over the time~$r$, and lengths in units of $\sqrt{rq(r)}$. By Proposition~\ref{p.limit.units}, $\cL^{(r)}$, with the height rescaled in the same way, is again a strong limit. Its gain is $\cG^{(r)}_{s,t}(x,y)=\cG_{rs,rt}(\sqrt{rq(r)}\,x,\sqrt{rq(r)}\,y)/q(r)$, since the parabola does not change. For $r=1$ nothing changes, since $q(1)=1$. The optimal paths of~$\cL$, read in these units, are the optimal paths of~$\cL^{(r)}$. For $r=r_i$ the conditions~\eqref{e.good} become~\eqref{e.meetings.far}, and the meeting has to occur in $[-2,-1]$. These are the paths of Lemma~\ref{l.through}.
+
+\paragraph{The bounds at each scale.} For $j\geq0$ let $U_j$ be the random variable of Lemma~\ref{l.window} for the strong limit~$\cL^{(r_j)}$, the interval $[-8,-1]$ and the exponent $\nf\delta6$, and let $U'_j$ be the same for the interval $[-8,-2]$. Let $U_{-1}$ be the variable of Lemma~\ref{l.window} for~$\cL^{(r_0)}$, the interval $[-1,0]$ and the exponent~$\nf\delta6$. For instance
+\[
+|\cG^{(r_j)}_{s,t}(x,y)|\leq U_j\,(t-s)^{\nf\delta2}\,(1+|x|+|y|)^{\nf\delta6}\qquad(s<t\text{ in }[-8,-1],\ x,y\in\R^2)\,.
+\]
+The variable~$U_j$ is a function of~$\cL$ on $[-8r_j,-r_j]$, $U'_j$ of~$\cL$ on $[-8r_j,-2r_j]$, and $U_{-1}$ of~$\cL$ on $[-r_0,0]$. All of them satisfy $\P[U>u]\leq C\exp(-u^c)$ for $u\geq1$, with $C,c$ independent of~$j$, of~$r_0$ and of the strong limit.
+
+By Lemma~\ref{l.through}, the scale~$i$ is good if $[-2,-1]$ is a meeting interval for~$\cL^{(r_i)}$ and the bounds~\eqref{e.meetings.blocks} hold for~$\cL^{(r_i)}$ with $k_0=i$. In the original units the meeting interval is $[-2r_i,-r_i]$, and the blocks are the intervals $[-8r_j,-r_j]$ of the other scales~$j$, together with $[-8r_i,-2r_i]$ and $[-r_0,0]$. These intervals have disjoint interiors, so the restrictions of~$\cL$ to them are independent. For a number $\bar U\geq1$ we shall require
+\begin{equation}\label{e.meetings.scales}
+U'_i\leq\bar U\qquad\text{and}\qquad U_j\leq\bar U\,8^{\delta|i-j|/4}\quad\text{for all }j\geq-1,\ j\neq i\,.
+\end{equation}
+At the scale~$i$ the variable~$U'_i$ leaves out the meeting interval, so that the meeting interval and the bounds use the noise of disjoint time intervals. At the scale~$j$ the bound is required only up to the factor $8^{\delta|i-j|/4}$. So the scale~$j$ spoils the scale $i\neq j$ only if $|i-j|<Z_j$, where
+\[
+Z_j=\frac4\delta\log_8\max\Bigl\{\frac{U_j}{\bar U},1\Bigr\}\qquad(j\geq-1)\,,
+\]
+since $U_j\leq\bar U8^{\delta|i-j|/4}$ if and only if $Z_j\leq|i-j|$.
+
+\begin{proof}[Proof of Lemma~\ref{l.good.scales}]
+The idea is to test $n$ candidate scales that are $2k_1+1$ apart, each only against the $k_1$ nearest scales on either side. The tests are independent and each passes with probability at least~$\nf{c_0}2$, so the number~$N_1$ of passed tests is at least $\nf{c_0n}4$ except with exponentially small probability. A candidate whose test passes is good unless a scale~$j$ farther away has a large~$Z_j$. The number~$N_2$ of such candidates is at most a sum of independent variables with small exponential moments, and
+\[
+\#\{\text{good candidates}\}\geq N_1-N_2\,.
+\]
+
+\emph{Step 1.} We show that~\eqref{e.meetings.scales} implies that $\cL^{(r_i)}$ satisfies~\eqref{e.meetings.blocks} with $k_0=i$ and $C\bar U$ in place of~$\bar U$. Let $\bar U\geq1$ and $i\geq0$, and suppose~\eqref{e.meetings.scales}.
+
+Let $j\geq0$, $j\neq i$ and $k=j-i$. Since $r_j=8^kr_i$, the interval $[-8,-1]$ in the units of~$r_j$ is the block~$J_k$ in the units of~$r_i$. For $s<t$ in~$J_k$ the definition of the units gives
+\[
+\cG^{(r_i)}_{s,t}(x,y)=\frac{q(r_j)}{q(r_i)}\;\cG^{(r_j)}_{8^{-k}s,8^{-k}t}\Bigl(\sqrt{\tfrac{r_iq(r_i)}{r_jq(r_j)}}\,x,\sqrt{\tfrac{r_iq(r_i)}{r_jq(r_j)}}\,y\Bigr)\,.
+\]
+By the bound on~$U_j$ in~\eqref{e.meetings.scales} and Lemma~\ref{l.window}, with $8^{-k}(t-s)\leq7$,
+\[
+|\cG^{(r_i)}_{s,t}(x,y)|\leq C\bar U\,8^{\delta|k|/4}\,\frac{q(r_j)}{q(r_i)}\Bigl(1+\sqrt{\frac{r_iq(r_i)}{r_jq(r_j)}}\Bigr)^{\nf\delta6}(1+|x|+|y|)^{\nf\delta6}\,.
+\]
+We bound the factors by~\eqref{e.q}. If $k\geq1$, then $q(r_j)/q(r_i)\leq C8^{(\nf12-\delta)k}$ and the ratio of the units of length is at most~$C$, so the factor in front of $(1+|x|+|y|)^{\nf\delta6}$ is at most $C\bar U8^{(\nf12-\nf{3\delta}4)k}\leq C\bar U8^{\nf{3k}4}$. If $k\leq-1$, then $q(r_j)/q(r_i)\leq C8^{\delta k}$, and the ratio of the units of length is at most $(8^{|k|}\cdot C8^{(\nf12-\delta)|k|})^{\nf12}\leq C8^{\nf{3|k|}4}$, so the factor is at most
+\[
+C\bar U\,8^{(\delta/4-\delta+\delta/8)|k|}=C\bar U\,8^{-5\delta|k|/8}\leq C\bar U\,8^{\delta k/2}\,.
+\]
+These are the bounds of~\eqref{e.meetings.blocks} on~$J_k$. The interval $[-1,0]$ in the units of~$r_0$ is the block $J_{-i-1}=[-8^{-i},0]$ in the units of~$r_i$. The same computation with $k=-i$ and $U_{-1}\leq\bar U8^{\delta(i+1)/4}$ gives the factor $C\bar U8^{-5\delta i/8}\leq C\bar U8^{-\delta(i+1)/2}$, where $C$ absorbs the extra factor~$8^{\delta/4}$. Finally, on $J_0=[-8,-2]$ the bound $U'_i\leq\bar U$ gives the factor $6^{\nf\delta2}\bar U$.
+
+\emph{Step 2.} We fix the constants and give a sufficient condition for a good scale. Choose $\bar U\geq1$ with
+\[
+\sup_{j\geq0}\P[U'_j>\bar U]+2\sum_{k\geq1}\,\sup_{j\geq-1}\P\bigl[U_j>\bar U8^{\delta k/4}\bigr]\leq\frac12\,,
+\]
+which is possible by the tails of these variables. We apply Lemma~\ref{l.through} with the bound $C\bar U$ of Step~1, and let $C$ be its constant. Let $\zeta=\min\{1/100,1/(200C)\}$, let $z_0$ be at least~$C$ and at least the constant of Lemma~\ref{l.meeting} for~$\zeta$, and let $c_0>0$ be the number that Lemma~\ref{l.meeting} gives for $\zeta$ and~$z_0$. These choices depend only on $V$ and~$\rho$.
+
+For $i\geq0$ let $z_i\in[z_0,z_0^8]$ be the level that Lemma~\ref{l.meeting} gives for the strong limit~$\cL^{(r_i)}$. By Theorem~\ref{t.limit}\textup{(iii)} the field $(s,t,x,y)\mapsto\cL^{(r_i)}_{s-2,t-2}(x,y)$ has the law of~$\cL^{(r_i)}$. So the event~$\mathcal M_i$ that $[-2,-1]$ is a meeting interval for~$\cL^{(r_i)}$ at the level~$z_i$ has probability at least~$c_0$. This event concerns~$\cL$ on $[-2r_i,-r_i]$.
+
+By Step~1 and Lemma~\ref{l.through}, applied to~$\cL^{(r_i)}$ with $k_0=i$, the bound $C\bar U$, $\zeta$ and the level $z_i\geq z_0$, almost surely
+\[
+\text{the scale $i$ is good if $\mathcal M_i$ and~\eqref{e.meetings.scales} hold.}
+\]
+
+\emph{Step 3.} We count the scales at which a test passes, and the scales that are spoiled by a large bound elsewhere. With the number~$\bar U$ of Step~2, the variables~$Z_j$ are independent by Theorem~\ref{t.limit}\textup{(ii)}, as functions of~$\cL$ on the intervals $[-8r_j,-r_j]$ and $[-r_0,0]$, which have disjoint interiors. By the tails of the~$U_j$,
+\[
+\P[Z_j>u]=\P\bigl[U_j>\bar U8^{\delta u/4}\bigr]\leq C\exp\bigl(-8^{c\delta u}\bigr)\qquad(u\geq0)\,,
+\]
+with $C,c$ independent of~$j$, of~$r_0$ and of the strong limit. For integers $\ell\geq0$ we split according to the integer~$k\geq\ell$ with $k<Z_j\leq k+1$ and obtain
+\[
+a_\ell=\sup_{j\geq-1}\E\bigl[e^{2Z_j+1}\indc_{\{Z_j>\ell\}}\bigr]\leq\sup_{j\geq-1}\sum_{k\geq\ell}e^{2k+3}\,\P[Z_j>k]\leq C\sum_{k\geq\ell}e^{2k+3-8^{c\delta k}}\,,
+\]
+so $(2\ell+1)a_\ell$ and $\sum_{\ell'>\ell}a_{\ell'}$ tend to zero as $\ell\to\infty$. Fix an integer $k_1\geq1$, depending only on~$c_0$ and on these constants, with
+\[
+(2k_1+1)\,a_{k_1}\leq\frac{c_0}{16}\qquad\text{and}\qquad2\sum_{\ell>k_1}a_\ell\leq1\,.
+\]
+
+Let $n=\lfloor m/(2k_1+1)\rfloor$. The case $n=0$ is settled by the choice of~$C$ at the end. Otherwise the \emph{candidates} are the $n$ scales $i_0+(2k_1+1)\ell$, $0\leq\ell<n$, and we write~$\mathcal I$ for their set. They lie in $[i_0,i_0+m)$ and are $2k_1+1$ apart.
+
+For a candidate~$i$ let~$\mathcal T_i$ be the event that $\mathcal M_i$ holds, that $U'_i\leq\bar U$, and that $Z_j\leq|i-j|$ for all $j\geq-1$ with $0<|i-j|\leq k_1$. These three requirements concern~$\cL$ on $[-2r_i,-r_i]$, on $[-8r_i,-2r_i]$, and on the intervals of the scales $j\neq i$. By Theorem~\ref{t.limit}\textup{(ii)} and the choice of~$\bar U$,
+\[
+\P[\mathcal T_i]\geq\P[\mathcal M_i]\Bigl(1-\P[U'_i>\bar U]-\sum_{0<|i-j|\leq k_1}\P\bigl[Z_j>|i-j|\bigr]\Bigr)\geq\frac{c_0}2\,.
+\]
+The event~$\mathcal T_i$ concerns~$\cL$ on $[-8r_{i+k_1},-r_{i-k_1}]$, with $-r_{i-k_1}$ replaced by~$0$ if $i<k_1$. These intervals have disjoint interiors for different candidates, so the events~$\mathcal T_i$ are independent.
+
+\emph{Tests that pass.} Let $N_1$ be the number of candidates at which~$\mathcal T_i$ occurs. It is a sum of $n$ independent indicators with means at least $\nf{c_0}2$, so $\E[e^{-N_1}]\leq\exp(-(1-e^{-1})c_0n/2)$, and by Markov's inequality
+\[
+\P\Bigl[N_1<\frac{c_0n}4\Bigr]\leq\exp\Bigl(\frac{c_0n}4-(1-e^{-1})\frac{c_0n}2\Bigr)\leq\exp\Bigl(-\frac{c_0n}{16}\Bigr)\,.
+\]
+
+\emph{Spoiled candidates.} By Step~2, almost surely, if~$\mathcal T_i$ occurs at a candidate~$i$ that is not good, then~\eqref{e.meetings.scales} fails at~$i$. Since $\mathcal T_i$ contains the conditions with $|i-j|\leq k_1$, there is then $j\geq-1$ with $|i-j|>k_1$ and $Z_j>|i-j|$. As the candidates are $2k_1+1$ apart, a given~$j$ does this for at most $2Z_j/(2k_1+1)+1\leq2Z_j+1$ candidates, and for none unless $Z_j>\max\{k_1,\dist(j,\mathcal I)\}$. So the number of candidates at which~$\mathcal T_i$ occurs but which are not good is at most
+\[
+N_2=\sum_{j\geq-1}(2Z_j+1)\,\indc_{\{Z_j>\max\{k_1,\dist(j,\mathcal I)\}\}}\,.
+\]
+At most $n(2k_1+1)$ scales~$j$ have $\dist(j,\mathcal I)\leq k_1$. Every scale between two consecutive candidates is within~$k_1$ of one of them, so for each $\ell>k_1$ at most two scales have $\dist(j,\mathcal I)=\ell$, one below and one above all candidates. Since $e^{(2Z+1)\indc_E}\leq1+e^{2Z+1}\indc_E$, the independence of the~$Z_j$ gives
+\[
+\E\bigl[e^{N_2}\bigr]\leq\prod_{j\geq-1}\Bigl(1+a_{\max\{k_1,\dist(j,\mathcal I)\}}\Bigr)\leq\exp\Bigl(n(2k_1+1)a_{k_1}+2\sum_{\ell>k_1}a_\ell\Bigr)\leq\exp\Bigl(\frac{c_0n}{16}+1\Bigr)\,,
+\]
+and Markov's inequality gives $\P[N_2\geq c_0n/4]\leq e\exp(-3c_0n/16)$.
+
+\emph{Conclusion.} If no~$i$ with $i_0\leq i<i_0+m$ is good, then almost surely every candidate at which~$\mathcal T_i$ occurs is counted in the bound~$N_2$, so $N_1\leq N_2$, and either $N_1<c_0n/4$ or $N_2\geq c_0n/4$. The probability of this is at most $(1+e)\exp(-c_0n/16)$. Since $n\geq m/(2k_1+1)-1$, the lemma holds with $c=c_0/(16(2k_1+1))$ and $C=(1+e)e^{c_0/16}$, which covers the case $n=0$ as well.
+\end{proof}

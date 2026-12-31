@@ -1,0 +1,34 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=flush center,text=ink,minimum height=1.35cm,text width=4.6cm,inner xsep=5pt,font=\small,fill=white},
+  op/.style={box,fill=orange!12,draw=orange},thm/.style={box,fill=blue!10,draw=blue},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[font=\bfseries] at (0,1.5) {The observed spins};
+\node[font=\bfseries] at (7,1.5) {The operator};
+\node[font=\bfseries] at (14,1.5) {Every observable};
+\node[box] (O) at (0,0) {\textbf{Observe}\\one noisy spin\\for each square};
+\node[box] (D) at (0,-2.3) {\textbf{One step}\\the density keeps its form,\\with a new stiffness};
+\node[thm] (B) at (0,-4.6) {\textbf{Stiffness}\\two coefficients, and\\$b_j=B(L^j)+O(1)$};
+\node[op] (R) at (7,-2.3) {\textbf{Rotations}\\what fixes the observed spin\\is invisible to gradients};
+\node[op] (C) at (7,-4.6) {\textbf{Cost of a rotation}\\an induction over squares:\\it is $B(r)/\beta$};
+\node[op] (M) at (7,-6.9) {\textbf{Mobility}\\$(B(r)/\beta)^{1/(n-2)}$};
+\node[op] (S) at (0,-6.9) {\textbf{Beyond $r_\beta$}\\a rotation is a commutator:\\its cost decays};
+\node[thm] (A) at (0,-9.2) {\textbf{Mass}\\of the order $1/r_\beta$};
+\node[thm] (F) at (7,-9.2) {\textbf{Space and time}\\correlations, limit of the\\field, slow observables};
+\node[op] (G) at (14,-2.3) {\textbf{Gradients}\\of conditional means,\\from grid to grid};
+\node[box] (K) at (14,-4.6) {\textbf{Rare fields}\\delete them; for $n=3$\\also bubbles};
+\node[box] (E) at (14,-6.9) {\textbf{The last grid}\\entropy and bisection};
+\node[thm] (T) at (14,-9.2) {\textbf{Relaxation time}\\of the order $r_\beta^2/\beta$};
+\draw[ar] (O)--(D);\draw[ar] (D)--(B);\draw[ar] (D)--(R);\draw[ar] (R)--(C);\draw[ar] (B)--(C);\draw[ar] (C)--(M);\draw[ar] (C)--(S);\draw[ar] (S)--(A);\draw[ar] (M)--(F);\draw[ar] (A)--(F);
+\draw[ar] (O)-|(G);\draw[ar] (G)--(K);\draw[ar] (K)--(E);\draw[ar] (E)--(T);\draw[ar] (F)--(T);
+\end{tikzpicture}
+\end{document}

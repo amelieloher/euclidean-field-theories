@@ -1,0 +1,331 @@
+\section{Introduction}\label{s.intro}
+
+\subsection{The result}\label{s.intro.length}\enlargethispage{\baselineskip}
+
+The critical two-dimensional stochastic heat flow SHF($\theta$) has no small parameter: the strength of the noise has been sent to zero together with the smoothing length, and one length is left, $\bar R=2\,e^{-\gE}e^{-\theta/2}$, where $\gE$ is Euler's constant. On a state of the flow that is stationary modulo scalars we measure an effective coupling~$g_R$ at each radius $R>0$, and prove
+\begin{equation}\label{e.intro.result}
+\begin{aligned}
+&\frac1{g_R}=\frac1{2\pi}\log\frac{\bar R}R+\fc_0+O\Bigl(\frac1{\log(\bar R/R)}\Bigr)\quad\text{as }R\to0\,,\qquad\qquad C^{-1}\leq g_R\leq C\quad\text{for }R\geq\bar R\,,\\
+&\Bigl|\frac1{g_R}-\Bigl(\frac1{2\pi}\log\frac{\bar R}R\Bigr)_+\Bigr|\leq C\quad\text{for all }R>0\,.
+\end{aligned}
+\end{equation}
+So the flow still has a coupling at every scale. It is free at small scales, with corrections that we compute to second order and that are summable over infinitely many scales, and it is strongly coupled at large scales, where its fluctuations grow like a power of the scale (Figure~\ref{f.coupling}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.85cm,>={Stealth[length=2mm]}]
+%
+\fill[black!13] (-6.6,3.92)--(1,0.5)--(3.9,0.5)--(3.9,0)--(-0.11,0)--(-6.6,2.92)--cycle;
+\draw[->] (-6.9,0)--(4.3,0) node[below] {$\log R$};
+\draw[->] (3.2,-0.15)--(3.2,4.0) node[right] {$\nf1{g_R}$};
+\draw[densely dotted,thick] (-6.9,3.555)--(-6.2,3.24);
+\draw[thick] (-6.2,3.24)--(-1.4,1.08);
+\draw[thick,dashed] (-1.4,1.08)--(1,0);
+\fill (-1.4,1.08) circle (1.4pt);
+\draw (-1.4,0.08)--(-1.4,-0.08) node[below] {$\log R_e$};
+\draw (1,0.08)--(1,-0.08) node[below] {$\log\bar R$};
+\draw (2.3,0.08)--(2.3,-0.08) node[below] {$\log R_*$};
+\draw[densely dotted] (-1.4,0)--(-1.4,1.08);
+\node[above right] at (-4.6,2.55) {slope $-\nf1{(2\pi)}$};
+\node at (-2.4,-1.05) {(a)};
+%
+\begin{scope}[xshift=5.4cm]
+\fill[black!13] (0,0)--(3.3,0.66)--(3.3,2.64)--cycle;
+\draw[->] (-0.2,0)--(3.8,0) node[below] {$\log R$};
+\draw[->] (0,-0.15)--(0,4.0) node[right] {$\log A_\theta(R^2)$};
+\draw (0,0)--(3.3,0.66) node[right] {$2\delta$};
+\draw (0,0)--(3.3,2.64) node[right] {$1-2\delta$};
+\draw[thick] (0,0) .. controls (1,0.45) and (2,1.3) .. (3.3,1.75);
+\draw (0,0.08)--(0,-0.08) node[below] {$\log R_*$};
+\node at (1.7,-1.05) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The inverse coupling on the stationary measure (not to scale). The solid line is the graph of $1/u_R=(2\pi)^{-1}\log(\bar R/R)$, which $1/g_R$ follows up to the exit radius~$R_e$ (Theorem~\ref{t.B}). Its dashed continuation vanishes at~$\bar R$; the measured coupling stays in the band of constant width around $((2\pi)^{-1}\log(\bar R/R))_+$. In~\cite[Figure~1]{ALweak} the line starts at the point $(\log\eps,1/v)$. Here it has no beginning: there is no smallest scale and no bare coupling. (b) Above~$R_*$ the size $A_\theta(R^2)$ of the fluctuations over the time~$R^2$ grows between the powers $R^{2\delta}$ and $R^{1-2\delta}$ (Theorem~\ref{t.C}).}\label{f.coupling}
+\end{figure}
+
+The flow is the limit of the stochastic heat equation in two space dimensions, with a noise that is white in time and smooth in space on the scale~$\eps$,
+\begin{equation}\label{e.intro.she}
+dZ=\frac12\,\Delta Z\,dt+Z\,dW\,,\qquad\E\bigl[W_t(x)\,W_s(y)\bigr]=\min(t,s)\,v\,\rho_\eps(x-y)\,,\qquad\rho_\eps(x)=\eps^{-2}\rho(x/\eps)\,,
+\end{equation}
+where $\rho=\eta*\eta$ for a smooth radial probability density~$\eta$ of compact support, and $v>0$ is the strength of the noise. Its logarithm $H=\log Z$ solves the Kardar--Parisi--Zhang equation $dH=\nf12(\Delta H+|\nabla H|^2-v\rho_\eps(0))\,dt+dW$. The equation has a length~\cite[(1.4)]{ALstrong},
+\begin{equation}\label{e.intro.Rstar}
+R_*=\eps\,e^{2\pi/v}\,.
+\end{equation}
+In the \emph{critical window} the smoothing length~$\eps$ and the strength~$v$ tend to zero while $R_*$ converges to a positive number. Bertini and Cancrini found this window and the limit of the second moments~\cite{BertiniCancrini}. Caravenna, Sun and Zygouras proved that the partition functions of directed polymers on the lattice converge in this window, to a universal limit which they called the critical two-dimensional stochastic heat flow~\cite[Theorem~1.1]{CSZ23}. Tsai characterised the flow by four axioms and proved that the solutions of~\eqref{e.intro.she} converge to it~\cite[Theorem~1.3, Proposition~1.5]{Tsai24}: if $\cZ_{s,t}(x,y)$ is the solution of~\eqref{e.intro.she} at the time~$t$ and the point~$y$ started from~$\delta_x$ at the time~$s$, and
+\begin{equation}\label{e.intro.tsai}
+v=\frac{2\pi}{|\log\eps|}+\frac{\pi\,(\theta+c_\rho)}{|\log\eps|^2}\,,\qquad c_\rho=2\,(\gE-\log2+I_\rho)\,,\qquad I_\rho=\iint\rho(x)\,\rho(x')\,\log|x-x'|\,dx\,dx'<0\,,
+\end{equation}
+then the measures $\cZ_{s,t}(x,y)\,dx\,dy$ converge in law as $\eps\to0$ to a family $Z^\theta=(Z^\theta_{s,t})_{s\leq t}$ of random measures on $\R^2\times\R^2$, the flow SHF($\theta$). Under~\eqref{e.intro.tsai} the length~\eqref{e.intro.Rstar} converges,
+\begin{equation}\label{e.intro.Rtheta}
+R_*=\eps\,e^{2\pi/v}\longrightarrow R_*(\theta)=e^{(\theta_*-\theta)/2}\,,\qquad\theta_*=-c_\rho\,.
+\end{equation}
+The number~$\theta_*$ depends on~$\rho$, so $R_*(\theta)$ does. The intrinsic length is $\bar R=R_*(\theta)\,e^{I_\rho}=2\,e^{-\gE}e^{-\theta/2}$. Since our constants depend on~$\rho$, every statement holds with~$\bar R$ in place of~$R_*(\theta)$; we state the coupling with~$\bar R$, and keep $R_*(\theta)$ for the large times and in the proofs, because it is the unit of~\cite{ALstrong}. The flow has the scaling $Z^\theta_{R^2s,R^2t}(f(\cdot/R))\law R^2\,Z^{\theta+2\log R}_{s,t}(f)$~\cite[Corollary~1.6]{Tsai24}. Since the law of each SHF($\theta$) is unique~\cite[Theorem~1.3]{Tsai24}, the flows SHF($\theta$), $\theta\in\R$, are one object read in different units, and a large time~$T$ at a fixed parameter and a large parameter at a fixed time are the same limit, $T/R_*(\theta)^2=T\,e^{\theta-\theta_*}\to\infty$.
+
+Two companion papers study the equation~\eqref{e.intro.she} at fixed $\eps$ and~$v$, through its stationary height on a large torus. They read from this height, at each radius~$R$, an effective diffusivity~$\NN_R$, a variance~$\VV_R$, an effective noise~$\QQ_R$ and the \emph{coupling} $g_R=\QQ_R/\NN_R^3$~\cite[Definition~1.1]{ALweak}. Let $u_R$ be the running coupling of two particles, for which $1/u_R=1/u_\eps-(2\pi)^{-1}\log(R/\eps)$ and $u_\eps=v+O(v^2)$, and let $R_e$ be the radius at which it reaches a small number~$u_\star$. On tori that are large enough, and with constants that are uniform in~$\eps$ when lengths are measured in units of~$R_*$,
+\begin{align*}
+&\frac1{g_R}=\frac1{u_R}+O(1)&&\text{for }\eps\leq R\leq R_e&&\text{\cite[Theorem~A]{ALweak},}\\
+&C^{-1}\leq g_R\leq C&&\text{for }R\geq R_*&&\text{\cite[Theorem~B]{ALstrong},}\\
+&\Bigl|\frac1{g_R}-\Bigl(\frac1v-\frac1{2\pi}\log\frac R\eps\Bigr)_+\Bigr|\leq C&&\text{for }R\geq\eps&&\text{\cite[Corollary~1.3]{ALstrong}.}
+\end{align*}
+The first is proved by coarse-graining the Helffer--Sj\"ostrand equation of the stationary measure. For the second, the fluctuations of the logarithm of the solution over the time~$T$ have a size $A(T)$ between $T^\delta$ and $T^{\nf12-\delta}$, and $\NN_R\asymp A$, $\VV_R\asymp A^2$, $\QQ_R\asymp A^3$ at $T=R^2$~\cite[Theorems~A and~B]{ALstrong}. Since $1/v-(2\pi)^{-1}\log(R/\eps)=(2\pi)^{-1}\log(R_*/R)$ exactly, the last bound contains $\eps$ and~$v$ only through~$R_*$. In the critical window $1/v\to\infty$ and $\log(R/\eps)\to\infty$ while their difference stays: the bare coupling disappears and the length remains.
+
+So in the critical window these theorems become statements about the stochastic heat flow itself. This paper has two parts. The first constructs a measure that is stationary for the flow modulo scalars and proves~\eqref{e.intro.result} on it (Theorems~\ref{t.A} and~\ref{t.B}). The second gives the consequences of~\cite{ALstrong} for the flow at large times: the size of its fluctuations, its free energy, the free energy of the mollified equation at small strength, the continuum polymer, and the limits of the rescaled flow (Theorems~\ref{t.C}--\ref{t.lim} and Theorem~\ref{t.moll}).
+
+Throughout, $p_t(x)=(2\pi t)^{-1}e^{-|x|^2/(2t)}$ is the heat kernel, $B_q(x)$ is the disk of radius~$q$ about~$x$ and $B_q=B_q(0)$, and for a measure~$\nu$ on~$\R^2$, $b>0$ and $y\in\R^2$,
+\begin{equation}\label{e.intro.F}
+F_b(\nu,y)=\log\int p_b(y-x)\,\nu(dx)\,,\qquad m^y_b(\nu;dx)=\frac{p_b(y-x)\,\nu(dx)}{\int p_b(y-x')\,\nu(dx')}\,.
+\end{equation}
+For a height~$H$ we write $F_b(H,y)=F_b(e^H\,dx,y)$. The first is the logarithm of the measure smoothed over the time~$b$. The second is its derivative: for $\nu=e^H\,dx$, $m^y_b(\nu;dx)=(\delta F_b(\nu,y)/\delta H(x))\,dx$. For the Lebesgue measure $F_b=0$ and $m^y_b(dx)=p_b(y-x)\,dx$. For the critical KPZ process, without smoothing and for bounded continuous starts, the first two derivatives of the height with respect to the start exist and are the limits of the means and variances under the measures of this kind in which the flow over the elapsed time takes the place of~$p_b$~\cite[Theorem~B]{FourResults}. Constants $C,c>0$ and the exponent~$\delta$ depend only on~$\rho$ and on the parameters named.
+
+\subsection{A stationary measure of the flow}\label{s.intro.A}
+
+A coupling at the radius~$R$ is a property of the dynamics, not of an initial condition. At fixed~$\eps$ the companions measure it on the stationary height of a torus $\T_L=\R^2/L\Z^2$: the equation for $H=\log Z$ has a solution $(H_t)_{t\in\R}$ that is stationary modulo constants, with a unique law~\cite[Proposition~5.1]{ALweak}. The flow from the Lebesgue measure has no stationary state, so we first construct one.
+
+The flow is a measure in both of its ends, so it cannot be applied directly to a measure. Following Clark and Mian~\cite[Section~2.2]{ClarkMian}, a measure~$\nu$ on~$\R^2$ and a measure or a kernel~$\zeta$ on $\R^2\times\R^2$ are joined through the free motion during a short time~$\vs$,
+\begin{equation}\label{e.intro.bul}
+(\nu\bul_\vs\zeta)(dy)=\iint\nu(dx)\,p_\vs(x'-x)\,\zeta(dx',dy)\,,
+\end{equation}
+and then $\vs\to0$. For the mollified equation $\nu\bul_\vs\cZ_{s+\vs,t}$ is the conditional mean of $\int\nu(dx)\,\cZ_{s,t}(x,\cdot)$ given the noise outside the times $(s,s+\vs)$: the junction switches the noise off during the time~$\vs$.
+
+\begin{theoremA}[A stationary measure]\label{t.A}
+Let $\theta\in\R$ and let $R_*=R_*(\theta)$ be the length~\eqref{e.intro.Rtheta}. Let $\eps_k\to0$, $L_k\to\infty$ and $v_k=2\pi/\log(R_*/\eps_k)$, and let $H^{(k)}$ be the stationary solution on~$\T_{L_k}$ with the parameters $(\eps_k,v_k)$, regarded as a periodic function on~$\R^2$. Let
+\begin{equation*}
+\nu^{(k)}_t(dx)=\exp\bigl(H^{(k)}_t(x)-F_{R_*^2}(H^{(k)}_0,0)\bigr)\,dx\qquad(t\geq0)\,.
+\end{equation*}
+The laws of~$\nu^{(k)}_0$ are tight for the vague topology. Along every subsequence along which they converge there are, on one probability space, a random measure~$\nu_0$ with the limit law, a flow $Z=Z^\theta$ independent of~$\nu_0$, and random measures~$\nu_t$, $t>0$, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Evolution.} For $0\leq s<t$, $\nu_s\bul_\vs Z_{s+\vs,t}\to\nu_t$ as $\vs\to0$, in probability for the vague topology. The measure~$\nu_t$ is a measurable function $\Psi_t(\nu_0,Z)$ of~$\nu_0$ and of the flow during $(0,t]$, and $(\nu_u)_{u\leq s}$ is independent of the flow after the time~$s$.
+\item \emph{Stationarity modulo scalars.} For every $s\geq0$ the process $(\nu_{s+t}/\!\int p_{R_*^2}\,d\nu_s)_{t\geq0}$, with the flow shifted by~$s$, has the law of $(\nu_t)_{t\geq0}$ with the flow, in the sense of finite-dimensional laws.
+\item \emph{Convergence.} Along the subsequence, $(\nu^{(k)}_t)_{t\in F}\to(\nu_t)_{t\in F}$ in law for every finite set~$F$ of times, jointly with the kernels of the equation.
+\end{enumerate}
+The measures~$\nu_t$ have the regularity and the symmetries of Proposition~\ref{p.stationary}: $F_b(\nu_t,y)$ is finite with moments of all orders, and the law of $(\nu_t)_{t\geq0}$ modulo scalars is invariant under translations and under the eight isometries that preserve~$\Z^2$.
+\end{theoremA}
+
+The strength~$v_k$ is chosen so that $\eps_ke^{2\pi/v_k}=R_*$, which is~\eqref{e.intro.tsai} up to $O(|\log\eps_k|^{-3})$; the proof changes the unit of length and needs no approximation. The isometries are eight because the tori are squares; invariance under all rotations is open. We prove moment bounds only for $F_b(\nu_t,y)$; we do not know whether $\E[\nu_t(g)]<\infty$ for a test function~$g$.
+
+The mass of the flow started from the Lebesgue measure does not have a stationary law: the mass of a bounded set tends to zero in probability as $t\to\infty$~\cite[Theorem~1.4]{CSZ25}, at a rate identified in~\cite[Theorems~1.1 and~1.5]{BergerCaravennaTurchi}. So stationarity can hold only modulo scalars, as in~(ii). To our knowledge no measure that is stationary for the critical flow, in this or in another sense, has been constructed before. Theorem~\ref{t.A} is proved in Section~\ref{s.stationary}.
+
+\emph{Uniqueness is open.} We do not know whether the law of~$\nu_0$ depends on the subsequence, on the sequence, or on the mollifier. All our statements hold for every limit point, with the same constants.
+
+\subsection{The coupling on the stationary measure}\label{s.intro.B}
+
+The measurements of~\cite{ALweak,ALstrong} are means of functions of the stationary height and of its evolution over the time~$R^2$, and they make sense for the measures of Theorem~\ref{t.A}.
+
+\begin{definition}[Measurements]\label{d.meas}
+Let $(\nu_t)_{t\geq0}$ be as in Theorem~\ref{t.A}, and let $\nu^i_t=\Psi_t(\nu_0,Z^i)$, $i=1,2$, be two futures of the same measure~$\nu_0$: its evolutions, as in Theorem~\ref{t.A}\textup{(i)}, by two independent flows $Z^1,Z^2$ that are independent of~$\nu_0$. For $R>0$ and $T=R^2$ let, with the notation~\eqref{e.intro.F},
+\begin{gather*}
+\NN_R=\frac1{\log2}\int_T^{2T}\E\Bigl[\int\frac{|y|^2}{2s}\,m^0_s(\nu_0;dy)\Bigr]\,\frac{ds}s\,,\\
+\kappa_T(y)=\frac12\,\E\Bigl[\bigl(F_T(\nu^1_T,0)-F_T(\nu^2_T,0)\bigr)\bigl(F_T(\nu^1_T,y)-F_T(\nu^2_T,y)\bigr)\Bigr]\,,\\
+\VV_R=\frac{4\pi}{\log2}\,\kappa_T(0)\,,\qquad\QQ_R=\frac1T\int_{\R^2}\kappa_T(y)\,dy\,,\qquad g_R=\frac{\QQ_R}{\NN_R^3}\,.
+\end{gather*}
+\end{definition}
+
+The number~$\NN_R$ compares the spread of the measure~$m^0_s$ with the spread~$2s$ of the heat kernel, and is one for the Lebesgue measure. Given~$\nu_0$ the two futures are independent with the same law, so $\kappa_T(y)=\E[\Cov[F_T(\nu_T,0),F_T(\nu_T,y)\,|\,\nu_0]]$: it is the covariance of what the noise of the time~$T$ adds to the smoothed logarithm at two points. We define it through two futures because a conditional covariance is not a continuous function of the law of the pair $(\nu_0,\nu_T)$, while the mean of a product of two differences is.
+
+The normalisations are those of a linear equation. For $dH=\nf12\Delta H\,dt+\sqrt u\,\xi$ with a space-time white noise~$\xi$, observed through $p_T*H$, the noise of the time~$T$ adds $\sqrt u\int_0^T\!\!\int p_{2T-s}(y-x)\,\xi(ds,dx)$ at the point~$y$, so that $\kappa_T(y)=u\int_T^{2T}p_{2s}(y)\,ds$, $\kappa_T(0)=u\log2/(4\pi)$ and $\int\kappa_T=uT$. Hence $\VV_R=\QQ_R=u$, and $g_R=u$ when $\NN_R=1$. The equation $\partial_tH=\nf12N\Delta H+\nf12|\nabla H|^2+\sqrt Q\,\xi$ becomes~\eqref{e.intro.she} with the strength $Q/N^3$ after a change of the units of height and time~\cite[(1.2)]{ALweak}; the coupling $g_R=\QQ_R/\NN_R^3$ is this strength for the measured diffusivity and noise. These are the measurements of~\cite[Definition~1.1]{ALweak} and~\cite[Definition~1.2]{ALstrong} with the smoothing length zero on the whole plane.
+
+At the radii above~$R_*(\theta)$ the measurements are compared with the size of the fluctuations of the flow. For $\theta\in\R$, $b>0$ and $t-s>2b$ let
+\begin{equation}\label{e.intro.K}
+K^{\theta,b}_{s,t}(x,y)=\iint p_b(x'-x)\,p_b(y-y')\,Z^\theta_{s+b,t-b}(dx',dy')\,,\qquad G^{\theta,b}_{s,t}(x,y)=\log\frac{K^{\theta,b}_{s,t}(x,y)}{p_{t-s}(y-x)}\,.
+\end{equation}
+The first is the flow from the point~$x$ at the time~$s$ to the point~$y$ at the time~$t$, with the noise switched off during the time~$b$ at both ends, which makes it a function. Its mean is $p_{t-s}(y-x)$, and the second, its \emph{gain}, is what the noise adds to the logarithm. The natural smoothing time is $R_*^2=R_*(\theta)^2$, and we write
+\begin{equation}\label{e.Atheta}
+G_\theta(T)=G^{\theta,R_*^2}_{0,T}(0,0)\,,\qquad A_\theta(T)=1+\Var[G_\theta(T)]^{\nf12}\,,\qquad\rr_\theta(T)=\sqrt{T\,A_\theta(T)}\qquad(T>2R_*^2)\,,
+\end{equation}
+with $A_\theta(T)=1$ for $T\leq2R_*^2$. By the scaling, $A_\theta(T)$ is a function of $T/R_*^2=T\,e^{\theta-\theta_*}$. The length $\rr_\theta(T)$ is the distance that the polymer of the flow travels in the time~$T$ (Theorem~\ref{t.pol}): a path that moves to the distance~$r$ loses $r^2/(2T)$ in the heat kernel and can gain a fluctuation of the order $A_\theta(T)$, and the two balance at $r^2=T\,A_\theta(T)$.
+
+\begin{theoremA}[Weak and strong coupling]\label{t.B}
+Let $\theta\in\R$, let $(\nu_t)$ be as in Theorem~\ref{t.A}, let $\bar R=2\,e^{-\gE}e^{-\theta/2}$, and let
+\begin{equation*}
+u_R=\frac{2\pi}{\log(\bar R/R)}\qquad(0<R<\bar R)\,.
+\end{equation*}
+There are $u_\star>0$, numbers $\fc_0,\fc_1$ and $C<\infty$, depending only on~$\rho$, such that the following holds with the exit radius $R_e=\bar R\,e^{-2\pi/u_\star}$, at which $u_R=u_\star$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{The measurements exist.} For every $R>0$ the numbers of Definition~\ref{d.meas} are finite, $\NN_R\geq1$ and $g_R>0$, and they are the limits along the subsequence of the measurements of~\cite{ALweak,ALstrong} for the parameters $(\eps_k,v_k,L_k)$.
+\item \emph{Asymptotic freedom.} For $0<R\leq R_e$,
+\begin{gather}
+|\NN_R-1|\leq C\,u_R\,,\qquad|\VV_R-u_R|+|\QQ_R-u_R|\leq C\,u_R^2\,,\label{e.B.meas}\\
+\Bigl|\frac1{g_R}-\frac1{u_R}-\fc_0-\fc_1\,u_R\Bigr|\leq C\,u_R^2\,,\label{e.B.second}
+\end{gather}
+and for $R_0>0$ and integers $i<j$ with $2^jR_0\leq R_e$,
+\begin{equation}\label{e.B.flow}
+\sum_{n=i}^{j-1}\Bigl|\frac1{g_{2^{n+1}R_0}}-\frac1{g_{2^nR_0}}+\frac{\log2}{2\pi}\Bigr|\leq C\,g_{2^jR_0}\,.
+\end{equation}
+\item \emph{Strong coupling.} For $R\geq R_e$ and $A=A_\theta(R^2)$,
+\begin{equation*}
+C^{-1}\leq\frac{\NN_R}A\,,\ \frac{\VV_R}{A^2}\,,\ \frac{\QQ_R}{A^3}\,,\ g_R\leq C\,.
+\end{equation*}
+\item \emph{All radii.} For every $R>0$,
+\begin{equation}\label{e.B.all}
+\Bigl|\frac1{g_R}-\Bigl(\frac1{2\pi}\log\frac{\bar R}R\Bigr)_+\Bigr|\leq C\,.
+\end{equation}
+\end{enumerate}
+\end{theoremA}
+
+The three statements of~\eqref{e.intro.result} are~\eqref{e.B.second}, (iii) and~\eqref{e.B.all}. At small scales the three measurements are those of a linear equation of strength~$u_R$, to the order~$u_R^2$, with a diffusivity $1+O(u_R)$. We do not prove that the measure is Gaussian at small scales; for the flat start see~\cite[Theorem~D]{FourResults} below. The bound~\eqref{e.B.flow} says that the equation $R\,dg_R/dR=g_R^2/(2\pi)$ holds with no term of the order~$g_R^3$, in the sense that the errors of all the dyadic steps below a radius add up to at most a multiple of the coupling at that radius. Above the radius~$R_*(\theta)$ the diffusivity grows like a power of~$R$: by Theorem~\ref{t.C}(a) it lies between $R^{2\delta}$ and $R^{1-2\delta}$, with $R$ in units of~$R_*(\theta)$. A coupling that vanishes at small scales and a length at which it is of order one, made from a number without dimension, are called asymptotic freedom and dimensional transmutation in field theory; see~\cite[Section~1.1]{ALweak}. By~\eqref{e.B.second} the coupling~$g_R$ depends on the limit point of Theorem~\ref{t.A} only through $O(u_R^4)$ as $R\to0$.
+
+\emph{The length~$\bar R$} comes from the second order of the running coupling. By~\cite[(1.5)]{ALweak}, $1/u_R=1/u_\eps-(2\pi)^{-1}\log(R/\eps)$, and $u_\eps=v-(I_\rho/2\pi)\,v^2+O(v^3)$ by Lemma~\ref{l.u}, so that $1/u_\eps=1/v+I_\rho/(2\pi)+O(v)$. In the window $1/v=(2\pi)^{-1}\log(R_*/\eps)$. Hence
+\begin{equation*}
+\frac1{u_R}\longrightarrow\frac1{2\pi}\Bigl(\log\frac{R_*}R+I_\rho\Bigr)=\frac1{2\pi}\log\frac{\bar R}R\,:
+\end{equation*}
+the second-order term of~$u_\eps$ shifts $1/u$ by a constant, which is a factor~$e^{I_\rho}$ in the length. Outside the support of the attraction $w=v\rho_\eps$, the solution~$\chi$ of $\Delta\chi+w\chi=0$ that defines the running coupling is proportional to $\log(|z|/\bar R)$ in the limit; $\bar R$ is its zero, the scattering length of two particles, and it does not depend on the mollifier. For a point interaction with this scattering length the operator~$-\Delta$ has a bound state of energy $-4e^{-2\gE}/\bar R^2=-e^\theta$, the singularity of the Laplace transform $1/(\log z-\theta)$ of the two-particle part of the moments of the flow~\cite[Section~2.1]{Tsai24}. Moreover $1/u_R=(2\log2-2\gE-(\theta+2\log R))/(4\pi)$ depends only on $\theta+2\log R$: small radii at a fixed~$\theta$ are the regime $\theta\to-\infty$ at the radius one. In this regime the flow tested against a fixed function, centred and multiplied by $\sqrt{|\theta|}$, is asymptotically Gaussian~\cite[Theorem~1.2]{CaravennaCottiniRossi}.
+
+For the equation at a fixed smoothing length, (ii) is~\cite[Theorem~A]{ALweak}, with errors $(\eps/R)^c$ and $(R/L)^c$ and for the radii $2^n\eps$ in~\eqref{e.B.flow}, and (iii), (iv) are~\cite[Theorem~B, Corollary~1.3]{ALstrong}. In the limit the errors vanish, and the statements hold at every radius: there is no smallest scale. Besides the two futures, two points need proof (Section~\ref{s.coupling}): the integral in~$\QQ_R$ needs a bound on~$\kappa_T$ that is uniform in the smoothing length, and the running coupling must be computed to the second order in~$v$. The second coupling of~\cite[Section~3.2]{ALweak}, which is read from the dynamics, is discussed, without a proof, in Remark~\ref{r.dyn}.
+
+For the flow started from the Lebesgue measure at a fixed time, the known results at small scales concern the law of the smoothed logarithm. It is asymptotically Gaussian with a variance of the order $\log\log(\nf1R)$ at the scale~$R$~\cite[Theorem~1.1]{GuTsai}, and jointly in~$s$ the averages at the scales $\exp(-e^{Ls})$, divided by~$\sqrt L$, converge to a Brownian motion~\cite[Theorem~C]{FourResults}. The renormalised logarithm exists as a random distribution~\cite[Theorem~1.2]{CriticalKPZ}, the critical KPZ process, which is not Gaussian~\cite[Theorem~1.6]{CriticalKPZ} and whose averages against nonnegative test functions have a strictly positive third central moment~\cite[Theorem~A]{FourResults}. The mass of small disks is asymptotically log-normal in a regime where $\theta\to-\infty$~\cite[Theorem~1.2]{CSZ25}.
+
+Closest to Theorem~\ref{t.B} is~\cite[Theorem~D]{FourResults}: for the flat start and smooth tests $f_i$ of compact support and integral zero, placed at the scale~$R$ as $f_{i,R}(y)=R^{-2}f_i(y/R)$, the averages of the critical KPZ process against the~$f_{i,R}$, multiplied by $\sqrt{\log(\nf1R)}$, converge in law as $R\to0$ to a centred Gaussian vector with the covariance $-\iint f_i(x)\,f_j(x')\log|x-x'|\,dx\,dx'$, that of the Gaussian free field. For the linear equation of strength~$u$ the stationary height has the covariance $-(u/2\pi)\log|x-y|$ modulo constants. So~\cite[Theorem~D]{FourResults} says that at the scale~$R$ the field, with its local mean removed, is in law the linear field of strength $2\pi/\log(\nf1R)$, which is~$u_R$ to leading order: asymptotic freedom at leading order, in law, for the flat start. Theorem~\ref{t.B} gives second moments to second order, the diffusivity, the equation for the coupling and the scales up to and above~$R_*(\theta)$, on a stationary measure. Neither statement implies the other.
+
+The following computation relates the two, and it is heuristic, because the starts differ. In Theorem~\ref{t.B} the noise of the scales between $R$ and~$\sqrt2R$ adds the variance $\kappa_{R^2}(0)\approx u_R\log2/(4\pi)$ to the smoothed logarithm, that is $u_R/(2\pi)$ per unit of~$\log R$. Summed over the scales, $\int d\log R/\log(\bar R/R)=\log\log(\bar R/R)$: the variance $\log\log(\nf1R)$ of~\cite{GuTsai}, \cite[Theorem~1.4]{CriticalKPZ} and~\cite[Theorem~C]{FourResults}, with the same constant. To our knowledge Theorem~\ref{t.B} is the first statement about an effective coupling of the critical flow at every scale; at small scales, at leading order and in law, see~\cite[Theorem~D]{FourResults}.
+
+Two statements that would join the two descriptions are open. The first is the second order of~\cite[Theorem~D]{FourResults} for the flat start: that the variance of the average of the critical KPZ process against~$f_R$ is $(u_R/2\pi)\,\mathsf Q(f,f)\,(1+O(u_R))$, with $\mathsf Q(f,f)=-\iint f(x)\,f(x')\log|x-x'|\,dx\,dx'$. The second is a Gaussian free field tangent for the stationary measure, which first needs the logarithm of~$\nu_0$ as a random distribution modulo constants, the analogue for~$\nu_0$ of~\cite[Theorem~1.2]{CriticalKPZ}.
+
+\subsection{Large times: fluctuations and free energy}\label{s.intro.CD}
+
+The next two theorems concern the gains~\eqref{e.intro.K} of the flow and their size~\eqref{e.Atheta} at large times, or equivalently at a large parameter. Let
+\begin{equation*}
+\gamma_0=\lim_{T\to\infty}\frac{\E\bigl[G^{0,1}_{0,T}(0,0)\bigr]}T\,;
+\end{equation*}
+the limit exists, is negative and is a functional of the law of SHF($0$) (Theorem~\ref{t.D}).
+
+\begin{theoremA}[Fluctuations of the flow]\label{t.C}
+There is $\delta\in(0,\nf14)$ such that for every $\theta\in\R$, with $R_*=R_*(\theta)$ as in~\eqref{e.intro.Rtheta}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Growth.} $C^{-1}(T/S)^\delta\leq A_\theta(T)/A_\theta(S)\leq C\,(T/S)^{\nf12-\delta}$ for $T\geq S\geq R_*^2$. At the time one, $A_\theta(1)$ is a function of~$\theta$ with $C^{-1}e^{\delta(\theta-\theta')}\leq A_\theta(1)/A_{\theta'}(1)\leq C\,e^{(\nf12-\delta)(\theta-\theta')}$ for $\theta\geq\theta'\geq\theta_*$.
+\item \emph{Tails.} Let $b>0$, $T>2b$ and $G=G^{\theta,b}_{0,T}(x,y)$. Then, with absolute constants,
+\begin{equation*}
+\E\Bigl[\exp\Bigl(\frac{c\,|G-\E[G]|}{1+\Var[G]^{\nf12}}\Bigr)\Bigr]\leq C\,,\qquad\P[G\in J]\leq\frac{C\,(1+|J|)}{1+\Var[G]^{\nf12}}\quad\text{for every interval }J\,,
+\end{equation*}
+and $z\mapsto\log\P[G+E\geq z]$ is concave if $E$ is an independent exponential variable of mean one, a form of log-concavity of the upper tail of~$G$, inherited from the Gaussian noise~\cite[Lemma~4.1]{ALstrong}. For $T>2R_*^2$, $\alpha>0$ and $1\leq p<\infty$, with a constant $C(p,\alpha)$ that depends also on~$\rho$,
+\begin{equation*}
+\Bigl\|\sup_{x,y\in\R^2}\frac{\bigl|G^{\theta,R_*^2}_{0,T}(\rr_\theta(T)x,\rr_\theta(T)y)-\gamma_0\,e^\theta\,T\bigr|}{(1+|x|+|y|)^\alpha}\Bigr\|_p\leq C(p,\alpha)\,A_\theta(T)\,.
+\end{equation*}
+\item \emph{Other smoothing times.} For $b>0$, $T>2\max(b,R_*^2)$ and $1\leq p<\infty$,
+\begin{equation*}
+\bigl\|G^{\theta,b}_{0,T}(0,0)-G_\theta(T)\bigr\|_p\leq C(p)\,\Bigl(1+\log_+\frac{R_*^2}b+\frac b{R_*^2}\,\indc_{b>R_*^2}\Bigr)\,.
+\end{equation*}
+\item \emph{A fixed smoothing time at the time one.} Let $0<b<\nf12$. There are $C(b)$ and $\theta_0(b)$ such that for $\theta\geq\theta_0(b)$
+\begin{gather*}
+C(b)^{-1}A_\theta(1)\leq1+\Var\bigl[G^{\theta,b}_{0,1}(0,0)\bigr]^{\nf12}\leq C(b)\,A_\theta(1)\,,\\
+\bigl\|G^{\theta,b}_{0,1}(0,0)-\gamma_0\,(1-2b)\,e^\theta\bigr\|_p\leq C(p,b)\,A_\theta(1)\,.
+\end{gather*}
+\item \emph{The mass of a disk.} Let $d>0$ and $D=\log Z^\theta_{0,1}(B_d\times\R^2)$, the logarithm of the mass at the time one of the flow started from the Lebesgue measure on the disk~$B_d$. It has the law of $\log Z^\theta_{0,1}(\R^2\times B_d)$. There are $C(d)$ and $\theta_0(d)$ such that for $\theta\geq\theta_0(d)$
+\begin{gather*}
+\bigl\|D-\gamma_0\,e^\theta\bigr\|_p\leq C(p,d)\,A_\theta(1)\,,\qquad C(d)^{-1}A_\theta(1)\leq1+\Var[D]^{\nf12}\leq C(d)\,A_\theta(1)\,,\\
+\P\bigl[D\leq\gamma_0\,e^\theta-x\,A_\theta(1)\bigr]\leq C(d)\,e^{-x^2/C(d)}\qquad(x\geq0)\,,\\
+\P\bigl[D\geq\gamma_0\,e^\theta+x\,A_\theta(1)\bigr]\geq c\,e^{-Cx^2}\qquad(0\leq x\leq c\,A_\theta(1))\,.
+\end{gather*}
+\end{enumerate}
+\end{theoremA}
+
+So the fluctuations of the logarithm of the flow, in each of these forms, grow at least like $T^\delta$ and at most like $T^{\nf12-\delta}$ at a fixed parameter, and at least like $e^{\delta\theta}$ and at most like $e^{(\nf12-\delta)\theta}$ at the time one. To our knowledge there was no bound, from above or from below, on the size of the fluctuations of the logarithm of the flow as $\theta\to\infty$ or $t\to\infty$. The results in the literature concern a fixed parameter and small scales~\cite{GuTsai,CriticalKPZ,FourResults}, the regime $\theta\to-\infty$~\cite{CaravennaCottiniRossi,CSZ25}, moments and the upper tail of the mass at a fixed parameter~\cite[Theorems~1.2 and~1.4]{GangulyNam}, and tails in units of a standard deviation whose size is not estimated: Liu and Xie prove a comparison of moments and a Gaussian left tail of the logarithm of the mass of a set, in units of its standard deviation~\cite[Theorems~1.6 and~1.7]{LiuXie}. Part~(e) gives this unit for a disk at large~$\theta$. For the disk we prove no bound on the probability of an interval, no exponential right tail, and no lower bound for the values more than $c\,A_\theta(1)^2$ above~$\gamma_0e^\theta$.
+
+The free energy of the flow is compared with that of the mollified equation in units of~$R_*$. For the equation~\eqref{e.intro.she} with $\eps=e^{-2\pi/v}$, so that $R_*=1$, and for $b>0$ and $t-s\geq2b$ let
+\begin{equation}\label{e.intro.Av}
+\begin{gathered}
+K^b_{s,t}(x,y)=\iint p_b(x'-x)\,\cZ_{s+b,t-b}(x',y')\,p_b(y-y')\,dx'\,dy'\,,\qquad G^b_{s,t}(x,y)=\log\frac{K^b_{s,t}(x,y)}{p_{t-s}(y-x)}\,,\\
+G_T=G^1_{0,T}(0,0)\,,\qquad A_v(T)=1+\Var[G_T]^{\nf12}\,,\qquad\gamma(v)=\lim_{T\to\infty}\frac{\E[G_T]}T\,.
+\end{gathered}
+\end{equation}
+The first is the solution with the noise switched off during the time~$b$ at both ends, and the limit, the \emph{free energy} of the equation in units of~$R_*$, exists by~\cite[Lemma~5.2]{ALstrong}, where it is called the velocity.
+
+\begin{theoremA}[Free energy of the flow]\label{t.D}
+The number~$\gamma_0$ is well defined and negative, it does not depend on the mollifier, and for every $\theta\in\R$, with $R_*=R_*(\theta)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Existence.} For every $b>0$, $G^{\theta,b}_{0,T}(0,0)/T\to\gamma_0\,e^\theta$ in every~$L^p$, $1\leq p<\infty$, as $T\to\infty$. With the free energy~$\gamma(v)$ and the gain~$G_T$ of~\eqref{e.intro.Av},
+\begin{equation}\label{e.D.exchange}
+\gamma_0\,e^{-c_\rho}=\lim_{v\to0}\gamma(v)=\lim_{v\to0}\,\lim_{T\to\infty}\frac{\E[G_T]}T=\lim_{T\to\infty}\,\lim_{v\to0}\frac{\E[G_T]}T\,.
+\end{equation}
+\item \emph{Errors.} For $T>2R_*^2$ and $1\leq p<\infty$,
+\begin{equation*}
+-C\leq\gamma_0\,e^\theta\,T-\E[G_\theta(T)]\leq C\,\min\Bigl\{A_\theta(T),\Bigl(\frac T{R_*^2}\Bigr)^{\nf35}\Bigr\}\,,\qquad\bigl\|G_\theta(T)-\gamma_0\,e^\theta\,T\bigr\|_p\leq C(p)\,A_\theta(T)\,.
+\end{equation*}
+\item \emph{High values.} There is~$T_0$ such that $\P[G_\theta(T)\geq\gamma_0\,e^\theta\,T+z\,A_\theta(T)]\geq e^{-C(1+z)^2}$ for $T\geq T_0R_*^2$ and $z\geq0$.
+\item \emph{Disks.} For every $d>0$, with the uniform density $\cU_q=(\pi q^2)^{-1}\indc_{B_q}$,
+\begin{equation*}
+\frac1t\,\log Z^\theta_{0,t}\bigl(\cU_{d\sqrt t}\otimes1\bigr)\longrightarrow\gamma_0\,e^\theta\qquad\text{in every }L^p\text{ as }t\to\infty\,.
+\end{equation*}
+\end{enumerate}
+\end{theoremA}
+
+The comparison with the literature uses the flow $\mathscr Z^\vartheta_t(dx)$ at one time in the normalisation of Berger, Caravenna and Turchi~\cite{BergerCaravennaTurchi}, for which, by Table~\ref{tab.param},
+\begin{equation}\label{e.BCT}
+\mathscr Z^\vartheta_t(f)\ \law\ Z^\theta_{0,t/2}(f\otimes1)\qquad\text{with}\quad\theta=\vartheta-\gE+\log2\,,\qquad\text{so that}\quad t\,e^\vartheta=e^{\gE}\,\frac t2\,e^\theta\,.
+\end{equation}
+The \emph{order} $e^\theta$ of the free energy of a disk was known: the bounds on the truncated mean of~\cite[Theorem~1.1, Remark~1.2]{BergerCaravennaTurchi}, with their two constants, which we call $C_B$ and~$c_B$, and the comparison of moments of Liu and Xie~\cite[Theorem~1.6]{LiuXie} give $-C-4C_B\,te^\vartheta\leq\E[\log\mathscr Z^\vartheta_t(\cU_{\sqrt t})]\leq C-c_B\,te^\vartheta$; see~\eqref{e.known}. New in Theorem~\ref{t.D}, to our knowledge, are the existence of the limit, the fact that it is one number~$\gamma_0$ times~$e^\theta$ for every smoothing time and for disks, the error of the order of the fluctuations, the high values, and the exchange of limits~\eqref{e.D.exchange}, which identifies the free energy of the flow with the limit of the free energies of the mollified equation. The bounds $-Ce^{c_\rho}\leq\gamma_0\leq-ce^{c_\rho}$ that we obtain have constants depending on the mollifier used in the proof; by~\eqref{e.known} and Theorem~\ref{t.D}(d), $c_B\leq|\gamma_0|\,e^{-\gE}\leq4C_B$.
+
+Berger, Caravenna and Turchi prove that the mass $\mathscr Z^\vartheta_t(B_q)$ of a disk whose radius grows exponentially in~$te^\vartheta$ tends to zero if the rate is small and diverges if it is large~\cite[Theorem~1.5]{BergerCaravennaTurchi}, and conjecture that there is a critical rate~\cite[Conjecture~1.6]{BergerCaravennaTurchi}. Theorem~\ref{t.D} gives an upper bound for it.
+
+\begin{corollary}[Large disks]\label{c.BCT}
+Let $\mathscr Z^\vartheta_t$ be as in~\eqref{e.BCT}, and $c_\#=\nf12\,|\gamma_0|\,e^{-\gE}$. For every $c>c_\#$ and $0<\delta'<2(c-c_\#)$ there is~$C$ such that
+\begin{equation*}
+\P\Bigl[\mathscr Z^\vartheta_t\bigl(B_{e^{c\,te^\vartheta}\sqrt t}\bigr)\geq t\,e^{\delta'te^\vartheta}\Bigr]\geq1-C\,(te^\vartheta)^{-\nf12}\qquad\text{whenever }te^\vartheta\geq C\,.
+\end{equation*}
+\end{corollary}
+
+So a weaker form of the second line of~\cite[Theorem~1.5]{BergerCaravennaTurchi}, with a polynomial rate and for large~$te^\vartheta$, holds for every rate above~$c_\#$. Consequently a critical rate as in~\cite[Conjecture~1.6]{BergerCaravennaTurchi}, as $t\to\infty$ or $\vartheta\to\infty$, is at most~$c_\#$ if it exists. We prove no lower bound for it. Theorems~\ref{t.C}, \ref{t.D} and Corollary~\ref{c.BCT} are proved in Section~\ref{s.fluct}.
+
+\emph{The mollified equation at small strength.} The same bounds give the free energy of the equation~\eqref{e.intro.she} with the smoothing length one and a small strength~$v$, with the noise acting up to both ends of the path (Theorem~\ref{t.moll}): the logarithms of the partition functions from point to point, from point to plane and from the constant one, divided by the time, converge to one number $p_\rho(v)=\gamma(v)\,e^{-4\pi/v}$, and
+\begin{equation*}
+\lim_{v\to0}p_\rho(v)\,e^{4\pi/v}=\gamma_0\,e^{-c_\rho}\,.
+\end{equation*}
+For the lattice polymer with an independent environment, Berger and Nakajima prove $-C\,e^{-\pi/\sigma^2(\beta)}\leq f(\beta)\leq-c\,e^{-\pi/\sigma^2(\beta)}$ and conjecture that $f(\beta)\,e^{\pi/\sigma^2(\beta)}$ converges as $\beta\to0$~\cite[Theorem~1.1, Conjecture~1]{BergerNakajima}, after~\cite[Theorem~2.8]{BergerCaravennaTurchi}, where the mollified equation is left open~\cite[Remark~2.6]{BergerCaravennaTurchi}. The limit above is the analogue of this conjecture for the mollified equation, with the constant identified through the flow; the mollifier enters only through~$c_\rho$. A Brownian directed polymer at the inverse temperature~$\beta$, in a Gaussian environment that is white in time with a covariance~$Q$ in space of compact support, $Q(0)=1$, has the point-to-plane partition function of~\eqref{e.intro.she} with $v\rho=\beta^2Q$, that is $v=\beta^2\int Q$. So if $Q/\!\int Q=\eta*\eta$ for a function~$\eta$ as above, its free energy is $(\gamma_0\,e^{-c_\rho}+o(1))\exp(-4\pi/(\beta^2\int Q))$ as $\beta\to0$.
+
+\subsection{The continuum polymer and the strong limits}\label{s.intro.FG}
+
+Clark and Mian construct, for $s<t$, a random measure $Z^\theta_{[s,t]}$ on the paths $C([s,t],\R^2)$ whose image under $X\mapsto(X_s,X_t)$ is the flow $Z^\theta_{s,t}$~\cite[Theorem~2.11]{ClarkMian}. For $b>0$ and $T>2b$ we normalise it by the kernel~\eqref{e.intro.K},
+\begin{equation}\label{e.polymer}
+\mathbf P^{\theta,b}_T(dX)=\frac{p_b(X_b)\,p_b(X_{T-b})\,Z^\theta_{[b,T-b]}(dX)}{K^{\theta,b}_{0,T}(0,0)}\,.
+\end{equation}
+This is a random probability measure on $C([b,T-b],\R^2)$, the \emph{polymer} from $(0,0)$ to $(T,0)$ with the noise switched off during the time~$b$ at both ends. We write $\bar{\mathbf P}^{\theta,b}_T(E)=\E[\mathbf P^{\theta,b}_T(E)]$ for its mean, and $\mathbf P_T=\mathbf P^{\theta_*,1}_T$, $\rr_*(T)=\rr_{\theta_*}(T)$. For the equation~\eqref{e.intro.she} with $\eps=e^{-2\pi/v}$ and $T>2$, let $\mathbf P^v_T$ be the law, given the noise, of the Brownian bridge from $(0,0)$ to $(T,0)$ reweighted by the noise during $[1,T-1]$, restricted to the times $[1,T-1]$. Its normalisation is the kernel $K^1_{0,T}(0,0)$ of~\eqref{e.intro.Av}.
+
+\begin{theoremA}[The continuum polymer]\label{t.pol}
+Let $\mathbf P_T$, $\bar{\mathbf P}_T$, $\mathbf P^v_T$ and~$\rr_*(T)$ be as above.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Limit of the polymers of the mollified equation.} Let $T>2$. As $v\to0$, the pair $(\mathbf P^v_T,K^1_{0,T}(0,0))$ converges in law to $(\mathbf P_T,K^{\theta_*,1}_{0,T}(0,0))$, for the weak topology on the probability measures on $C([1,T-1],\R^2)$.
+\item \emph{Localisation.} For $T>2$ and $z\geq0$, $\bar{\mathbf P}_T[\sup_{1\leq t\leq T-1}|X_t|>z\,\rr_*(T)]\leq C\,e^{-cz^2}$.
+\item \emph{Exit.} There is~$T_0$ such that $\bar{\mathbf P}_T[\sup_{1\leq t\leq T-1}|X_t|\geq c\,\rr_*(T)]\geq c$ for $T\geq T_0$. Hence, with probability at least~$\nf c2$, the polymer~$\mathbf P_T$ gives a mass of at least~$\nf c2$ to the paths that leave the disk of radius $c\,\rr_*(T)$.
+\item \emph{Every parameter.} For $\theta\in\R$, $R_*=R_*(\theta)$ and $T>2R_*^2$, the polymer $\mathbf P^{\theta,R_*^2}_T$ satisfies~\textup{(b)}, and~\textup{(c)} if $T\geq T_0R_*^2$, with the supremum over $R_*^2\leq t\leq T-R_*^2$ and with $\rr_\theta(T)$ in place of~$\rr_*(T)$.
+\end{enumerate}
+\end{theoremA}
+
+So the polymer of the critical flow travels farther than a Brownian path by exactly the factor $A_\theta(T)^{\nf12}$: its displacement $\rr_\theta(T)=\sqrt{T\,A_\theta(T)}$ lies between $T^{\nf12+\nf\delta2}$ and $T^{\nf34-\nf\delta2}$, up to constants depending on~$\theta$. The path measure is constructed in~\cite[Theorem~2.11]{ClarkMian}, with its second moment and the set of the times at which two paths meet~\cite[Theorems~2.15 and~2.19]{ClarkMian}; Clark and Tsai describe it as a conditional Gaussian multiplicative chaos~\cite[Theorem~1.1]{ClarkTsai}. To our knowledge these works contain no bound on the displacement of the normalised polymer, and (a)--(d) are new. The lower bound~(c) is also new for the mollified equation, where it is Proposition~\ref{p.exit}.
+
+For the last theorem let $T>0$, and for $s<t$ with $T(t-s)>2$ let
+\begin{equation}\label{e.L.star}
+\cL^{*,T}_{s,t}(x,y)=\frac{\log K^{\theta_*,1}_{Ts,Tt}\bigl(\rr_*(T)x,\rr_*(T)y\bigr)-\gamma_*\,T\,(t-s)}{A_*(T)}\,,\qquad\gamma_*=\gamma_0\,e^{\theta_*}\,,\quad A_*=A_{\theta_*}\,.
+\end{equation}
+This is the logarithm of the flow SHF($\theta_*$) in the units of~\cite[(1.21)]{ALstrong}: time in units of~$T$, heights in units of $A_*(T)$ and lengths in units of~$\rr_*(T)$. In~\cite{ALstrong} a \emph{strong limit} is a limit in law $(\cL,h)$ of the kernels and of the stationary height of the mollified equation in these units, along a sequence with $T\to\infty$ and $v\leq V$ on tori whose side is large compared with the displacement of the path~\cite[Theorem~8.1]{ALstrong}.
+
+\begin{theoremA}[Limits of the flow at large times are strong limits]\label{t.lim}
+Let $\cL^{*,T}$ be the rescaled logarithm~\eqref{e.L.star} of the flow.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every sequence $T_k\to\infty$ has a subsequence along which, for a strong limit $(\cL,h)$ of~\cite{ALstrong} and for every finite list of pairs $s_i<t_i$, the functions $(\cL^{*,T_k}_{s_i,t_i})_i$ converge in law to $(\cL_{s_i,t_i})_i$, locally uniformly on $\R^2\times\R^2$. The same holds, with $\theta_k=\theta_*+\log T_k$ in place of~$T_k$, for the flow at times of order one,
+\begin{equation*}
+\cL^\theta_{s,t}(x,y)=\frac{\log K^{\theta,R_*^2}_{s,t}\bigl(A_\theta(1)^{\nf12}x,A_\theta(1)^{\nf12}y\bigr)-\gamma_0\,e^\theta\,(t-s)}{A_\theta(1)}\,,\qquad R_*=R_*(\theta)\,.
+\end{equation*}
+\item Along the subsequence, $A_*(tT_k)/A_*(T_k)\to\Var[\cL_{0,t}(0,0)]^{\nf12}$ for every $t>0$.
+\end{enumerate}
+Consequently every limit~$\cL$ in~\textup{(a)} has the properties of~\cite[Theorems~8.1 and~C]{ALstrong}: it is continuous in $(s,t,x,y)$, its kernels over disjoint intervals of time are independent, almost surely
+\begin{equation*}
+\cL_{s,t}(x,y)=\max_{z\in\R^2}\bigl\{\cL_{s,u}(x,z)+\cL_{u,t}(z,y)\bigr\}\qquad\text{for all }s<u<t\text{ and }x,y\in\R^2\,,
+\end{equation*}
+and the stationary height~$h$ of the strong limit is a function of~$\cL$.
+\end{theoremA}
+
+To our knowledge no limit of the logarithm of the flow at large scales was known. Gu and Tsai prove that the flow is a black noise~\cite[Theorem~1.1]{GuTsaiBlack}, and~\cite[Proposition~1.8]{CriticalKPZ} gives the scaling of its logarithm. We do not prove that the limit is the same along all subsequences. In each strong limit the stationary height is unique~\cite[Theorem~C]{ALstrong}; this does not apply to the flow at fixed scales. Theorems~\ref{t.pol} and~\ref{t.lim} are proved in Section~\ref{s.polymer}.
+
+\subsection{The method}\label{s.intro.method}
+
+The proofs pass the theorems of~\cite{ALweak,ALstrong} to the limit of the critical window. This is possible because their constants are uniform in the smoothing length in units of~$R_*$, and because the kernels~\eqref{e.intro.K}, whose noise is switched off for a short time at both ends, are convex functions of their ends up to a parabola, so that convergence of the flow against test functions gives convergence of these kernels as functions, with all moments of their logarithms (Section~\ref{s.setting}).
+
+One estimate is new. The measure of Theorem~\ref{t.A} must be evolved by the flow, and the positions of the polymer at several times must pass to the limit; both require joining pieces of the flow through a short time~$\vs$ without noise, as in~\eqref{e.intro.bul}, with an error that is small uniformly in the smoothing length. If $\Xi$ is the factor by which the noise of an interval of length~$\vs$ multiplies a kernel of~\eqref{e.intro.she}, then $\E[(\Xi-1)^2]\leq C/(1+\log(\nf2\vs))$ in units of~$R_*$, uniformly in~$\eps$ (Theorem~\ref{t.junction}). The reason is asymptotic freedom for second moments: the noise of a time~$\vs$ acts on two copies of the path with the running coupling of the scale~$\sqrt\vs$, which is $2\pi/\log(R_*/\sqrt\vs)$ to leading order. For the flow itself the corresponding second moment is computed in~\cite[Proposition~2.4]{ClarkMian}.
+
+Section~\ref{s.setting} fixes the notation, relates the parameters, and transfers the bounds of~\cite{ALstrong} to the flow. Section~\ref{s.junction} proves the junction estimate, and Sections~\ref{s.stationary}--\ref{s.polymer} prove the theorems.
+
+\subsection{The use of artificial intelligence}
+
+The proofs were developed, and the paper was written, by AI agents, building on the work of Armstrong and Loher~\cite{ALweak}. The theorems, with the propositions and lemmas on which they rest, have been proved in the Lean~4 proof assistant. Assertions which need the uniqueness of the flow have the theorem of Tsai~\cite[Theorem~1.3]{Tsai24} as a hypothesis there. The formal proofs, and a guide to this paper and its two companions, are available at
+\begin{center}
+\url{https://github.com/amelieloher/euclidean-field-theories/tree/main/kpz-2d}\,.
+\end{center}

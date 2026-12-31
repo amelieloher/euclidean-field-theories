@@ -1,0 +1,397 @@
+\section{Large plaquettes}
+\label{s.large}
+
+This section treats the fields with large plaquettes. There $H_m-S_m$ need not be constant, and the expansion of Section~\ref{s.strategy} gives no bound for the coarse-grained matrix $\cgm_m=\Hess H_m$. In its place we prove the tail bound~\eqref{e.tail} for one plaquette, the bounds of Lemma~\ref{l.pointwise} for the derivatives of~$H_m$ at every field, and the bound~\eqref{e.smoothenergy} for the derivatives of $H_m-S_m$ in~$L^D(\mu_m)$, which completes the proof of Proposition~\ref{p.large}. The one-sided bound~\eqref{e.cgmupper} for the coarse-grained matrix is the input of the gradient argument for~\eqref{e.smoothenergy}, where it gives the lower bound for the second derivative of $S_m-H_m$ along the moves of the links. Finally we prove Lemma~\ref{l.smallball}, a lower bound for the probability that the field is, in some gauge, close to a prescribed one in a cube.
+
+Besides the axioms and Definition~\ref{d.admissible} we use the reflection positivity of Wilson's law and the chessboard estimate. The constants $c>0$ and~$C$ depend only on~$N$ unless a further dependence is written, and their values may change from one occurrence to the next.
+
+We write $\Lambda_m$ for the torus of~$U_m$. Its side is $L/\ell_m$, and distances on it are measured in its own lattice unit. For neighbouring points $x$ and~$x'$ we write $U(x\to x')$ for the value of a field~$U$ on the link from $x$ to~$x'$. Thus $U(x'\to x)=U(x\to x')^{-1}$, and we let $U(x\to x)=1$. A gauge transformation~$g$ acts by $(gU)(x\to x')=g(x)\,U(x\to x')\,g(x')^{-1}$.
+
+A \emph{symmetry} of a torus is a composition of translations, reflections $x_i\mapsto k-x_i$ with $k\in\Z$, and permutations of the coordinates. For a symmetry~$\Theta$ let $U^\Theta$ be the field with $U^\Theta(x\to x')=U(\Theta x\to\Theta x')$. The holonomy of $U^\Theta$ around a plaquette~$p$ is conjugate to the holonomy of~$U$ around~$\Theta p$ or to its inverse. Since the Hilbert--Schmidt norm is invariant under multiplication by unitary matrices,
+\begin{equation*}
+|VV'|\le|V|+|V'|\,,\qquad|gVg^{-1}|=|V^{-1}|=|V|\,,\qquad V,V',g\in\SU\,.
+\end{equation*}
+Hence $(V,V')\mapsto|VV'^{-1}|$ is a metric on~$\SU$ which is invariant under left and right multiplication, and $|U^\Theta(p)|=|U(\Theta p)|$. If $U'_e=V_eU_e$ for every link~$e$, then $U'(p)$ is the product of $U(p)$ with conjugates of the elements $V_e^{\pm1}$, $e\in p$, and therefore $|U'(p)|\le|U(p)|+\sum_{e\in p}|V_e|$.
+
+\emph{Three facts about $\SU$.} For $V$ near the identity, $\log V$ is the unique small element of the Lie algebra with $\exp(\log V)=V$. The first two facts follow by diagonalising~$V$. First, every $V\in\SU$ is $\exp(A_e)$ for an element~$A_e$ of the Lie algebra with $|A_e|\le C|V|$, and $|\log V|\le\pi|V|/2$ when $|V|\le c$.
+
+Second, $|\exp(A_e)|\le|A_e|$ for every element~$A_e$ of the Lie algebra, and $\log\exp(A_e)=A_e$ when $|A_e|\le c$.
+
+Third, Haar measure has a positive continuous density in exponential coordinates near the identity. Consequently, if $|A_e|\le c$ and $0<r\le c$, the image under~$\exp$ of the ball of radius~$r$ around~$A_e$ has Haar measure at least $cr^{N^2-1}$. The Haar measure of $\{V:|V|\le r\}$ is at least $cr^{N^2-1}$ for $0<r\le2$.
+
+\emph{Derivatives.} For fields $U$ and~$A$, where $A$ takes values in the Lie algebra, $\exp(A)U$ is the field with the links $\exp(A_e)U_e$. For a function~$G$ of the field, $\partial_AG(U)$ is the derivative of $s\mapsto G(\exp(sA)U)$ at $s=0$. As in Section~\ref{s.strategy}, $|A|$ is the largest norm of a component of~$A$, and we let $\|A\|^2=\sum_e|A_e|^2$.
+
+A \emph{unit field at the link~$e$} is a field~$A$ which vanishes outside~$e$ and satisfies $|A|\le1$. A derivative of~$G$ of order~$j$ with respect to the links $e_1,\ldots,e_j$ is $\partial_{A_1}\cdots\partial_{A_j}G$, with unit fields~$A_i$ at~$e_i$. This is how we read~\eqref{e.smoothenergy}, and all bounds for such derivatives in this section are uniform in the~$A_i$.
+
+The gradient $\nabla G(U)$, denoted by $\partial G(U)$ in Section~\ref{s.hs}, is the field with $\partial_AG(U)=\sum_e\ip{\nabla G(U)_e}{A_e}$ for all~$A$, so that $|\nabla G(U)_e|$ is the largest value of $\partial_AG(U)$ for unit fields~$A$ at~$e$. If the links $e_1,\ldots,e_j$ are distinct, then $\exp(s_1A_1)\cdots\exp(s_jA_j)=\exp(s_1A_1+\cdots+s_jA_j)$, and $\partial_{A_1}\cdots\partial_{A_j}G(U)=D^jG(U)[A_1,\ldots,A_j]$, with $D^j$ as in part~(iii) of Definition~\ref{d.admissible}.
+
+In general, by the Baker--Campbell--Hausdorff formula, the product of the factors $\exp(s_iA_i)$ which act on one link is the exponential of a power series in the~$s_i$, whose terms of degree at least two are iterated commutators of the~$s_iA_i$. The formula of Fa\`a di Bruno therefore gives
+\begin{equation*}
+|\partial_{A_1}\cdots\partial_{A_j}G(U)|\le C(N,j)\max_{1\le i\le j}\,\sup\big|D^iG(U)[\tilde A_1,\ldots,\tilde A_i]\big|\,,
+\end{equation*}
+where the supremum is over the fields $\tilde A_l$ which vanish outside $\{e_1,\ldots,e_j\}$ and satisfy $|\tilde A_l|\le1$. As in Section~\ref{s.strategy}, $\|a_X\|_{C^j}$ in part~(i) of Definition~\ref{d.admissible} is the largest of the norms of~$D^ia_X$ with $0\le i\le j$, defined as in part~(iii).
+
+\subsection{The tail of one plaquette}
+\label{s.tail}
+
+The fields $U_1,\ldots,U_m$ are functions of $U_0$ and of the variables of the block averages. We first record which of these variables enter a given link, and how the fields behave under the symmetries of the tori.
+
+\begin{lemma}[Locality and symmetry]
+\label{l.realise}
+Let $U_m$ be defined, and let $U_j=\zeta^{(j)}Q(U_{j-1},\omega^{(j)})$ for $1\le j\le m$, where $U_0$ and the families $\zeta^{(j)}$ and $\omega^{(j)}$ of the block averages are independent.
+
+We attach each link of~$U_0$ to its initial point, and each variable $\zeta^{(j)}_e$ or $\omega^{(j)}_z$ to the point $\ell_jy$ of~$\Lambda_0$, where $y$ is the initial point of~$e$, the point~$z$, or the initial point of the link~$z$.
+
+\begin{enumerate}[label=(\roman*)]
+\item Let $j\le m$ and let $e$ be a link of~$\Lambda_j$ with initial point~$y$. Then $(U_j)_e$ is a function of the links and the variables which are attached to points within distance $(R_0+2)(\ell_1+\cdots+\ell_j)\le\nf32(R_0+2)\ell_j$ of~$\ell_jy$.
+
+\item Let $\Theta$ be a symmetry of~$\Lambda_0$ which maps $\ell_m\Z^4$ onto itself. It maps $\ell_j\Z^4$ onto itself for $j\le m$, and we use the same letter for the symmetry of~$\Lambda_j$ with $\Theta(\ell_jy)=\ell_j\Theta(y)$. For every field~$U$ on~$\Lambda_0$, the law of $U_m^\Theta$ given $U_0=U$ is the law of~$U_m$ given $U_0=U^\Theta$.
+
+Here the law of $U_m$ given $U_0=U$ is the law of the field obtained from~$U$ by $m$ block averages with the parameters $\beta_0,\ldots,\beta_{m-1}$.
+
+\item The law~$\mu_m$ and the energy~$H_m$ are invariant under $V\mapsto V^\Theta$ for every symmetry~$\Theta$ of~$\Lambda_m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Axiom~\ref{a.average}(i), one step ending at scale~$\ell_{j+1}$ uses links and variables within distance $(R_0+2)\ell_{j+1}$ of~$\ell_{j+1}y$, in the original lattice units. By induction the radii add up to at most $(R_0+2)\sum_{i\le j+1}\ell_i$, and this sum is at most $\nf32\ell_{j+1}$, since $b\ge3$.
+
+(ii) A symmetry which maps $\ell_m\Z^4$ onto itself has the form $x\mapsto Px+a$ with a signed permutation matrix~$P$ and $a\in\ell_m\Z^4$, so it maps $\ell_j\Z^4$ onto itself for $j\le m$. We first consider one block average. Let $V$ be a field on~$\Lambda_j$, and let $\zeta$ and~$\omega$ be the variables of a block average with parameter~$\gamma$. By part~(ii) of Axiom~\ref{a.average}, the field $Q(V^\Theta,\omega)$ has the law of $Q(V,\omega)^\Theta$.
+
+Let $e$ be the link from~$y$ to~$y'$ in~$\Lambda_{j+1}$, and let $f$ be the link with the endpoints $\Theta y$ and~$\Theta y'$, oriented in the positive direction. The value of $(\zeta Q)^\Theta$ on~$e$ is $\zeta_fQ_f$ if $\Theta y$ is the initial point of~$f$, and otherwise it is
+\begin{equation*}
+Q_f^{-1}\zeta_f^{-1}=\big(Q_f^{-1}\zeta_f^{-1}Q_f\big)\,Q_f^{-1}\,.
+\end{equation*}
+Given~$Q$, the elements $Q_f^{-1}\zeta_f^{-1}Q_f$ are independent and have the same law as~$\zeta_f$, because the density $\exp(-\gamma\rho)$ and the Haar measure are invariant under inversion and conjugation. Hence $(\zeta Q(V,\omega))^\Theta$ has the law of $\zeta\,Q(V,\omega)^\Theta$, and therefore the law of $\zeta\,Q(V^\Theta,\omega)$. That is, the block average of~$V^\Theta$ has the law of the image under~$\Theta$ of the block average of~$V$.
+
+Iterating this identity for the conditional laws of the successive fields proves~(ii).
+
+(iii) The law of~$U_0$ is invariant under $U\mapsto U^\Theta$ for every symmetry of~$\Lambda_0$, because $\rho$ is invariant under conjugation and inversion and the Haar measure is invariant under inversion. Every symmetry of~$\Lambda_m$ arises from a symmetry of~$\Lambda_0$ as in~(ii), so by~(ii) the law~$\mu_m$ is invariant under all symmetries of~$\Lambda_m$. The map $V\mapsto V^\Theta$ preserves the product of the Haar measures. So $V\mapsto e^{-H_m(V^\Theta)}$ is a continuous density of~$\mu_m$, and it coincides with $e^{-H_m}$, because two continuous densities which agree almost everywhere agree everywhere.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{e.tail}]
+Let $U_m$ be defined, and write $\alpha=\beta_m$ and $\tau=\tau_m$. We first bound an exponential moment of all plaquettes, and then pass to one plaquette with the chessboard estimate for Wilson's law. The last step treats the case in which few block averages remain.
+
+\emph{Step 1.} Let $c$ be the constant in~\eqref{e.largetwo}. We show that
+\begin{equation}
+\label{e.moment}
+\log\E_m\bigg[\exp\Big(\frac c2\,\alpha\sum_p\min\big\{|U_m(p)|^2,\tau|U_m(p)|\big\}\Big)\bigg]\le C\,|\Lambda_m|\log\alpha\,.
+\end{equation}
+The expectation is a quotient of two integrals with respect to the product $\dd U$ of the Haar measures. In the numerator the integrand is $\exp(\nf c2\,\alpha\sum_p\min\{\ldots\}-H_m(U)+H_m(1))$, and by~\eqref{e.largetwo} it is at most $\exp(\alpha^{-c}|\Lambda_m|)\le e^{|\Lambda_m|}$. The denominator is the integral of $\exp(-H_m(U)+H_m(1))$. Consider the fields with $|U_e|\le\alpha^{-\nf12}$ for every link. By the first fact, $U=\exp(A)$ for a field~$A$ with $|A|\le C\alpha^{-\nf12}$, so that $\|A\|^2\le C|\Lambda_m|\alpha^{-1}$. Let $m\ge1$. The second derivative of $s\mapsto H_m(\exp(sA))$ is the coarse-grained matrix $\cgm_m(\exp(sA))(A,A)$, by~\eqref{e.exactstep}, and so by~\eqref{e.cgmupper} and~\eqref{e.rough}
+\begin{equation*}
+\frac{\dd^2}{\dd s^2}\,H_m(\exp(sA))\le\beta_{m-1}\|A\|^2\le C|\Lambda_m|\,.
+\end{equation*}
+The first derivative at $s=0$ vanishes, because no nonzero element of the Lie algebra is invariant under conjugation. Hence $H_m(U)-H_m(1)\le C|\Lambda_m|$. For $m=0$ the same bound follows from~\eqref{e.wilson}, since $|U(p)|\le4\alpha^{-\nf12}$ for every plaquette and $\rho(V)\le C|V|^2$.
+
+The integrand of the denominator is therefore at least $e^{-C|\Lambda_m|}$ on a set whose Haar measure is at least $(c\alpha^{-(N^2-1)/2})^{4|\Lambda_m|}$, by the third fact, and~\eqref{e.moment} follows. The factor $\log\alpha$ is the logarithm of the inverse Haar measure of the nearly flat fields.
+
+\emph{Step 2.} Let $n_0$ be the least integer with $b^{n_0}\ge4R_0+13$. It depends only on~$N$. In this step and the next we assume that $n-m\ge n_0$. Then $L/\ell_{m+n_0}$ is a multiple of $L_0b^{n-m-n_0}$, hence of~$4$, and in particular it is even. The torus~$\Lambda_0$ is the union of the blocks $\ell_{m+n_0}x+\{0,\ldots,\ell_{m+n_0}\}^4$, where $x$ runs over the points of the torus of side $L/\ell_{m+n_0}$.
+
+For such~$x$, with coordinates $x_i\in\{0,\ldots,L/\ell_{m+n_0}-1\}$, let $\Theta_x$ be the symmetry of~$\Lambda_0$ whose coordinates are
+\begin{equation*}
+z_i\mapsto z_i+x_i\ell_{m+n_0}\quad\text{if $x_i$ is even,}\qquad z_i\mapsto(x_i+1)\ell_{m+n_0}-z_i\quad\text{if $x_i$ is odd.}
+\end{equation*}
+It maps the block of~$0$ onto the block of~$x$, and it maps $\ell_m\Z^4$ onto itself.
+
+By Lemma~\ref{l.realise}(iii) the law of $|U_m(p)|$ is the same for all plaquettes~$p$ with the same two directions. So we may assume that all coordinates of the base point of~$p$ are equal to $\nf12(b^{n_0}-1)$. In the units of~$\Lambda_0$, the vertices of~$p$ then lie within distance~$\ell_m$ of the centre of the block of~$0$, and the centre has distance $\nf12(b^{n_0}-1)\ell_m\ge(2R_0+6)\ell_m$ from the faces of the block. Let
+\begin{equation*}
+F(U)=\E\Big[\exp\Big(\frac c2\,\alpha\min\big\{|U_m(p)|^2,\tau|U_m(p)|\big\}\Big)\,\Big|\,U_0=U\Big]\,.
+\end{equation*}
+By Lemma~\ref{l.realise}(i), the variable $U_m(p)$ is a function of the links of~$U_0$ and of the variables of the block averages which are attached to points within distance $(2R_0+4)\ell_m$ of the centre of the block. In particular $F$ depends only on links of~$U_0$ whose endpoints have distance at least~$\ell_m$ from the faces of the block of~$0$.
+
+Let $x$ be a point of the torus of side $L/\ell_{m+n_0}$. By Lemma~\ref{l.realise}(ii) with $\Theta=\Theta_x$,
+\begin{equation*}
+F(U^{\Theta_x})=\E\Big[\exp\Big(\frac c2\,\alpha\min\big\{|U_m(\Theta_xp)|^2,\tau|U_m(\Theta_xp)|\big\}\Big)\,\Big|\,U_0=U\Big]\,,
+\end{equation*}
+and $U_m(\Theta_xp)$ is a function of~$U_0$ and of the variables attached to points within distance $(2R_0+4)\ell_m$ of the centre of the block of~$x$. For distinct~$x$ these sets of variables are disjoint. Since the variables of the block averages are independent of each other and of~$U_0$, the variables $U_m(\Theta_xp)$ are independent given~$U_0$. The plaquettes $\Theta_xp$ are distinct, and every factor below is at least one. Hence~\eqref{e.moment} gives
+\begin{equation}
+\label{e.blocks}
+\E_0\Big[\prod_xF(U^{\Theta_x})\Big]=\E\bigg[\prod_x\exp\Big(\frac c2\,\alpha\min\big\{|U_m(\Theta_xp)|^2,\tau|U_m(\Theta_xp)|\big\}\Big)\bigg]\le\alpha^{C|\Lambda_m|}\,.
+\end{equation}
+
+\emph{Step 3.} Wilson's law on a torus of even side $L\ge4$ is reflection positive with respect to the reflection~$\Theta$ in the two planes $\{z_i=k\}$ and $\{z_i=k+L/2\}$, for every~$i$ and every $k\in\Z$; see~\cite{osterwalder-seiler,luscher77}. That is, $\E_0[F'(U)F'(U^\Theta)]\ge0$ for every bounded measurable function~$F'$ of the links in one of the two closed halves of the torus bounded by these planes. Indeed, given the links in the two planes, the links of the two halves which do not lie in the planes are independent, and $\Theta$ exchanges their conditional laws, because $\rho$ is invariant under conjugation and inversion.
+
+The chessboard estimate of Fr\"ohlich, Israel, Lieb and Simon~\cite{fils}, in the form of~\cite[Theorem~5.8]{biskup2009}, applies to a law which is reflection positive with respect to the reflections in all planes $\{z_i=k\ell_{m+n_0}\}$, on a torus whose side is an even multiple of~$\ell_{m+n_0}$. Its blocks are the blocks of Step~2, and the copies of a function of the links of the block of~$0$ are obtained by the symmetries~$\Theta_x$, which are compositions of these reflections. For the bounded nonnegative function~$F$ it gives
+\begin{equation*}
+\E_0[F]\le\Big(\E_0\Big[\prod_xF(U^{\Theta_x})\Big]\Big)^{(\ell_{m+n_0}/L)^4}\,.
+\end{equation*}
+Since $|\Lambda_m|=(L/\ell_m)^4$, the bound~\eqref{e.blocks} yields
+\begin{equation*}
+\E_m\Big[\exp\Big(\frac c2\,\alpha\min\big\{|U_m(p)|^2,\tau|U_m(p)|\big\}\Big)\Big]=\E_0[F]\le\alpha^{Cb^{4n_0}}\,.
+\end{equation*}
+The function $s\mapsto\min\{s^2,\tau s\}$ is increasing, and Markov's inequality gives~\eqref{e.tail} with the constants $Cb^{4n_0}$ and~$c/2$.
+
+\emph{Step 4.} It remains to consider $n-m<n_0$. Then $\beta_m<2\beta_*+2(n_0+1)\kappa\log b$ by~\eqref{e.side}, which is a constant depending only on~$N$. Then $\tau_m\le C$ by Definition~\ref{d.admissible}, and $\beta_m\min\{t^2,\tau_mt\}\le C$ for $t\le2$. For $t>2$ the probability in~\eqref{e.tail} vanishes, since $|V|\le2$ for every $V\in\SU$. Since $\beta_m\ge3$, the right side of~\eqref{e.tail} is at least one for $t\le2$ if its constant~$C$ is large.
+\end{proof}
+
+\subsection{The derivatives of the energy}
+\label{s.compare}
+
+We first estimate the gradient of the difference of the two energies in mean square. Integration by parts then gives the higher derivatives in~\eqref{e.smoothenergy}.
+
+For $m\ge1$ we write $\alpha=\beta_m$, $\gamma=\beta_{m-1}$, $\tau=\tau_m$, $H=H_m$, $S=S_m$ and $\mu=\mu_m$, and we let
+\begin{equation*}
+\Upsilon(U)=S(U)-S(1)-H(U)+H(1)\,.
+\end{equation*}
+For $t>0$ let $\mathcal N_t(U)$ be the number of plaquettes~$p$ with $|U(p)|>t$. By~\eqref{e.rough}, $\alpha<\gamma\le\alpha+2\kappa\log b\le C\alpha$. The next three lemmas bound~$\Upsilon$ and its derivatives at every field, compare the torus with cubes glued together by reflections, and show that the mean of~$\Upsilon$ is small.
+
+\begin{lemma}[Bounds at every field]
+\label{l.pointwise}
+Let $m\ge1$. The function~$\Upsilon$ has six continuous derivatives. For all fields $U$ and~$A$, all $s\in\R$, all $1\le k\le6$ and all unit fields $A_1,\ldots,A_k$ at links,
+\begin{gather*}
+\Upsilon(U)\le C\alpha^2\,\mathcal N_\tau(U)\,,\qquad\frac{\dd^2}{\dd s^2}\,\Upsilon(\exp(sA)U)\ge-C\alpha\|A\|^2\,,\\
+|\partial_{A_1}\cdots\partial_{A_k}H(U)|+|\partial_{A_1}\cdots\partial_{A_k}\Upsilon(U)|\le C(N,k)\,\alpha^k\,.
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+The first inequality follows from part~(iv) of Definition~\ref{d.admissible} and~\eqref{e.largeone}. We bound the derivatives of $S$ and~$H$ separately.
+
+\emph{Step 1.} The function $S(U)-S(1)$ is the sum of the functions $\alpha(a_X(\theta_xU)-a_X(\theta_x1))$, over $x\in\Lambda_m$ and~$X$, and of the functions~$E_X$. We call them the \emph{terms}~$F$ of~$S$.
+
+Each term vanishes at the flat field and depends only on the links in a set~$X_F$. For the terms of~$W$ this set is the image of $x+X$ in~$\Lambda_m$, which has at most $|X|$ links and diameter at most~$d(X)$. We show that for every link~$e$ and every $j\le6$
+\begin{equation}
+\label{e.rows}
+\sum_{F:\,e\in X_F}\big(1+\mathrm{diam}X_F\big)^9\big(\|DF\|_\infty+\|D^2F\|_\infty\big)\le C\alpha\,,\qquad\sum_{F:\,e\in X_F}\|D^jF\|_\infty\le C\alpha^2\,,
+\end{equation}
+with the norms of part~(iii) of Definition~\ref{d.admissible}.
+
+A field on~$\Lambda_m$ whose components have norm at most one is a periodic field on~$\Z^4$ with the same property, so the derivatives of the terms of~$W$ have norms at most $\alpha\|a_X\|_{C^6}$. For a link~$e$ there are at most $|X|$ points~$x$ with $e$ in the image of $x+X$, and $|X|\le4(2d(X)+1)^4$. The contribution of~$W$ to both sums in~\eqref{e.rows} is therefore at most
+\begin{equation*}
+C\alpha\sum_X\big(1+d(X)\big)^{13}\|a_X\|_{C^6}\le C\alpha\sum_Xe^{c\,d(X)}\|a_X\|_{C^6}\le C\alpha\,.
+\end{equation*}
+We have $(1+\mathrm{diam}X)^9\le C(\log\alpha)^{18}\exp(c\,\mathrm{diam}(X)/(\log\alpha)^2)$ and $\tau^{-2}\le C\alpha$. By part~(iii) of Definition~\ref{d.admissible}, the contribution of~$E$ to the first sum is at most $C(\log\alpha)^{18}(\tau^{-1}+\tau^{-2})\alpha^{-1-c}\le C$, and its contribution to the second is at most $\tau^{-j}\alpha^{-1-c}\le C\alpha^2$. This proves~\eqref{e.rows}.
+
+A derivative $\partial_{A_1}\cdots\partial_{A_k}F$ vanishes unless the link of~$A_1$ lies in~$X_F$. The bound for iterated derivatives and~\eqref{e.rows} therefore give $|\partial_{A_1}S|\le C\alpha$ and $|\partial_{A_1}\cdots\partial_{A_k}S|\le C(N,k)\alpha^2$. For a field~$A$, the second derivative of $s\mapsto F(\exp(sA)U)$ is $D^2F(\exp(sA)U)[A,A]$. By the Cauchy--Schwarz inequality its absolute value is at most $\|D^2F\|_\infty|X_F|\sum_{e\in X_F}|A_e|^2$. We sum over~$F$ and use $|X_F|\le C(1+\mathrm{diam}X_F)^4$ and~\eqref{e.rows}:
+\begin{equation*}
+\Big|\frac{\dd^2}{\dd s^2}\,S(\exp(sA)U)\Big|\le\sum_e|A_e|^2\sum_{F:\,e\in X_F}|X_F|\,\|D^2F\|_\infty\le C\alpha\|A\|^2\,.
+\end{equation*}
+
+\emph{Step 2.} Let $Q_e=Q_e(U_{m-1},\omega^{(m)})$. By~\eqref{e.outputdensity}, with $m-1$ in place of~$m$, and the definition of~$\Xi$ before it, up to a factor which does not depend on the field~$V$,
+\begin{equation*}
+e^{-H(V)}=\E\big[e^{-\gamma\varrho_V}\big]\,,\qquad\varrho_V=\sum_e\rho\big(V_eQ_e^{-1}\big)\,,
+\end{equation*}
+where the expectation is over $U_{m-1}$ and~$\omega^{(m)}$. We differentiate under the expectation. By the formula of Fa\`a di Bruno for the logarithm, $\partial_{A_1}\cdots\partial_{A_k}H(V)$ is a sum of at most $C(k)$ products, up to sign, of quotients $\E[\partial_Ie^{-\gamma\varrho_V}]/\E[e^{-\gamma\varrho_V}]$. Here $\partial_I$ is the product of the~$\partial_{A_i}$ with $i\in I$, the sets~$I$ are nonempty, and their sizes add up to~$k$.
+
+Only the links of the~$A_i$ contribute to the derivatives of~$\varrho_V$, and $\rho$ is smooth on a compact group, so $|\partial_Ie^{-\gamma\varrho_V}|\le C(N,k)\gamma^{|I|}e^{-\gamma\varrho_V}$. Hence $H$ is smooth and $|\partial_{A_1}\cdots\partial_{A_k}H|\le C(N,k)\alpha^k$. The~$E_X$ have six continuous derivatives, and so has~$\Upsilon$.
+
+For a field~$A$, the second derivative of $s\mapsto H(\exp(sA)V)$ is the coarse-grained matrix $\cgm_m(\exp(sA)V)(A,A)$, by~\eqref{e.exactstep}. By~\eqref{e.cgmupper} it is at most $\gamma\|A\|^2\le C\alpha\|A\|^2$. Together with the bound of Step~1 for the second derivative of~$S$, this gives the lower bound for the second derivative of~$\Upsilon$, and the lemma follows.
+\end{proof}
+
+Let $R\ge2$ be an integer with $R^2\le L/\ell_m$. On each coordinate axis of~$\Lambda_m$, identified with $\{0,\ldots,L/\ell_m-1\}$, we take the $2\lfloor L/(2R\ell_m)\rfloor$ consecutive intervals of $R$ points which begin at~$0$; fewer than $2R$ points remain.
+
+A \emph{cube} is a product of four such intervals. Let $\mathcal Y$ be the set of cubes and $Y_0=\{0,\ldots,R-1\}^4$. For every cube~$Y$ there is a symmetry~$\Theta_Y$ of~$\Lambda_m$ which maps $Y_0$ onto~$Y$, and whose coordinates are translations by multiples of~$2R$ or reflections. A link is internal to a cube~$Y$ if both of its endpoints lie in~$Y$, and it is external if it is internal to no cube.
+
+For a field~$V$ on the internal links of~$Y_0$, or on~$\Lambda_m$, let $S_{Y_0}(V)=S(\bar V)-S(1)$, where $\bar V$ equals~$V$ on the internal links of~$Y_0$ and~$1$ on the other links. Let $\mathcal G_0$ be the set of fields~$V$ on the internal links of~$Y_0$ with $|V(p)|\le\tau/8$ for every plaquette~$p$ whose vertices lie in~$Y_0$, and let
+\begin{equation*}
+\mathcal Z_0=\int_{\mathcal G_0}e^{-S_{Y_0}(V)}\dd V\,,\qquad\mathcal Z=\int e^{-H(U)+H(1)}\dd U\,.
+\end{equation*}
+
+\begin{lemma}[Comparison with cubes]
+\label{l.cubes}
+Let $m\ge1$, and let $R\ge2$ be an integer with $R^2\le L/\ell_m$. For every field~$U$ on~$\Lambda_m$
+\begin{gather}
+\label{e.additive}
+\Big|S(U)-S(1)-\sum_{Y\in\mathcal Y}S_{Y_0}(U^{\Theta_Y})\Big|\le C\alpha\,\frac{|\Lambda_m|}R\,,\\
+\label{e.glue}
+\log\mathcal Z\ge|\mathcal Y|\log\mathcal Z_0-C\alpha\,\frac{|\Lambda_m|}R\,.
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+We sort the terms of~$S$ according to their position relative to the cubes, and we bound~$\mathcal Z$ below by the integral over fields close to the images under the~$\Theta_Y$ of one field on~$Y_0$.
+
+\emph{Step 1.} The cubes are disjoint, so $|\mathcal Y|R^4\le|\Lambda_m|$. An external link either has an endpoint with a coordinate among the remaining points, or it joins two adjacent intervals in one coordinate. There are at most $8R(L/\ell_m)^3$ such endpoints, each on eight links, and at most $4|\Lambda_m|/R$ links of the second kind. Since $R^2\le L/\ell_m$, the number of external links is at most $68|\Lambda_m|/R$.
+
+Let $U_{[Y]}$ be the field which equals~$U$ on the internal links of~$Y$ and~$1$ on the other links. Since $S$ is invariant under the symmetries of the torus, $S_{Y_0}(U^{\Theta_Y})=S(U_{[Y]})-S(1)$. The left side of~\eqref{e.additive} is therefore the absolute value of the sum of $F(U)-\sum_YF(U_{[Y]})$ over the terms~$F$ of~$S$ in the proof of Lemma~\ref{l.pointwise}.
+
+If $X_F$ consists of internal links of one cube~$Y$, then $F(U_{[Y]})=F(U)$, and $F(U_{[Y']})=F(1)=0$ for $Y'\ne Y$, so the contribution of~$F$ vanishes. Otherwise $F(U_{[Y]})\ne0$ for at most $|X_F|$ cubes. By the first fact $|F(V)|\le C\|DF\|_\infty$ for every field~$V$, so the contribution of~$F$ is at most $C(1+|X_F|)\|DF\|_\infty$.
+
+In this case $X_F$ contains a link within distance $C(1+\mathrm{diam}X_F)$ of an external link. Indeed, either $X_F$ contains an external link, or it contains links internal to two different cubes. A shortest path from one to the other leaves the first cube through a link with one endpoint inside and one outside, and such a link is external.
+
+Let $f$ be an external link. If $e\in X_F$ has distance at most $C(1+\mathrm{diam}X_F)$ from~$f$, then $1\le C(1+\mathrm{diam}X_F)^5(1+\mathrm{dist}(e,f))^{-5}$. With $|X_F|\le C(1+\mathrm{diam}X_F)^4$ and~\eqref{e.rows}, the contributions of the terms~$F$ with such a link~$e$ add up to at most
+\begin{equation*}
+C\sum_e\big(1+\mathrm{dist}(e,f)\big)^{-5}\sum_{F:\,e\in X_F}\big(1+\mathrm{diam}X_F\big)^9\|DF\|_\infty\le C\alpha\,.
+\end{equation*}
+We sum over the at most $68|\Lambda_m|/R$ external links~$f$ and obtain~\eqref{e.additive}.
+
+\emph{Step 2.} A point of a cube~$Y$ is a boundary point of~$Y$ if one of its neighbours does not lie in~$Y$, and a face link of~$Y$ is an internal link whose endpoints are both boundary points of~$Y$. Let $\Pi$ be the map of~$\Lambda_m$ onto~$Y_0$ whose coordinates are $z\mapsto\min\{z',2R-1-z'\}$ at the points of the intervals, where $z'\in\{0,\ldots,2R-1\}$ is the remainder of~$z$ modulo~$2R$, and $z\mapsto0$ at the other points.
+
+The map~$\Pi$ agrees with $\Theta_Y^{-1}$ on each cube~$Y$, and it maps neighbouring points to neighbouring or equal points. For a field~$V$ on the internal links of~$Y_0$, the field $V^\Pi$ with $V^\Pi(x\to x')=V(\Pi x\to\Pi x')$ is therefore defined on~$\Lambda_m$.
+
+If $\Pi$ maps the vertices of a plaquette~$p$ onto those of a plaquette, then $|V^\Pi(p)|=|V(\Pi p)|$. Otherwise $\Pi$ maps at least one of the two directions of~$p$ to a point. Then the holonomy of~$V^\Pi$ around~$p$ is~$1$ or conjugate to $V(a\to a')V(a'\to a)=1$ for two neighbouring points~$a$ and~$a'$, and $|V^\Pi(p)|=0$.
+
+The third fact, applied to a maximal set of points of~$\SU$ with mutual distances larger than $\tau/200$, gives a partition of~$\SU$ into at most $C\tau^{-(N^2-1)}$ Borel cells of diameter at most $\tau/100$. The cube~$Y_0$ has at most $32R^3$ face links. We sort the fields $V\in\mathcal G_0$ into classes according to the cells which contain their face links. There are at most $(C\tau^{-(N^2-1)})^{32R^3}\le\exp(CR^3\log\alpha)$ classes. Hence there is a class~$\mathcal C$ with
+\begin{equation*}
+\int_{\mathcal C}e^{-S_{Y_0}(V)}\dd V\ge\exp\big(-CR^3\log\alpha\big)\,\mathcal Z_0\,,
+\end{equation*}
+and we fix a field $V^0\in\mathcal C$. Let $\mathcal G$ be the set of fields~$U$ on~$\Lambda_m$ such that the restriction of~$U^{\Theta_Y}$ to the internal links of~$Y_0$ lies in~$\mathcal C$ for every cube~$Y$, and $|U_e\,((V^0)^\Pi_e)^{-1}|\le\tau/100$ for every external link~$e$.
+
+Let $U\in\mathcal G$ and let $p$ be a plaquette. If all vertices of~$p$ lie in a cube~$Y$, then $|U(p)|=|U^{\Theta_Y}(\Theta_Y^{-1}p)|\le\tau/8$. Otherwise each link of~$p$ is external or a face link of some cube, because a link of~$p$ which is internal to~$Y$ and has an endpoint which is not a boundary point of~$Y$ forces all vertices of~$p$ into~$Y$.
+
+On the face links of~$Y$ the field $(V^0)^\Pi$ equals $(V^0)^{\Theta_Y^{-1}}$, so in both cases the link of~$U$ has distance at most $\tau/100$ from that of~$(V^0)^\Pi$. Hence $|U(p)|\le|(V^0)^\Pi(p)|+4\tau/100\le\tau/8+\tau/25<\tau$.
+
+So every field in~$\mathcal G$ has $|U(p)|\le\tau$ for all~$p$, and on~$\mathcal G$ part~(iv) of Definition~\ref{d.admissible} and~\eqref{e.additive} give
+\begin{equation*}
+H(U)-H(1)=S(U)-S(1)\le\sum_{Y\in\mathcal Y}S_{Y_0}(U^{\Theta_Y})+C\alpha\,\frac{|\Lambda_m|}R\,.
+\end{equation*}
+The set~$\mathcal G$ is defined by conditions on disjoint sets of links, the function $S_{Y_0}(U^{\Theta_Y})$ depends only on the internal links of~$Y$, and $U\mapsto U^{\Theta_Y}$ preserves the Haar measure. The integral of $e^{-H(U)+H(1)}$ over~$\mathcal G$ is therefore at least $e^{-C\alpha|\Lambda_m|/R}$ times the product of the integrals over~$\mathcal C$ for the cubes and of the Haar measures of the balls of radius $\tau/100$ for the external links. By the third fact each such ball has Haar measure at least $\exp(-C\log\alpha)$. Since $|\mathcal Y|R^3\le|\Lambda_m|/R$ and $\log\alpha\le\alpha$, this proves~\eqref{e.glue}.
+\end{proof}
+
+\begin{lemma}[The mean of the difference]
+\label{l.mean}
+For every $D\ge1$ there is $\alpha_0(N,D)$ such that, if $m\ge1$ and $\beta_m\ge\alpha_0(N,D)$,
+\begin{equation}
+\label{e.mean}
+\big|\E_\mu[\Upsilon]\big|+\alpha^2\,\E_\mu\big[\mathcal N_{\tau/2}\big]\le|\Lambda_m|\exp\big(-(\log\alpha)^{D+3}\big)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+There are $6|\Lambda_m|$ plaquettes. By Lemma~\ref{l.pointwise} and~\eqref{e.tail},
+\begin{equation*}
+\E_\mu[\Upsilon]+\alpha^2\,\E_\mu\big[\mathcal N_{\tau/2}\big]\le C\alpha^2\,\E_\mu\big[\mathcal N_{\tau/2}\big]\le C|\Lambda_m|\,\alpha^C\exp\big(-c\alpha\tau^2\big)\,.
+\end{equation*}
+For the lower bound let $R\ge2$ be an integer with $R^2\le L/\ell_m$, which we choose at the end of the proof. Let $\mathrm{Ent}(\nu)$ be the relative entropy of a probability measure~$\nu$ on fields with respect to the product of the Haar measures. For every measurable function~$G$ which is bounded below,
+\begin{equation*}
+\E_\nu[G]+\mathrm{Ent}(\nu)\ge-\log\int e^{-G}\dd U\,,
+\end{equation*}
+because the difference is the relative entropy of~$\nu$ with respect to the probability measure with density $e^{-G}/\int e^{-G}\dd U$. Equality holds for $\nu=\mu$ and $G=H-H(1)$, so that $\E_\mu[\Upsilon]=\E_\mu[S-S(1)]+\mathrm{Ent}(\mu)+\log\mathcal Z$.
+
+The function $S_{Y_0}$ depends on at most $4R^4$ links, so $|S_{Y_0}|\le C\alpha R^4$ by Lemma~\ref{l.pointwise} and the first fact. The set~$\mathcal G_0$ contains the fields with $|V_e|\le\tau/32$ for every link, whose Haar measure is at least $(c\tau^{N^2-1})^{4R^4}$ by the third fact, so $\mathcal Z_0\ge\exp(-C\alpha R^4)$. We fix a constant~$C$ with these two properties. Let $F_0=S_{Y_0}$ on~$\mathcal G_0$ and $F_0=S_{Y_0}+3C\alpha R^4$ on its complement. Then
+\begin{equation*}
+\int e^{-F_0(V)}\dd V\le\mathcal Z_0+e^{-2C\alpha R^4}\le\mathcal Z_0\big(1+e^{-C\alpha R^4}\big)\,.
+\end{equation*}
+
+We apply the inequality above with $\nu=\mu$ and $G(U)=\sum_YF_0(U^{\Theta_Y})$. The summands depend on disjoint sets of links, and $U\mapsto U^{\Theta_Y}$ preserves the Haar measure, so $\int e^{-G}\dd U$ is the $|\mathcal Y|$-th power of $\int e^{-F_0}\dd V$. By~\eqref{e.tail} with $t=\tau/8$, the probability that the restriction of~$U^{\Theta_Y}$ does not lie in~$\mathcal G_0$ is at most $6R^4\alpha^C\exp(-c\alpha\tau^2)$. With~\eqref{e.additive}, $\log(1+x)\le x$ and $|\mathcal Y|R^4\le|\Lambda_m|$ we obtain
+\begin{equation*}
+\E_\mu[S-S(1)]+\mathrm{Ent}(\mu)\ge-|\mathcal Y|\log\mathcal Z_0-C|\Lambda_m|\Big(\frac\alpha R+R^4\alpha^C\exp\big(-c\alpha\tau^2\big)\Big)\,.
+\end{equation*}
+By~\eqref{e.glue}, the same lower bound without the term $-|\mathcal Y|\log\mathcal Z_0$ holds for~$\E_\mu[\Upsilon]$.
+
+We let $R$ be the least integer with $R\ge\alpha^2\exp((\log\alpha)^{D+3})$. By Definition~\ref{d.admissible}, $\alpha\tau^2\ge c\exp(2(\log\log\alpha)^2)$, and $\exp(2(\log\log\alpha)^2)\ge(\log\alpha)^{2D+6}$ if $\log\log\alpha\ge D+3$. Hence $R^2\le L/\ell_m$ by~\eqref{e.side} if $\alpha$ is large, and the two bounds for~$\E_\mu[\Upsilon]$ give~\eqref{e.mean} if $\alpha\ge\alpha_0(N,D)$.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{e.smoothenergy}]
+Since $S_0$ is Wilson's energy, $H_0-S_0$ is constant, so let $m\ge1$ and $D\ge1$. By Lemma~\ref{l.pointwise} there is a constant~$C$ such that the second derivative of $s\mapsto\Upsilon(\exp(sA)U)$ is at least $-C\alpha\|A\|^2$ and $|\nabla\Upsilon(U)_e|\le C\alpha$, for all $U$, $A$ and~$e$.
+
+We fix this constant and let $\eta=\tau/(8C\alpha)$. For large~$\alpha$ we have $\tau\le1$ and $C\alpha\eta\le1$.
+
+For a field~$U$ let $A=\nabla\Upsilon(U)$ and $U'=\exp(\eta A)U$. The function $s\mapsto\Upsilon(\exp(sA)U)$ has the derivative $\|A\|^2$ at $s=0$. By Taylor's formula, $\Upsilon(U')-\Upsilon(U)\ge\eta\|A\|^2-\nf12C\alpha\eta^2\|A\|^2\ge\nf12\eta\|A\|^2$.
+
+By the second fact each link of~$U'$ has distance at most $\eta C\alpha=\tau/8$ from that of~$U$. So $|U'(p)|\le|U(p)|+\tau/2$ for every plaquette, and $\mathcal N_\tau(U')\le\mathcal N_{\tau/2}(U)$. With Lemma~\ref{l.pointwise} we obtain
+\begin{equation*}
+\frac\eta2\,\|\nabla\Upsilon(U)\|^2\le\Upsilon(U')-\Upsilon(U)\le C\alpha^2\,\mathcal N_{\tau/2}(U)-\Upsilon(U)\,.
+\end{equation*}
+By Definition~\ref{d.admissible} and Lemma~\ref{l.realise}(iii), $\Upsilon$ and~$\mu$ are invariant under the translations and permutations of the coordinates, which act transitively on the $4|\Lambda_m|$ positively oriented links. So $\E_\mu[|\nabla\Upsilon_e|^2]$ does not depend on~$e$, and~\eqref{e.mean} gives, for every link~$e$ and $\alpha\ge\alpha_0(N,D)$, with a larger $\alpha_0(N,D)$,
+\begin{equation*}
+\E_\mu\big[|\nabla\Upsilon_e|^2\big]\le\frac{C}{\eta}\exp\big(-(\log\alpha)^{D+3}\big)\le\exp\big(-(\log\alpha)^{D+2}\big)\,.
+\end{equation*}
+
+The higher derivatives follow by integration by parts. Let $2\le j\le5$, let $A_1,\ldots,A_j$ be unit fields at links, and let $u=\partial_{A_2}\cdots\partial_{A_j}\Upsilon$. The Haar measure of the link of~$A_1$ is invariant under left multiplication by $\exp(sA_1)$, so the integral of $\partial_{A_1}(u\,\partial_{A_1}u\,e^{-H})$ with respect to the product of the Haar measures vanishes. Hence, by the Cauchy--Schwarz inequality,
+\begin{equation*}
+\|\partial_{A_1}u\|_{L^2(\mu)}^2=\E_\mu\big[u\,\big(\partial_{A_1}u\,\partial_{A_1}H-\partial_{A_1}\partial_{A_1}u\big)\big]\le C\alpha^6\,\|u\|_{L^2(\mu)}\,.
+\end{equation*}
+Indeed, by Lemma~\ref{l.pointwise} the function in parentheses is at most $C\alpha^j\cdot C\alpha+C\alpha^{j+1}\le C\alpha^6$ at every field, also if some of the links coincide.
+
+For $1\le j\le5$ let $a_j$ be the largest value of $\|\partial_{A_1}\cdots\partial_{A_j}\Upsilon\|_{L^2(\mu)}$ for unit fields $A_1,\ldots,A_j$ at links. By the last two displays, $a_1\le\exp(-\nf12(\log\alpha)^{D+2})$ and $a_j\le(C\alpha^6a_{j-1})^{\nf12}$ for $2\le j\le5$. By induction on~$j$,
+\begin{equation*}
+a_j\le C\alpha^6\exp\big(-2^{-j}(\log\alpha)^{D+2}\big)\,,\qquad1\le j\le5\,,
+\end{equation*}
+and so $\|\partial_{A_1}\cdots\partial_{A_j}\Upsilon\|_{L^2(\mu)}\le C\alpha^6\exp(-(\log\alpha)^{D+2}/32)$ for $j\le5$. For $D\le2$ the norm in $L^D(\mu)$ is at most the norm in $L^2(\mu)$. For $D>2$ the bound $|\partial_{A_1}\cdots\partial_{A_j}\Upsilon|\le C\alpha^5$ of Lemma~\ref{l.pointwise} and H\"older's inequality give
+\begin{equation*}
+\|\partial_{A_1}\cdots\partial_{A_j}\Upsilon\|_{L^D(\mu)}\le\big(C\alpha^5\big)^{1-2/D}\,\|\partial_{A_1}\cdots\partial_{A_j}\Upsilon\|_{L^2(\mu)}^{2/D}\le C\alpha^6\exp\Big(-\frac{(\log\alpha)^{D+2}}{16D}\Big)\,.
+\end{equation*}
+In both cases the right side is at most $\exp(-(\log\alpha)^D)$ if $\alpha\ge\alpha_0(N,D)$, with a larger $\alpha_0(N,D)$. Since $\partial_{A_1}\cdots\partial_{A_j}(H_m-S_m)=-\partial_{A_1}\cdots\partial_{A_j}\Upsilon$, this is~\eqref{e.smoothenergy}. If $\alpha<\alpha_0(N,D)$, the derivative is at most $C\alpha_0(N,D)^5$ at every field, and~\eqref{e.smoothenergy} holds with $C(N,D)=C\alpha_0(N,D)^5\exp((\log\alpha_0(N,D))^D)$.
+\end{proof}
+
+In the proofs of Lemma~\ref{l.mean} and of~\eqref{e.smoothenergy} the constants of Definition~\ref{d.admissible} and of~\eqref{e.tail} depend only on~$N$; then the accuracy~$D$ is given, and after it the cube side~$R$ and the threshold $\alpha_0(N,D)$ are chosen. The bound holds for every~$D$ because, by~\eqref{e.tail}, a plaquette exceeds $\tau_m/8$ with probability at most $\beta_m^C\exp(-c\exp(2(\log\log\beta_m)^2))$, which is smaller than $\exp(-(\log\beta_m)^D)$ once $\beta_m$ is larger than a constant depending on~$D$.
+
+The derivatives in~\eqref{e.smoothenergy} are taken with respect to left multiplication. If $U_e=\exp(A_e)$ with $|A_e|\le1$, the derivative of $t\mapsto\exp(A_e+tA'_e)$ at $t=0$ is $A''_e\exp(A_e)$, where
+\begin{equation*}
+A''_e=\frac{e^{\mathrm{ad}A_e}-1}{\mathrm{ad}A_e}\,A'_e\,,
+\end{equation*}
+and this entire function of $\mathrm{ad}A_e$ is bounded with its derivatives for $|A_e|\le1$. So a derivative of order $j\le5$ with respect to the coordinates of the~$A_e$, at such a field, is a sum of at most $C(N,j)$ derivatives as in~\eqref{e.smoothenergy} of orders between one and~$j$, with coefficients bounded by~$C(N,j)$, and~\eqref{e.smoothenergy} holds for it with another constant~$C(N,D)$.
+
+\subsection{Prescribed fields}
+\label{s.prescribed}
+
+\begin{lemma}[A gauge on a cube]
+\label{l.cubegauge}
+Consider a four-dimensional torus whose side is a multiple of~$b$, and let $\tilde Y$ be a cube in it whose side~$d\ge1$ is less than half of that of the torus. Let $U$ be a field with $|U(p)|\le\eps$ for all plaquettes~$p$ with vertices in~$\tilde Y$.
+\begin{enumerate}[label=(\roman*)]
+\item There is a gauge transformation~$\tilde g$, which is a continuous function of~$U$, such that the field $\tilde U=\tilde gU$ satisfies $|\tilde U_f|\le3d\eps$ for every link~$f$ internal to~$\tilde Y$.
+
+\item There is~$C$, depending only on~$N$, with the following property. Suppose that $Cd\eps\le1$, and let $e$ be a link of the coarse torus from $y$ to~$y'$ such that $\tilde Y$ contains all points within distance $(R_0+2)b$ of~$by$. Then $Q_e(U,\omega)$ and $Q_e(\tilde U,\omega)$ do not depend on~$\omega$, and
+\begin{equation*}
+Q_e(\tilde U,\omega)=\tilde g(by)\,Q_e(U,\omega)\,\tilde g(by')^{-1}\,,\qquad|Q_e(\tilde U,\omega)|\le Cd\eps\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $z$ be the corner of~$\tilde Y$ with the smallest coordinates. The tree consists of the links internal to~$\tilde Y$ in direction~$1$ and, for $i=2,3,4$, of the links internal to~$\tilde Y$ in direction~$i$ whose initial points~$x$ satisfy $x_l=z_l$ for all $l<i$. It is a spanning tree of~$\tilde Y$.
+
+Hence there is a unique gauge transformation~$\tilde g$ which equals~$1$ outside~$\tilde Y$ and at~$z$ and for which the field $\tilde U=\tilde gU$ equals~$1$ on the links of the tree. It is a continuous function of~$U$.
+
+Let $(x,i)$ be a link internal to~$\tilde Y$ with $i\ge2$, and let $l<i$ be the smallest index with $x_l>z_l$, if there is one. The plaquette~$p$ with the corners $x-e_l$, $x$, $x+e_i$ and $x-e_l+e_i$ has two links in direction~$l$.
+
+The initial points of these two links agree with~$z$ in the coordinates before~$l$, so they belong to the tree and $\tilde U=1$ on them. Hence the holonomy of~$\tilde U$ around~$p$ is conjugate to $\tilde U_{(x,i)}\tilde U_{(x-e_l,i)}^{-1}$, and $|\tilde U_{(x,i)}|\le|\tilde U_{(x-e_l,i)}|+|\tilde U(p)|$.
+
+After $(x_1-z_1)+\cdots+(x_{i-1}-z_{i-1})$ such steps we reach a link of the tree. So $|\tilde U_{(x,i)}|$ is at most $3d$ times the largest value of $|\tilde U(p)|=|U(p)|$ for plaquettes with vertices in~$\tilde Y$.
+
+(ii) The plaquettes in the assumption of part~(iii) of Axiom~\ref{a.average} have their vertices in~$\tilde Y$. If $C$ is large, they satisfy $|U(p)|=|\tilde U(p)|\le\delta_0$. By this part of the axiom, neither $Q_e(U,\omega)$ nor $Q_e(\tilde U,\omega)$ depends on~$\omega$. By part~(ii) of Axiom~\ref{a.average}, the law of $Q_e(\tilde U,\omega)$ is the law of $\tilde g(by)Q_e(U,\omega)\tilde g(by')^{-1}$. Both are constants, so they are equal.
+
+Let $A_f=\log\tilde U_f$ for the links~$f$ internal to~$\tilde Y$; then $|A_f|\le5d\eps$ by the first fact, if $C$ is large. For $0\le s\le1$ let $\tilde U^s$ be the field which equals $\exp(sA_f)$ on these links and~$\tilde U$ elsewhere. For every~$s$ the plaquettes with vertices in~$\tilde Y$ satisfy $|\tilde U^s(p)|\le20d\eps\le\delta_0$.
+
+So $Q_e(\tilde U^s,\omega)$ does not depend on~$\omega$. By part~(iii) of Axiom~\ref{a.average}, its derivative with respect to~$s$, measured in the Lie algebra after right multiplication by its inverse, is at most $C\max_f|A_f|$.
+
+The field~$\tilde U^0$ equals~$1$ on the links internal to~$\tilde Y$, so $Q_e(\tilde U^0,\omega)=1$ by part~(iv) of Axiom~\ref{a.average}. The distance of two elements of~$\SU$ is at most the length of a path between them, by the second fact and the triangle inequality. This gives the last bound.
+\end{proof}
+
+\begin{lemma}[Prescribed fields]
+\label{l.smallball}
+For every $D\ge1$ there are $D'$ and~$\bar C$, depending only on $N$ and~$D$, such that the following holds if $m\ge1$ and $\beta_m\ge\bar C$.
+
+Let $Y$ be a cube of side at most $(\log\beta_m)^D$ in the torus of~$U_m$ and let $B$ be a field on the links of~$Y$ with $|B_e|\le(\log\beta_m)^D$. With probability at least $\exp(-(\log\beta_m)^{D'})$ there is a gauge transformation $g$ such that the field $gU_m$ satisfies
+\begin{equation*}
+\big|\beta_m^{\nf12}\log(gU_m)_e-B_e\big|\le\beta_m^{-D}\qquad\text{for every link $e$ of~$Y$.}
+\end{equation*}
+One may take $D'=6D+9$.
+\end{lemma}
+
+\begin{proof}
+We choose a gauge, depending on~$U_{m-1}$, in which $U_{m-1}$ is small on a cube that contains all links on which the block averages in~$Y$ depend. In this gauge each link of~$U_m$ in~$Y$ is the product of a noise variable, which is independent of~$U_{m-1}$, and of an element close to~$1$. The density of the noise is bounded below on the required set.
+
+\emph{Step 1.} Let $\alpha=\beta_m$ and $\gamma=\beta_{m-1}$. By~\eqref{e.rough}, $\alpha\le\gamma\le2\alpha$ if $\bar C$ is large. Let $\tilde Y$ be the smallest cube in~$\Lambda_{m-1}$ which contains all points within distance $(R_0+2)b$ of the points~$by$, $y\in Y$. Its side is at most $b(\log\alpha)^D+2(R_0+2)b\le C(\log\alpha)^D$. If $\bar C$ is large, this is less than half of the side of~$\Lambda_{m-1}$, which is at least $\exp(c\alpha)$ by~\eqref{e.side}.
+
+Let $\mathcal A$ be the event that $|U_{m-1}(p)|\le\gamma^{-\nf12}(\log\gamma)^2$ for every plaquette~$p$ with vertices in~$\tilde Y$.
+
+If $\gamma$ is large, then $\gamma^{-\nf12}(\log\gamma)^2\le\tau_{m-1}$, by Definition~\ref{d.admissible}. Hence~\eqref{e.tail} for~$U_{m-1}$ bounds the probability that a given plaquette violates the condition by $\gamma^C\exp(-c(\log\gamma)^4)\le(2\alpha)^C\exp(-c(\log\alpha)^4)$. There are at most $C(\log\alpha)^{4D}$ plaquettes with vertices in~$\tilde Y$, so $\P[\mathcal A]\ge\nf12$ if $\bar C$ is large.
+
+\emph{Step 2.} On~$\mathcal A$ we apply Lemma~\ref{l.cubegauge} to~$U_{m-1}$ and~$\tilde Y$, with $d\le C(\log\alpha)^D$ and $\eps=\gamma^{-\nf12}(\log\gamma)^2$. Let $g(y)=\tilde g(by)$ for the points~$y$ of~$\Lambda_m$. If $\bar C$ is large, then for the links~$e$ of~$Y$, from~$y$ to~$y'$,
+\begin{equation*}
+(gU_m)_e=g(y)\,\zeta_e\,Q_e(U_{m-1},\omega)\,g(y')^{-1}=\zeta'_e\,Q_e(\tilde U,\omega)\,,\qquad\zeta'_e=g(y)\,\zeta_e\,g(y)^{-1}\,,
+\end{equation*}
+and $|Q_e(\tilde U,\omega)|\le(\log\alpha)^{D+4}\alpha^{-\nf12}$. The gauge transformation~$g$ is a function of~$U_{m-1}$. Given $U_{m-1}$ and~$\omega$, the elements~$\zeta'_e$ are therefore independent, with the density proportional to $\exp(-\gamma\rho)$, since this density and the Haar measure are invariant under conjugation.
+
+\emph{Step 3.} For a link~$e$ of~$Y$ let $T_e$ be the set of $\zeta\in\SU$ such that $\zeta\,Q_e(\tilde U,\omega)=\exp(\alpha^{-\nf12}A_e)$ for an element $A_e$ of the Lie algebra with $|A_e-B_e|\le\alpha^{-D}$.
+
+Suppose that $\mathcal A$ occurs and that $\zeta'_e\in T_e$ for every link~$e$ of~$Y$. Then $(gU_m)_e=\exp(\alpha^{-\nf12}A_e)$ with $|\alpha^{-\nf12}A_e|\le\alpha^{-\nf12}((\log\alpha)^D+1)\le c$. So $\log(gU_m)_e=\alpha^{-\nf12}A_e$ by the second fact, and $g$ has the required property.
+
+The Haar measure of~$T_e$ is that of the image under $\exp$ of the ball of radius $\alpha^{-D-\nf12}$ around $\alpha^{-\nf12}B_e$, because the Haar measure is invariant under right multiplication. By the third fact it is at least $c\alpha^{-(D+\nf12)(N^2-1)}$. For $\zeta\in T_e$ we have
+\begin{equation*}
+|\zeta|\le\alpha^{-\nf12}\big((\log\alpha)^D+1\big)+(\log\alpha)^{D+4}\alpha^{-\nf12}\le2(\log\alpha)^{D+4}\alpha^{-\nf12}\,,
+\end{equation*}
+and hence $\gamma\rho(\zeta)=\nf12\gamma|\zeta|^2\le4(\log\alpha)^{2D+8}$. The density of~$\zeta'_e$ is $\exp(-\gamma\rho)$ divided by its integral, which is at most one. Hence, given $U_{m-1}$ and~$\omega$, on~$\mathcal A$ the probability of $\zeta'_e\in T_e$ is at least
+\begin{equation*}
+c\,\alpha^{-(D+\nf12)(N^2-1)}\exp\big(-4(\log\alpha)^{2D+8}\big)\ge\exp\big(-5(\log\alpha)^{2D+8}\big)\,,
+\end{equation*}
+if $\bar C$ is large. The cube~$Y$ has at most $4((\log\alpha)^D+1)^4\le64(\log\alpha)^{4D}$ links. By the conditional independence of the~$\zeta'_e$ and by Step~1, the probability that $\mathcal A$ occurs and $\zeta'_e\in T_e$ for all links~$e$ of~$Y$ is at least
+\begin{equation*}
+\frac12\exp\big(-320(\log\alpha)^{6D+8}\big)\ge\exp\big(-(\log\alpha)^{6D+9}\big)\,,
+\end{equation*}
+if $\bar C$ is large. Finally, the event that a gauge transformation~$g$ with the required property exists is closed, as the projection of a compact set of triples $(g,U_m,A)$, and it contains the event just estimated.
+\end{proof}
+
+The exponent~$D'$ depends only on $N$ and~$D$. So~\eqref{e.smoothenergy}, applied with an exponent larger than~$D'$, gives errors which are small compared with the probability in Lemma~\ref{l.smallball}. The gauge transformation~$g$ in the proof is a function of the field~$U_{m-1}$, and not of~$U_m$ alone.

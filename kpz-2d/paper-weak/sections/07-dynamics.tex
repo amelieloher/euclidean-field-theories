@@ -1,0 +1,576 @@
+\section{The coupling read from the dynamics}\label{s.matrix}
+
+Theorem~\ref{t.B} reads a second coupling from the evolution of the stationary height over a short time~$\tau$. Its ingredients are defined in Section~\ref{s.dynamics}, in units of length $R=1$, so that $\eps\leq1\leq L$ and $u=u_1$; at this radius we write $\tilde\QQ,\tilde\NN,\Lambda,\tilde g$ for $\tilde\QQ_1,\tilde\NN_1,\Lambda_1,\tilde g_1$. Let $f=-\Delta\rho_{\nf14}$. The functions
+\begin{equation*}
+X_i(H)=\int\partial_i(\rho_\eps*f)(y)\,e^{H(y)-F_1(H,0)}\,dy\quad(i=1,2)\,,\qquad Y(H)=\int f(y)\,e^{H(y)-F_1(H,0)}\,dy
+\end{equation*}
+of~\eqref{e.tests} are, to first order in the height, averages near the origin of $\partial_i\Delta H$ and of~$-\Delta H$:
+\begin{equation*}
+X_i(H)\approx\int(\rho_\eps*\rho_{\nf14})\,\partial_i\Delta H\,,\qquad Y(H)\approx-\int\rho_{\nf14}\,\Delta H\,.
+\end{equation*}
+From them Section~\ref{s.dynamics} forms the mean square increment, the variance and the asymmetry,
+\begin{equation*}
+\E\bigl[(X_1(H_\tau)-X_1(H_0))^2\bigr]\,,\qquad \Var[X_1(H_0)]\,,\qquad \mathcal A=\sum_{i=1}^2\E\Bigl[X_i(H_0)^2\,Y(H_\tau)-X_i(H_\tau)^2\,Y(H_0)\Bigr]\,,
+\end{equation*}
+and defines, by~\eqref{e.tilde} and~\eqref{e.gtilde},
+\begin{gather*}
+\tilde\QQ=v\cdot\frac{\E[(X_1(H_\tau)-X_1(H_0))^2]}{\text{the numerator of }\mathcal R(1)}\,,\qquad \mathcal R(\tilde\NN)=\frac{\E[(X_1(H_\tau)-X_1(H_0))^2]}{\Var[X_1(H_0)]}\,,\\
+\Lambda=\frac{\mathcal A}{s\,\tilde\QQ^2}\,,\qquad \tilde g=\frac{\Lambda^2\tilde\QQ}{\tilde\NN^3}\,,\qquad s=\lim_{v\to0}\frac{\mathcal A}{v^2}\,,
+\end{gather*}
+where $\mathcal R(N)$ is the same ratio for the linear equation $dH=\nf N2\,\Delta H\,dt+dW$.
+
+Section~\ref{s.expansion} expands the three expectations in powers of~$u$. By Lemma~\ref{l.matrix.expansion},
+\begin{equation*}
+\frac{\E\bigl[(X_1(H_\tau)-X_1(H_0))^2\bigr]}u\,,\qquad \frac{\Var[X_1(H_0)]}u\,,\qquad \frac{\mathcal A}{u^2}
+\end{equation*}
+are polynomials of degree two in~$u$ up to an error~$Cu^3$, and the coefficients of these polynomials converge as $\eps\to0$ and $L\to\infty$. What remains is to know the coefficients of order zero and to bound them below, uniformly in $\eps\leq1\leq L$. This section does it, and then Theorem~\ref{t.B} follows by algebra.
+
+A coefficient of order zero does not depend on~$v$, and $u/v\to1$ as $v\to0$ with $\eps$ and~$L$ fixed. So it is the limit of the quotient as $v\to0$, and we may compute it from the height at small strength, with errors that depend on $\eps$ and~$L$ in any way. In Section~\ref{s.dy.small} we prove that
+\begin{equation*}
+H_t-\langle H_t\rangle=\sqrt v\,H^{(1)}_t+v\,H^{(2)}_t+O\bigl(v^{\nf32}\bigr)\,,
+\end{equation*}
+where $H^{(1)}$ is the stationary height with mean zero of the linear equation with $v=1$, and $H^{(2)}$ is the response of the heat flow to $\nf12(|\nabla H^{(1)}|^2-\langle|\nabla H^{(1)}|^2\rangle)$. The mean square increment and the variance are of order~$v$, and to leading order they are those of the Gaussian field $\sqrt v\,H^{(1)}$. We compute them in Section~\ref{s.dy.linear} from the Fourier modes of~$H^{(1)}$. The asymmetry vanishes for the Gaussian field, because the linear equation is reversible. Its leading term $s\,v^2$ contains one factor~$H^{(2)}$, and in Section~\ref{s.dy.asym} we show that $s=\tau\bar s+O(\tau^2)$, where $\bar s$ is a sum of squares and is bounded below. Section~\ref{s.dy.proof} fixes~$\tau$ and proves Theorem~\ref{t.B}.
+
+\subsection{The stationary height at small strength}\label{s.dy.small}
+
+In this subsection the side $L\geq1$ of the torus and the smoothing length $\eps\leq1$ are fixed, and $0<v\leq1$. The constants $C,c$ may depend on $\eps$, $L$ and~$\rho$, but not on~$v$ or on the time.
+
+\paragraph{A stationary solution on the whole time axis.} The expansion of the height in powers of~$\sqrt v$ involves the whole past of the noise. We therefore use a solution~$(H_t)_{t\in\R}$ of~\eqref{e.KPZ} on the whole time axis that is \emph{stationary modulo constants}: for every~$t$, the height $H_t-\langle H_t\rangle$ has the stationary law~$\mu$ of Section~\ref{s.height}, with mean zero, and it is independent of the increments of the noise after time~$t$.
+
+Such a solution exists. For $n\in\N$, start~\eqref{e.KPZ} at time~$-n$ from a height of law~$\mu$, independent of the noise. Adding a constant to the height commutes with the evolution, solutions are unique, and $\mu$ is stationary (Proposition~\ref{p.field}). So on the time interval $[-n+1,\infty)$ the start at~$-n$ gives the same joint law of the height modulo constants and of the increments of the noise as the start at~$-n+1$. Kolmogorov's extension theorem~\cite[Theorem~6.16]{Kallenberg} gives a joint law on the whole axis. The spatial mean is then recovered by integrating the spatial average of~\eqref{e.KPZ},
+\begin{equation*}
+d\langle H\rangle=\frac12\bigl(\langle|\nabla H|^2\rangle-w(0)\bigr)\,dt+\langle dW\rangle\,,
+\end{equation*}
+from time~$0$, with $\langle H_0\rangle=0$. Since $X_i$ and~$Y$ do not change when a constant is added to the height, the pair $(H_0,H_\tau)$ of Section~\ref{s.dynamics} may be taken from this solution.
+
+The height with its spatial mean removed, $\varphi_t=H_t-\langle H_t\rangle$, solves
+\begin{equation}\label{e.dy.phi}
+d\varphi=\frac12\bigl(\Delta\varphi+|\nabla\varphi|^2-\langle|\nabla\varphi|^2\rangle\bigr)\,dt+dW-\langle dW\rangle\,.
+\end{equation}
+The constant~$w(0)$ has dropped out.
+
+\paragraph{The linear height~$H^{(1)}$.} The noise is $W=\sqrt v\,\eta_\eps*\int\xi\,dt$ (Section~\ref{s.height}), so $v^{-\nf12}dW$ is white in time, smoothed in space by~$\eta_\eps$, and does not depend on~$v$. Let
+\begin{equation*}
+H^{(1)}_t=\int_{-\infty}^tp_{t-r}*\Bigl(v^{-\nf12}\bigl(dW_r-\langle dW_r\rangle\bigr)\Bigr)\,.
+\end{equation*}
+This is the stationary solution with mean zero of $dH^{(1)}=\nf12\Delta H^{(1)}\,dt+v^{-\nf12}(dW-\langle dW\rangle)$: the height of the linear equation at strength one, driven by the same noise as~$H$. If the quadratic term is dropped from~\eqref{e.dy.phi}, then $\varphi=\sqrt v\,H^{(1)}$ exactly.
+
+In Fourier variables $H^{(1)}$ is a family of Ornstein--Uhlenbeck processes, independent for frequencies in different pairs $\{k,-k\}$. Let $\Z^2_L=(2\pi/L)\Z^2\setminus\{0\}$ be the nonzero frequencies of the torus. For a function~$h$ on~$\T_L$ and $k\in(2\pi/L)\Z^2$ let $\hat h(k)=\int h(y)e^{-ik\cdot y}\,dy$. A function on the plane supported in a disk of radius less than~$\nf L2$ and its periodisation have the same transform at these frequencies, and so do $\rho_r$ and its periodisation; since $\rho=\eta*\eta$ and $\eta$ is radial,
+\begin{equation*}
+\hat\rho_r(k)=\hat\rho(rk)=\hat\eta(rk)^2\geq0\,.
+\end{equation*}
+Write
+\begin{equation*}
+H^{(1)}_t(y)=\sum_{k\in\Z^2_L}a_k(t)\,e^{ik\cdot y}\,,\qquad a_k(t)=\frac1{L^2}\int H^{(1)}_t(y)\,e^{-ik\cdot y}\,dy\,,\qquad a_{-k}=\overline{a_k}\,.
+\end{equation*}
+The mode~$a_k$ is damped at the rate $\nf{|k|^2}2$. It is fed by the noise $d\xi_k=L^{-2}\int e^{-ik\cdot y}\,v^{-\nf12}dW(y)$, and $\E[d\xi_k\,d\xi_{k'}]=\indc_{k+k'=0}\,L^{-2}\hat\rho_\eps(k)\,dt$. So $a_k(t)=\int_{-\infty}^te^{-|k|^2(t-r)/2}\,d\xi_k(r)$, and
+\begin{equation}\label{e.dy.ou}
+\E\bigl[a_k(t)\,a_{k'}(r)\bigr]=\indc_{k+k'=0}\,\frac{\hat\rho_\eps(k)}{L^2|k|^2}\,e^{-|k|^2|t-r|/2}\,.
+\end{equation}
+Since $\hat\rho_\eps(k)=\hat\rho(\eps k)$ decays faster than any power of~$|k|$, the field~$H^{(1)}_t$ is smooth. The covariance~\eqref{e.dy.ou} is symmetric in $t$ and~$r$, so the pair $(H^{(1)}_0,H^{(1)}_\tau)$ has the same law as $(H^{(1)}_\tau,H^{(1)}_0)$. This is the reversibility of the linear equation.
+
+\paragraph{The first correction~$H^{(2)}$.} Let
+\begin{equation*}
+H^{(2)}_t=\frac12\int_{-\infty}^tp_{t-r}*\bigl(|\nabla H^{(1)}_r|^2-\langle|\nabla H^{(1)}_r|^2\rangle\bigr)\,dr\,.
+\end{equation*}
+It solves $\partial_tH^{(2)}=\nf12\Delta H^{(2)}+\nf12(|\nabla H^{(1)}|^2-\langle|\nabla H^{(1)}|^2\rangle)$: it is the response of the heat flow to the quadratic term of~\eqref{e.dy.phi}, evaluated on the linear height. It has mean zero, and like~$H^{(1)}$ it does not depend on~$v$. In Fourier variables, $|\nabla H^{(1)}|^2=-\sum_{p,q}(p\cdot q)\,a_pa_q\,e^{i(p+q)\cdot y}$, and the coefficient of $e^{-ik\cdot y}$ in~$H^{(2)}_t$ is
+\begin{equation}\label{e.dy.H2}
+-\frac12\sum_{p+q=-k}(p\cdot q)\int_{-\infty}^te^{-|k|^2(t-r)/2}\,a_p(r)\,a_q(r)\,dr\qquad(k\in\Z^2_L)\,:
+\end{equation}
+two modes $p$ and~$q$ of the linear height combine into the mode $p+q$ of the correction.
+
+For a random function~$Z$ on~$\T_L$ we use the norms
+\begin{equation*}
+\norm Z_{C^j}=\max_{|\alpha|\leq j}\norm{\partial^\alpha Z}_\infty\,,\qquad \norm Z_{L^p(C^j)}=\E\bigl[\norm Z_{C^j}^p\bigr]^{\nf1p}\,.
+\end{equation*}
+
+\begin{lemma}[The stationary height at small strength]\label{l.linear}
+Let $0<v\leq1$, $0<\eps\leq1\leq L$, and let $(H_t)_{t\in\R}$ be a solution of~\eqref{e.KPZ} that is stationary modulo constants. For $j\geq0$, $1\leq p<\infty$ and $t\in\R$,
+\begin{equation*}
+\norm{H^{(1)}_t}_{L^p(C^j)}+\norm{H^{(2)}_t}_{L^p(C^j)}\leq C\,,\qquad \Bigl\|H_t-\langle H_t\rangle-\sqrt v\,H^{(1)}_t-v\,H^{(2)}_t\Bigr\|_{L^p(C^j)}\leq C\,v^{\nf32}\,,
+\end{equation*}
+where $C$ depends only on $\eps$, $L$, $j$, $p$ and~$\rho$.
+\end{lemma}
+
+\begin{proof}
+The noise cancels in the difference of~\eqref{e.dy.phi} and of $\sqrt v$ times the equation of~$H^{(1)}$, and what remains is a heat equation with the quadratic term as its source. Its solution from the infinite past (Step~4) is
+\begin{equation*}
+\varphi_t-\sqrt v\,H^{(1)}_t=\frac12\int_{-\infty}^tp_{t-r}*\bigl(|\nabla\varphi_r|^2-\langle|\nabla\varphi_r|^2\rangle\bigr)\,dr\,.
+\end{equation*}
+If we know that $\varphi$ is small, the right side is smaller still, and iterating the identity gives the lemma. The one estimate that needs an idea is the first bound on~$\varphi$, of order~$\sqrt v$ in~$L^2(\T_L)$. It comes from following the smoothed height $F_{S-r}(H_r,x)$ while the height evolves (Lemma~\ref{l.value}). On a torus of fixed size, the smoothed heights at two points $x$ and~$y$ forget the difference of their positions exponentially fast in the smoothing time, so the noise moves their difference by a bounded amount of order~$\sqrt v$, however long we run.
+
+\emph{Step 1.} We show that $\E[\norm{\varphi_t}_{L^2(\T_L)}^p]^{\nf1p}\leq C\sqrt v$. On the torus the heat kernel is
+\begin{equation*}
+p_s(z)=\frac1{L^2}\sum_{k\in(2\pi/L)\Z^2}e^{-|k|^2s/2+ik\cdot z}\,.
+\end{equation*}
+Hence $|L^2p_s(z)-1|\leq Ce^{-cs}$ for $s\geq1$, and $p_s\geq\min p_1>0$ for $s\geq1$ by the semigroup property. So $p_s(x-z)/p_s(y-z)=1+O(e^{-cs})$ uniformly in $x,y,z$. The density $m^x_s(h)=p_s(x-\cdot)\,e^{h-F_s(h,x)}$ of the smoothed height at~$x$ is $p_s(x-\cdot)e^h$ normalised to mass one. Therefore, for every continuous height~$h$,
+\begin{equation*}
+|F_s(h,x)-F_s(h,y)|\leq Ce^{-cs}\quad(s\geq1)\,,\qquad \norm{m_s^x(h)-m_s^y(h)}_{L^1}\leq Ce^{-cs}\quad(s>0)\,;
+\end{equation*}
+for $s<1$ the second bound holds because both densities have mass one.
+
+Fix $S\geq1$ and $x,y\in\T_L$, and run the height from time~$0$, where $H_0$ has the law~$\mu$ and is smooth by Proposition~\ref{p.field}. For $0\leq r<S$ write $m^x=m^x_{S-r}(H_r)$. By Lemma~\ref{l.value}, applied at the point~$x$ instead of the origin,
+\begin{equation*}
+dF_{S-r}(H_r,x)=\int m^x\,dW_r-\frac12\abs{m^x}_w^2\,dr\,.
+\end{equation*}
+As $r\uparrow S$, $F_{S-r}(H_r,x)\to H_S(x)$. Subtracting the same identity at~$y$ and integrating over $0\leq r<S$,
+\begin{equation*}
+H_S(x)-H_S(y)=F_S(H_0,x)-F_S(H_0,y)+\int_0^S\!\!\int(m^x-m^y)\,dW_r-\frac12\int_0^S\bigl(\abs{m^x}_w^2-\abs{m^y}_w^2\bigr)\,dr\,.
+\end{equation*}
+The first difference is at most~$Ce^{-cS}$. For a signed function~$n$ we have $\abs n_w^2\leq w(0)\norm n_{L^1}^2$, and $w(0)=v\rho(0)\eps^{-2}$. So the rates of the quadratic variation of the martingale and of the drift satisfy
+\begin{gather*}
+\abs{m^x-m^y}_w^2\leq Cv\,e^{-2c(S-r)}\,,\\
+\Bigl|\abs{m^x}_w^2-\abs{m^y}_w^2\Bigr|=\Bigl|\iint w(a-b)\,(m^x-m^y)(a)\,(m^x+m^y)(b)\,da\,db\Bigr|\leq Cv\,e^{-c(S-r)}\,.
+\end{gather*}
+Both have integral at most~$Cv$ over $0\leq r\leq S$. By the Burkholder--Davis--Gundy inequality,
+\begin{equation*}
+\E\bigl[|H_S(x)-H_S(y)|^p\bigr]^{\nf1p}\leq Ce^{-cS}+C\sqrt v+Cv\,.
+\end{equation*}
+By stationarity the left side does not depend on~$S$, so we may let $S\to\infty$. Since $\varphi_S(x)$ is the average over $y\in\T_L$ of $H_S(x)-H_S(y)$, Minkowski's inequality gives $\E[|\varphi_S(x)|^p]^{\nf1p}\leq C\sqrt v$ for every~$x$. For $p\geq2$, Minkowski's inequality in~$L^{\nf p2}$ gives
+\begin{equation*}
+\E\Bigl[\Bigl(\int\varphi_S(x)^2\,dx\Bigr)^{\nf p2}\Bigr]^{\nf2p}\leq\int\E\bigl[|\varphi_S(x)|^p\bigr]^{\nf2p}\,dx\leq Cv\,,
+\end{equation*}
+which is Step~1, and the case $p<2$ follows by H\"older's inequality.
+
+\emph{Step 2.} We show that $\norm{\varphi_t}_{L^p(C^j)}\leq Cv^{\nf14}$. By Proposition~\ref{p.field}, every moment of $\norm{\varphi_t}_{C^k}$ is bounded uniformly in $0<v\leq1$, for every~$k$, since $\norm{\varphi_t}_\infty\leq\osc H_t$. In two dimensions the Sobolev space~$H^{j+2}$ embeds in~$C^j$, and $H^{j+2}$ lies halfway between $L^2$ and~$H^{2j+4}$. So
+\begin{equation*}
+\norm{\varphi_t}_{C^j}\leq C\norm{\varphi_t}_{H^{j+2}}\leq C\norm{\varphi_t}_{L^2}^{\nf12}\,\norm{\varphi_t}_{H^{2j+4}}^{\nf12}\leq C\norm{\varphi_t}_{L^2}^{\nf12}\,\norm{\varphi_t}_{C^{2j+4}}^{\nf12}\,.
+\end{equation*}
+The Cauchy--Schwarz inequality and Step~1 give Step~2. Half of the exponent is lost here, and it is recovered in Step~4, because the source of the Duhamel term is quadratic: $(v^{\nf14})^2=\sqrt v$.
+
+\emph{Step 3.} We bound the Duhamel term. For random functions $a,b$ on $\R\times\T_L$ let
+\begin{equation*}
+B(a,b)_t=\frac12\int_{-\infty}^tp_{t-r}*\bigl(\nabla a_r\cdot\nabla b_r-\langle\nabla a_r\cdot\nabla b_r\rangle\bigr)\,dr\,,
+\end{equation*}
+so that $H^{(2)}=B(H^{(1)},H^{(1)})$. We show that
+\begin{equation}\label{e.dy.duhamel}
+\norm{B(a,b)_t}_{L^p(C^j)}\leq C\sup_{r\leq t}\norm{a_r}_{L^{2p}(C^{j+1})}\,\sup_{r\leq t}\norm{b_r}_{L^{2p}(C^{j+1})}\,.
+\end{equation}
+The heat flow contracts functions~$g$ of mean zero exponentially fast:
+\begin{equation*}
+|p_s*g(x)|=\Bigl|\int\bigl(p_s(x-z)-L^{-2}\bigr)\,g(z)\,dz\Bigr|\leq Ce^{-cs}\norm g_\infty\,,
+\end{equation*}
+by Step~1 for $s\geq1$ and trivially for $s<1$. The derivatives of~$g$ also have mean zero and commute with the heat flow, so $\norm{p_s*g}_{C^j}\leq Ce^{-cs}\norm g_{C^j}$. Since $\norm{\nabla a\cdot\nabla b}_{C^j}\leq C\norm{a}_{C^{j+1}}\norm{b}_{C^{j+1}}$, Minkowski's and H\"older's inequalities give~\eqref{e.dy.duhamel} after integration of~$e^{-c(t-r)}$.
+
+The field $H^{(1)}_t$ is Gaussian. By~\eqref{e.dy.ou} its Sobolev norms have finite second moments,
+\begin{equation*}
+\E\bigl[\norm{H^{(1)}_t}_{H^m}^2\bigr]=\sum_{k\in\Z^2_L}(1+|k|^2)^m\,\frac{\hat\rho_\eps(k)}{|k|^2}<\infty\qquad(m\geq0)\,,
+\end{equation*}
+and for a Gaussian vector all moments of the norm are bounded by powers of the second one. With $H^{j+2}\subset C^j$ this gives $\norm{H^{(1)}_t}_{L^p(C^j)}\leq C$, and then~\eqref{e.dy.duhamel} gives the same bound for $H^{(2)}=B(H^{(1)},H^{(1)})$. This is the first assertion of the lemma.
+
+\emph{Step 4.} We prove the expansion. Duhamel's formula from time~$-n$ gives the identity displayed at the beginning of the proof, with the integral over $(-n,t)$ and the additional term $p_{t+n}*(\varphi_{-n}-\sqrt v\,H^{(1)}_{-n})$. By Step~3 this term is at most $Ce^{-c(t+n)}$ times the $C^j$ norm of a function of mean zero whose moments do not depend on~$n$, by stationarity. Letting $n\to\infty$,
+\begin{equation*}
+\varphi-\sqrt v\,H^{(1)}=B(\varphi,\varphi)\,.
+\end{equation*}
+Now~\eqref{e.dy.duhamel} and Step~2 give $\norm{B(\varphi,\varphi)_t}_{L^p(C^j)}\leq C(v^{\nf14})^2=C\sqrt v$. Hence $\varphi=\sqrt v\,H^{(1)}+B(\varphi,\varphi)$ is of order~$\sqrt v$ in every $L^p(C^j)$, and applying~\eqref{e.dy.duhamel} once more shows that $\varphi-\sqrt v\,H^{(1)}=B(\varphi,\varphi)$ is of order~$v$. Finally, $B$ is bilinear and symmetric, so
+\begin{equation*}
+\varphi-\sqrt v\,H^{(1)}-v\,H^{(2)}=B(\varphi,\varphi)-B\bigl(\sqrt v\,H^{(1)},\sqrt v\,H^{(1)}\bigr)=B\bigl(\varphi-\sqrt v\,H^{(1)},\,\varphi+\sqrt v\,H^{(1)}\bigr)\,,
+\end{equation*}
+and by~\eqref{e.dy.duhamel} this is at most $C\cdot v\cdot\sqrt v$ in every $L^p(C^j)$.
+\end{proof}
+
+\paragraph{The tests at small strength.} The functions $X_i$ and~$Y$ are integrals of fixed functions against $e^{H-F_1(H,0)}$. For a smooth function~$h$ on~$\T_L$ with $\int h=0$ let
+\begin{equation*}
+G_h(H)=\int h(y)\,e^{H(y)-F_1(H,0)}\,dy=\frac{\int h\,e^H}{\int p_1e^H}\,.
+\end{equation*}
+This is the average of~$h/p_1$ under the density~$m_1$ of~\eqref{e.m}. It does not change when a constant is added to~$H$, and $G_h(0)=\int h=0$. With
+\begin{equation*}
+f_i=\partial_i(\rho_\eps*f)\qquad(i=1,2)
+\end{equation*}
+we have $X_i=G_{f_i}$ and $Y=G_f$. The expansion of~$G_h$ at $H=0$ has the linear term $\int hH$, which gives~\eqref{e.tests.linear} after an integration by parts, and the quadratic term
+\begin{equation*}
+q_h(H)=\frac12\int h\,H^2-\int h\,H\int p_1H\,.
+\end{equation*}
+
+\begin{corollary}[The tests at small strength]\label{c.tests}
+In the setting of Lemma~\ref{l.linear}, let $h$ be a smooth function on~$\T_L$ with $\int h=0$. For $1\leq p<\infty$ and $t\in\R$,
+\begin{equation*}
+\E\Bigl[\Bigl|G_h(H_t)-\sqrt v\int h\,H^{(1)}_t-v\Bigl(\int h\,H^{(2)}_t+q_h\bigl(H^{(1)}_t\bigr)\Bigr)\Bigr|^p\Bigr]^{\nf1p}\leq C\,v^{\nf32}\,,
+\end{equation*}
+where $C$ depends only on $\eps$, $L$, $p$, $h$ and~$\rho$.
+\end{corollary}
+
+\begin{proof}
+The idea is Taylor's formula in the size of the height, followed by Lemma~\ref{l.linear}. Write $\varphi=\varphi_t$, so that $G_h(H_t)=G_h(\varphi)$. We show that
+\begin{equation*}
+\Bigl|G_h(\varphi)-\int h\,\varphi-q_h(\varphi)\Bigr|\leq C\norm{\varphi}_\infty^3\,.
+\end{equation*}
+We have $G_h(\kappa\varphi)=\int(h/p_1)\,m_1(\kappa\varphi)$, where $m_1(\kappa\varphi)$ is the density~\eqref{e.m} at the height~$\kappa\varphi$, and for every bounded function~$a$
+\begin{equation*}
+\frac d{d\kappa}\int a\,m_1(\kappa\varphi)=\int a\varphi\,m_1(\kappa\varphi)-\int a\,m_1(\kappa\varphi)\int\varphi\,m_1(\kappa\varphi)\,.
+\end{equation*}
+Applied three times, starting from $a=h/p_1$, this writes the third derivative of $G_h(\kappa\varphi)$ as a sum of products of integrals against the probability density $m_1(\kappa\varphi)$, with one factor~$h/p_1$ and three factors~$\varphi$. So it is at most $C\norm{h/p_1}_\infty\norm{\varphi}_\infty^3$.
+
+At $\kappa=0$ we have $m_1(0)=p_1$ and $\int(h/p_1)\,p_1=0$, so the first two derivatives are
+\begin{equation*}
+\int h\,\varphi\qquad\text{and}\qquad\int h\,\varphi^2-2\int h\,\varphi\int p_1\varphi=2q_h(\varphi)\,.
+\end{equation*}
+Taylor's formula from $\kappa=0$ to $\kappa=1$ gives the bound.
+
+Now insert $\varphi=\sqrt v\,H^{(1)}_t+v\,H^{(2)}_t+O(v^{\nf32})$ from Lemma~\ref{l.linear}. The linear term gives $\sqrt v\int hH^{(1)}_t+v\int hH^{(2)}_t$ up to~$O(v^{\nf32})$. The quadratic form satisfies $q_h(\sqrt v\,H^{(1)}_t)=v\,q_h(H^{(1)}_t)$ and
+\begin{equation*}
+\bigl|q_h(\varphi)-q_h(\sqrt v\,H^{(1)}_t)\bigr|\leq C\norm{\varphi-\sqrt v\,H^{(1)}_t}_\infty\bigl(\norm{\varphi}_\infty+\sqrt v\norm{H^{(1)}_t}_\infty\bigr)\,,
+\end{equation*}
+which is of order $v\cdot\sqrt v$. The cubic remainder is of order~$v^{\nf32}$, since $\varphi$ is of order~$\sqrt v$. H\"older's inequality turns these bounds on products into bounds in~$L^p$.
+\end{proof}
+
+\subsection{The linear test}\label{s.dy.linear}
+
+The effective noise~$\tilde\QQ$ and the effective diffusivity~$\tilde\NN$ of~\eqref{e.tilde} are read from the test~$X_1$. To first order in the height, $X_1(H)$ is the linear function $\int f_1H=-\int(\rho_\eps*f)\,\partial_1H$ of~\eqref{e.tests.linear}. In this subsection we compute its covariance in time for the linear equation, show that the ratio $\mathcal R(N)$ determines the diffusivity~$N$, and bound the covariance uniformly in $\eps\leq1\leq L$. The constants depend only on~$\rho$.
+
+\paragraph{The covariance of the linear test.} Since $f=-\Delta\rho_{\nf14}$ and $f_i=\partial_i(\rho_\eps*f)$, their Fourier transforms are
+\begin{equation*}
+\hat f(k)=|k|^2\,\hat\rho_{\nf14}(k)\,,\qquad \hat f_i(k)=ik_i\,\hat\rho_\eps(k)\,|k|^2\,\hat\rho_{\nf14}(k)\,.
+\end{equation*}
+For $t\geq0$ let
+\begin{equation*}
+\mathcal C(t)=\frac1{L^2}\sum_{k\in\Z^2_L}k_1^2\,|k|^2\,\hat\rho_\eps(k)^3\,\hat\rho_{\nf14}(k)^2\,e^{-|k|^2t/2}\,.
+\end{equation*}
+This is the covariance at time lag~$t$ of the linear test of the linear height. Indeed $\int f_1H^{(1)}_t=\sum_k\hat f_1(k)\,a_{-k}(t)$, and~\eqref{e.dy.ou} gives
+\begin{equation*}
+\E\Bigl[\int f_1H^{(1)}_0\int f_1H^{(1)}_t\Bigr]=\sum_{k\in\Z^2_L}|\hat f_1(k)|^2\,\frac{\hat\rho_\eps(k)}{L^2|k|^2}\,e^{-|k|^2t/2}=\mathcal C(t)\,.
+\end{equation*}
+Each mode contributes a decaying exponential with a nonnegative weight. When we compare different $\eps$ and~$L$ we write $\mathcal C=\mathcal C_{\eps,L}$. On the plane, with $\eps=0$, the sum becomes an integral:
+\begin{equation*}
+\mathcal C_{0,\infty}(t)=\frac1{(2\pi)^2}\int_{\R^2}k_1^2\,|k|^2\,\hat\rho_{\nf14}(k)^2\,e^{-|k|^2t/2}\,dk\,.
+\end{equation*}
+
+\paragraph{Low frequencies.} Lower bounds come from frequencies of order one, at which the transforms of $\rho_\eps$ and~$\rho_{\nf14}$ are bounded below. Since $\eta$ is supported in the disk~$B_{\nf18}$, we have $\hat\eta(\xi)=\int\eta(x)\cos(\xi\cdot x)\,dx\geq\cos(|\xi|/8)$ for $|\xi|\leq4\pi$. Hence, for $|k|\leq12$ and $\eps\leq1$,
+\begin{equation}\label{e.dy.cos}
+\hat\rho_\eps(k)=\hat\eta(\eps k)^2\geq\cos^2\Bigl(\frac32\Bigr)>0\,,\qquad \hat\rho_{\nf14}(k)=\hat\eta\Bigl(\frac k4\Bigr)^2\geq\cos^2\Bigl(\frac38\Bigr)\,.
+\end{equation}
+For the variance we need many such frequencies with $k_1\geq1$, and we take
+\begin{equation*}
+E_1=\Z^2_L\cap\bigl([1,1+2\pi)\times[0,1]\bigr)\,.
+\end{equation*}
+The first coordinate of a point of~$E_1$ takes at least $\lfloor L\rfloor$ values, and the second at least $1+\lfloor\nf L{2\pi}\rfloor$ values. So $E_1$ has at least $\nf{L^2}{4\pi}$ elements, and they have length between $1$ and~$7.4$.
+
+\paragraph{High frequencies.} Upper bounds use the lattice sum
+\begin{equation}\label{e.dy.lattice}
+\frac1{L^2}\sum_{k\in\Z^2_L}\frac1{(1+|k|)^3}\leq C\qquad(L\geq1)\,.
+\end{equation}
+To prove it, compare each term with $(2\pi)^{-2}$ times the integral of $C(1+|y|)^{-3}$ over the square of side $2\pi/L$ centred at~$k$, on which $1+|y|\leq6(1+|k|)$.
+
+\begin{lemma}[The linear test]\label{l.ou}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $N>0$, and let $H$ be a stationary solution, modulo constants, of the linear equation $dH=\nf N2\,\Delta H\,dt+dW$. Then
+\begin{equation*}
+\E\Bigl[\int f_1H_0\int f_1H_t\Bigr]=\frac vN\,\mathcal C(Nt)\qquad(t\geq0)\,.
+\end{equation*}
+So the variance of $\int f_1H_0$ is $(\nf vN)\,\mathcal C(0)$, its mean square increment over the time~$\tau$ is $(\nf{2v}N)\,(\mathcal C(0)-\mathcal C(N\tau))$, and the ratio of Section~\ref{s.dynamics} is
+\begin{equation*}
+\mathcal R(N)=2\Bigl(1-\frac{\mathcal C(N\tau)}{\mathcal C(0)}\Bigr)\,.
+\end{equation*}
+The function~$\mathcal R$ is continuous and strictly increasing, and it maps $(0,\infty)$ onto $(0,2)$.
+\item There is $C$, depending only on~$\rho$, such that for $\eps\leq1\leq L$, $0\leq t\leq2$ and $0\leq j\leq3$
+\begin{equation*}
+\bigl|\mathcal C^{(j)}(t)\bigr|\leq C\,,\qquad \bigl|\mathcal C^{(j)}_{\eps,L}(t)-\mathcal C^{(j)}_{0,\infty}(t)\bigr|\leq C\bigl(\eps^2+L^{-1}\bigr)\,,\qquad \mathcal C(0)\geq\frac1C\,,\qquad -\mathcal C'(t)\geq\frac1C\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} The idea is that changing the diffusivity changes the time scale: modulo constants, the process $(H_t)_{t\in\R}$ has the law of $(\sqrt{\nf vN}\,H^{(1)}_{Nt})_{t\in\R}$.
+
+A stationary solution is determined by its noise. By Duhamel's formula from a time $r<t$, $H_t-\langle H_t\rangle$ is $p_{N(t-r)}*(H_r-\langle H_r\rangle)$ plus the stochastic convolution of the noise over $(r,t)$. The first term tends to zero in probability as $r\to-\infty$, since the heat flow contracts functions of mean zero exponentially fast (Step~3 of the proof of Lemma~\ref{l.linear}) and the law of $H_r-\langle H_r\rangle$ does not depend on~$r$. So
+\begin{equation*}
+H_t-\langle H_t\rangle=\int_{-\infty}^tp_{N(t-r)}*\bigl(dW_r-\langle dW_r\rangle\bigr)\,,
+\end{equation*}
+and the law of a stationary solution modulo constants is unique.
+
+For $N=v=1$ this is~$H^{(1)}$, with the covariance~$\mathcal C(t)$ computed above. In general, the field $\sqrt{\nf vN}\,H^{(1)}_{Nt}$, which has mean zero, solves $dH=\nf N2\,\Delta H\,dt+dW'-\langle dW'\rangle$ with a noise~$W'$ of covariance $(\nf vN)\cdot N\rho_\eps=w$ per unit time. So it has this law, and its covariance at lag~$t$ is $(\nf vN)\,\mathcal C(Nt)$. The variance is the value at $t=0$, and the mean square increment is twice the variance minus twice the covariance at lag~$\tau$. Their ratio does not depend on~$v$.
+
+Each term of the sum defining~$\mathcal C$ is nonnegative and nonincreasing in~$t$. The terms with $k\in E_1$ are positive by~\eqref{e.dy.cos} and strictly decreasing. So $\mathcal C$ is strictly decreasing, and $\mathcal C(t)\to0$ as $t\to\infty$ by dominated convergence, since $|k|\geq2\pi/L$ for every term. Hence $\mathcal R$ is continuous and strictly increasing, from~$0$ at~$0$ to~$2$ at infinity.
+
+\emph{(ii)} For the lower bounds we keep the frequencies in~$E_1$. For the convergence we remove~$\rho_\eps$, with an error~$C\eps^2$, and replace the lattice sum by the integral, with an error~$C/L$. Differentiating $j$ times multiplies the term of frequency~$k$ by $(-|k|^2/2)^j$. For the upper bound we use $|\hat\rho_\eps|\leq1$ and the fact that $\hat\rho_{\nf14}(k)=\hat\rho(k/4)$ decays faster than any power of~$|k|$. So the terms are at most $C(1+|k|)^{-3}$, and~\eqref{e.dy.lattice} gives $|\mathcal C^{(j)}(t)|\leq C$.
+
+For the lower bounds, the terms of $\mathcal C(0)$ and of
+\begin{equation*}
+-\mathcal C'(t)=\frac1{L^2}\sum_{k\in\Z^2_L}\frac12\,k_1^2\,|k|^4\,\hat\rho_\eps(k)^3\,\hat\rho_{\nf14}(k)^2\,e^{-|k|^2t/2}
+\end{equation*}
+are nonnegative. For $k\in E_1$ we have $k_1\geq1$ and $1\leq|k|\leq12$. By~\eqref{e.dy.cos}, and since $e^{-|k|^2t/2}\geq e^{-144}$ for $t\leq2$, each such term is at least $\nf c{L^2}$. There are at least $\nf{L^2}{4\pi}$ of them.
+
+For the convergence, we first replace $\hat\rho_\eps(k)^3=\hat\eta(\eps k)^6$ by one. Since $|\hat\eta|\leq1$, $1-a^6\leq6(1-a)$ for $|a|\leq1$, and $1-\cos x\leq\nf{x^2}2$,
+\begin{equation*}
+0\leq1-\hat\eta(\eps k)^6\leq6\int\eta(x)\bigl(1-\cos(\eps k\cdot x)\bigr)\,dx\leq C\eps^2|k|^2\,.
+\end{equation*}
+The factor $|k|^2$ is absorbed by the decay of~$\hat\rho_{\nf14}$, and~\eqref{e.dy.lattice} bounds the change of $\mathcal C^{(j)}(t)$ by~$C\eps^2$. It remains to compare the sum $L^{-2}\sum_kF(k)$ of the smooth function
+\begin{equation*}
+F(k)=\Bigl(-\frac{|k|^2}2\Bigr)^jk_1^2\,|k|^2\,\hat\rho_{\nf14}(k)^2\,e^{-|k|^2t/2}
+\end{equation*}
+with $(2\pi)^{-2}\int F$. The squares~$Q_k$ of side $2\pi/L$ centred at the points~$k$ of $(2\pi/L)\Z^2$ have area $(2\pi)^2L^{-2}$, so
+\begin{equation*}
+\frac1{(2\pi)^2}\int_{\R^2}F-\frac1{L^2}\sum_{k\in\Z^2_L}F(k)=\frac1{L^2}\sum_{k\in(2\pi/L)\Z^2}\Bigl(\frac1{|Q_k|}\int_{Q_k}F-F(k)\Bigr)\,,
+\end{equation*}
+where we used $F(0)=0$. The square at the origin contributes at most $CL^{-2}$, since $|F(k)|\leq C|k|^2$. For $k\neq0$ the difference in the bracket is at most $CL^{-1}\sup_{Q_k}|\nabla F|\leq CL^{-1}(1+|k|)^{-3}$. Summing with~\eqref{e.dy.lattice} gives $CL^{-1}$.
+\end{proof}
+
+\subsection{The asymmetry at small strength}\label{s.dy.asym}
+
+The asymmetry
+\begin{equation*}
+\mathcal A=\sum_{i=1}^2\E\Bigl[X_i(H_0)^2\,Y(H_\tau)-X_i(H_\tau)^2\,Y(H_0)\Bigr]
+\end{equation*}
+of~\eqref{e.skew} compares the correlation of $X_i^2$ at time~$0$ with $Y$ at time~$\tau$, and the same correlation in the other order of time. Section~\ref{s.dynamics} normalises it by the number
+\begin{equation*}
+s(\eps,L)=\lim_{v\to0}\frac{\mathcal A}{v^2}\,,
+\end{equation*}
+where the limit is taken with $\eps$, $L$ and~$\tau$ fixed. When we let $\tau$ vary, we write $s(\tau)$. In this subsection we prove that the limit exists, that $s(\tau)=\tau\bar s+O(\tau^2)$, where $\bar s$ is a sum of squares, and that $\bar s$ is bounded below uniformly in $\eps\leq1\leq L$.
+
+Why is $\mathcal A$ of order~$v^2$? By Corollary~\ref{c.tests} each of $X_i$ and~$Y$ is $\sqrt v$ times a linear function of~$H^{(1)}$, up to order~$v$. For the Gaussian field $\sqrt v\,H^{(1)}$ the asymmetry vanishes twice over. The product of three linear functions of a centred Gaussian field has mean zero; and if we replace one factor by its quadratic term~$q_h$, the result depends only on the pair $(H^{(1)}_0,H^{(1)}_\tau)$, whose law does not change when the two times are exchanged. What survives is one factor~$H^{(2)}$. It is an integral over the past of the height, and it breaks the symmetry between the two orders of time.
+
+To write the functions of~$H^{(1)}$ and~$H^{(2)}$ briefly, we use the pairing $Z(h)=\int h\,Z$ of a random function~$Z$ with a test function~$h$.
+
+\paragraph{Triples of frequencies.} The correction~$H^{(2)}$ couples three Fourier modes. A \emph{triple} is an ordered triple $\mathbf k=(k,p,q)$ of frequencies in~$\Z^2_L$ with
+\begin{equation*}
+k+p+q=0\,.
+\end{equation*}
+In our computation $k$ will be the frequency of the curvature test~$f$, and $p,q$ those of the two tests~$f_i$. For an entry~$x$ of the triple, and with $y,z$ the two other entries, let
+\begin{equation*}
+\gamma_x=-(y\cdot z)\,\hat\rho_\eps(y)\,\hat\rho_\eps(z)\,.
+\end{equation*}
+When the modes $y$ and~$z$ of~$H^{(1)}$ create the mode~$-x$ of~$H^{(2)}$, the factor $-y\cdot z$ comes from the gradients in $|\nabla H^{(1)}|^2$, by~\eqref{e.dy.H2}, and the factors $\hat\rho_\eps(y)$, $\hat\rho_\eps(z)$ are the noise intensities of the two modes in~\eqref{e.dy.ou}.
+
+The entries are the three positions in the triple, also when two of them are equal as vectors: $\sum_x$ runs over the three entries, $\sum_{x,y}$ over the nine ordered pairs of entries, and $\indc_{x=k}$ is one if $x$ is the first entry. We also write
+\begin{equation*}
+M=|k|^2+|p|^2+|q|^2\,,\qquad \hat\rho_{\nf14}(\mathbf k)=\hat\rho_{\nf14}(k)\,\hat\rho_{\nf14}(p)\,\hat\rho_{\nf14}(q)\geq0\,.
+\end{equation*}
+So $\nf M2$ is the sum of the damping rates of the three modes.
+
+\begin{lemma}[The asymmetry at small strength]\label{l.skew}
+For every $\tau\in(0,1]$, $0<\eps\leq1$ and $L\geq1$ the limit $s(\eps,L)=\lim_{v\to0}\mathcal A/v^2$ exists. There are $\tau\in(0,1]$ and $0<c\leq C$, depending only on~$\rho$, with $c\leq s(\eps,L)\leq C$ for all $\eps\leq1\leq L$.
+\end{lemma}
+
+\begin{proof}
+The one idea is that after an average over the cyclic permutations of each triple, the derivative of~$s(\tau)$ at $\tau=0$ is a sum of squares. We show
+\begin{equation*}
+s(\tau)=\tau\,\bar s+O(\tau^2)\,,\qquad \bar s=\frac1{3L^4}\sum_{\mathbf k}\frac{\hat\rho_{\nf14}(\mathbf k)}M\sum_{x,y}|x|^2|y|^2\,(\gamma_x-\gamma_y)^2\,,
+\end{equation*}
+uniformly in $\eps\leq1\leq L$, where $\sum_{\mathbf k}$ is the sum over all triples. In Steps~1 to~3 the parameters $\eps$, $L$ and~$\tau$ are fixed. From Step~4 on, the constants depend only on~$\rho$.
+
+\emph{Step 1.} We show that $|\mathcal A-s\,v^2|\leq Cv^{\nf52}$, where $C$ depends on $\eps$, $L$ and~$\rho$, and
+\begin{multline*}
+s=\sum_{i=1}^2\Bigl(\E\bigl[H^{(1)}_0(f_i)^2\,H^{(2)}_\tau(f)\bigr]+2\,\E\bigl[H^{(2)}_0(f_i)\,H^{(1)}_0(f_i)\,H^{(1)}_\tau(f)\bigr]\\
+-\E\bigl[H^{(2)}_0(f)\,H^{(1)}_\tau(f_i)^2\bigr]-2\,\E\bigl[H^{(1)}_0(f)\,H^{(1)}_\tau(f_i)\,H^{(2)}_\tau(f_i)\bigr]\Bigr)\,.
+\end{multline*}
+By Corollary~\ref{c.tests}, for $t=0,\tau$,
+\begin{equation*}
+X_i(H_t)=\sqrt v\,H^{(1)}_t(f_i)+v\bigl(H^{(2)}_t(f_i)+q_{f_i}(H^{(1)}_t)\bigr)+O\bigl(v^{\nf32}\bigr)\,,
+\end{equation*}
+in every~$L^p$, and the same holds for~$Y$ with $f$ in place of~$f_i$. We multiply out $X_i(H_0)^2Y(H_\tau)$. The term of order~$v^{\nf32}$ is $H^{(1)}_0(f_i)^2H^{(1)}_\tau(f)$, which has mean zero as an odd moment of a centred Gaussian field. The terms of order~$v^2$ contain one second-order factor. All other terms are of order~$v^{\nf52}$ in~$L^1$, by H\"older's inequality and the moment bounds of Lemma~\ref{l.linear}. The same holds for $X_i(H_\tau)^2Y(H_0)$.
+
+Among the terms of order~$v^2$, those with a factor $q_{f_i}$ or~$q_f$ are a function of the pair $(H^{(1)}_0,H^{(1)}_\tau)$ in the first product, and the same function of $(H^{(1)}_\tau,H^{(1)}_0)$ in the second. These pairs have the same law, so the two expectations cancel in~$\mathcal A$. The remaining terms of order~$v^2$ are those of~$s$. Dividing by~$v^2$ shows that the limit~$s(\eps,L)$ exists and equals~$s$.
+
+\emph{Step 2.} We compute the mean of a product of three modes. Let $h_1,h_2,h_3$ be smooth functions with integral zero on~$\T_L$, and $r_1,r_2,r_3$ three times. We show
+\begin{equation}\label{e.dy.three}
+\E\bigl[H^{(2)}_{r_1}(h_1)\,H^{(1)}_{r_2}(h_2)\,H^{(1)}_{r_3}(h_3)\bigr]=\frac1{L^4}\sum_{(k,p,q)}\hat h_1(k)\,\hat h_2(p)\,\hat h_3(q)\,\frac{\gamma_k}{|p|^2|q|^2}\,J_k\,,
+\end{equation}
+where the entries $k,p,q$ carry the times $r_k=r_1$, $r_p=r_2$, $r_q=r_3$, and for an entry~$x$
+\begin{equation*}
+J_x=\int_{-\infty}^{r_x}\exp\Bigl(-\frac12\sum_y|y|^2\,|r_y-r|\Bigr)\,dr\,.
+\end{equation*}
+In words: the mode $-k=p+q$ of the correction at time~$r_1$ was created at an earlier time~$r$ by the modes $p$ and~$q$, and these are correlated with the linear modes at the times $r_2$ and~$r_3$.
+
+For a function $Z=\sum_mz_me^{im\cdot y}$ we have $Z(h)=\sum_k\hat h(k)z_{-k}$. So $H^{(1)}_{r_2}(h_2)=\sum_p\hat h_2(p)\,a_{-p}(r_2)$, and by~\eqref{e.dy.H2}
+\begin{equation*}
+H^{(2)}_{r_1}(h_1)=-\frac12\sum_{k+p'+q'=0}\hat h_1(k)\,(p'\cdot q')\int_{-\infty}^{r_1}e^{-|k|^2(r_1-r)/2}\,a_{p'}(r)\,a_{q'}(r)\,dr\,.
+\end{equation*}
+By Wick's formula,
+\begin{equation*}
+\E\bigl[a_{p'}(r)\,a_{q'}(r)\,a_{-p}(r_2)\,a_{-q}(r_3)\bigr]
+\end{equation*}
+is a sum over the three ways of pairing the four factors. The pairing of $a_{p'}$ with~$a_{q'}$ vanishes by~\eqref{e.dy.ou}, since $p'+q'=-k\neq0$. The pairings $(p',q')=(p,q)$ and $(p',q')=(q,p)$ give equal contributions to the sum over $p',q'$, which cancels the factor~$\nf12$ in~\eqref{e.dy.H2}, and both force $k+p+q=0$. With~\eqref{e.dy.ou} for the two covariances, the left side of~\eqref{e.dy.three} is
+\begin{equation*}
+-\sum_{k+p+q=0}\hat h_1(k)\,\hat h_2(p)\,\hat h_3(q)\,(p\cdot q)\,\frac{\hat\rho_\eps(p)\,\hat\rho_\eps(q)}{L^4|p|^2|q|^2}\int_{-\infty}^{r_1}e^{-\frac12(|k|^2(r_1-r)+|p|^2|r_2-r|+|q|^2|r_3-r|)}\,dr\,,
+\end{equation*}
+which is~\eqref{e.dy.three}. The exchange of sums, integral and expectation is justified by absolute convergence: for fixed $\eps$ and~$L$, $\E[|a_p(r)|^4]^{\nf14}\leq C(1+|p|)^{-4}$ by~\eqref{e.dy.ou}, since $\hat\rho_\eps$ decays faster than any power, and the integral of $e^{-|k|^2(r_1-r)/2}$ over $r<r_1$ is $2/|k|^2$. If the correction~$H^{(2)}$ sits at the entry~$x$ instead of~$k$, the same computation gives the factor $\gamma_x|x|^2/(|k|^2|p|^2|q|^2)$ times~$J_x$.
+
+\emph{Step 3.} We write $s$ as a sum over triples:
+\begin{equation}\label{e.dy.current}
+s(\tau)=\frac2{L^4}\sum_{\mathbf k}\hat\rho_{\nf14}(\mathbf k)\,\frac{|k|^2\gamma_k}M\sum_x|x|^2\,(\gamma_k-\gamma_x)\,K_{\mathbf k}(\tau)\,,
+\end{equation}
+where
+\begin{equation*}
+K_{\mathbf k}(\tau)=\int_0^\tau e^{-\frac12|k|^2(\tau-r)-\frac12(|p|^2+|q|^2)r}\,dr
+\end{equation*}
+is the contribution of the creation times~$r$ between the two times of observation: the modes $p,q$ at time~$r$ are correlated with their observations at time~$0$ with the factor $e^{-(|p|^2+|q|^2)r/2}$, and the mode $-k$ created at time~$r$ is damped from~$r$ to~$\tau$. For small~$\tau$, $K_{\mathbf k}(\tau)\approx\tau$.
+
+Attach the curvature test~$f$ to~$k$ and the tests~$f_i$ to $p$ and~$q$. Summed over~$i$, their transforms give
+\begin{equation*}
+\sum_{i=1}^2\hat f(k)\,\hat f_i(p)\,\hat f_i(q)=-(p\cdot q)\,\hat\rho_\eps(p)\,\hat\rho_\eps(q)\,|k|^2|p|^2|q|^2\,\hat\rho_{\nf14}(\mathbf k)=\gamma_k\,|k|^2|p|^2|q|^2\,\hat\rho_{\nf14}(\mathbf k)\,.
+\end{equation*}
+Thanks to the convolution by~$\rho_\eps$ in the tests~$f_i$, this is the weight~$\gamma_k$ that the quadratic term gives at the first entry. With the correction at the entry~$x$, Step~2 gives $L^{-4}\sum_{\mathbf k}\hat\rho_{\nf14}(\mathbf k)\gamma_k|x|^2\gamma_xJ_x$: the denominators of Step~2 cancel against $|k|^2|p|^2|q|^2$, up to~$|x|^2$.
+
+In the first two terms of~$s$ in Step~1, the curvature test is at time~$\tau$ and the tests~$f_i$ at time~$0$. The correction is at~$k$ in the first term, and at $p$ or~$q$ in the second, where the factor~$2$ is the sum of these two cases, which are equal by the symmetry $p\leftrightarrow q$. In the last two terms the two times are exchanged. Therefore
+\begin{equation*}
+s(\tau)=\frac1{L^4}\sum_{\mathbf k}\hat\rho_{\nf14}(\mathbf k)\,\gamma_k\sum_x|x|^2\gamma_x\,\Bigl(J_x(\tau,0,0)-J_x(0,\tau,\tau)\Bigr)\,,
+\end{equation*}
+where the arguments are the times $(r_k,r_p,r_q)$.
+
+We compute the difference of the two time integrals by splitting at $r=0$. For $r<0$ the exponent in~$J_x$ does not depend on the entry~$x$:
+\begin{equation*}
+\frac{Mr-|k|^2\tau}2\quad\text{for the times }(\tau,0,0)\,,\qquad \frac{Mr-(|p|^2+|q|^2)\tau}2\quad\text{for the times }(0,\tau,\tau)\,.
+\end{equation*}
+For $0<r<\tau$, only the entries whose time is~$\tau$ contribute: the first entry for the times $(\tau,0,0)$, and the other two for $(0,\tau,\tau)$. After the substitution $r\mapsto\tau-r$ in the second case, both contributions are~$K_{\mathbf k}(\tau)$. So
+\begin{equation*}
+J_x(\tau,0,0)-J_x(0,\tau,\tau)=\frac2M\Bigl(e^{-|k|^2\tau/2}-e^{-(|p|^2+|q|^2)\tau/2}\Bigr)+K_{\mathbf k}(\tau)\bigl(\indc_{x=k}-\indc_{x\neq k}\bigr)\,.
+\end{equation*}
+The derivative in~$r$ of the integrand of~$K_{\mathbf k}$ is $\nf12\,(|k|^2-|p|^2-|q|^2)$ times the integrand. Integrating it over $[0,\tau]$,
+\begin{equation*}
+e^{-(|p|^2+|q|^2)\tau/2}-e^{-|k|^2\tau/2}=\frac12\bigl(|k|^2-|p|^2-|q|^2\bigr)\,K_{\mathbf k}(\tau)\,,
+\end{equation*}
+so the contribution from $r<0$ is $(1-\nf{2|k|^2}M)\,K_{\mathbf k}(\tau)$. Since $1+\indc_{x=k}-\indc_{x\neq k}=2\cdot\indc_{x=k}$,
+\begin{equation*}
+J_x(\tau,0,0)-J_x(0,\tau,\tau)=2K_{\mathbf k}(\tau)\Bigl(\indc_{x=k}-\frac{|k|^2}M\Bigr)\,.
+\end{equation*}
+We multiply by $|x|^2\gamma_x$ and sum over~$x$. Since $\sum_x|x|^2=M$,
+\begin{align*}
+\sum_x|x|^2\gamma_x\Bigl(J_x(\tau,0,0)-J_x(0,\tau,\tau)\Bigr)&=2K_{\mathbf k}(\tau)\Bigl(|k|^2\gamma_k-\frac{|k|^2}M\sum_x|x|^2\gamma_x\Bigr)\\
+&=\frac{2|k|^2}M\,K_{\mathbf k}(\tau)\sum_x|x|^2(\gamma_k-\gamma_x)\,,
+\end{align*}
+and this is~\eqref{e.dy.current}.
+
+\emph{Step 4.} We show that $|s(\tau)-\tau\bar s|\leq C\tau^2$ and $|\bar s|\leq C$ for the number
+\begin{equation*}
+\bar s=\frac2{L^4}\sum_{\mathbf k}\hat\rho_{\nf14}(\mathbf k)\,\frac{|k|^2\gamma_k}M\sum_x|x|^2\,(\gamma_k-\gamma_x)\,,
+\end{equation*}
+which is~\eqref{e.dy.current} with $K_{\mathbf k}(\tau)$ replaced by one. Step~5 shows that it is the sum of squares displayed at the beginning of the proof. The function $K_{\mathbf k}$ depends on the triple, and on which entry carries the curvature test, but it vanishes at $\tau=0$ and has derivative one there for every triple. This is why we pass to~$\bar s$ before averaging over the permutations of the triple. More precisely, since $1-e^{-a}\leq a$ for $a\geq0$,
+\begin{equation*}
+0\leq\tau-K_{\mathbf k}(\tau)=\int_0^\tau\Bigl(1-e^{-\frac12|k|^2(\tau-r)-\frac12(|p|^2+|q|^2)r}\Bigr)\,dr\leq\frac12\int_0^\tau\bigl(|k|^2(\tau-r)+(|p|^2+|q|^2)r\bigr)\,dr=\frac{M\tau^2}4\,.
+\end{equation*}
+Hence, by~\eqref{e.dy.current},
+\begin{equation*}
+|s(\tau)-\tau\bar s|\leq\frac{\tau^2}{2L^4}\sum_{\mathbf k}\hat\rho_{\nf14}(\mathbf k)\,|k|^2\,|\gamma_k|\sum_x|x|^2\,|\gamma_k-\gamma_x|\,.
+\end{equation*}
+Since $|\hat\rho_\eps|\leq1$, we have $|\gamma_x|\leq|y||z|\leq\nf M2$, and $|x|^2\leq M$. So the summand satisfies
+\begin{equation*}
+\hat\rho_{\nf14}(\mathbf k)\,|k|^2\,|\gamma_k|\sum_x|x|^2\,|\gamma_k-\gamma_x|\leq M^4\,\hat\rho_{\nf14}(\mathbf k)\leq\frac C{(1+|p|)^3(1+|q|)^3}\,.
+\end{equation*}
+For the second inequality, note that a triple is determined by $(p,q)$ and that $M\leq3(|p|+|q|)^2$; moreover $\hat\rho_{\nf14}(k)\leq1$, and $\hat\rho_{\nf14}(p)$, $\hat\rho_{\nf14}(q)$ decay faster than any power. Summing over $p$ and~$q$ with~\eqref{e.dy.lattice} twice gives $|s(\tau)-\tau\bar s|\leq C\tau^2$. The same bound, with $M^3$ in place of~$M^4$, gives $|\bar s|\leq C$.
+
+\emph{Step 5.} We show that $\bar s$ is the sum of squares displayed at the beginning of the proof, and that $\bar s\geq c$. The cyclic permutation $(k,p,q)\mapsto(p,q,k)$ maps triples to triples, and it does not change $\hat\rho_{\nf14}(\mathbf k)$ or~$M$. Averaging the summand of~$\bar s$ over the three cyclic permutations moves the role of~$k$, the frequency of the curvature test, to each of the three entries:
+\begin{equation*}
+\bar s=\frac2{3L^4}\sum_{\mathbf k}\frac{\hat\rho_{\nf14}(\mathbf k)}M\sum_y|y|^2\gamma_y\sum_x|x|^2(\gamma_y-\gamma_x)\,.
+\end{equation*}
+Exchanging the names $x$ and~$y$ and taking the average of the two expressions,
+\begin{equation*}
+\sum_{x,y}|x|^2|y|^2\,\gamma_y(\gamma_y-\gamma_x)=\frac12\sum_{x,y}|x|^2|y|^2\,\bigl(\gamma_y(\gamma_y-\gamma_x)+\gamma_x(\gamma_x-\gamma_y)\bigr)=\frac12\sum_{x,y}|x|^2|y|^2\,(\gamma_x-\gamma_y)^2\,.
+\end{equation*}
+This gives the formula for~$\bar s$ at the beginning of the proof. All its terms are nonnegative.
+
+For the lower bound we need many triples whose three entries have length at most~$12$, so that~\eqref{e.dy.cos} applies to all of them. Let $E_2=\{(k_2,k_1):(k_1,k_2)\in E_1\}$ be the reflection in the diagonal of the set
+\begin{equation*}
+E_1=\Z^2_L\cap\bigl([1,1+2\pi)\times[0,1]\bigr)
+\end{equation*}
+of Section~\ref{s.dy.linear}, which has at least $\nf{L^2}{4\pi}$ elements. We keep only the triples with $p\in E_1$, $q\in E_2$ and $k=-p-q$. Both coordinates of $-k$ lie in $[1,2+2\pi)$, so all three entries have length between $1$ and~$12$. The frequencies $p$ and~$q$ have nonnegative coordinates, so $p\cdot q\geq0$, and by~\eqref{e.dy.cos}
+\begin{equation*}
+\gamma_k=-(p\cdot q)\,\hat\rho_\eps(p)\,\hat\rho_\eps(q)\leq0\,,\qquad \gamma_p=-(q\cdot k)\,\hat\rho_\eps(q)\,\hat\rho_\eps(k)=\bigl(|q|^2+p\cdot q\bigr)\,\hat\rho_\eps(q)\,\hat\rho_\eps(k)\geq\cos^4\Bigl(\frac32\Bigr)\,.
+\end{equation*}
+So $(\gamma_p-\gamma_k)^2\geq\cos^8(\nf32)$. With $|k|,|p|\geq1$, $M\leq3\cdot12^2$ and $\hat\rho_{\nf14}(\mathbf k)\geq\cos^6(\nf38)$, the terms $(x,y)=(k,p)$ and $(p,k)$ give each of these triples a contribution at least~$c$ to the double sum. There are at least $(\nf{L^2}{4\pi})^2$ such triples, so $\bar s\geq c$.
+
+\emph{Choice of~$\tau$.} Let $c\leq\bar s\leq C$ and $|s(\tau)-\tau\bar s|\leq C\tau^2$, as in Steps 4 and~5. For $0<\tau\leq\min\{1,\nf c{2C}\}$ this gives
+\begin{equation*}
+\frac c2\,\tau\leq s(\tau)\leq2C\,\tau\,,
+\end{equation*}
+uniformly in $\eps\leq1\leq L$. We fix $\tau=\min\{1,\nf c{2C}\}$, which depends only on~$\rho$, and obtain $(\nf c2)\,\tau\leq s(\eps,L)\leq2C\tau$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.B}}\label{s.dy.proof}
+
+From now on $\tau$ is the time fixed in Lemma~\ref{l.skew}, and the constants $C,c,\theta$ and the threshold~$u_\star$ depend only on~$\rho$. As before, the radius is $R=1$, so $\eps\leq1\leq L$ and $u=u_1$, and we write $\tilde\QQ,\tilde\NN,\Lambda,\tilde g$ for the quantities of Section~\ref{s.dynamics} at this radius.
+
+\paragraph{Expansions.} We use expansions of order two of numbers, in the sense of Definition~\ref{d.expansion}: a number~$\mathcal X$ has one, with constant~$C$ and rate~$\theta$, if
+\begin{equation*}
+\bigl|\mathcal X-\mathcal X_0-\mathcal X_1u-\mathcal X_2u^2\bigr|\leq Cu^3\,,\qquad |\mathcal X_j|\leq C\,,\qquad \bigl|\mathcal X_j-\mathcal X_j(0,\infty)\bigr|\leq C\bigl(\eps^\theta+L^{-\theta}\bigr)\,,
+\end{equation*}
+with coefficients $\mathcal X_j=\mathcal X_j(\eps,L)$ that do not depend on~$v$, and limits $\mathcal X_j(0,\infty)$. Products of numbers with expansions of order two have one, and so do quotients whose denominator has a coefficient of order zero at least~$\nf1C$ (Section~\ref{s.ex.def}). For fixed $\eps$ and~$L$, $u\to0$ as $v\to0$, so $\mathcal X_0(\eps,L)=\lim_{v\to0}\mathcal X$.
+
+\begin{proposition}[The second coupling at radius one]\label{p.matrix}
+There are $u_\star,\theta>0$, $C<\infty$ and $\tilde{\mathfrak c}_0,\tilde{\mathfrak c}_1\in\R$, depending only on~$\rho$, with the following properties for $\eps\leq1\leq L$, $v>0$ and $0<u\leq u_\star$. The equation
+\begin{equation*}
+\mathcal R(N)=\frac{\E\bigl[(X_1(H_\tau)-X_1(H_0))^2\bigr]}{\Var[X_1(H_0)]}
+\end{equation*}
+of~\eqref{e.tilde} has exactly one solution $N=\tilde\NN>0$, and
+\begin{equation*}
+\abs{\tilde\QQ-u}\leq Cu^2\,,\qquad \abs{\tilde\NN-1}+\abs{\Lambda-1}\leq Cu\,,\qquad \Bigl|\frac1{\tilde g}-\frac1u-\tilde{\mathfrak c}_0-\tilde{\mathfrak c}_1u\Bigr|\leq C\bigl(u^2+\eps^\theta+L^{-\theta}\bigr)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+We expand $\tilde\QQ/u$, $\tilde\NN$, $\Lambda$ and $u/\tilde g$ in~$u$, each with coefficient of order zero equal to one. They come from the three numbers
+\begin{equation*}
+\mathcal I=\frac{\E\bigl[(X_1(H_\tau)-X_1(H_0))^2\bigr]}u\,,\qquad \mathcal V=\frac{\Var[X_1(H_0)]}u\,,\qquad \frac{\mathcal A}{u^2}
+\end{equation*}
+by products, quotients, and one inversion of a function, $\mathcal R(\tilde\NN)=\mathcal I/\mathcal V$. This needs lower bounds on the coefficients of order zero that we divide by, and on~$\mathcal R'$ near~$1$, uniformly in $\eps\leq1\leq L$. Lemmas~\ref{l.ou} and~\ref{l.skew} provide them. The coupling comes out of the identity
+\begin{equation*}
+\frac u{\tilde g}=\frac{\tilde\NN^3}{\Lambda^2}\cdot\frac u{\tilde\QQ}\,.
+\end{equation*}
+
+\emph{Step 1.} We compute the coefficients of order zero. By Lemma~\ref{l.matrix.expansion} with $k=2$, the numbers $\mathcal I$, $\mathcal V$ and $\mathcal A/u^2$ have expansions of order two with constant~$C$ and rate~$\theta$. We may take $\theta\leq1$. We show that
+\begin{equation*}
+\mathcal I_0=2\bigl(\mathcal C(0)-\mathcal C(\tau)\bigr)\,,\qquad \mathcal V_0=\mathcal C(0)\,,\qquad \Bigl(\frac{\mathcal A}{u^2}\Bigr)_0=s(\eps,L)\,,
+\end{equation*}
+and that these three numbers, and their limits, lie in $[c,C]$.
+
+Fix $\eps$ and~$L$. By Corollary~\ref{c.tests} with $h=f_1$, and the moment bounds of Lemma~\ref{l.linear}, the test~$X_1$ is the linear test of~$\sqrt v\,H^{(1)}$ up to an error of order~$v$:
+\begin{equation*}
+\E\Bigl[\bigl(X_1(H_t)-\sqrt v\,H^{(1)}_t(f_1)\bigr)^2\Bigr]^{\nf12}\leq C(\eps,L)\,v\qquad(t=0,\tau)\,.
+\end{equation*}
+By the Cauchy--Schwarz inequality and the covariance formula of Section~\ref{s.dy.linear},
+\begin{equation*}
+\E\bigl[(X_1(H_\tau)-X_1(H_0))^2\bigr]=v\,\E\bigl[(H^{(1)}_\tau(f_1)-H^{(1)}_0(f_1))^2\bigr]+O\bigl(v^{\nf32}\bigr)=2v\bigl(\mathcal C(0)-\mathcal C(\tau)\bigr)+O\bigl(v^{\nf32}\bigr)\,.
+\end{equation*}
+In the same way $\Var[X_1(H_0)]=v\,\mathcal C(0)+O(v^{\nf32})$, since $H^{(1)}_0(f_1)$ has mean zero. Since $u/v\to1$, letting $v\to0$ gives $\mathcal I_0$ and~$\mathcal V_0$, and Lemma~\ref{l.skew} gives $(\mathcal A/u^2)_0=\lim_{v\to0}\mathcal A/v^2=s(\eps,L)$. By Lemma~\ref{l.ou}(ii), $\mathcal C(0)\in[\nf1C,C]$ and $\mathcal C(0)-\mathcal C(\tau)=-\int_0^\tau\mathcal C'\in[\nf\tau C,C\tau]$, and by Lemma~\ref{l.skew}, $s(\eps,L)\in[c,C]$. These bounds are uniform in $\eps$ and~$L$, so they hold for the limits as well.
+
+\emph{Step 2.} We show that $\tilde\NN$ exists, is unique, and has an expansion of order two with coefficient of order zero equal to one. By~\eqref{e.tilde} and Lemma~\ref{l.ou}(i), $\tilde\NN$ is a positive solution of
+\begin{equation*}
+\mathcal R(\tilde\NN)=\frac{\mathcal I}{\mathcal V}\,,\qquad \mathcal R(N)=2\Bigl(1-\frac{\mathcal C(N\tau)}{\mathcal C(0)}\Bigr)\,.
+\end{equation*}
+By Step~1, the quotient $\mathcal I/\mathcal V$ has an expansion of order two, with coefficient of order zero
+\begin{equation*}
+\frac{\mathcal I_0}{\mathcal V_0}=2\Bigl(1-\frac{\mathcal C(\tau)}{\mathcal C(0)}\Bigr)=\mathcal R(1)\,.
+\end{equation*}
+The derivatives of~$\mathcal R$ are $\mathcal R^{(j)}(N)=-2\tau^j\mathcal C^{(j)}(N\tau)/\mathcal C(0)$. For $\nf12\leq N\leq2$ we have $N\tau\leq2$, and Lemma~\ref{l.ou}(ii) gives
+\begin{equation*}
+\mathcal R'(N)\geq c\,,\qquad |\mathcal R''(N)|+|\mathcal R'''(N)|\leq C\qquad\Bigl(\frac12\leq N\leq2\Bigr)\,.
+\end{equation*}
+\emph{Existence and uniqueness.} Since $\mathcal R'\geq c$ on $[\nf12,2]$, the image $\mathcal R([\nf12,2])$ contains the interval $[\mathcal R(1)-\nf c2,\mathcal R(1)+\nf c2]$. By the expansion, $|\mathcal I/\mathcal V-\mathcal R(1)|\leq Cu\leq\nf c2$ once $u_\star$ is small. So the equation $\mathcal R(N)=\mathcal I/\mathcal V$ has a solution in $[\nf12,2]$, and it is the only positive solution, because $\mathcal R$ is strictly increasing on $(0,\infty)$ by Lemma~\ref{l.ou}(i).
+
+\emph{Expansion.} On the interval $[\mathcal R(1)-\nf c2,\mathcal R(1)+\nf c2]$ the first three derivatives of the inverse function $\mathcal R^{-1}$ are bounded, by the last display. Let $\delta=\mathcal I/\mathcal V-\mathcal R(1)$. Taylor's formula at~$\mathcal R(1)$ gives
+\begin{equation*}
+\tilde\NN=\mathcal R^{-1}\Bigl(\frac{\mathcal I}{\mathcal V}\Bigr)=1+\frac\delta{\mathcal R'(1)}-\frac{\mathcal R''(1)}{2\mathcal R'(1)^3}\,\delta^2+O\bigl(|\delta|^3\bigr)\,.
+\end{equation*}
+We insert $\delta=(\mathcal I/\mathcal V)_1u+(\mathcal I/\mathcal V)_2u^2+O(u^3)$. This gives an expansion of order two of~$\tilde\NN$ with coefficient of order zero equal to one, in particular $|\tilde\NN-1|\leq Cu$. Its coefficients converge at the rate~$\theta$: the numbers $\mathcal R'(1)=-2\tau\mathcal C'(\tau)/\mathcal C(0)$ and $\mathcal R''(1)$ converge at the rate $\eps^2+L^{-1}\leq\eps^\theta+L^{-\theta}$ by Lemma~\ref{l.ou}(ii), and $\mathcal R'(1)\geq c$.
+
+\emph{Step 3.} We expand $\tilde\QQ$, $\Lambda$ and~$\tilde g$. By Lemma~\ref{l.ou}(i) with $N=1$, the denominator in the definition~\eqref{e.tilde} of~$\tilde\QQ$ is $2v(\mathcal C(0)-\mathcal C(\tau))=v\,\mathcal I_0$. With~\eqref{e.gtilde} we obtain
+\begin{equation*}
+\frac{\tilde\QQ}u=\frac{\mathcal I}{\mathcal I_0}\,,\qquad \Lambda=\frac{\mathcal A/u^2}{s(\eps,L)}\Bigl(\frac u{\tilde\QQ}\Bigr)^2\,,\qquad \frac u{\tilde g}=\frac{\tilde\NN^3}{\Lambda^2}\cdot\frac u{\tilde\QQ}\,.
+\end{equation*}
+Here $\mathcal I_0$ and $s(\eps,L)$ are the coefficients of order zero of $\mathcal I$ and~$\mathcal A/u^2$, and both are at least~$c$ by Step~1. Taking products and quotients in the order of the three formulas gives expansions of order two of $\tilde\QQ/u$, $\Lambda$ and~$u/\tilde g$, each with coefficient of order zero equal to one. In particular
+\begin{equation*}
+|\tilde\QQ-u|\leq Cu^2\,,\qquad|\Lambda-1|\leq Cu\,.
+\end{equation*}
+Decreasing~$u_\star$, the numbers $\tilde\QQ$, $\tilde\NN$ and~$\Lambda$ are positive, and so is~$\tilde g$. Dividing the expansion of $u/\tilde g$ by~$u$ gives
+\begin{equation*}
+\frac1{\tilde g}=\frac1u+\Bigl(\frac u{\tilde g}\Bigr)_1+\Bigl(\frac u{\tilde g}\Bigr)_2u+O(u^2)\,.
+\end{equation*}
+We let $\tilde{\mathfrak c}_j=(u/\tilde g)_{j+1}(0,\infty)$ for $j=0,1$. Replacing the two coefficients by their limits changes the right side by at most $C(1+u)(\eps^\theta+L^{-\theta})$, and the last bound of the proposition follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.B}]
+By scaling, the quantities of Theorem~\ref{t.B} at a radius $R\in[\eps,L]$ are those of Proposition~\ref{p.matrix} in units of length~$R$. Indeed $(t,x)\mapsto H_{R^2t}(Rx)$ is a stationary solution of~\eqref{e.KPZ} with the smoothing length $\eps/R\leq1$, the side $L/R\geq1$ of the torus and the same strength~$v$; the time~$\tau$ in these units is the time $R^2\tau$ of the original ones; and the running coupling~$u_R$ of~\eqref{e.u}, which depends only on $R/\eps$ and~$v$, becomes~$u_1$.
+
+The time~$\tau$ of Lemma~\ref{l.skew} depends only on~$\rho$, and the lemma gives the first assertion of the theorem: $s(\eps/R,L/R)$ exists and lies between two positive constants.
+
+Let $u_\star,\theta,C,\tilde{\mathfrak c}_0,\tilde{\mathfrak c}_1$ be as in Proposition~\ref{p.matrix}. For $v>0$ and $\eps\leq R\leq L$ with $0<u_R\leq u_\star$, the proposition gives exactly one effective diffusivity~$\tilde\NN_R>0$, and the bounds $|\tilde\QQ_R-u_R|\leq Cu_R^2$, $|\tilde\NN_R-1|\leq Cu_R$ and $|\Lambda_R-1|\leq Cu_R$.
+
+For the flow, we apply Proposition~\ref{p.matrix} at the radii $R_k=2^k\eps$: the numbers $\tilde{\mathfrak c}_0,\tilde{\mathfrak c}_1$ are the same at every radius, and the errors are summable, so Proposition~\ref{p.step} applies. Let $u_k=u_{R_k}$. Proposition~\ref{p.step}, applied with the exponent~$\theta$, the constant $C_0=C$ and the numbers $\tilde{\mathfrak c}_0,\tilde{\mathfrak c}_1$, gives a threshold and a constant. We decrease~$u_\star$ to this threshold and increase~$C$ to this constant, if necessary.
+
+Let $R$ be as above and $0\leq i<j$ with $R_j\leq R$. For $i\leq k\leq j$ we have $0<u_k\leq u_j\leq u_R\leq u_\star$, since $u_r$ increases with~$r$, and $R_k\leq R\leq L$. At the radius~$R_k$ the smoothing length is $\eps/R_k=2^{-k}$ and the side of the torus is~$L/R_k$, so Proposition~\ref{p.matrix} gives
+\begin{equation*}
+\Bigl|\frac1{\tilde g_{R_k}}-\frac1{u_k}-\tilde{\mathfrak c}_0-\tilde{\mathfrak c}_1u_k\Bigr|\leq C\Bigl(u_k^2+2^{-k\theta}+\Bigl(\frac{R_k}L\Bigr)^\theta\Bigr)\qquad(i\leq k\leq j)\,.
+\end{equation*}
+This is the hypothesis of Proposition~\ref{p.step} for the positive numbers $\tilde g_{R_i},\dots,\tilde g_{R_j}$. Its conclusion, with $2^{-i}=\eps/R_i$, is~\eqref{e.flow} with $\tilde g$ in place of~$g$.
+
+In Theorem~\ref{t.A} the conclusions only become weaker if $u_\star$ and~$\theta$ decrease and $C$ increases, since $\eps/R_i\leq1$ and $R_j/L\leq1$ in~\eqref{e.flow}. So we may use the same $u_\star,\theta,C$ in both theorems.
+\end{proof}

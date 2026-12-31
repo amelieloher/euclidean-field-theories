@@ -1,0 +1,8 @@
+{
+  "challenge_module": "KPZChallenges.SHF.Challenge",
+  "solution_module": "KPZChallenges.SHF.Solution",
+  "theorem_names": ["KPZChallenges.SHF.theoremA", "KPZChallenges.SHF.stationary_partRegularity", "KPZChallenges.SHF.theoremB"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,41 @@
+name: Yang–Mills
+
+# Builds and checks the Lean code in yang-mills/ (see lean.yml).
+# It runs when this Lean code changes, and by hand.
+"on":
+  public: # the first build, when the repository becomes public
+  push:
+    branches: [main]
+    paths:
+      - "yang-mills/lean/**"
+      - "yang-mills/bridge/**"
+      - "yang-mills/comparator/**"
+      - "!**/*.md"
+  pull_request:
+    paths:
+      - "yang-mills/lean/**"
+      - "yang-mills/bridge/**"
+      - "yang-mills/comparator/**"
+      - "!**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A build in progress is never cancelled: what it saves is where the next run
+# starts.
+concurrency:
+  group: yang-mills-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    uses: ./.github/workflows/lean.yml
+    with:
+      theory: yang-mills
+      lake: yang-mills/bridge
+      targets: YMFlow YMFlowBridge YMFlowComparator
+      # The other comparators (Bridge, Main, TheoremA and TheoremM1) need up to
+      # 34 GB of memory, which GitHub's free runners do not have. The axioms are
+      # checked for all of them.
+      keys: '["M1", "M2", "M3", "M4", "M5", "M6"]'

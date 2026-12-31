@@ -1,0 +1,182 @@
+\section{The continuum polymer and the strong limits}\label{s.polymer}
+
+We prove Theorems~\ref{t.pol} and~\ref{t.lim}. For the polymer the point is the convergence of the polymers of the mollified equation, which transfers the bounds on the path of~\cite{ALstrong}; the junction estimate, in the form of Corollary~\ref{c.multi}, is what allows the positions of the path at several times to pass to the limit. The lower bound on the displacement of the path between two points is not in~\cite{ALstrong}, and we prove it for the mollified equation in Section~\ref{s.pol.exit}. For the strong limits we compare the flow at large times with the equation on a large torus at a small strength.
+
+\subsection{The path measure of Clark and Mian}\label{s.pol.CM}
+
+Let $t_0<t_1<\dots<t_m$, with the smallest gap~$\Delta_0$, and let $0<\vs<\Delta_0$. As in~\eqref{e.ZP}, the flow with the noise switched off during the time~$\vs$ after each of the times $t_1,\dots,t_{m-1}$, with the positions at the times~$t_i$ recorded, is the random measure on~$(\R^2)^{m+1}$
+\begin{equation}\label{e.flow.gaps}
+Z^{\theta,\vs}_{t_0,\dots,t_m}(dx_0,\dots,dx_m)=\int Z^\theta_{t_0,t_1}(dx_0,dx_1)\prod_{i=2}^mp_\vs(x_i'-x_{i-1})\,Z^\theta_{t_{i-1}+\vs,t_i}(dx_i',dx_i)\,,
+\end{equation}
+where the integral is over $x_2',\dots,x_m'$. We use three more results of~\cite{ClarkMian}, for the flow SHF($\theta$) as explained in Section~\ref{s.set.shf}.
+\begin{enumerate}[label=\textup{(CM\arabic*)}]
+\item\label{CM1} As $\vs\to0$, $Z^{\theta,\vs}_{t_0,\dots,t_m}(\Phi)$ converges in~$L^2$ to $Z^\theta_{t_0,\dots,t_m}(\Phi)$ for every continuous~$\Phi$ with $|\Phi(x_0,\dots,x_m)|\leq C\exp(-|x_0|/n+n\sum_{i\geq1}|x_i|)$ for some $C$ and~$n$~\cite[Lemma~4.1]{ClarkMian}. The limit is the flow at several times of~\cite[Theorem~2.8]{ClarkMian}.
+\item\label{CM2} If the times $t_0'<\dots<t_n'$ contain the times $t_0<\dots<t_m$, with $t_0'=t_0$ and $t_n'=t_m$, then almost surely $Z^\theta_{t_0,\dots,t_m}$ is the image of $Z^\theta_{t_0',\dots,t_n'}$ under the map that forgets the positions at the other times, and $Z^\theta_{t_0,t_1}$ is the flow~\cite[Proposition~2.9(v)]{ClarkMian}.
+\item\label{CM3} For $s<t$ the image of the measure $Z^\theta_{[s,t]}$ on $C([s,t],\R^2)$ under $X\mapsto(X_{t_0},\dots,X_{t_m})$ is $Z^\theta_{t_0,\dots,t_m}$, almost surely, for all times $s=t_0<\dots<t_m=t$~\cite[Theorem~2.11]{ClarkMian}.
+\end{enumerate}
+If $\psi$ is bounded and continuous on~$(\R^2)^{m+1}$, then $\Phi(x_0,\dots,x_m)=p_b(x_0)\,\psi(x_0,\dots,x_m)\,p_b(x_m)$ is in the class of~\ref{CM1}; we write $\Phi=p_b\otimes\psi\otimes p_b$. By~\ref{CM3} and~\ref{CM2} the numerator of the polymer~\eqref{e.polymer} has the total mass $\iint p_b(x)\,p_b(y)\,Z^\theta_{b,T-b}(dx,dy)=K^{\theta,b}_{0,T}(0,0)$, which is positive and finite almost surely by Lemma~\ref{l.limit}(c) and~\eqref{e.reduce}. So $\mathbf P^{\theta,b}_T$ is a random probability measure.
+
+\subsection{Convergence of the polymers}\label{s.pol.conv}
+
+Consider the equation on the plane in units of~$R_*$, with $0<v\leq1$, and let $T>2$. The polymer $\mathbf P^v_T$ is the law $\mathbf P^{[1,T-1]}_{0,T}[\delta_0\otimes\delta_0]$ of~\eqref{e.G.omega}, restricted to the times $[1,T-1]$. Let $1=t_0<\dots<t_m=T-1$ with $m\geq2$, and for bounded measurable~$\psi$ on~$(\R^2)^{m+1}$ and $0<\vs<\Delta_0$ let
+\begin{align*}
+&N^0(\psi)=\cZ_{t_0,\dots,t_m}\bigl(p_1\otimes\psi\otimes p_1\bigr)\,,&&N^\vs(\psi)=\cZ^\vs_{t_0,\dots,t_m}\bigl(p_1\otimes\psi\otimes p_1\bigr)\,,\\
+&N^*(\psi)=Z^{\theta_*}_{t_0,\dots,t_m}\bigl(p_1\otimes\psi\otimes p_1\bigr)\,,&&N^{*,\vs}(\psi)=Z^{\theta_*,\vs}_{t_0,\dots,t_m}\bigl(p_1\otimes\psi\otimes p_1\bigr)\,,
+\end{align*}
+with the measures of~\eqref{e.ZP} and~\eqref{e.flow.gaps}. Splitting the bridge at the times~$t_i$ in~\eqref{e.FK} shows that
+\begin{equation}\label{e.N}
+N^0(1)=K^1_{0,T}(0,0)\,,\qquad\int\psi(X_{t_0},\dots,X_{t_m})\,\mathbf P^v_T(dX)=\frac{N^0(\psi)}{N^0(1)}\,.
+\end{equation}
+By Corollary~\ref{c.multi} with $f=g=p_1$, for $\vs\leq\min(\nf{2\Delta_0}3,2)$,
+\begin{equation}\label{e.N.junction}
+\sup_{0<v\leq1}\E\bigl[\bigl(N^0(\psi)-N^\vs(\psi)\bigr)^2\bigr]\leq\frac{C\,m^2\,e^{CT}\,\|\psi\|_\infty^2}{1+\log(\nf2\vs)}\,.
+\end{equation}
+
+\begin{lemma}[Fixed gaps]\label{l.gaps}
+Let $0<\vs<\Delta_0$ and let $\psi_1,\dots,\psi_n$ be bounded continuous functions on~$(\R^2)^{m+1}$. As $v\to0$, the vector $(N^\vs(\psi_i))_{i\leq n}$ converges in law to $(N^{*,\vs}(\psi_i))_{i\leq n}$.
+\end{lemma}
+
+\begin{proof}
+By~\ref{T.conv} the $m$ random measures $\cZ_{t_0,t_1}\,dx\,dy$ and $\cZ_{t_{i-1}+\vs,t_i}\,dx\,dy$, $2\leq i\leq m$, converge jointly in law, for the vague topology on~$\R^4$, to the corresponding measures of~$Z^{\theta_*}$. For each~$v$ they are independent, so they are independent in the limit, and the product measure on~$(\R^4)^m$ converges in law for the vague topology. By~\eqref{e.ZP} and~\eqref{e.flow.gaps}, $N^\vs(\psi)$ and $N^{*,\vs}(\psi)$ are the integrals against these product measures of the bounded continuous function
+\begin{equation*}
+\Phi'=p_1(x_0)\,\psi(x_0,\dots,x_m)\,p_1(x_m)\prod_{i=2}^mp_\vs(x_i'-x_{i-1})
+\end{equation*}
+of the variables $(x_0,x_1),(x_2',x_2),\dots,(x_m',x_m)$. So the claim holds for $\Phi'h$ in place of~$\Phi'$, for every continuous~$h$ of compact support with $0\leq h\leq1$. The mean of the product measure has, for every~$v$ and in the limit, the density $p_{t_1-t_0}(x_1-x_0)\prod_{i\geq2}p_{t_i-t_{i-1}-\vs}(x_i-x_i')$, against which $|\Phi'|$ is integrable. So for every $\lambda>0$ there is such an~$h$ for which the integral of $|\Phi'|(1-h)$ has a mean of at most~$\lambda$, for every~$v$ and in the limit, and the claim follows by~\cite[Theorem~3.2]{Billingsley}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.pol}\textup{(a)}]
+\emph{Step 1.} For bounded continuous functions $g_1,\dots,g_n$ of the positions of the path at finitely many times, the vector $(\int g_i\,d\mathbf P^v_T)_{i\leq n}$ together with $K^1_{0,T}(0,0)$ converges in law to $(\int g_i\,d\mathbf P_T)_{i\leq n}$ together with $K^{\theta_*,1}_{0,T}(0,0)$. Such functions are functions of the positions at the union of their times, and by~\ref{CM2} this does not change their integrals.
+
+So let $1=t_0<\dots<t_m=T-1$ and $g_i(X)=\psi_i(X_{t_0},\dots,X_{t_m})$ with $\psi_1=1,\psi_2,\dots,\psi_n$ bounded and continuous. By Lemma~\ref{l.gaps}, $(N^\vs(\psi_i))_i\to(N^{*,\vs}(\psi_i))_i$ in law as $v\to0$; by~\ref{CM1}, $N^{*,\vs}(\psi_i)\to N^*(\psi_i)$ in~$L^2$ as $\vs\to0$; and by~\eqref{e.N.junction}, $\E[|N^\vs(\psi_i)-N^0(\psi_i)|^2]$ tends to zero as $\vs\to0$, uniformly in~$v$. By~\cite[Theorem~3.2]{Billingsley}, $(N^0(\psi_i))_i\to(N^*(\psi_i))_i$ in law. By~\eqref{e.N}, $\int g_i\,d\mathbf P^v_T=N^0(\psi_i)/N^0(1)$ and $N^0(1)=K^1_{0,T}(0,0)$. By~\eqref{e.polymer}, \ref{CM3} and~\ref{CM2}, $\int g_i\,d\mathbf P_T=N^*(\psi_i)/N^*(1)$ and $N^*(1)=K^{\theta_*,1}_{0,T}(0,0)>0$. The map $(x_i)_i\mapsto((x_i/x_1)_i,x_1)$ is continuous on $\{x_1>0\}$.
+
+\emph{Step 2.} The means $\bar{\mathbf P}^v_T$ converge weakly to~$\bar{\mathbf P}_T$ on $\mathcal C=C([1,T-1],\R^2)$. The integrals of Step~1 are bounded by $\|\psi_i\|_\infty$, so their means converge: the laws of finitely many positions under $\bar{\mathbf P}^v_T$ converge to those under $\bar{\mathbf P}_T$. For the tightness let $1\leq u<u'\leq T-1$ and let $e$ be a unit vector. Under the bridge from $(0,0)$ to $(T,0)$, $e\cdot(X_{u'}-X_u)$ is centred Gaussian with a variance at most $u'-u$. By~\cite[Lemma~4.2]{ALstrong} for this affine function of the path~$Y$ of the kernel $K^1_{0,T}(0,0)$,
+\begin{equation*}
+\P_*\bigl[|e\cdot(Y_{u'}-Y_u)|>z\sqrt{(u'-u)\,A_v(T)}\bigr]\leq Ce^{-cz^2}\,,\qquad\E_*\bigl[|Y_{u'}-Y_u|^4\bigr]\leq C\,A_v(T)^2\,(u'-u)^2\,,
+\end{equation*}
+and $A_v(T)\leq C\sqrt T$ by Lemma~\ref{l.limit}(a). The laws of the position at the time~$1$ converge. By the criterion of Kolmogorov and Chentsov~\cite[Corollary~16.9]{Kallenberg} the laws $\bar{\mathbf P}^v_T$, $v\leq1$, are tight on~$\mathcal C$.
+
+\emph{Step 3.} The laws of the pairs $(\mathbf P^v_T,K^1_{0,T}(0,0))$, $v\leq1$, are tight on $\mathcal P(\mathcal C)\times\R$, where $\mathcal P(\mathcal C)$ is the space of the probability measures on~$\mathcal C$ with the weak topology, a Polish space. Let $\lambda>0$. By Step~2 there are compact sets $E_j\subset\mathcal C$ with $\sup_v\bar{\mathbf P}^v_T[E_j^c]\leq\lambda4^{-j}$. The set of the measures~$\mu$ with $\mu(E_j^c)\leq2^{-j}$ for all~$j$ is closed and tight, hence compact by Prokhorov's theorem~\cite[Theorem~16.3]{Kallenberg}, and by Markov's inequality $\mathbf P^v_T$ lies outside it with probability at most~$\lambda$. The kernels converge in law by Step~1.
+
+\emph{Step 4.} Let $\mathcal A$ be the class of the bounded continuous functions of the positions at finitely many times. The laws of the vectors $(\int g_1\,d\mathbf P,\dots,\int g_n\,d\mathbf P,K)$, $g_i\in\mathcal A$, determine the law of a random pair $(\mathbf P,K)$ in $\mathcal P(\mathcal C)\times\R$.
+
+Indeed, $\mathcal A$ contains the constants, is closed under multiplication, and generates the Borel $\sigma$-field of~$\mathcal C$. By the monotone class theorem, for every bounded Borel function~$g$ the map $\mu\mapsto\mu(g)$ is measurable for the $\sigma$-field generated by the maps $\mu\mapsto\mu(g')$, $g'\in\mathcal A$. The maps $\mu\mapsto\mu(g)$ with $g$ bounded and continuous generate the Borel $\sigma$-field of the separable metrisable space $\mathcal P(\mathcal C)$. So the events $\{(\mu(g_1),\dots,\mu(g_n),k)\in B\}$, with $g_i\in\mathcal A$ and $B$ a Borel set, form a class that is closed under intersections and generates the Borel $\sigma$-field of $\mathcal P(\mathcal C)\times\R$.
+
+By Step~3 every sequence $v\to0$ has a subsequence along which the pair converges in law. For $g\in\mathcal A$ the map $\mu\mapsto\mu(g)$ is continuous on $\mathcal P(\mathcal C)$, so by Steps 1 and~4 the limit has the law of $(\mathbf P_T,K^{\theta_*,1}_{0,T}(0,0))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.pol}\textup{(b)}]
+The set of the paths with $\sup_{1\leq t\leq T-1}|X_t|>z\,\rr_*(T)$ is open in~$\mathcal C$. By the weak convergence of the means, the second bound of~\cite[Lemma~4.2]{ALstrong} and $\rr_v(T)\to\rr_*(T)$,
+\begin{equation*}
+\bar{\mathbf P}_T\Bigl[\sup_t|X_t|>z\,\rr_*(T)\Bigr]\leq\liminf_{v\to0}\P_*\Bigl[\sup_{0\leq t\leq T}|Y_t|>z\,\rr_*(T)\Bigr]\leq\liminf_{v\to0}Ce^{-cz^2\rr_*(T)^2/\rr_v(T)^2}=Ce^{-cz^2}.\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{The path leaves a disk of the size of its displacement}\label{s.pol.exit}
+
+\begin{proposition}[Exit]\label{p.exit}
+There are $c>0$ and $T_0<\infty$, depending only on~$\rho$, such that for the equation on the plane in units of~$R_*$, $0<v\leq1$ and $T\geq T_0$, the path~$Y$ of the kernel $K^1_{0,T}(0,0)$ satisfies
+\begin{equation*}
+\P_*\Bigl[\sup_{1\leq t\leq T-1}|Y_t|\geq c\,\rr_v(T)\Bigr]\geq c\,.
+\end{equation*}
+\end{proposition}
+
+The idea is this. If the path stayed in a disk of radius $\lambda\rr$ with a probability close to one, the gain at the origin would depend, up to a small error, only on the white noise above that disk. The gains at two points at the distance $3\lambda\rr$ would then be almost independent. But the gain is continuous in its ends on the scale~$\rr$, so for small~$\lambda$ the two gains are almost equal, and their variance is not small.
+
+\begin{proof}
+We write $A=A_v(T)$, $\rr=\rr_v(T)$ and $G(x)=G_{0,T}(x,x)$.
+
+\emph{Step 1.} There is~$C$ such that for every $\lambda\in(0,\nf1{12}]$ there is $T_1(\lambda)$ with
+\begin{equation}\label{e.exit.modulus}
+\|G(z)-G(0)\|_2\leq C\,\lambda^{\nf\delta4}\,A\qquad\text{for all }v\leq1\,,\ T\geq T_1(\lambda)\,,\ |z|=3\lambda\rr\,.
+\end{equation}
+Let $\nf C4$ be the constant of~\cite[Lemma~8.2(iii)]{ALstrong} for the exponent~$2$, ends in the unit disk, the duration one and $V=1$. If~\eqref{e.exit.modulus} fails for some~$\lambda$, there are $v_k\leq1$, $T_k\to\infty$ and~$z_k$ with $|z_k|=3\lambda\rr_{v_k}(T_k)$ for which it fails. We couple the noise of the plane with that of the torus~$\T_L$ as before~\cite[(7.2)]{ALstrong}. By the proof of~\cite[Corollary~7.3]{ALstrong}, as $L\to\infty$ the gain $G^{(L)}_{0,T_k}(x,x)$ of the torus converges in probability to that of the plane, for $x=0$ and $x=z_k$. By Fatou's lemma there is $L_k\geq k\,\rr_{v_k}(T_k)$ with
+\begin{equation*}
+\bigl\|G^{(L_k)}_{0,T_k}(z_k,z_k)-G^{(L_k)}_{0,T_k}(0,0)\bigr\|_2>\tfrac34\,C\,\lambda^{\nf\delta4}\,A_{v_k}(T_k)\,.
+\end{equation*}
+The sequence $(v_k,T_k,L_k)$ is one of those of~\cite[Section~8.1]{ALstrong}. By~\cite[(8.1)]{ALstrong}, and since $p_T(x-x)$ does not depend on~$x$, the left side divided by $A_{v_k}(T_k)$ is the norm of the difference of the rescaled kernels of~\cite[(1.21)]{ALstrong} over the times $0,1$ at the ends $(x,x)$ and $(0,0)$, with $|x|=3\lambda\leq\nf14$. It is at most the modulus of~\cite[Lemma~8.2(iii)]{ALstrong} for ends in the unit disk at the distance $6\lambda\leq\nf12$, whose norm has an upper limit of at most $\nf C4(6\lambda)^{\nf\delta4}\leq\nf C2\lambda^{\nf\delta4}$, with a constant that does not depend on the sequence. This is a contradiction.
+
+\emph{Step 2.} Let $q=\lambda\rr\geq1$ with $\lambda\leq\nf1{12}$, and let $\varphi=\P_*[\sup_{0\leq t\leq T}|Y_t|>q]$. Then there are centred variables $U_1,U_2,\tilde U_1,\tilde U_2$ with
+\begin{equation}\label{e.exit.resample}
+U_1=G(0)-\E[G(0)]\,,\quad U_2=G(z)-\E[G(z)]\,,\quad\|U_i-\tilde U_i\|_2\leq C\,\varphi^{\nf14}A\,,\quad\E\bigl[\tilde U_1\tilde U_2\bigr]=0\,,
+\end{equation}
+where $|z|=3q$ and $\tilde U_i$ has the law of~$U_i$. Let $\mathcal O$ be the set of the paths with $\sup_{0\leq t\leq T}|X_t|\leq q$, and
+\begin{equation*}
+M=e^{G(0)}=\E^{0,0}_{0,T}\bigl[\cW_{[1,T-1]}(X)\bigr]\,,\qquad M'=\E^{0,0}_{0,T}\bigl[\cW_{[1,T-1]}(X)\,\indc_{\mathcal O}(X)\bigr]\,.
+\end{equation*}
+Then $0<M'\leq M$, and $1-M'/M$ is the probability, given the noise, that $Y$ leaves the disk~$B_q$, so that $\varphi=\E[1-M'/M]$. The noise $W=\sqrt v\,\eta_\eps*\int\xi\,dt$ at the points of~$B_q$ is a function of the white noise~$\xi$ in $\mathcal S_1=\R\times B_{q+\eps/8}$, so $M'$ depends on~$\xi$ only through its restriction to~$\mathcal S_1$.
+
+Let $\xi'$ be an independent copy of~$\xi$, and let $\tilde U_1$ be the same function as~$U_1$ of the noise that is equal to~$\xi$ on~$\mathcal S_1$ and to~$\xi'$ elsewhere. By~\cite[Lemma~4.9]{ALstrong}, by $\|U_1\|_4\leq CA$~\cite[Lemma~4.1]{ALstrong} and by $\varphi\leq1\leq A$,
+\begin{equation*}
+\|U_1-\tilde U_1\|_2\leq4\,\varphi^{\nf12}+2\,(4\varphi)^{\nf14}\,\|U_1\|_4\leq C\,\varphi^{\nf14}A\,.
+\end{equation*}
+Let $\mathcal S_2=\R\times B_{q+\eps/8}(z)$, and let $\tilde U_2$ be the same function as~$U_2$ of the noise equal to~$\xi$ on~$\mathcal S_2$ and to a third independent copy elsewhere. By the invariance under translations, $\|U_2-\tilde U_2\|_2=\|U_1-\tilde U_1\|_2$. Since $q\geq1>\nf\eps4$, the sets $\mathcal S_1$ and~$\mathcal S_2$ are disjoint, so $\tilde U_1$ and~$\tilde U_2$ are functions of independent noises.
+
+\emph{Step 3.} There are $\lambda\in(0,\nf1{12}]$ and~$T_2$ such that $\varphi\geq c$ for $T\geq T_2$ and $v\leq1$. Let $\sigma=A-1=\|U_1\|_2=\|U_2\|_2$. On the one hand $\E[U_1U_2]=\E[U_1^2]-\E[U_1(U_1-U_2)]\geq\sigma^2-\sigma\|U_1-U_2\|_2$. On the other hand $U_1U_2-\tilde U_1\tilde U_2=(U_1-\tilde U_1)\,U_2+\tilde U_1\,(U_2-\tilde U_2)$, so $\E[U_1U_2]\leq2\sigma\|U_1-\tilde U_1\|_2$. By~\eqref{e.exit.resample} and~\eqref{e.exit.modulus},
+\begin{equation*}
+A-1\leq2\,\|U_1-\tilde U_1\|_2+\|U_1-U_2\|_2\leq C\,\varphi^{\nf14}A+C\,\lambda^{\nf\delta4}A\,.
+\end{equation*}
+We fix~$\lambda$ with $C\lambda^{\nf\delta4}\leq\nf14$ for the constant of~\eqref{e.exit.modulus}, and $T_2\geq T_1(\lambda)$ so large that $A_v(T)\geq4$ and $\lambda\rr_v(T)\geq1$ for $T\geq T_2$ and $v\leq1$, by~\cite[Theorem~A]{ALstrong}. Then $\nf12A\leq C\varphi^{\nf14}A$.
+
+\emph{Step 4.} The proposition holds. The weight $\cW_{[1,T-1]}$ does not depend on the path during $[0,1]$. So given the noise and~$Y_1$, the process $Y_t-tY_1$, $0\leq t\leq1$, is a Brownian bridge from $0$ to~$0$, and $|Y_t|\leq|Y_1|+|Y_t-tY_1|$; the same holds on $[T-1,T]$. If $Y$ leaves the disk of radius~$\lambda\rr$ during $[0,T]$, then either $|Y_t|\geq\nf12\lambda\rr$ at some time of $[1,T-1]$, or one of the two bridges exceeds $\nf12\lambda\rr$. Since $\rr\geq\sqrt T$, each of the last two events has probability at most $4e^{-\lambda^2T/4}$, which is at most a quarter of the lower bound for~$\varphi$ of Step~3 when $T\geq T_0$. So the path reaches the distance $\nf12\lambda\rr$ during $[1,T-1]$ with at least half of that probability, and the smaller of this number and~$\nf\lambda2$ is the constant~$c$ of the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.pol}\textup{(c)} and~\textup{(d)}]
+(c) Let $c$ and~$T_0$ be those of Proposition~\ref{p.exit} and $T\geq T_0$. The set~$E$ of the paths with $\sup_{1\leq t\leq T-1}|X_t|\geq\nf c2\,\rr_*(T)$ is closed in~$\mathcal C$. Since $\rr_v(T)\to\rr_*(T)$, for small~$v$ we have $c\,\rr_v(T)\geq\nf c2\,\rr_*(T)$, and by~(a) and Proposition~\ref{p.exit}, $\bar{\mathbf P}_T[E]\geq\limsup_{v\to0}\bar{\mathbf P}^v_T[E]\geq c$. This is the first claim with $\nf c2$ in place of~$c$. For the second, $c\leq\bar{\mathbf P}_T[E]\leq\nf c2+\P[\mathbf P_T[E]\geq\nf c2]$.
+
+(d) Let $R_*=R_*(\theta)$. By~\eqref{e.scaling} the measures $Z^{\theta_*}_{s/R_*^2,t/R_*^2}(d(x/R_*),d(y/R_*))$ have the law of $R_*^{-2}Z^\theta_{s,t}(dx,dy)$, jointly in $(s,t)$. Since $p_{\vs/R_*^2}(x/R_*)=R_*^2\,p_\vs(x)$, the definition~\eqref{e.flow.gaps} shows that the same holds for the measures with gaps, with the times and the gap~$\vs$ divided by~$R_*^2$, and by~\ref{CM1} for the flow at several times.
+
+With $p_{R_*^2}(x)=R_*^{-2}p_1(x/R_*)$ it follows that the integrals of bounded continuous functions of finitely many positions against $\mathbf P^{\theta,R_*^2}_T$ have the joint law of the integrals of the same functions of the positions of the path $t\mapsto R_*\,X_{t/R_*^2}$ against $\mathbf P_{T/R_*^2}$. So $\bar{\mathbf P}^{\theta,R_*^2}_T$ is the image of $\bar{\mathbf P}_{T/R_*^2}$ under this map, because the two probability measures have the same laws of finitely many positions. Under the map the supremum of~$|X|$ is multiplied by~$R_*$, and $R_*\,\rr_*(T/R_*^2)=\rr_\theta(T)$ by~\eqref{e.dict.theta}.
+\end{proof}
+
+\subsection{Strong limits}\label{s.pol.limits}
+
+Let $T>0$. For a finite list~$\mathbf t$ of pairs $s_i<t_i$, $i\leq n$, with $T(t_i-s_i)>2$ we write $\cL^{*,T}_{\mathbf t}$ for the vector of the functions $\cL^{*,T}_{s_i,t_i}$ of~\eqref{e.L.star}, a random element of $C(\R^4)^n$ with the topology of locally uniform convergence. For the equation at strength~$v$ in units of~$R_*$ we write $\cL^{v,T}_{\mathbf t}$ for the same vector with the kernels $K^1_{Ts_i,Tt_i}$ of the plane and with $\rr_v(T)$, $A_v(T)$, $\gamma(v)$, and $\cL^{v,T,L}_{\mathbf t}$ for the same with the kernels of the torus of side~$L$, not summed over the periods and with the same three numbers of the plane. The latter are the rescaled kernels of~\cite[Section~8.1]{ALstrong}.
+
+\begin{lemma}[Two approximations]\label{l.approx}
+Let $T$ and~$\mathbf t$ be fixed.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For fixed~$v$, with the noises coupled as before~\cite[(7.2)]{ALstrong}, $\cL^{v,T,L}_{\mathbf t}\to\cL^{v,T}_{\mathbf t}$ in probability in $C(\R^4)^n$ as $L\to\infty$.
+\item $\cL^{v,T}_{\mathbf t}\to\cL^{*,T}_{\mathbf t}$ in law in $C(\R^4)^n$ as $v\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By the proof of~\cite[Corollary~7.3]{ALstrong}, which applies to every interval of time, the kernel of the torus converges in~$L^1$ to that of the plane for each pair of ends, and the limit is positive. So the logarithms converge in probability at each point. For the torus and for the plane the function $(x,y)\mapsto\log K^1_{Ts,Tt}(x,y)+(|x|^2+|y|^2)/2$ is finite and convex, by~\eqref{e.convex}. Along a subsequence the convergence holds almost surely at all rational points, and finite convex functions that converge on a dense set converge uniformly on compact sets~\cite[Theorem~10.8]{Rockafellar}. So the convergence in probability holds in $C(\R^4)$, and the change of variables with the fixed numbers $\rr_v(T)$, $A_v(T)$, $\gamma(v)$ preserves it.
+
+(ii) By Lemma~\ref{l.limit}(c) the functions $\log K^1_{Ts_i,Tt_i}$ converge jointly in law in $C(\R^4)$ to $\log K^{\theta_*,1}_{Ts_i,Tt_i}$, and $\rr_v(T)\to\rr_*(T)$, $A_v(T)\to A_*(T)$, $\gamma(v)\to\gamma_*$ by Proposition~\ref{p.transfer}(i),(ii). The rescaling is continuous in the function and in the three numbers.
+\end{proof}
+
+\begin{lemma}[Modulus of continuity]\label{l.modulus}
+Let $n\geq1$ be an integer, $q\geq1$ and $1\leq p<\infty$, and let $s<t$ and $s'<t'$ with $\nf1n\leq t-s\leq n$ and $|s-s'|+|t-t'|\leq\tau\leq\nf1{2n}$. Let $\Omega^{*,T}$ be the supremum of $|\cL^{*,T}_{s,t}(x,y)-\cL^{*,T}_{s',t'}(x',y')|$ over $x,y,x',y'\in B_q$ with $|x-x'|+|y-y'|\leq\tau$. Then, with the constant of~\cite[Lemma~8.2(iii)]{ALstrong} for $V=1$,
+\begin{equation*}
+\limsup_{T\to\infty}\|\Omega^{*,T}\|_p\leq C(p,n)\,q^2\,\tau^{\nf\delta4}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The supremum is a continuous function of the pair of functions, and the norm in~$L^p$ of a continuous function is lower semicontinuous for the convergence in law. If the claim fails, there are $\lambda>0$ and $T_k\to\infty$ with $\|\Omega^{*,T_k}\|_p\geq C(p,n)\,q^2\tau^{\nf\delta4}+\lambda$. For each~$k$, Lemma~\ref{l.approx}(ii) gives $v_k\leq1$ for which the same supremum for $\cL^{v_k,T_k}$ has a norm of at least $C(p,n)\,q^2\tau^{\nf\delta4}+\nf{2\lambda}3$, and then Lemma~\ref{l.approx}(i) gives $L_k\geq k\,\rr_{v_k}(T_k)$ for which the supremum for $\cL^{v_k,T_k,L_k}$ has a norm of at least $C(p,n)\,q^2\tau^{\nf\delta4}+\nf\lambda3$. The sequence $(v_k,T_k,L_k)$ is one of those of~\cite[Section~8.1]{ALstrong}, and this supremum is the modulus of~\cite[Lemma~8.2(iii)]{ALstrong}, whose constant does not depend on the sequence. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.lim}]
+(a) Let $\mathbf t_1,\mathbf t_2,\dots$ be the finite lists of pairs of dyadic times, and for each~$i$ let $d_i$ be a metric for the convergence in law on $C(\R^4)^{n_i}$, where $n_i$ is the length of~$\mathbf t_i$. Let $T_k\to\infty$. For each~$k$ consider the lists~$\mathbf t_i$, $i\leq k$, all of whose pairs satisfy $T_k(t-s)>2$; a given list is among them for large~$k$. By Lemma~\ref{l.approx} we choose $v_k\leq\nf1k$ and then $L_k\geq k\,\rr_{v_k}(T_k)$ such that for these lists
+\begin{equation}\label{e.diag}
+d_i\bigl(\cL^{v_k,T_k}_{\mathbf t_i},\cL^{*,T_k}_{\mathbf t_i}\bigr)\leq\frac1k\,,\qquad d_i\bigl(\cL^{v_k,T_k,L_k}_{\mathbf t_i},\cL^{v_k,T_k}_{\mathbf t_i}\bigr)\leq\frac1k\,,
+\end{equation}
+where the distances are those of the laws. The sequence $(v_k,T_k,L_k)$ satisfies $v_k\leq1$, $T_k\to\infty$ and $L_k/\rr_{v_k}(T_k)\to\infty$. By~\cite[Theorem~8.1]{ALstrong} there are a subsequence and a strong limit $(\cL,h)$ such that $\cL^{v_k,T_k,L_k}_{\mathbf t_i}\to\cL_{\mathbf t_i}$ in law for every~$i$. By~\eqref{e.diag}, along this subsequence $\cL^{*,T_k}_{\mathbf t_i}\to\cL_{\mathbf t_i}$ in law for every list of dyadic times. Let now $\mathbf t$ be any finite list, and $\mathbf t^j$ lists of dyadic times of the same length that converge to~$\mathbf t$. By Lemma~\ref{l.modulus} with $x=x'$ and $y=y'$, for every~$q$,
+\begin{equation*}
+\lim_{j\to\infty}\ \limsup_{k\to\infty}\ \E\Bigl[\min\Bigl\{1,\sup_{B_q\times B_q}\bigl|\cL^{*,T_k}_{\mathbf t}-\cL^{*,T_k}_{\mathbf t^j}\bigr|\Bigr\}\Bigr]=0\,,
+\end{equation*}
+and $\cL_{\mathbf t^j}\to\cL_{\mathbf t}$ almost surely, since $\cL$ is continuous in $(s,t,x,y)$~\cite[Theorem~8.1]{ALstrong}. By~\cite[Theorem~3.2]{Billingsley}, $\cL^{*,T_k}_{\mathbf t}\to\cL_{\mathbf t}$ in law. For the flow at times of order one let $\theta=\theta_*+\log T$, so that $R_*(\theta)^2=\nf1T$ and $A_\theta(1)=A_*(T)$. By Lemma~\ref{l.scaling} with $R=\sqrt T$, $K^{\theta,R_*^2}_{s,t}(x,y)$ has the law of $T\,K^{\theta_*,1}_{Ts,Tt}(\sqrt Tx,\sqrt Ty)$, jointly in all arguments, and $\sqrt{T\,A_\theta(1)}=\rr_*(T)$, $\gamma_0e^\theta=\gamma_*T$. Hence, jointly in $(s,t,x,y)$,
+\begin{equation*}
+\cL^\theta_{s,t}(x,y)\ \law\ \cL^{*,T}_{s,t}(x,y)+\frac{\log T}{A_*(T)}\,,
+\end{equation*}
+and $\log T/A_*(T)\to0$ by Proposition~\ref{p.transfer}(iii).
+
+(b) By~\eqref{e.L.star} and $K^{\theta_*,1}_{0,tT}(0,0)=p_{tT}(0)\,e^{G^*_{tT}}$,
+\begin{equation*}
+\cL^{*,T}_{0,t}(0,0)=\frac{G^*_{tT}-\gamma_*tT-\log(2\pi tT)}{A_*(T)}\,,\qquad\Var\bigl[\cL^{*,T}_{0,t}(0,0)\bigr]^{\nf12}=\frac{A_*(tT)-1}{A_*(T)}\quad(tT\geq2)\,.
+\end{equation*}
+By Proposition~\ref{p.transfer}(ii)--(iv) these variables are bounded in every~$L^p$, uniformly in~$T$. They converge in law to $\cL_{0,t}(0,0)$ along the subsequence, so the variances converge, and $A_*(T_k)\to\infty$.
+
+The properties of~$\cL$ in the last assertion are those of the strong limit~\cite[Theorem~8.1(i)--(iii)]{ALstrong}. The stationary height is the subject of~\cite[Theorem~C]{ALstrong} for the strong limit $(\cL,h)$ of~(a): its first assertion, for the initial condition zero, shows that almost surely $h_t(x)=\lim_{T\to\infty}(\max_y\cL_{-T,t}(y,x)-\max_y\cL_{-T,0}(y,0))$ for all $(t,x)$, so $h$ is a function of~$\cL$.
+\end{proof}

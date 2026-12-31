@@ -1,0 +1,596 @@
+\section{Strong limits}\label{s.limits}
+
+We show that the rescaled heights $(\cL^T,h^T)$ of~\eqref{e.rescaled} have limits along subsequences, the strong limits of Section~\ref{s.intro.limits}, and prove the properties that Sections~\ref{s.meetings} and~\ref{s.uniqueness} use. The difficulty is to turn the integral that composes two kernels into a maximum over the whole plane, with the maximiser kept in a bounded region (Subsection~\ref{s.limits.exist}). Subsection~\ref{s.limits.scales} shows that a strong limit read at any time scale is again a strong limit, so that bounds proved over one unit of time hold at every scale. We prove two of them: a tail bound for the gain, uniform in space, and a bound by one random constant at all times of an interval. Subsection~\ref{s.limits.optimal} defines optimal paths and shows that they exist.
+
+The constants $C,c>0$ depend only on $V$, on~$\rho$ and on the parameters named in each statement. They never depend on the sequence along which a limit is taken, nor on the strong limit.
+
+\subsection{The rescaled kernels}\label{s.limits.exist}
+
+\paragraph{The sequence.} Throughout the section $T$ runs through a sequence along which
+\begin{equation*}
+0<v\leq V\,,\qquad T\to\infty\,,\qquad \frac L{\rr(T)}\to\infty\,,
+\end{equation*}
+as after~\eqref{e.rescaled}. The strength~$v$ and the side~$L$ of the torus may vary along the sequence, and limits in~$T$ are taken along it. The heights $H_{s,t}(x,y)=\log K_{s,t}(x,y)$ of~\eqref{e.H.two} and the gains $G_{s,t}(x,y)$ of~\eqref{e.G} are those of the periodic noise of the torus~$\T_L$, with end points $x,y\in\R^2$ and the kernel not summed over the periods (Section~\ref{s.setting}). The size $A(T)=1+\Var[G_T]^{\nf12}$ of~\eqref{e.A}, the distance $\rr(T)=\sqrt{T\,A(T)}$ and the velocity $\gamma=\lim_T\E[G_T]/T$ of~\eqref{e.mean} are those of the plane.
+
+The stationary solution $(H_t)_{t\in\R}$ on the torus solves~\eqref{e.KPZ} at all times, with $\langle H_0\rangle=0$. For every~$s$ the height $H_s-\langle H_s\rangle$ has the law~$\mu$ and is independent of the noise after the time~$s$.
+
+\paragraph{The rescaled heights and their gain.} By~\eqref{e.rescaled},
+\begin{equation*}
+\cL^T_{s,t}(x,y)=\frac{H_{Ts,Tt}\bigl(\rr(T)x,\rr(T)y\bigr)-\gamma T(t-s)}{A(T)}\,,\qquad
+h^T_t(x)=\frac{F_1\bigl(H_{Tt},\rr(T)x\bigr)-F_1(H_0,0)-\gamma Tt}{A(T)}\,.
+\end{equation*}
+The first function is the height that has grown from the point $\rr(T)x$ at the time~$Ts$, read above the point $\rr(T)y$ at the time~$Tt$, after its linear growth $\gamma T(t-s)$ is removed. It is defined when $T(t-s)\geq2$, so for all large~$T$ if $s<t$ are fixed. The second function is the stationary height, smoothed over a unit of time by~\eqref{e.F}, and normalised by $h^T_0(0)=0$. The rescaled gain is
+\begin{equation*}
+\cG^T_{s,t}(x,y)=\cL^T_{s,t}(x,y)+\frac{|x-y|^2}{2(t-s)}\,.
+\end{equation*}
+Since $\log p_{T(t-s)}(\rr(T)(y-x))=-\rr(T)^2|x-y|^2/(2T(t-s))-\log(2\pi T(t-s))$ and $\rr(T)^2=T\,A(T)$, the definition~\eqref{e.G} of the gain gives
+\begin{equation}\label{e.limits.gain}
+A(T)\,\cG^T_{s,t}(x,y)=G_{Ts,Tt}\bigl(\rr(T)x,\rr(T)y\bigr)-\gamma T(t-s)-\log\bigl(2\pi T(t-s)\bigr)\,.
+\end{equation}
+So $\cG^T$ is the gain, what the noise adds to the free value of the height, read in the units of~\eqref{e.rescaled}. The parabola in $\cL^T=\cG^T-\nf{|x-y|^2}{(2(t-s))}$ is the part of the free value $\log p_{T(t-s)}$ that survives the division by~$A(T)$. At one pair of points the law of $\cG^T_{s,t}(x,y)$ depends only on $t-s$, by the invariance under tilts (Section~\ref{s.setting}). For $t-s=1$ its standard deviation tends to one: on the plane this is the definition of~$A(T)$, and on the torus the gain is close to that of the plane when $L/\rr(T)\to\infty$ (Proposition~\ref{p.limit.units} below).
+
+\paragraph{The theorem.} A limit in law of $(\cL^T,h^T)$ is a pair $(\cL,h)$ of random functions, with the gain $\cG_{s,t}(x,y)=\cL_{s,t}(x,y)+\nf{|x-y|^2}{(2(t-s))}$. Its kernels compose by the maximisation~\eqref{e.max},
+\begin{equation*}
+\cL_{s,t}(x,y)=\max_{z\in\R^2}\bigl\{\cL_{s,r}(x,z)+\cL_{r,t}(z,y)\bigr\}\,,\qquad h_t(y)=\max_{x\in\R^2}\bigl\{h_s(x)+\cL_{s,t}(x,y)\bigr\}\,.
+\end{equation*}
+
+\begin{theorem}[Strong limits]\label{t.limit}
+Let $v\leq V$, $T\to\infty$ and $L/\rr(T)\to\infty$ along a sequence. Along a subsequence, $(\cL^T,h^T)$ of~\eqref{e.rescaled} converges in law, at finitely many times and locally uniformly in space, to a pair $(\cL,h)$ of random continuous functions of $(s,t,x,y)$, $s<t$, and of~$(t,x)$. Every such pair has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Almost surely~\eqref{e.max} holds for all $s<r<t$ and all $x,y\in\R^2$, and the maxima are attained.
+
+\item For $t_1\leq t_2\leq\dots\leq t_k$ the functions $(\cL_{s,t})_{t_i\leq s<t\leq t_{i+1}}$, $i<k$, are independent, and $(\cL_{s',t})_{s\leq s'<t}$ is independent of $h_s-h_s(0)$.
+
+\item For $t_0\in\R$ and $x_0\in\R^2$ the pair $\bigl(\cL_{s+t_0,t+t_0}(x+x_0,y+x_0),\,h_{t+t_0}(x+x_0)-h_{t_0}(x_0)\bigr)$ has the law of $(\cL,h)$. For $e\in\R^2$ the function $\cG_{s,t}(x+se,y+te)$ has the law of~$\cG$.
+\end{enumerate}
+\end{theorem}
+
+Such a pair is a \emph{strong limit}. Statement~(i) says that the composition of kernels has become a maximisation, (ii) that disjoint time intervals give independent kernels, and (iii) that the law is invariant under translations and, for the gain, under tilts. The deterministic pair without gain, $\cL_{s,t}(x,y)=-\nf{|x-y|^2}{(2(t-s))}$ and $h=0$, has the three properties. The proof of the theorem follows Lemma~\ref{l.limit.kernels} below, except for~(i) at all times, which is completed in Subsection~\ref{s.limits.scales}. Four facts are used throughout the section.
+
+\paragraph{Short times.} Let $0<\tau\leq1$ with $\tau T\geq1$. Theorem~\ref{t.A} with $S=\tau T$ gives $A(T)/A(\tau T)\geq c\,\tau^{-\delta}$ and $A(T)/A(\tau T)\leq C\tau^{-(\nf12-\delta)}\leq C\tau^{-\nf12}$. Hence
+\begin{equation}\label{e.limits.small}
+\frac{A(\tau T)}{A(T)}\leq C\,\tau^\delta\,,\qquad \frac{\rr(T)}{\rr(\tau T)}=\Bigl(\frac{A(T)}{\tau\,A(\tau T)}\Bigr)^{\nf12}\leq C\,\tau^{-\nf34}\,.
+\end{equation}
+The first inequality comes from the lower growth exponent. It says that the size~$A(\tau T)$ of the gain over the short time~$\tau$ is small in units of~$A(T)$, and it is the source of all regularity in this section. The second inequality comes from the upper exponent: the distance travelled in the time~$\tau T$ is $\rr(\tau T)\geq c\,\tau^{\nf34}\rr(T)$.
+
+\paragraph{Short gains.} Here is what~\eqref{e.limits.small} gives for the rescaled gain over a short time. Let $1\leq p<\infty$, $\tau T\geq2$ and $L\geq C\rr(\tau T)$. Lemma~\ref{l.box} at the time~$\tau T$, with $x\rr(T)/\rr(\tau T)$ and $y\rr(T)/\rr(\tau T)$ in place of $x$ and~$y$, and~\eqref{e.limits.gain} give
+\begin{equation}\label{e.limits.shortgain}
+\Bigl\|\sup_{x,y\in\R^2}\frac{|\cG^T_{0,\tau}(x,y)|}{(1+|x|+|y|)^{\nf\delta3}}\Bigr\|_p\leq C(p)\,\frac{A(\tau T)}{A(T)}\Bigl(1+\frac{\rr(T)}{\rr(\tau T)}\Bigr)^{\nf\delta3}+\frac{\log(2\pi\tau T)}{A(T)}\,.
+\end{equation}
+For $\tau\leq1$ the right side is at most $C(p)\,\tau^\delta\cdot\tau^{-\nf\delta4}+\log(2\pi\tau T)/A(T)$, by~\eqref{e.limits.small}. The size of the gain over the time~$\tau$ is at most of order~$\tau^\delta$ in units of~$A(T)$; at fixed ends the rescaled gain also contains the term $-\log(2\pi\tau T)/A(T)$ of~\eqref{e.limits.gain}. Reading the bound uniformly in the coarser unit of length~$\rr(T)$, instead of~$\rr(\tau T)$, loses at most the factor $\tau^{-\nf\delta4}$ in the weight. The last term tends to zero, since $A(T)\geq c\,T^\delta$ by Theorem~\ref{t.A}.
+
+\paragraph{Convexity.} Let $t-s\geq2$. The noise is switched off during $[s,s+1]$ and $[t-1,t]$, and so $H_{s,t}(x,y)+(|x|^2+|y|^2)/2$ is a finite convex function of $(x,y)$, by~\eqref{e.convex}, and $F_1(H,x)+|x|^2/2$ is convex in~$x$, by~\eqref{e.measurements.convex}. Dividing by~$A(T)$ and using $\rr(T)^2/A(T)=T$, we find that
+\begin{equation}\label{e.limits.convex}
+\cL^T_{s,t}(x,y)+\frac T2\bigl(|x|^2+|y|^2\bigr)\quad\text{and}\quad h^T_t(x)+\frac T2\,|x|^2\qquad\text{are convex.}
+\end{equation}
+On a square of side $\nf1{\rr(T)}$ centred at~$a$, the function $T|x|^2/2$ differs from $T|x-a|^2/2$ by an affine function, and $T|x-a|^2/2$ is at most a multiple of $T/\rr(T)^2=1/A(T)$, which tends to zero. At this scale the rescaled heights are convex up to a small error.
+
+\paragraph{The parabola identity.} Let $s<u<t$ and $x,y,z\in\R^2$. Let
+\begin{equation*}
+z^\circ=x+\frac{u-s}{t-s}\,(y-x)\,,\qquad \kappa=\frac{t-s}{2(u-s)(t-u)}\geq\frac2{t-s}\,.
+\end{equation*}
+The point $z^\circ$ is the position at the time~$u$ of the straight line from $(s,x)$ to~$(t,y)$. Completing the square,
+\begin{equation}\label{e.limits.chord}
+\frac{|z-x|^2}{2(u-s)}+\frac{|y-z|^2}{2(t-u)}=\frac{|y-x|^2}{2(t-s)}+\kappa\,|z-z^\circ|^2\,.
+\end{equation}
+Let $\cL_{s,t}(x,y)$ be any function of $s<t$ and $x,y$, and $\cG_{s,t}(x,y)=\cL_{s,t}(x,y)+\nf{|x-y|^2}{(2(t-s))}$ its gain. Then~\eqref{e.limits.chord} says that
+\begin{equation}\label{e.limits.split}
+\cL_{s,u}(x,z)+\cL_{u,t}(z,y)=\cL_{s,t}(x,y)+\cG_{s,u}(x,z)+\cG_{u,t}(z,y)-\cG_{s,t}(x,y)-\kappa\,|z-z^\circ|^2\,.
+\end{equation}
+A path from $(s,x)$ to $(t,y)$ through the point~$z$ at the time~$u$ loses $\kappa|z-z^\circ|^2$ for leaving the straight line, and collects the gains of the two pieces instead of the gain of the whole. If the gains were zero, the right side would be largest at $z=z^\circ$ only: without noise the best path is the straight line.
+
+\paragraph{Compactness and composition.} The next lemma contains the estimates on~$\cL^T$ from which the strong limits are built. We write $B_M$ for the open disk of radius~$M$ about the origin, and $\bar B_M$ for the closed one.
+
+\begin{lemma}[The rescaled kernels]\label{l.limit.kernels}
+Let $0<\epsilon\leq1$, $M\geq1$ and $1\leq p<\infty$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $s\in\R$ and $0<\tau\leq\nf1\epsilon$,
+\begin{equation*}
+\limsup_{T\to\infty}\Bigl\|\sup_{x,y\in\R^2}\frac{|\cG^T_{s,s+\tau}(x,y)|}{(1+|x|+|y|)^{\nf\delta3}}\Bigr\|_p\leq C(p,\epsilon)\,\tau^{\nf{3\delta}4}\,.
+\end{equation*}
+\item Let $s<u<t$. For large~$T$, every maximiser of $z\mapsto\cL^T_{s,u}(x,z)+\cL^T_{u,t}(z,y)$ with $x,y\in B_M$ lies in~$B_{M+N_T}$, where $N_T$ is a random variable with $\limsup_T\|N_T\|_p<\infty$, and
+\begin{equation*}
+\sup_{x,y\in B_M}\Bigl|\cL^T_{s,t}(x,y)-\max_{z\in\R^2}\bigl\{\cL^T_{s,u}(x,z)+\cL^T_{u,t}(z,y)\bigr\}\Bigr|\longrightarrow0\qquad\text{in probability.}
+\end{equation*}
+\item Let $s<t$ and $s'<t'$ with $\epsilon\leq t-s\leq\nf1\epsilon$ and $|s-s'|+|t-t'|\leq\tau\leq\nf\epsilon2$. Let $\omega^T$ be the supremum of $|\cL^T_{s,t}(x,y)-\cL^T_{s',t'}(x',y')|$ over all $x,y,x',y'\in B_M$ with $|x-x'|+|y-y'|\leq\tau$. Then
+\begin{equation*}
+\limsup_{T\to\infty}\|\omega^T\|_p\leq C(p,\epsilon)\,M^2\,\tau^{\nf\delta4}\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+Part~(i) says that the gain over a short time~$\tau$ is at most of order $\tau^{\nf{3\delta}4}$, up to a weight that grows slowly in space. Part~(ii) says that the composition of kernels has become a maximisation, up to an error that tends to zero. Part~(iii) is a modulus of continuity in all four variables, with moments whose upper limit as $T\to\infty$ is small with~$\tau$.
+
+\begin{proof}
+We first explain how~(iii) follows from~(i) and~(ii). We cut both heights at a common time~$u$ shortly after $\max(s,s')$, and lead the second path through the point~$\hat z$ where the first one is at the time~$u$: let $\hat z$ maximise $z\mapsto\cL^T_{s,u}(x,z)+\cL^T_{u,t}(z,y)$. Then
+\begin{equation}\label{e.limits.cutting}
+\begin{aligned}
+&\max_z\bigl\{\cL^T_{s,u}(x,z)+\cL^T_{u,t}(z,y)\bigr\}-\max_z\bigl\{\cL^T_{s',u}(x',z)+\cL^T_{u,t}(z,y)\bigr\}\\
+&\qquad\leq\bigl[\cL^T_{s,u}(x,\hat z)+\cL^T_{u,t}(\hat z,y)\bigr]-\bigl[\cL^T_{s',u}(x',\hat z)+\cL^T_{u,t}(\hat z,y)\bigr]=\cL^T_{s,u}(x,\hat z)-\cL^T_{s',u}(x',\hat z)\,.
+\end{aligned}
+\end{equation}
+The first bracket is the first maximum; the second is one of the values over which the second maximum is taken. By~(ii) the two maxima are $\cL^T_{s,t}(x,y)$ and $\cL^T_{s',t}(x',y)$, up to errors that tend to zero. The long piece $\cL^T_{u,t}(\hat z,y)$ cancels. What remains are two pieces over the short times $u-s$ and $u-s'$. Their gains are small by~(i), and their parabolas differ little if $x'$ is close to~$x$ and $s'$ to~$s$.
+
+Part~(ii) comes from an exact formula. Removing the noise during the two units of time around the cut writes $\cL^T_{s,t}(x,y)$ as $A(T)^{-1}\log\int e^{A(T)f}$, with $f$ the function maximised above, up to an error of order $1/A(T)$. The parabola confines the integral to a disk about the maximiser, and the convexity~\eqref{e.limits.convex} keeps the peak from being narrower than~$\nf1{\rr(T)}$, so the logarithm is $\max f$ up to an error of order $\log T/A(T)$. The removal is bounded at each pair of end points. To bound the supremum over a disk we first work at the points of the lattice $\rr(T)^{-1}\Z^2$, where a union bound loses only a logarithm of~$T$, and convexity takes the bounds to all points. Distances between pairs $(x,y)$ and $(x',y')$ are $|x-x'|+|y-y'|$.
+
+\emph{Step 1.} We prove~(i). By the invariance of the noise under translations in time, the function $(x,y)\mapsto G_{Ts,Ts+\tau T}(x,y)$ has the law of $(x,y)\mapsto G_{0,\tau T}(x,y)$, so we may take $s=0$. By Theorem~\ref{t.A}, $\rr(\tau T)/\rr(T)=(\tau A(\tau T)/A(T))^{\nf12}\leq C(\epsilon)$, so for large~$T$ we have $\tau T\geq2$ and $L\geq C\rr(\tau T)$. For $\tau\leq1$, \eqref{e.limits.shortgain} and the bound after it give~(i). For $1<\tau\leq\nf1\epsilon$, Theorem~\ref{t.A} gives $A(\tau T)/A(T)\leq C(\epsilon)$ and $\rr(T)/\rr(\tau T)\leq C$, and the right side of~\eqref{e.limits.shortgain} is at most $C(p,\epsilon)+o(1)\leq C(p,\epsilon)\tau^{\nf{3\delta}4}+o(1)$.
+
+\emph{Step 2.} We write the height as a maximum at the points of the lattice. Fix $s<u<t$ with $t-s\leq\nf4\epsilon$, let $T$ be so large that $T(u-s)\geq2$ and $T(t-u)\geq2$, and let
+\begin{equation*}
+f_{x,y}(z)=\cL^T_{s,u}(x,z)+\cL^T_{u,t}(z,y)
+\end{equation*}
+be the rescaled height of the paths from $(s,x)$ to $(t,y)$ that are at~$z$ at the time~$u$. We show that for $x,y\in B_{M+1}$ every maximiser of~$f_{x,y}$ lies within the distance
+\begin{equation}\label{e.limits.N}
+N=1+40M(t-s)\,\Theta\,,\qquad \Theta=\sup_{x,z\in\R^2}\frac{|\cG^T_{s,u}(x,z)|}{(1+|x|+|z|)^{\nf\delta3}}+\sup_{z,y\in\R^2}\frac{|\cG^T_{u,t}(z,y)|}{(1+|z|+|y|)^{\nf\delta3}}\,,
+\end{equation}
+of the point~$z^\circ$ of~\eqref{e.limits.chord}, and that
+\begin{equation}\label{e.limits.lattice}
+\bigl|\cL^T_{s,t}(x,y)-\max f_{x,y}\bigr|\leq e_T\qquad\text{for }x,y\in B_{M+1}\cap\rr(T)^{-1}\Z^2\,,
+\end{equation}
+where $e_T$ is a random variable, defined below, with $\|e_T\|_p\leq C(p,\epsilon)(\log(MT)+\|N\|_p)/A(T)$. By~(i), $\limsup_T\|\Theta\|_p<\infty$, so $\|e_T\|_p\to0$ since $A(T)\geq cT^\delta$.
+
+\emph{The exact formula.} The integral $\int K_{Ts,Tu}(x',z')\,K_{Tu,Tt}(z',y')\,dz'$ is the kernel from $(Ts,x')$ to $(Tt,y')$ without the noise during $[Tu-1,Tu+1]$ (Section~\ref{s.setting}). Let $\Xi$ be the ratio of $K_{Ts,Tt}(x',y')$ to this integral. It is the ratio of a removal of Lemma~\ref{l.removal}, so $\E[\Xi]+\E[\Xi^{-1}]\leq C$ and, by Markov's inequality,
+\begin{equation*}
+\P\bigl[|\log\Xi|>z\bigr]\leq\P\bigl[\Xi>e^z\bigr]+\P\bigl[\Xi^{-1}>e^z\bigr]\leq C\,e^{-z}\qquad(z\geq0)\,.
+\end{equation*}
+We take logarithms, subtract $\gamma T(t-s)=\gamma T(u-s)+\gamma T(t-u)$, put $x'=\rr(T)x$, $y'=\rr(T)y$, $z'=\rr(T)z$, and divide by~$A(T)$:
+\begin{equation}\label{e.limits.exact}
+\cL^T_{s,t}(x,y)=\frac1{A(T)}\log\Xi+\frac1{A(T)}\log\int_{\R^2}e^{A(T)f_{x,y}(z)}\,\rr(T)^2\,dz\,.
+\end{equation}
+
+\emph{Laplace's method.} Let $f:\R^2\to\R$ be continuous, with $f+T|\cdot|^2$ convex, and let $z^\circ\in\R^2$, $\kappa>0$ and $N\geq1$ be such that $f(z)\leq f(z^\circ)-\kappa|z-z^\circ|^2/2$ for $|z-z^\circ|\geq N$. Then $f$ attains its maximum at points within~$N$ of~$z^\circ$, and
+\begin{equation}\label{e.limits.laplace}
+-\frac1{A(T)}\leq\frac1{A(T)}\log\int_{\R^2}e^{A(T)f(z)}\,\rr(T)^2\,dz-\max f\leq\frac1{A(T)}\log\Bigl(\pi\rr(T)^2\Bigl(N^2+\frac2{A(T)\kappa}\Bigr)\Bigr)\,.
+\end{equation}
+For the lower bound let $\hat z$ be a maximiser and $Q$ the square of side $\nf1{\rr(T)}$ centred at~$\hat z$. The function $f+T|\cdot-\hat z|^2$ is convex, since it differs from $f+T|\cdot|^2$ by an affine function, and $Q$ is symmetric about~$\hat z$. So the mean of $f+T|\cdot-\hat z|^2$ over~$Q$ is at least $f(\hat z)$. On~$Q$ we have $T|z-\hat z|^2\leq T/(2\rr(T)^2)=1/(2A(T))$, and by Jensen's inequality
+\begin{equation*}
+\rr(T)^2\int_Qe^{A(T)f(z)}\,dz\geq\exp\Bigl(A(T)\,\rr(T)^2\!\int_Qf(z)\,dz\Bigr)\geq e^{A(T)\max f-\nf12}\,.
+\end{equation*}
+For the upper bound we use $f\leq\max f$ on the disk of radius~$N$ about~$z^\circ$, and $f(z)\leq\max f-\kappa|z-z^\circ|^2/2$ off it. The integral of $e^{A(T)(f-\max f)}$ is then at most $\pi N^2+2\pi/(A(T)\kappa)$.
+
+\emph{Confinement.} Let $x,y\in B_{M+1}$, so that $z^\circ\in B_{M+1}$. By~\eqref{e.limits.split}, in which the terms $\cL^T_{s,t}(x,y)$ and $\cG^T_{s,t}(x,y)$ do not depend on~$z$,
+\begin{equation*}
+f_{x,y}(z)-f_{x,y}(z^\circ)=\cG^T_{s,u}(x,z)+\cG^T_{u,t}(z,y)-\cG^T_{s,u}(x,z^\circ)-\cG^T_{u,t}(z^\circ,y)-\kappa|z-z^\circ|^2\,.
+\end{equation*}
+Each of the four gains is at most $\Theta(3+2M+|z-z^\circ|)\leq5M\Theta(1+|z-z^\circ|)$ in absolute value, by the definition of~$\Theta$ and $\nf\delta3\leq1$. For $|z-z^\circ|\geq1$ their sum is at most $40M\Theta|z-z^\circ|$, and $\nf1\kappa\leq\nf{(t-s)}2$, so
+\begin{equation*}
+f_{x,y}(z)\leq f_{x,y}(z^\circ)-\frac\kappa2\,|z-z^\circ|^2\qquad\text{if }|z-z^\circ|\geq N\,.
+\end{equation*}
+The function $f_{x,y}$ is continuous, and $f_{x,y}+T|\cdot|^2$ is convex by~\eqref{e.limits.convex}. So~\eqref{e.limits.laplace} applies, and with~\eqref{e.limits.exact} and $\nf2{(A(T)\kappa)}\leq t-s$ it gives
+\begin{equation*}
+\bigl|\cL^T_{s,t}(x,y)-\max f_{x,y}\bigr|\leq\frac1{A(T)}\Bigl(1+|\log\Xi|+\log\bigl(\pi\rr(T)^2(N^2+t-s)\bigr)\Bigr)\,.
+\end{equation*}
+
+\emph{The union bound.} By Theorem~\ref{t.A}, $A(T)\leq CT^{\nf12}$, so $\rr(T)^2\leq CT^2$, and the disk $B_{M+1}$ contains at most $CM^2T^2$ points of the lattice $\rr(T)^{-1}\Z^2$. The ratio~$\Xi$ depends on~$(x,y)$, and over the at most $CM^4T^4$ pairs of lattice points
+\begin{equation*}
+\P\Bigl[\max_{x,y}|\log\Xi|>z\Bigr]\leq CM^4T^4e^{-z}\,,\qquad\text{hence}\qquad\Bigl\|\max_{x,y}|\log\Xi|\Bigr\|_p\leq C(p)\log(MT)\,.
+\end{equation*}
+Let
+\begin{equation*}
+e_T=\frac1{A(T)}\Bigl(1+\max_{x,y}|\log\Xi|+\log\bigl(\pi\rr(T)^2(N^2+t-s)\bigr)\Bigr)\,,
+\end{equation*}
+with the maximum over these pairs. By the bound on $|\cL^T_{s,t}(x,y)-\max f_{x,y}|$ at the end of the confinement, \eqref{e.limits.lattice} holds. Since $\log(\pi\rr(T)^2(N^2+t-s))\leq C(\epsilon)(\log T+N)$, the bound on $\|e_T\|_p$ follows.
+
+\emph{Step 3.} We prove the modulus of continuity at the points of the lattice. Let $s<t$ and $s'<t'$ with
+\begin{equation*}
+\frac\epsilon2\leq t-s,\ t'-s'\leq\frac2\epsilon\,,\qquad |s-s'|+|t-t'|\leq\tau\leq\Bigl(\frac\epsilon8\Bigr)^3\,,
+\end{equation*}
+and let $x,y,x',y'$ be points of $B_{M+1}\cap\rr(T)^{-1}\Z^2$ with $|x-x'|+|y-y'|\leq\tau$. We show that
+\begin{equation}\label{e.limits.latticemod}
+\bigl|\cL^T_{s,t}(x,y)-\cL^T_{s',t'}(x',y')\bigr|\leq C(\epsilon)M^2(1+\Theta)^2\,\tau^{\nf\delta4}+4e_T\,,
+\end{equation}
+where $\Theta$ is the sum, over the intervals $[a,b]$ of the four cuts used below, of the supremum in~(i) for $\cG^T_{a,b}$ divided by $\min\{1,b-a\}^{\nf{3\delta}4}$, and $e_T$ is the largest of the errors of~\eqref{e.limits.lattice} for these cuts. This $\Theta$ is at least the variable~$\Theta$ of~\eqref{e.limits.N} for each cut, and $\limsup_T\|\Theta\|_p\leq C(p,\epsilon)$ by~(i). If $\tau=0$ the two values coincide, so let $\tau>0$.
+
+We first move the start. Let $u=\max(s,s')+\tau^{\nf13}$. Since $|s-s'|\leq\tau\leq\tau^{\nf13}$, both $u-s$ and $u-s'$ lie in $[\tau^{\nf13},2\tau^{\nf13}]$, and $t-u\geq\nf\epsilon2-2\tau^{\nf13}\geq\nf\epsilon4$.
+
+Let $\hat z$ maximise $f_{x,y}$ for the times $s<u<t$. By~\eqref{e.limits.lattice} for the times $s<u<t$ at $(x,y)$, and for the times $s'<u<t$ at $(x',y)$ with the maximum bounded below by the value at~$\hat z$, we obtain~\eqref{e.limits.cutting} up to the error $2e_T$:
+\begin{equation*}
+\cL^T_{s,t}(x,y)-\cL^T_{s',t}(x',y)\leq\cL^T_{s,u}(x,\hat z)-\cL^T_{s',u}(x',\hat z)+2e_T\,.
+\end{equation*}
+By Step~2, $|\hat z-z^\circ|\leq N\leq1+\nf{160M\Theta}\epsilon$, and $|z^\circ-x|\leq|y-x|\leq2M+2$, so
+\begin{equation*}
+|\hat z-x|\leq C(\epsilon)M(1+\Theta)\,.
+\end{equation*}
+We bound the right side of the cutting inequality by writing $\cL^T=\cG^T-(\text{parabola})$. The short intervals have length at most $2\tau^{\nf13}\leq1$, and $(2\tau^{\nf13})^{\nf{3\delta}4}\leq2\tau^{\nf\delta4}$, so the two gains are at most $2\Theta\tau^{\nf\delta4}(2+|x|+|\hat z|)\leq C(\epsilon)M(1+\Theta)^2\tau^{\nf\delta4}$ in absolute value. The difference of the two parabolas is
+\begin{equation*}
+\frac{|\hat z-x|^2-|\hat z-x'|^2}{2(u-s)}+|\hat z-x'|^2\,\frac{s-s'}{2(u-s)(u-s')}\,.
+\end{equation*}
+The numerator of the first term is at most $\tau(2|\hat z-x|+\tau)$ in absolute value and its denominator at least $2\tau^{\nf13}$. The factor $|s-s'|/(2(u-s)(u-s'))$ is at most $\tau/(2\tau^{\nf23})$. Hence the difference is at most $(1+|\hat z-x|)^2\tau^{\nf13}\leq C(\epsilon)M^2(1+\Theta)^2\tau^{\nf13}$ in absolute value, and $\tau^{\nf13}\leq\tau^{\nf\delta4}$. Together,
+\begin{equation*}
+\cL^T_{s,t}(x,y)-\cL^T_{s',t}(x',y)\leq C(\epsilon)M^2(1+\Theta)^2\,\tau^{\nf\delta4}+2e_T\,.
+\end{equation*}
+The reverse inequality follows in the same way from a maximiser for the times $s'<u<t$ at~$(x',y)$. We then move the end: we compare $\cL^T_{s',t}(x',y)$ with $\cL^T_{s',t'}(x',y')$ by cutting both at the time $\min(t,t')-\tau^{\nf13}$, and the same argument applies with the roles of the start and the end exchanged. The duration $t-s'$ lies in $[\nf\epsilon4,\nf4\epsilon]$, as Step~2 requires. Adding the two bounds gives~\eqref{e.limits.latticemod}.
+
+\emph{Step 4.} We pass from the lattice to all points. Write $w=(x,y)\in\R^4$, with the Euclidean distance $|w-w'|$ on~$\R^4$, let $g=\cL^T_{s,t}$ as a function of~$w$, and let $w_0$ be a point of the lattice $\rr(T)^{-1}\Z^4$ nearest to~$w$, so that $|w-w_0|\leq\nf1{\rr(T)}$. We show that
+\begin{equation}\label{e.limits.interp}
+|g(w)-g(w_0)|\leq\max\Bigl\{|g(w')-g(w_0)|:\ w'\in\rr(T)^{-1}\Z^4,\ |w'-w_0|\leq\frac3{\rr(T)}\Bigr\}+\frac6{A(T)}\,.
+\end{equation}
+By~\eqref{e.limits.convex}, the function $\varphi(w')=g(w')+T|w'-w_0|^2/2$ is convex, since it differs from $g(w')+T|w'|^2/2$ by an affine function. The point~$w$ lies in a cube of side $\nf1{\rr(T)}$ with vertices in the lattice. A convex function on a cube is at most its largest value at the vertices. The vertices lie within $\nf3{\rr(T)}$ of~$w_0$, where $T|w'-w_0|^2/2\leq\nf{9}{(2A(T))}$. So
+\begin{equation*}
+g(w)\leq\varphi(w)\leq\max_{\text{vertices}}g+\frac9{2A(T)}\,.
+\end{equation*}
+For the lower bound let $w^*=2w_0-w$. Convexity of~$\varphi$ at the midpoint~$w_0$ of $w$ and~$w^*$ gives $2g(w_0)\leq g(w)+g(w^*)+T|w-w_0|^2\leq g(w)+g(w^*)+\nf1{A(T)}$. The upper bound applies to~$w^*$, which is also within $\nf1{\rr(T)}$ of~$w_0$. Together the two bounds give~\eqref{e.limits.interp}.
+
+Now let the times be as in~(iii), so that $t'-s'$ lies in $[\nf\epsilon2,\nf2\epsilon]$, and let $x,y,x',y'\in B_M$ with $|x-x'|+|y-y'|\leq\tau$. If $2\tau>(\nf\epsilon8)^3$, then $\tau^{\nf\delta4}\geq c(\epsilon)$, and~(iii) follows from $|\cL^T_{s,t}|\leq|\cG^T_{s,t}|+\nf{(2M)^2}\epsilon\leq C(\epsilon)M^2(1+\Theta)$ on $B_M$, the same bound for~$\cL^T_{s',t'}$, and~(i) for the sum~$\Theta$ of the two suprema.
+
+Let now $2\tau\leq(\nf\epsilon8)^3$. Let $w_0$ and $w_0'$ be nearest lattice points to $(x,y)$ and $(x',y')$. For large~$T$, all lattice points within $\nf3{\rr(T)}$ of them lie in $B_{M+1}\times B_{M+1}$, and $\nf6{\rr(T)}\leq\tau$.
+
+We compare $\cL^T_{s,t}(x,y)$ with $\cL^T_{s,t}(w_0)$ by~\eqref{e.limits.interp}, then $\cL^T_{s,t}(w_0)$ with $\cL^T_{s',t'}(w_0')$, then $\cL^T_{s',t'}(w_0')$ with $\cL^T_{s',t'}(x',y')$ by~\eqref{e.limits.interp} again. Each comparison of lattice points is at the distance~$2\tau$ at most. So three uses of~\eqref{e.limits.latticemod}, with $2\tau$ in place of~$\tau$, give
+\begin{equation*}
+\omega^T\leq C(\epsilon)M^2(1+\Theta)^2\,\tau^{\nf\delta4}+12\,e_T+\frac{12}{A(T)}\,,
+\end{equation*}
+with $\Theta$ and~$e_T$ the largest of those of the three uses. Taking norms and the upper limit as $T\to\infty$ proves~(iii).
+
+For~(ii) let $s<u<t$, and choose $\epsilon$ so that the three durations lie in $[\epsilon,\nf1\epsilon]$. For $x,y\in B_M$, Step~2 confines the maximisers of~$f_{x,y}$ to~$B_{M+N_T}$ with $N_T=N$ of~\eqref{e.limits.N}, and $\limsup_T\|N_T\|_p<\infty$ by~(i). Let $\tilde x,\tilde y$ be lattice points nearest to $x,y$. Then by~\eqref{e.limits.lattice}
+\begin{equation*}
+\bigl|\cL^T_{s,t}(x,y)-\max f_{x,y}\bigr|\leq\bigl|\cL^T_{s,t}(x,y)-\cL^T_{s,t}(\tilde x,\tilde y)\bigr|+e_T+\bigl|\max f_{\tilde x,\tilde y}-\max f_{x,y}\bigr|\,.
+\end{equation*}
+The first term on the right is at most the modulus of~(iii) on~$B_{M+1}$ at the scale~$\tau$ for~$\cL^T_{s,t}$, once $\nf2{\rr(T)}\leq\tau$. For the last term let $M'\geq1$. On the event $\{N_T\leq M'\}$ the maximisers of the two functions lie in $B_{M+1+M'}$, and there the functions differ by at most the sum of the moduli of~(iii) at the scale~$\tau$ for the two pieces, on $B_{M+1+M'}$. Letting $T\to\infty$ with~(iii), then $\tau\to0$, and then $M'\to\infty$, we obtain~(ii).
+\end{proof}
+
+\paragraph{The proof of Theorem~\ref{t.limit}.} Here we prove statement~(i) at the times of a fixed countable set, and the rest of the theorem. Statement~(i) at all times needs a bound on~$\cG$ that holds at all times of an interval at once, and we complete it in Subsection~\ref{s.limits.scales}, after Lemma~\ref{l.window}. For the stationary height we need bounds on~$h^T$ that do not depend on~$T$, and the update
+\begin{equation*}
+h^T_t(y)\approx\max_{x\in\R^2}\bigl\{h^T_s(x)+\cL^T_{s,t}(x,y)\bigr\}\,.
+\end{equation*}
+The smoothing over a unit of time at both ends gives the update first at the times $s-\nf1T$ and $t-\nf1T$, and the bounds show that this shift disappears as $T\to\infty$. We then construct the limit at dyadic times and extend it by continuity.
+
+\begin{proof}[Proof of Theorem~\ref{t.limit}, except~\textup{(i)} at all times]
+\emph{Step 1.} We bound~$h^T$ before the limit. The law~$\mu$ is invariant under translations of the torus (Section~\ref{s.setting}). Since $H_s-\langle H_s\rangle$ has the law~$\mu$ and is independent of the noise after the time~$s$, and the law of the noise is invariant under translations in time and space, it follows that for $s<s'$ and $x_0\in\R^2$
+\begin{equation*}
+h^T_s(x_0+\cdot)-h^T_s(x_0)\ \text{has the law of}\ h^T_0\,,\qquad h^T_{s'}(x_0)-h^T_s(x_0)\ \text{has the law of}\ h^T_{s'-s}(0)\,.
+\end{equation*}
+We read Proposition~\ref{p.stationary} in the units of~\eqref{e.rescaled}. Its first bound~\eqref{e.annuli} at the time~$T$ gives
+\begin{equation}\label{e.limits.hgrowth}
+\Bigl\|\sup_{x\in\R^2}\frac{|h^T_s(x)-h^T_s(0)|}{(1+|x|)^{\nf9{10}}}\Bigr\|_p\leq C(p)\,.
+\end{equation}
+Its second bound, with the time $T(s'-s)$ and $b=1$, gives with~\eqref{e.limits.small}
+\begin{equation*}
+\bigl\|h^T_{s'}(x)-h^T_s(x)\bigr\|_p\leq C(p)\,\frac{A(T(s'-s)\vee1)}{A(T)}\leq C(p)\Bigl(s'-s+\frac1T\Bigr)^\delta\qquad(s<s'\leq s+1)\,,
+\end{equation*}
+and in the same way $\|h^T_t(0)\|_p\leq C(p,t)$ for every~$t$. Both bounds of the proposition need $L\geq C\rr(T)$, which holds for large~$T$.
+
+For the modulus in space let $0<\tau\leq2$. By~\eqref{e.limits.small} for $\tau\leq1$, and by Theorem~\ref{t.A} for $1<\tau\leq2$, we have $\rr(\tau T)\geq c\,\tau\,\rr(T)$ and $A(\tau T)\leq C\tau^\delta A(T)$. So~\eqref{e.annuli} at the time~$\tau T$, read in the units of~\eqref{e.rescaled}, gives in every~$L^{p'}$
+\begin{equation*}
+\Bigl\|\sup_{|x-x_0|\leq2\tau}|h^T_s(x)-h^T_s(x_0)|\Bigr\|_{p'}\leq C(p')\,\frac{A(\tau T)}{A(T)}\leq C(p')\,\tau^\delta\,.
+\end{equation*}
+Two points of~$B_M$ at distance at most~$\tau$ lie in one of at most $CM^2\tau^{-2}$ disks of radius~$2\tau$ with centres~$x_0$ in $B_{M+2}\cap\tau\Z^2$. The maximum over these disks has norm in~$L^{p'}$ at most $(CM^2\tau^{-2})^{\nf1{p'}}C(p')\tau^\delta$. With $p'=\max(p,\nf4\delta)$ this gives
+\begin{equation}\label{e.limits.hspace}
+\limsup_{T\to\infty}\Bigl\|\sup\bigl\{|h^T_s(x)-h^T_s(x')|:\ x,x'\in B_M,\ |x-x'|\leq\tau\bigr\}\Bigr\|_p\leq C(p)\,M\,\tau^{\nf\delta2}\,.
+\end{equation}
+The bound on $h^T_{s'}-h^T_s$ at the centres of these disks, now with $\tau=s'-s$, and~\eqref{e.limits.hspace} at the scale~$2\tau$ at the times $s$ and~$s'$ give in the same way
+\begin{equation}\label{e.limits.htime}
+\limsup_{T\to\infty}\Bigl\|\sup_{x\in B_M}|h^T_{s'}(x)-h^T_s(x)|\Bigr\|_p\leq C(p)\,M\,(s'-s)^{\nf\delta2}\qquad(s<s'\leq s+1)\,.
+\end{equation}
+Finally the height moves little in the time~$\nf1T$, that is, in one unit of time before the rescaling. For a fixed $\tau>0$, the bound on $h^T_s-h^T_{s-\nf1T}$ at the centres gives a maximum with norm at most $C(M,\tau)T^{-\delta}$ in~$L^{p'}$. With~\eqref{e.limits.hspace} at the times $s$ and $s-\nf1T$, and then $\tau\to0$, we find
+\begin{equation}\label{e.limits.hshift}
+\sup_{x\in B_M}\bigl|h^T_s(x)-h^T_{s-\nf1T}(x)\bigr|\longrightarrow0\qquad\text{in }L^p\,.
+\end{equation}
+
+\emph{Step 2.} We write the update of the height as a maximum. Let $s<t$ and $M\geq1$. We show that
+\begin{equation}\label{e.limits.update}
+\sup_{y\in B_M}\Bigl|h^T_t(y)-\max_{x\in\R^2}\bigl\{h^T_s(x)+\cL^T_{s,t}(x,y)\bigr\}\Bigr|\longrightarrow0\qquad\text{in probability,}
+\end{equation}
+and that the maxima are attained at points within a distance $N_T$ of~$y$, where $\limsup_T\|N_T\|_p<\infty$.
+
+Let $T(t-s)\geq2$. By~\eqref{e.HC} at the time $Ts-2$, $e^{F_1(H_{Tt-1},y')}$ is an integral against $e^{H_{Ts-2}}$ of the kernel from $Ts-2$ to $Tt$, with the noise switched on during $[Ts-2,Tt-1]$. We remove the noise during $[Ts-1,Ts+1]$, the middle half of $J=[Ts-2,Ts+2]$. Then the first two units of time carry $e^{H_{Ts-2}}$ to $e^{F_1(H_{Ts-1},\cdot)}$, by~\eqref{e.HC}, and from~$Ts$ to~$Tt$ the noise is switched off during the first and the last unit of time, so that what remains is the kernel~$K_{Ts,Tt}$:
+\begin{equation*}
+e^{F_1(H_{Tt-1},y')}=\Xi\int_{\R^2}e^{F_1(H_{Ts-1},z')}\,K_{Ts,Tt}(z',y')\,dz'\,.
+\end{equation*}
+The ratio~$\Xi$ is the ratio of this removal for the law of the ends proportional to $e^{H_{Ts-2}(x)}p_{T(t-s)+2}(y'-x)\,dx$ at the start and~$\delta_{y'}$ at the end. It does not change if a constant is added to~$H_{Ts-2}$, and $H_{Ts-2}-\langle H_{Ts-2}\rangle$ is independent of the noise after the time $Ts-2$, hence of the noise on~$J$. So Lemma~\ref{l.removal} gives $\E[\Xi]+\E[\Xi^{-1}]\leq C$, and $\P[|\log\Xi|>z]\leq Ce^{-z}$ as in Step~2 of the proof of Lemma~\ref{l.limit.kernels}. We take logarithms, subtract $F_1(H_0,0)+\gamma(Tt-1)$, and put $y'=\rr(T)y$ and $z'=\rr(T)x$:
+\begin{equation}\label{e.limits.hexact}
+h^T_{t-\nf1T}(y)=\frac1{A(T)}\log\Xi+\frac1{A(T)}\log\int_{\R^2}\exp\Bigl(A(T)\bigl(h^T_{s-\nf1T}(x)+\cL^T_{s,t}(x,y)\bigr)\Bigr)\,\rr(T)^2\,dx\,.
+\end{equation}
+The exponent divided by~$A(T)$, plus $T|x|^2$, is convex in~$x$ by~\eqref{e.limits.convex}.
+
+Let $\Theta$ be the sum of the suprema in~\eqref{e.limits.hgrowth} at the times $s-\nf1T$ and~$s$, and of the supremum in Lemma~\ref{l.limit.kernels}(i) for the interval~$[s,t]$. Let $|y|<M+1$. By the definition of~$\Theta$,
+\begin{equation*}
+|h^T_{s-\nf1T}(x)-h^T_{s-\nf1T}(y)|+|\cG^T_{s,t}(x,y)-\cG^T_{s,t}(y,y)|\leq4\Theta\,(3+2M+|x-y|)\leq20M\Theta\,(1+|x-y|)\,.
+\end{equation*}
+Since $\cL^T_{s,t}(x,y)=\cG^T_{s,t}(x,y)-\nf{|x-y|^2}{(2(t-s))}$, the exponent in~\eqref{e.limits.hexact} divided by~$A(T)$ is therefore smaller than at $x=y$ by at least $|x-y|^2/(4(t-s))$ if $|x-y|\geq N_T=1+160M(t-s)\Theta$. The same holds with~$h^T_s$ in place of~$h^T_{s-\nf1T}$. By~\eqref{e.limits.laplace} with $z^\circ=y$ and $\kappa=\nf1{(2(t-s))}$, the maxima are attained within~$N_T$ of~$y$, and
+\begin{equation*}
+\Bigl|h^T_{t-\nf1T}(y)-\max_x\bigl\{h^T_{s-\nf1T}(x)+\cL^T_{s,t}(x,y)\bigr\}\Bigr|\leq\frac1{A(T)}\Bigl(1+|\log\Xi|+\log\bigl(\pi\rr(T)^2(N_T^2+4(t-s))\bigr)\Bigr)\,.
+\end{equation*}
+At the at most $CM^2T^2$ points of $\rr(T)^{-1}\Z^2$ in~$B_{M+1}$ the maximum of the right side tends to zero in~$L^p$, by the union bound of Step~2 of the proof of Lemma~\ref{l.limit.kernels}.
+
+Let $M'\geq1$. Between the lattice points we use~\eqref{e.limits.hspace} at the time $t-\nf1T$, and Lemma~\ref{l.limit.kernels}(iii) for~$\cL^T_{s,t}$ on~$B_{M+1+M'}$ on the event $\{N_T\leq M'\}$, as at the end of the proof of that lemma. Replacing $h^T_{t-\nf1T}$ by~$h^T_t$, and $h^T_{s-\nf1T}$ by~$h^T_s$ inside the maximum, changes the difference by at most the suprema of $|h^T_t-h^T_{t-\nf1T}|$ over~$B_M$ and of $|h^T_s-h^T_{s-\nf1T}|$ over~$B_{M+M'}$. They tend to zero by~\eqref{e.limits.hshift}. This proves~\eqref{e.limits.update}.
+
+\emph{Step 3.} We construct the limits. A \emph{list}~$\ell$ is a finite set of pairs of times $s_i<t_i$ and of times~$t_j'$. Then
+\begin{equation*}
+X^T_\ell=\bigl((\cL^T_{s_i,t_i})_i\,,\,(h^T_{t_j'})_j\bigr)
+\end{equation*}
+is a random element of a product of copies of $\mathcal C(\R^2\times\R^2)$ and $\mathcal C(\R^2)$, with the topology of uniform convergence on compact sets.
+
+The values of~$X^T_\ell$ at the origin are bounded in~$L^p$, by Lemma~\ref{l.limit.kernels}(i) since $\cL^T_{s,t}(0,0)=\cG^T_{s,t}(0,0)$, and by Step~1. On each disk~$B_M$ the moduli of continuity at the scale~$\tau$ of the components of~$X^T_\ell$ have norms whose upper limit as $T\to\infty$ tends to zero with~$\tau$, by Lemma~\ref{l.limit.kernels}(iii) with $s'=s$, $t'=t$, and by~\eqref{e.limits.hspace}. So the laws of~$X^T_\ell$ are tight by the Arzel\`a--Ascoli theorem, and by Prokhorov's theorem~\cite[Theorem~16.3]{Kallenberg} every subsequence has a further subsequence along which $X^T_\ell$ converges in law. Since there are countably many lists of dyadic times, a diagonal argument gives one subsequence along which $X^T_\ell$ converges in law for every such list.
+
+Along this subsequence $X^T_\ell$ converges in law for every list~$\ell$. Indeed, let $\ell_k$ be lists of dyadic times of the same shape as~$\ell$ that converge to~$\ell$. By Lemma~\ref{l.limit.kernels}(iii) and~\eqref{e.limits.htime}, for every~$M$
+\begin{equation*}
+\lim_{k\to\infty}\,\limsup_{T\to\infty}\,\E\Bigl[\min\Bigl\{1,\sup_{B_M}|X^T_\ell-X^T_{\ell_k}|\Bigr\}\Bigr]=0\,,
+\end{equation*}
+with $B_M\times B_M$ for the kernels and the maximum over the components. Let $\varphi$ be a function with $|\varphi|\leq1$ that is Lipschitz for the metric $\sum_M2^{-M}\min\{1,\sup_{B_M}|f-g|\}$. Since $\E[\varphi(X^T_{\ell_k})]$ converges as $T\to\infty$ for every~$k$, the display shows that $\E[\varphi(X^T_\ell)]$ converges, and with the tightness $X^T_\ell$ converges in law. The limit laws at the different lists are consistent, so by Kolmogorov's extension theorem~\cite[Theorem~6.16]{Kallenberg} they are the laws at finite lists of a process $(\cL_{s,t},h_t)$ with values in $\mathcal C(\R^2\times\R^2)$ and~$\mathcal C(\R^2)$.
+
+The suprema in Lemma~\ref{l.limit.kernels}(i) and~(iii), in~\eqref{e.limits.hgrowth}, \eqref{e.limits.hspace} and~\eqref{e.limits.htime} are lower semicontinuous functions of the fields. Moments of nonnegative lower semicontinuous functions do not increase under convergence in law, so the limit satisfies these bounds without the upper limits. In particular, with the notation of Lemma~\ref{l.limit.kernels},
+\begin{equation}\label{e.limits.short.lim}
+\Bigl\|\sup_{x,y\in\R^2}\frac{|\cG_{s,s+\tau}(x,y)|}{(1+|x|+|y|)^{\nf\delta3}}\Bigr\|_p\leq C(p,\epsilon)\,\tau^{\nf{3\delta}4}\qquad\Bigl(0<\tau\leq\frac1\epsilon\Bigr)\,,
+\end{equation}
+and the supremum~$\omega$ of $|\cL_{s,t}(x,y)-\cL_{s',t'}(x',y')|$ over the same set as in~(iii) satisfies
+\begin{equation}\label{e.limits.modulus}
+\|\omega\|_p\leq C(p,\epsilon)\,M^2\,\tau^{\nf\delta4}\,.
+\end{equation}
+So if $\epsilon\leq t-s\leq\nf1\epsilon$ and $|s-s'|+|t-t'|=\tau\leq\nf\epsilon2$,
+\begin{equation*}
+\E\Bigl[\sup_{x,y\in B_M}|\cL_{s,t}(x,y)-\cL_{s',t'}(x,y)|^p\Bigr]\leq C(p,\epsilon)\,M^{2p}\,\tau^{\nf{\delta p}4}\,.
+\end{equation*}
+For $p>\nf8\delta$, Kolmogorov's continuity criterion~\cite[Theorem~3.23]{Kallenberg}, applied on small closed squares of pairs $(s,t)$ in this range, gives a version of~$\cL$ with values in $\mathcal C(\bar B_M\times\bar B_M)$ that is continuous in~$(s,t)$. The versions for different $\epsilon,M$ and squares agree almost surely, since they agree at rational times and are continuous. Together they form a version of~$\cL$ that is continuous in $(s,t,x,y)$, $s<t$. In the same way~\eqref{e.limits.htime} for the limit, with $p>\nf2\delta$, gives a version of~$h$ that is continuous in~$(t,x)$. These versions have the same laws at finite lists, and $h_0(0)=0$ since $h^T_0(0)=0$.
+
+\emph{Step 4.} We prove~(i) at the times of a fixed countable set. Let $s<u<t$ and $M'>M+1\geq2$. For $(f_1,f_2,f_3)$ in $\mathcal C(\R^2\times\R^2)^3$ let
+\begin{equation*}
+\Phi_{M'}=\sup_{x,y\in\bar B_M}\Bigl|f_1(x,y)-\max_{z\in\bar B_{M'}}\bigl\{f_2(x,z)+f_3(z,y)\bigr\}\Bigr|\,,
+\end{equation*}
+a continuous function of $(f_1,f_2,f_3)$. At $(\cL^T_{s,t},\cL^T_{s,u},\cL^T_{u,t})$ the restriction to $\bar B_{M'}$ leaves the maximum unchanged on the event $\{N_T\leq M'-M-1\}$, by Lemma~\ref{l.limit.kernels}(ii) for~$B_{M+1}$. So $\P[\Phi_{M'}>\eta]\leq\P[N_T>M'-M-1]+o(1)$ as $T\to\infty$, for every $\eta>0$.
+
+By convergence in law and the portmanteau theorem, at $(\cL_{s,t},\cL_{s,u},\cL_{u,t})$ we have $\P[\Phi_{M'}>\eta]\leq\limsup_T\P[N_T>M'-M-1]$, which tends to zero as $M'\to\infty$. So $\liminf_{M'\to\infty}\Phi_{M'}=0$ almost surely, and the maxima over~$\bar B_{M'}$ increase to the supremum over~$\R^2$. Hence, almost surely, for all $x,y\in\bar B_M$,
+\begin{equation*}
+\cL_{s,t}(x,y)=\sup_{z\in\R^2}\bigl\{\cL_{s,u}(x,z)+\cL_{u,t}(z,y)\bigr\}\,.
+\end{equation*}
+By~\eqref{e.limits.short.lim}, the suprema $\sup_{x,z}|\cG_{s,u}(x,z)|/(1+|x|+|z|)^{\nf\delta3}$ and the same for~$\cG_{u,t}$ are finite almost surely. So by~\eqref{e.limits.split} the function of~$z$ in braces tends to~$-\infty$ as $|z|\to\infty$, and the supremum is attained. In the same way~\eqref{e.limits.update}, with~\eqref{e.limits.hgrowth} for the limit, gives the second identity of~\eqref{e.max} at the times $s<t$, with the maximum attained. Hence~(i) holds almost surely at all times of a fixed countable set, for instance at the dyadic times.
+
+\emph{Step 5.} We prove~(ii) and~(iii). By~\eqref{e.rescaled}, $\cL^T_{s,t}$ is a function of the noise during $[Ts+1,Tt-1]$, and $h^T_s-h^T_s(0)$ is a function of~$H_{Ts}$ modulo constants, which is independent of the noise after the time~$Ts$. Since the noise is white in time, for $t_1\leq\dots\leq t_k$ the values of~$\cL^T$ at finitely many pairs of times in~$[t_i,t_{i+1}]$ are independent for different~$i$, and its values at finitely many pairs of times in $[s,\infty)$ are independent of $h^T_s-h^T_s(0)$. Independence passes to limits in law. Since $\cL$ is continuous, its values at the pairs of times in an interval are determined by those at rational times, and~(ii) follows.
+
+For~(iii) let $t_0\in\R$ and $x_0\in\R^2$, and fix finitely many times, all at least $t_1\leq0$. At these times the values of $(\cL^T,h^T)$ are a function of $H_{Tt_1}$ modulo constants and of the noise after the time~$Tt_1$, and the values of
+\begin{equation*}
+\bigl(\cL^T_{s+t_0,t+t_0}(x+x_0,y+x_0)\,,\ h^T_{t+t_0}(x+x_0)-h^T_{t_0}(x_0)\bigr)
+\end{equation*}
+are the same function of $H_{T(t_0+t_1)}$ modulo constants and of the noise after the time $T(t_0+t_1)$, both moved by $Tt_0$ in time and by $\rr(T)x_0$ in space. The moved noise has the law of the noise, and the moved height minus its mean has the law~$\mu$ (Step~1) and is independent of it. So this pair has the law of $(\cL^T,h^T)$, and the same holds for the limits.
+
+Let $e\in\R^2$, and let $\alpha=\rr(T)e/T$. The transformation that moves the noise at the time~$r$ by the vector~$r\alpha$ preserves its law, also on the torus. It carries the Brownian bridge from $(a,x')$ to $(b,y')$ to the bridge from $(a,x'+a\alpha)$ to $(b,y'+b\alpha)$, since a bridge plus an affine function of time is again a bridge (Section~\ref{s.setting}, Tilts). By~\eqref{e.FK}, the family of gains $G_{a,b}(x'+a\alpha,y'+b\alpha)$ therefore has the law of the family $G_{a,b}(x',y')$, jointly for all $a,b$ with $b-a\geq2$ and all $x',y'\in\R^2$, because one transformation serves all of them.
+
+With $a=Ts$, $b=Tt$ for $T(t-s)\geq2$, $x'=\rr(T)x$, $y'=\rr(T)y$ and~\eqref{e.limits.gain}, the family $\cG^T_{s,t}(x+se,y+te)$ has the law of the family $\cG^T_{s,t}(x,y)$. The same holds for the limits.
+\end{proof}
+
+\subsection{A strong limit at every scale}\label{s.limits.scales}
+
+Let $(\cL,h)$ be a strong limit: the limit in law of $(\cL^T,h^T)$ along a sequence as in Subsection~\ref{s.limits.exist}. Its gain is $\cG_{s,t}(x,y)=\cL_{s,t}(x,y)+\nf{|x-y|^2}{(2(t-s))}$. The \emph{size of the strong limit at the duration} $r>0$ is
+\begin{equation*}
+q(r)=\Var\bigl[\cL_{0,r}(0,0)\bigr]^{\nf12}=\Var\bigl[\cG_{0,r}(0,0)\bigr]^{\nf12}\,,
+\end{equation*}
+which is finite by~\eqref{e.limits.short.lim}. It is the analogue in the limit of the size~$A$: Proposition~\ref{p.limit.units} shows that $q(r)=\lim_TA(rT)/A(T)$ along the sequence of the limit, so $q(1)=1$. In the \emph{units of the duration~$r$}, time is measured in units of~$r$, heights in units of~$q(r)$, and lengths in units of $\sqrt{r\,q(r)}$. This is the rule by which~\eqref{e.rescaled} is made from $A(T)$ and $\rr(T)=\sqrt{T\,A(T)}$. This subsection shows that a strong limit read in these units is again a strong limit, and proves two bounds on~$\cG$ that hold uniformly in space: an exponential tail at one pair of times (Lemma~\ref{l.limit.tails}), and a bound by one random constant at all pairs of times of an interval (Lemma~\ref{l.window}).
+
+\begin{proposition}[A strong limit at every scale]\label{p.limit.units}
+Let $(\cL,h)$ be the limit of $(\cL^T,h^T)$ along a sequence. Then for every $r>0$ the limit $q(r)=\lim_TA(rT)/A(T)$ exists along this sequence, $q(1)=1$, and
+\begin{equation}\label{e.q}
+c\Bigl(\frac r{r'}\Bigr)^\delta\leq\frac{q(r)}{q(r')}\leq C\Bigl(\frac r{r'}\Bigr)^{\nf12-\delta}\qquad(r\geq r'>0)\,.
+\end{equation}
+For every $r>0$ the pair
+\begin{equation*}
+\Bigl(\frac{\cL_{rs,rt}\bigl(\sqrt{rq(r)}\,x,\sqrt{rq(r)}\,y\bigr)}{q(r)}\,,\ \frac{h_{rt}\bigl(\sqrt{rq(r)}\,x\bigr)}{q(r)}\Bigr)
+\end{equation*}
+is again a strong limit. Moreover $\P[\cG_{0,1}(0,0)\geq1]\geq c$ and $\E[\exp(c|\cG_{0,1}(0,0)|)]\leq C$, and for $1\leq p<\infty$
+\begin{equation*}
+\E\Bigl[\sup_{x\in\R^2}\frac{|h_0(x)|^p}{(1+|x|)^{\nf{9p}{10}}}\Bigr]\leq C(p)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+The idea is that the definition~\eqref{e.rescaled} is consistent under a change of scale. Both sides of the first identity below equal $(H_{rTs,rTt}(\rr(rT)x,\rr(rT)y)-\gamma rT(t-s))/A(rT)$, and both sides of the second are computed in the same way:
+\begin{equation}\label{e.limits.scale}
+\cL^{rT}_{s,t}(x,y)=\frac{A(T)}{A(rT)}\,\cL^T_{rs,rt}\Bigl(\frac{\rr(rT)}{\rr(T)}\,x,\frac{\rr(rT)}{\rr(T)}\,y\Bigr)\,,\qquad
+h^{rT}_t(x)=\frac{A(T)}{A(rT)}\,h^T_{rt}\Bigl(\frac{\rr(rT)}{\rr(T)}\,x\Bigr)\,.
+\end{equation}
+So $(\cL^{rT},h^{rT})$ is $(\cL^T,h^T)$ read in the units of the duration~$r$, with $A(rT)/A(T)$ in place of~$q(r)$. Since $\rr(rT)/\rr(T)=(r\,A(rT)/A(T))^{\nf12}$, it suffices to show that $A(rT)/A(T)$ converges to $q(r)$.
+
+\emph{Step 1.} We show that $A(rT)/A(T)\to q(r)$. Fix $r>0$. The gain $G_{rT}=G_{0,rT}(0,0)$ of the torus enters~$\cL^T$, and the gain $G^{\rm pl}_{rT}$ of the plane defines $A(rT)=1+\Var[G^{\rm pl}_{rT}]^{\nf12}$. We compare their variances by coupling the two noises so that paths in a large disk have the same weights.
+
+The white noise~$\xi$ of the plane is equal to that of the torus on $\R\times[-\nf L2,\nf L2)^2$, and independent of it elsewhere. It is smoothed by~$\eta_\eps$, which is supported in the disk of radius $\nf\eps8<1$ (Section~\ref{s.introduction}), and $L\geq8$, so the two noises~$W$ agree on the disk~$\bar B_{L/4}$. Every path that stays in this disk therefore has the same weight in~\eqref{e.FK} for the two noises. Let $\pi=\P_*[\sup_{0\leq u\leq rT}|Y_u|>\nf L4\,|\,W]$ for the path~$Y$ of~$G^{\rm pl}_{rT}$ and the noise of the plane, and $\pi_L$ the same for the path of~$G_{rT}$ and the noise of the torus. The mass of the paths that stay in the disk is the same for both, so
+\begin{equation*}
+e^{G^{\rm pl}_{rT}}(1-\pi)=e^{G_{rT}}(1-\pi_L)\,,\qquad\text{that is,}\qquad G_{rT}-G^{\rm pl}_{rT}=\log(1-\pi)-\log(1-\pi_L)\,.
+\end{equation*}
+By Lemma~\ref{l.box} at $x=y=0$, $1+\Var[G_{rT}]^{\nf12}\leq CA(rT)$. Lemma~\ref{l.paths}, in each of the two models, then gives $\E[\pi+\pi_L]\leq C\exp(-cL^2/\rr(rT)^2)$, which tends to zero since $\rr(rT)\leq C(r)\rr(T)$. Hence $(G_{rT}-G^{\rm pl}_{rT})/A(T)\to0$ in probability. Both $G_{rT}-\gamma rT$ and $G^{\rm pl}_{rT}-\gamma rT$ have norms in~$L^p$ at most $C(p)A(rT)\leq C(p,r)A(T)$, by Lemma~\ref{l.box}, and by Lemma~\ref{l.tails} with~\eqref{e.mean}. So the convergence holds in~$L^2$, and by the triangle inequality for standard deviations
+\begin{equation*}
+\bigl|\Var[G_{rT}]^{\nf12}-\Var[G^{\rm pl}_{rT}]^{\nf12}\bigr|\leq\bigl\|G_{rT}-G^{\rm pl}_{rT}\bigr\|_2=o\bigl(A(T)\bigr)\,.
+\end{equation*}
+By~\eqref{e.limits.gain}, $\Var[\cL^T_{0,r}(0,0)]^{\nf12}=\Var[G_{rT}]^{\nf12}/A(T)$, and $\Var[G^{\rm pl}_{rT}]^{\nf12}=A(rT)-1$. Hence
+\begin{equation*}
+\Var\bigl[\cL^T_{0,r}(0,0)\bigr]^{\nf12}=\frac{A(rT)}{A(T)}+o(1)\,.
+\end{equation*}
+The variable $\cL^T_{0,r}(0,0)$ converges in law to $\cL_{0,r}(0,0)$ and is bounded in every~$L^p$ by Lemma~\ref{l.limit.kernels}(i), so its variance converges to that of $\cL_{0,r}(0,0)$. So $A(rT)/A(T)\to q(r)$. In particular $q(1)=1$, and~\eqref{e.q} follows from Theorem~\ref{t.A} applied to $A(rT)/A(r'T)$.
+
+\emph{Step 2.} We change the scale. The times~$rT$ form a sequence of the kind considered: $rT\to\infty$, and $L/\rr(rT)\to\infty$ since $\rr(rT)\leq C(r)\rr(T)$. The right sides of~\eqref{e.limits.scale} are continuous functions of $(\cL^T,h^T)$ and of the two ratios $A(T)/A(rT)\to1/q(r)$ and $\rr(rT)/\rr(T)\to\sqrt{rq(r)}$. So along the sequence~$rT$ the pair $(\cL^{rT},h^{rT})$ converges in law, at finite lists of times, to the pair displayed in the proposition, which is therefore a strong limit.
+
+\emph{Step 3.} We prove the three bounds. By~\eqref{e.limits.gain},
+\begin{equation*}
+\cG^T_{0,1}(0,0)=\frac{G_T-\gamma T-\log(2\pi T)}{A(T)}\,.
+\end{equation*}
+By Step~1 with $r=1$ and~\eqref{e.mean}, $|\E[G_T]-\gamma T|\leq\E|G_T-G^{\rm pl}_T|+|\E[G^{\rm pl}_T]-\gamma T|\leq CA(T)$, and $1+\Var[G_T]^{\nf12}\leq2A(T)$ for large~$T$. So Lemma~\ref{l.tails} on the torus gives $\E[\exp(c|\cG^T_{0,1}(0,0)|)]\leq C$ for large~$T$, with $c$ half the absolute constant of that lemma. Such exponential moments do not increase under convergence in law.
+
+By Lemma~\ref{l.box.high} with $z=2$, $\P[G_T>\gamma T+2A(T)]\geq c$ for large~$T$. Since $\log(2\pi T)\leq A(T)$ for large~$T$, on this event $\cG^T_{0,1}(0,0)\geq1$. The event $\{\cG_{0,1}(0,0)\geq1\}$ is closed, so by the portmanteau theorem its probability is at least $\limsup_T\P[\cG^T_{0,1}(0,0)\geq1]\geq c$.
+
+Finally $h^T_0(0)=0$, and~\eqref{e.limits.hgrowth} bounds the norm in~$L^p$ of $\sup_x|h^T_0(x)|/(1+|x|)^{\nf9{10}}$ by~$C(p)$. This bound passes to the limit, since the supremum is a lower semicontinuous function of~$h_0$.
+\end{proof}
+
+\paragraph{Why one unit of time suffices.} Let $\lambda=\sqrt{r\,q(r)}$. The gain of the rescaled strong limit of Proposition~\ref{p.limit.units} is
+\begin{equation*}
+\frac{\cL_{rs,rt}(\lambda x,\lambda y)}{q(r)}+\frac{|x-y|^2}{2(t-s)}=\frac1{q(r)}\Bigl(\cL_{rs,rt}(\lambda x,\lambda y)+\frac{|\lambda x-\lambda y|^2}{2(rt-rs)}\Bigr)=\frac{\cG_{rs,rt}(\lambda x,\lambda y)}{q(r)}\,,
+\end{equation*}
+because $\lambda^2/(r\,q(r))=1$: the parabola does not change. So a statement about the law of every strong limit on the time interval $[0,1]$, with constants that do not depend on the strong limit, holds for $(\cL,h)$ on the time interval $[0,r]$, with heights divided by~$q(r)$ and lengths by~$\lambda$.
+
+\begin{lemma}[Tails of the gain in the limit]\label{l.limit.tails}
+For every $\alpha>0$ there are $C,c>0$ such that every strong limit satisfies, for $z\geq1$,
+\begin{equation*}
+\P\Bigl[\sup_{x,y\in\R^2}\frac{|\cG_{0,1}(x,y)|}{(1+|x|+|y|)^{\alpha}}>z\Bigr]\leq Ce^{-cz}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The gain at one pair of points has an exponential tail, uniformly in the points. We pass to a disk with a mesh whose spacing is exponentially small in~$z$, using the modulus of continuity~\eqref{e.limits.modulus} between the points of the mesh. The invariance under translations and tilts then covers the plane by translates of one disk.
+
+By Theorem~\ref{t.limit}(iii), with the translation by~$x$ and the tilt $e=y-x$, the variable $\cG_{0,1}(x,y)$ has the law of $\cG_{0,1}(0,0)$. So by Proposition~\ref{p.limit.units} and Markov's inequality, $\P[|\cG_{0,1}(x,y)|>z]\leq Ce^{-cz}$ for all $x,y$ and $z\geq0$.
+
+Let $0<a\leq\nf14$, and let $\omega(a)$ be the supremum of $|\cG_{0,1}(x,y)-\cG_{0,1}(x',y')|$ over $x,y,x',y'\in B_3$ with $|x-x'|+|y-y'|\leq a$. On~$B_3$ the parabola $|x-y|^2/2$ changes by at most~$6a$, so~\eqref{e.limits.modulus} with $\epsilon=\nf12$, $M=3$, $s=s'=0$, $t=t'=1$ and $p=1$ gives $\E[\omega(a)]\leq C\,a^{\nf\delta4}$.
+
+Let $z\geq1$ and $a=\min\{\nf18,\,e^{-cz/8}\}$. The points of the mesh $a\Z^2$ in~$B_3$ form at most $(7/a)^4$ pairs, and every pair of points of~$B_2$ lies within the distance~$2a$ of one of them. So
+\begin{equation*}
+\P\Bigl[\sup_{x,y\in B_2}|\cG_{0,1}(x,y)|>2z\Bigr]\leq\Bigl(\frac7a\Bigr)^4Ce^{-cz}+\frac{\E[\omega(2a)]}z\leq Ce^{-cz/2}+C\,a^{\nf\delta4}\leq Ce^{-c\delta z/32}\,.
+\end{equation*}
+
+For $i,j\in\Z^2$, the function $(x,y)\mapsto\cG_{0,1}(i+x,j+y)$ has the law of~$\cG_{0,1}$, by Theorem~\ref{t.limit}(iii) with $x_0=i$ and $e=j-i$. The sets $B_2(i)\times B_2(j)$, with $B_2(i)$ the disk of radius two about~$i$, cover $\R^2\times\R^2$, and on them $1+|i|+|j|\leq5(1+|x|+|y|)$.
+
+Let $c'=c\delta/32$, and put $2\cdot5^\alpha z$ in place of~$z$ in the probability of the lemma. Since $zm\geq(z+m)/2$ for $z,m\geq1$, this probability is at most
+\begin{equation*}
+\sum_{i,j\in\Z^2}C\exp\bigl(-c'z(1+|i|+|j|)^\alpha\bigr)\leq Ce^{-c'z/2}\sum_{i,j\in\Z^2}\exp\bigl(-\tfrac{c'}2(1+|i|+|j|)^\alpha\bigr)\leq C(\alpha)\,e^{-c'z/2}\,.\qedhere
+\end{equation*}
+\end{proof}
+
+Applied to the strong limit read in the units of the duration~$r$, the lemma gives, with $\lambda=\sqrt{r\,q(r)}$ and for $z\geq1$,
+\begin{equation*}
+\P\Bigl[\sup_{x,y\in\R^2}\frac{|\cG_{0,r}(x,y)|}{q(r)\,(1+(|x|+|y|)/\lambda)^\alpha}>z\Bigr]\leq Ce^{-cz}\,.
+\end{equation*}
+Over the time~$r$ the gain is of the order~$q(r)$, with the same tail, when lengths are measured in units of~$\lambda$.
+
+\paragraph{One random constant for all times.} Lemma~\ref{l.limit.tails} bounds the gain over one pair of times. Statement~(i) of Theorem~\ref{t.limit} at all times, the existence of optimal paths, and the comparisons of paths in Sections~\ref{s.meetings} and~\ref{s.uniqueness} need a bound that holds at all pairs of times of an interval at once, on one event. The next lemma provides it: one random constant~$U$, with a stretched exponential tail, bounds $\cG_{s,t}(x,y)$ for all $s<t$ in the interval and all $x,y$, with the factor $(t-s)^{\nf\delta2}$ that a short time allows. It also gives a modulus of continuity of~$\cL$ with the same constant.
+
+\begin{lemma}[All times at once]\label{l.window}
+Let $0<\alpha\leq\nf\delta3$. There are $C,c>0$ such that for every strong limit and every time interval~$I$ of length at most~$8$ there is a random variable $U\geq1$, a function of $(\cL_{s,t})_{s<t,\,s,t\in I}$, with $\P[U>z]\leq C\exp(-z^c)$ for $z\geq1$ and
+\begin{equation}\label{e.limits.windowbound}
+|\cG_{s,t}(x,y)|\leq U\,(t-s)^{\nf\delta2}\,(1+|x|+|y|)^{\alpha}\qquad(s<t\text{ in }I,\ x,y\in\R^2)\,.
+\end{equation}
+If moreover $M\geq1$, $s<t$ and $s'<t'$ are in~$I$, $t-s,t'-s'\geq\nf1M$, $|x|,|y|,|x'|,|y'|\leq M$ and $\tau=|s-s'|+|t-t'|+|x-x'|+|y-y'|\leq1$, then $|\cL_{s,t}(x,y)-\cL_{s',t'}(x',y')|\leq(UM)^{C}\,\tau^{\nf\delta6}$.
+\end{lemma}
+
+\begin{proof}
+We first bound the gain on all dyadic intervals at once, by Lemma~\ref{l.limit.tails} at every dyadic scale; a quarter of the exponent~$\delta$ is lost in the change of the unit of length, and a quarter in the union bound over the intervals. For a general pair of dyadic times we split $[s,t]$ into dyadic intervals. Along the straight line this gives a lower bound on~$\cG_{s,t}$. For the upper bound we use the maximising nodes of~\eqref{e.max}: the kinetic energy that the polygon through them spends in excess of the straight line is larger than what it can gain from the growth of the gains away from the line. The modulus of continuity then follows from the cutting inequality~\eqref{e.limits.cutting}.
+
+\emph{Step 1.} We bound the gain on dyadic intervals. By Theorem~\ref{t.limit}(iii) we may translate~$I$ in time, and we assume that $I\subseteq[0,8]$ and that $0$ is its left end. For integers $n\geq-3$ and $k\geq0$ with $[k2^{-n},(k+1)2^{-n}]\subseteq I$, let $I_{n,k}$ be this interval. By Theorem~\ref{t.limit}(i) at the dyadic times, \eqref{e.max} holds at these times, with the maxima attained.
+
+By Proposition~\ref{p.limit.units}, the strong limit read in the units of the duration~$2^{-n}$, and translated in time by~$k$, is a strong limit, with the gain $(x,y)\mapsto\cG_{I_{n,k}}(\lambda_nx,\lambda_ny)/q(2^{-n})$ from the time~$0$ to the time~$1$, where $\lambda_n=(2^{-n}q(2^{-n}))^{\nf12}$ and $\cG_{I_{n,k}}$ denotes $\cG_{k2^{-n},(k+1)2^{-n}}$. By~\eqref{e.q} with $q(1)=1$,
+\begin{equation*}
+q(2^{-n})\leq C2^{-n\delta}\,,\qquad \lambda_n\geq c\,2^{-\nf{3n}4}\qquad(n\geq-3)\,.
+\end{equation*}
+Let
+\begin{equation*}
+Z_{n,k}=\sup_{x,y\in\R^2}\frac{|\cG_{I_{n,k}}(x,y)|}{q(2^{-n})\,(1+(|x|+|y|)/\lambda_n)^\alpha}\,.
+\end{equation*}
+Lemma~\ref{l.limit.tails}, applied to the rescaled limit, gives $\P[Z_{n,k}>z]\leq Ce^{-cz}$ for $z\geq1$, and
+\begin{equation*}
+|\cG_{I_{n,k}}(x,y)|\leq q(2^{-n})\,Z_{n,k}\Bigl(1+\frac{|x|+|y|}{\lambda_n}\Bigr)^\alpha\leq C\,2^{-n\delta}\,2^{\nf{3n\alpha}4}\,Z_{n,k}\,(1+|x|+|y|)^\alpha\,,
+\end{equation*}
+where for $n<0$ the factor $2^{\nf{3n\alpha}4}$ is replaced by a constant. Since $\alpha\leq\nf\delta3$, the change of the unit of length loses at most the factor $2^{\nf{n\delta}4}$, a quarter of the exponent of $2^{-n\delta}$. Let
+\begin{equation*}
+U_0=\max\Bigl\{1,\ \sup_{n,k}C\,2^{-\nf{n\delta}4}Z_{n,k}\Bigr\}\,,\qquad\text{so that}\qquad|\cG_{I_{n,k}}(x,y)|\leq U_0\,2^{-\nf{n\delta}2}(1+|x|+|y|)^\alpha
+\end{equation*}
+for all $n,k$ and all $x,y$. There are at most $2^{n+3}$ intervals of length~$2^{-n}$ in~$I$, so for $z\geq1$
+\begin{equation*}
+\P[U_0>z]\leq\sum_{n\geq-3}2^{n+3}\,Ce^{-cz2^{\nf{n\delta}4}}\leq Ce^{-cz}\,.
+\end{equation*}
+
+\emph{Step 2.} We bound the gain at all pairs of times. Let $s<t$ be dyadic times in~$I$. Then $[s,t]$ is the union of its maximal dyadic subintervals $[u_{i-1},u_i]$, $1\leq i\leq m$, with $u_0=s$ and $u_m=t$. The parent of each of them is not contained in $[s,t]$, so it contains $s$ or~$t$ in its interior, and it has only one of them as a child. At most one dyadic interval of each length contains~$s$ in its interior, and the same holds for~$t$. So there are at most two of the $[u_{i-1},u_i]$ of each length, all of length at most $t-s$, and
+\begin{equation*}
+\sum_{i=1}^m(u_i-u_{i-1})^{\nf\delta2}\leq2\sum_{j:\,2^{-j}\leq t-s}2^{-\nf{j\delta}2}\leq C(t-s)^{\nf\delta2}\,.
+\end{equation*}
+Let $x,y\in\R^2$, and let $x_0=x,x_1,\dots,x_m=y$ be points, the \emph{nodes}. The inequality~$\geq$ in~\eqref{e.max}, applied $m-1$ times, gives $\cL_{s,t}(x,y)\geq\sum_i\cL_{u_{i-1},u_i}(x_{i-1},x_i)$. In terms of the gain,
+\begin{equation*}
+\cG_{s,t}(x,y)\geq\sum_{i=1}^m\cG_{u_{i-1},u_i}(x_{i-1},x_i)-\mathcal E\,,\qquad \mathcal E=\sum_{i=1}^m\frac{|x_i-x_{i-1}|^2}{2(u_i-u_{i-1})}-\frac{|y-x|^2}{2(t-s)}\,,
+\end{equation*}
+and equality holds for the nodes that attain the maxima in~\eqref{e.max}, chosen one cut at a time. The number $\mathcal E\geq0$ is the kinetic energy of the polygon through the nodes in excess of that of the straight line. For the nodes on the straight line, at the times~$u_i$, we have $\mathcal E=0$ and $|x_i|\leq|x|+|y|$, so Step~1 gives the lower bound
+\begin{equation*}
+\cG_{s,t}(x,y)\geq-CU_0\,(t-s)^{\nf\delta2}(1+|x|+|y|)^\alpha\,.
+\end{equation*}
+For the upper bound let the nodes be maximising, and let $X$ be the polygon through them. Then
+\begin{equation*}
+2\mathcal E=\int_s^t\Bigl|\dot X_r-\frac{y-x}{t-s}\Bigr|^2\,dr\,,
+\end{equation*}
+and by the Cauchy--Schwarz inequality every node lies within $\sqrt{2(t-s)\mathcal E}$ of the straight line. By Step~1, since $\alpha\leq1$,
+\begin{equation*}
+\cG_{s,t}(x,y)\leq CU_0(t-s)^{\nf\delta2}\bigl((1+|x|+|y|)^\alpha+((t-s)\mathcal E)^{\nf\alpha2}\bigr)-\mathcal E\,.
+\end{equation*}
+By Young's inequality with the exponents $\nf2\alpha$ and $\nf2{(2-\alpha)}$,
+\begin{equation*}
+CU_0(t-s)^{\nf{(\delta+\alpha)}2}\mathcal E^{\nf\alpha2}\leq\frac{\mathcal E}2+CU_0^{\nf2{(2-\alpha)}}(t-s)^{\nf{(\delta+\alpha)}{(2-\alpha)}}\leq\frac{\mathcal E}2+CU_0^2(t-s)^{\nf\delta2}\,,
+\end{equation*}
+since $U_0\geq1$, $t-s\leq8$ and $(\delta+\alpha)/(2-\alpha)\geq\nf\delta2$. Hence
+\begin{equation*}
+\cG_{s,t}(x,y)\leq CU_0^2(t-s)^{\nf\delta2}(1+|x|+|y|)^\alpha-\frac{\mathcal E}2\,.
+\end{equation*}
+Let $U=\max\{2,CU_0^2\}$, with the larger of the two constants. Then~\eqref{e.limits.windowbound} holds at all dyadic times of~$I$, and $\P[U>z]\leq Ce^{-c\sqrt z}\leq C\exp(-z^{\nf13})$ for $z\geq1$. The variable~$U$ is a function of the values of~$\cL$ at the dyadic times of~$I$. By the continuity of~$\cG$, \eqref{e.limits.windowbound} holds at all times of~$I$.
+
+\emph{Step 3.} We prove the modulus of continuity, first at dyadic times $s,t,s',t'$. If $\tau=0$ the two values coincide. If $16\,\tau^{\nf13}M\geq1$, the bound follows from $|\cL_{s,t}(x,y)|\leq|\cG_{s,t}(x,y)|+\nf{|x-y|^2}{(2(t-s))}\leq CUM^3$, the same bound for $(s',t',x',y')$, and $(16\tau^{\nf13}M)^{\nf\delta2}\geq1$. Let $16\tau^{\nf13}M<1$, so that $\tau\leq\tau^{\nf13}$ and $t-s,t'-s'\geq16\tau^{\nf13}$. Choose dyadic times
+\begin{equation*}
+u_1\in\bigl[\max(s,s')+\tau^{\nf13},\max(s,s')+2\tau^{\nf13}\bigr]\,,\qquad u_2\in\bigl[\min(t,t')-2\tau^{\nf13},\min(t,t')-\tau^{\nf13}\bigr]\,.
+\end{equation*}
+Then $u_1<u_2$, and $u_1-s$, $u_1-s'$, $t-u_2$, $t'-u_2$ lie in $[\tau^{\nf13},3\tau^{\nf13}]$. By~\eqref{e.max} there are nodes $\hat x_1,\hat x_2$ with
+\begin{equation*}
+\cL_{s,t}(x,y)=\cL_{s,u_1}(x,\hat x_1)+\cL_{u_1,u_2}(\hat x_1,\hat x_2)+\cL_{u_2,t}(\hat x_2,y)\,.
+\end{equation*}
+For the nodes $x,\hat x_1,\hat x_2,y$ the excess energy~$\mathcal E$ of Step~2 equals $\cG_{s,u_1}(x,\hat x_1)+\cG_{u_1,u_2}(\hat x_1,\hat x_2)+\cG_{u_2,t}(\hat x_2,y)-\cG_{s,t}(x,y)$. By~\eqref{e.limits.windowbound} and $\alpha\leq1$ this is at most $CU(M+|\hat x_1|+|\hat x_2|)$. The nodes lie within $\sqrt{2(t-s)\mathcal E}\leq4\sqrt{\mathcal E}$ of the straight line, which lies in~$\bar B_M$. Hence $\mathcal E\leq C(UM)^2$, and $|\hat x_1-x|$, $|\hat x_2-y|$ are at most $CUM$. Now we cut $\cL_{s',t'}(x',y')$ at the same times and through the same nodes. By the inequality~$\geq$ in~\eqref{e.max} the middle piece cancels, as in~\eqref{e.limits.cutting}:
+\begin{equation*}
+\cL_{s,t}(x,y)-\cL_{s',t'}(x',y')\leq\bigl[\cL_{s,u_1}(x,\hat x_1)-\cL_{s',u_1}(x',\hat x_1)\bigr]+\bigl[\cL_{u_2,t}(\hat x_2,y)-\cL_{u_2,t'}(\hat x_2,y')\bigr]\,.
+\end{equation*}
+In the first bracket the two gains are at most $CU\tau^{\nf\delta6}(UM)^\alpha$ by~\eqref{e.limits.windowbound}. The two parabolas $|\hat x_1-x|^2/(2(u_1-s))$ and $|\hat x_1-x'|^2/(2(u_1-s'))$ have denominators at least $2\tau^{\nf13}$, and as in Step~3 of the proof of Lemma~\ref{l.limit.kernels} they differ by at most $C(UM)^2(\tau^{\nf23}+\tau^{\nf13})\leq C(UM)^2\tau^{\nf13}$. The second bracket is bounded in the same way. Exchanging the two quadruples, we obtain $|\cL_{s,t}(x,y)-\cL_{s',t'}(x',y')|\leq C(UM)^3\tau^{\nf\delta6}$, and $C(UM)^3\leq(UM)^{C'}$ since $U\geq2$. For general times and points we apply this, with $2M$ in place of~$M$, to dyadic times converging to them, and use the continuity of~$\cL$.
+\end{proof}
+
+\paragraph{Statement~(i) of Theorem~\ref{t.limit} at all times.} Convergence that is locally uniform in space does not bound a maximum over the whole plane, so for~(i) at all times we use Lemma~\ref{l.window} on all intervals at once. Let $\alpha=\nf\delta3$. For an integer $j\geq1$ let~$U_j$ be the variable of Lemma~\ref{l.window} for the strong limit read in the units of the duration~$j$ (Proposition~\ref{p.limit.units}) and for the interval $[-4,4]$, which is $[-4j,4j]$ in the original units. The gain of the rescaled limit is $\cG_{js,jt}(\lambda x,\lambda y)/q(j)$ with $\lambda=\sqrt{jq(j)}$, and $q(j)$ and~$\lambda$ lie between two positive constants that depend on~$j$. So Lemma~\ref{l.window}, read back in the original units, gives
+\begin{equation}\label{e.limits.window}
+|\cG_{a,b}(x,y)|\leq C(j)\,U_j\,(b-a)^{\nf\delta2}\,(1+|x|+|y|)^{\nf\delta3}\qquad(-4j\leq a<b\leq4j,\ x,y\in\R^2)\,.
+\end{equation}
+Let $\Omega_0$ be the event on which $\cL$ and~$h$ are continuous, \eqref{e.max} holds at all dyadic times with the maxima attained, $\sup_x|h_u(x)-h_u(0)|/(1+|x|)^{\nf9{10}}$ is finite at every dyadic time~$u$, and~\eqref{e.limits.window} holds with $U_j<\infty$ for every~$j$. By Step~4 of the proof of Theorem~\ref{t.limit}, by~\eqref{e.limits.hgrowth} for the limit, and by Lemma~\ref{l.window}, $\P[\Omega_0]=1$.
+
+\begin{proof}[Proof of Theorem~\ref{t.limit}\textup{(i)} at all times]
+We work on~$\Omega_0$. The inequalities~$\geq$ in both identities of~\eqref{e.max} hold at dyadic times, hence at all times by continuity. For the equalities we keep the maximisers at dyadic times in a bounded region, by~\eqref{e.limits.window}; for the update of the height, one later dyadic height bounds all the earlier ones from above. Let $s<u<t$ and $x,y\in\R^2$, let $j$ be so large that $s,t\in(-4j,4j)$, and let $s_n<u_n<t_n$ be dyadic times in $[-4j,4j]$ that converge to $s,u,t$. Below, $C$ may depend on~$j$, on $x,y$ and on the point of~$\Omega_0$.
+
+By~\eqref{e.max} at dyadic times there are points~$x_n$ with $\cL_{s_n,t_n}(x,y)=\cL_{s_n,u_n}(x,x_n)+\cL_{u_n,t_n}(x_n,y)$. Let $z^\circ_n$ and $\kappa_n\geq2/(t_n-s_n)\geq\nf1{(4j)}$ be the point~$z^\circ$ and the number~$\kappa$ of~\eqref{e.limits.chord} for the times $s_n<u_n<t_n$. By~\eqref{e.limits.split} and~\eqref{e.limits.window},
+\begin{equation*}
+\kappa_n|x_n-z^\circ_n|^2=\cG_{s_n,u_n}(x,x_n)+\cG_{u_n,t_n}(x_n,y)-\cG_{s_n,t_n}(x,y)\leq C(1+|x_n|)\,.
+\end{equation*}
+So the points~$x_n$ are bounded, and by continuity every limit point~$x_*$ satisfies $\cL_{s,t}(x,y)=\cL_{s,u}(x,x_*)+\cL_{u,t}(x_*,y)$. With the inequality~$\geq$ this is the first identity of~\eqref{e.max}, with the maximum attained at~$x_*$.
+
+For the second identity let $s<t$ and $y\in\R^2$, let $s'\in(s,t)$ be a dyadic time, and let $s_n<s'$ and $t_n>s'$ be dyadic times that converge to $s$ and~$t$. Let~$x_n$ maximise $h_{s_n}+\cL_{s_n,t_n}(\cdot,y)$. The inequality $h_{s'}(x)\geq h_{s_n}(x)+\cL_{s_n,s'}(x,x)$, the growth of~$h_{s'}$ and~\eqref{e.limits.window} give
+\begin{equation*}
+h_{s_n}(x)\leq h_{s'}(x)-\cG_{s_n,s'}(x,x)\leq C(1+|x|)\,.
+\end{equation*}
+Moreover $\cL_{s_n,t_n}(x_n,y)\leq C(1+|x_n|)-\nf{|x_n-y|^2}{(16j)}$ by~\eqref{e.limits.window}. Since $h_{s_n}(x_n)+\cL_{s_n,t_n}(x_n,y)=h_{t_n}(y)$ converges to $h_t(y)$, the points~$x_n$ are bounded, and every limit point~$x_*$ satisfies $h_t(y)=h_s(x_*)+\cL_{s,t}(x_*,y)$.
+\end{proof}
+
+\subsection{Optimal paths}\label{s.limits.optimal}
+
+Let $(\cL,h)$ be a strong limit, with the gain $\cG_{s,t}(x,y)=\cL_{s,t}(x,y)+\nf{|x-y|^2}{(2(t-s))}$. By Theorem~\ref{t.limit}(i), $\cL_{s,t}(x,y)$ is the largest value of $\cL_{s,u}(x,z)+\cL_{u,t}(z,y)$ over the positions~$z$ at an intermediate time~$u$. A path along which this maximum is attained at every intermediate time, and for every subdivision, is called optimal.
+
+\begin{definition}[Optimal paths]\label{d.optimal}
+Let $(\cL,h)$ be a strong limit and $s<t$. A continuous path $X:[s,t]\to\R^2$ is \emph{optimal} if
+\begin{equation*}
+\cL_{s,t}(X_s,X_t)=\sum_{i=1}^{k}\cL_{s_{i-1},s_i}(X_{s_{i-1}},X_{s_i})\qquad\text{for all }k\geq1\text{ and }s=s_0<s_1<\dots<s_k=t\,.
+\end{equation*}
+It goes from $(s,X_s)$ to~$(t,X_t)$, and its \emph{gain} is $\cG_{s,t}(X_s,X_t)$. Two paths \emph{meet} if they have the same value at some time at which both are defined.
+\end{definition}
+
+\paragraph{Without gain, optimal paths are straight lines.} Let $\cL_{s,t}(x,y)=-\nf{|x-y|^2}{(2(t-s))}$, so that the gain is zero; this function satisfies~\eqref{e.max} with the maximum attained at~$z^\circ$. By~\eqref{e.limits.split},
+\begin{equation*}
+\cL_{s,u}(x,z)+\cL_{u,t}(z,y)=\cL_{s,t}(x,y)-\kappa\,|z-z^\circ|^2\,.
+\end{equation*}
+So the optimal paths are the straight lines, travelled at constant speed, and two of them meet only if the two lines in space-time $\R\times\R^2$ cross. Two lines with ends in general position do not. In a strong limit the gain bends the optimal paths, and Section~\ref{s.meetings} shows that two optimal paths that come from far back in time, with bounded slopes and ends as in~\eqref{e.good}, meet at the good scales of Lemma~\ref{l.good.scales}.
+
+\begin{lemma}[Optimal paths exist]\label{l.optimal}
+Let $(\cL,h)$ be a strong limit. Almost surely, for all $s<t$ and $x,y\in\R^2$ there is an optimal path from $(s,x)$ to~$(t,y)$.
+\end{lemma}
+
+\begin{proof}
+We choose maximising midpoints again and again, and the parabola identity~\eqref{e.limits.split} keeps them bounded and makes the path continuous. We work on the event~$\Omega_0$ of Subsection~\ref{s.limits.scales}, on which~(i) of Theorem~\ref{t.limit} holds at all times and~\eqref{e.limits.window} holds. Let $s<t$ and $x,y\in\R^2$, and let $j$ be so large that $[s,t]\subseteq[-4j,4j]$. Below, $C$ may depend on these and on the point of~$\Omega_0$. The \emph{dyadic points of $[s,t]$ of level~$n$} are $s+i2^{-n}(t-s)$, $0\leq i\leq2^n$.
+
+Let $X_s=x$ and $X_t=y$. Given~$X$ at the dyadic points of level~$n$, for consecutive such points $u<u'$ let $X_{(u+u')/2}$ be a maximiser of $\cL_{u,(u+u')/2}(X_u,\cdot)+\cL_{(u+u')/2,u'}(\cdot,X_{u'})$, which exists by~\eqref{e.max}. By~\eqref{e.max} and induction on~$n$,
+\begin{equation*}
+\sum_{\substack{u<u'\text{ consecutive}\\\text{points of level }n}}\cL_{u,u'}(X_u,X_{u'})=\cL_{s,t}(x,y)\,.
+\end{equation*}
+The same holds for every finite set of dyadic points of $[s,t]$ that contains $s$ and~$t$. Indeed, by the inequality~$\geq$ in~\eqref{e.max}, merging two consecutive pieces does not decrease the sum. So the sum over such a set lies between the sum over a level that contains the set, which is $\cL_{s,t}(x,y)$, and the sum over $\{s,t\}$, which is $\cL_{s,t}(x,y)$ as well.
+
+\emph{The path is bounded.} Let $u$ be a dyadic point of $[s,t]$ with $s<u<t$, and let $z^\circ$ and $\kappa\geq2/(t-s)$ be as in~\eqref{e.limits.chord}. The equality on $\{s,u,t\}$, \eqref{e.limits.split} and~\eqref{e.limits.window} give
+\begin{equation*}
+\kappa\,|X_u-z^\circ|^2=\cG_{s,u}(x,X_u)+\cG_{u,t}(X_u,y)-\cG_{s,t}(x,y)\leq C(1+|X_u|)\,.
+\end{equation*}
+Hence $|X_u|\leq C$.
+
+\emph{The path is continuous.} Let $u<u'$ be dyadic points of $[s,t]$. The equality on $\{s,u,u',t\}$, with the piece $[s,u]$ omitted if $u=s$ and the piece $[u',t]$ omitted if $u'=t$, gives $\cL_{s,t}(x,y)=\cL_{s,u}(x,X_u)+\cL_{u,u'}(X_u,X_{u'})+\cL_{u',t}(X_{u'},y)$. We write each~$\cL$ on the right as its gain minus its parabola, and drop the two parabolas of the outer pieces, which are nonnegative:
+\begin{equation*}
+\frac{|X_{u'}-X_u|^2}{2(u'-u)}\leq\cG_{s,u}(x,X_u)+\cG_{u,u'}(X_u,X_{u'})+\cG_{u',t}(X_{u'},y)-\cL_{s,t}(x,y)\leq C\,,
+\end{equation*}
+by the bound on the path and~\eqref{e.limits.window}. So $|X_{u'}-X_u|\leq C|u'-u|^{\nf12}$, and~$X$ extends to a continuous path on~$[s,t]$.
+
+\emph{The path is optimal.} A partition $s=s_0<\dots<s_k=t$ is the limit of partitions by $k+1$ dyadic points of $[s,t]$. The equality of Definition~\ref{d.optimal} holds for these, and passes to the limit by the continuity of~$\cL$ and of~$X$.
+\end{proof}

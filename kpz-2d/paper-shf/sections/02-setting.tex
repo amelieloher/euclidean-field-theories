@@ -1,0 +1,219 @@
+\section{The flow and the mollified equation}\label{s.setting}
+
+This section fixes the mollified equation and its kernels, states the properties of the stochastic heat flow that we use, relates the parameters of the two, and shows that the bounds of~\cite{ALstrong}, which are uniform in the smoothing length, hold for the flow.
+
+\subsection{The mollified equation and its kernels}\label{s.set.moll}
+
+\paragraph{The equation.} Fix a smooth, radial, nonnegative function~$\eta$ on~$\R^2$ with integral one, supported in the disk of radius~$\nf18$ about the origin. Let $\rho=\eta*\eta$ and $\eta_\eps(x)=\eps^{-2}\eta(x/\eps)$. For $\eps>0$ and $v>0$ let $\xi$ be a space-time white noise and $W=\sqrt v\,\eta_\eps*\int\xi\,dt$, which is the noise of~\eqref{e.intro.she}, with the covariance $w=v\rho_\eps$ in space. As in~\cite[(1.2)]{ALstrong} and~\cite[(1.3)]{ALweak} we consider the equation~\eqref{e.intro.she}, in the sense of It\^o, on the plane or on a torus $\T_L=\R^2/L\Z^2$ with $L\geq8$. Functions on the torus are periodic functions on~$\R^2$, the white noise is then periodic, and $\eta_\eps$ and~$w$ stand for their sums over the periods. The number~$v$ is the \emph{strength} of the noise, $\eps$ is its \emph{smoothing length}, and $R_*$ is the length~\eqref{e.intro.Rstar}.
+
+\paragraph{Kernels.} Let $I$ be a finite union of intervals of time, the times at which the noise acts. For $s<t$ and $x,y\in\R^2$, the kernel $K^I_{s,t}(x,y)$ of~\cite[(2.3), (2.4)]{ALstrong} is
+\begin{equation}\label{e.FK}
+K^I_{s,t}(x,y)=p_{t-s}(y-x)\,\E^{x,y}_{s,t}\bigl[\cW_{I\cap[s,t]}(X)\bigr]\,,\qquad \cW_I(X)=\exp\Bigl(\int_IdW_u(X_u)-\frac{w(0)}2\,|I|\Bigr)\,,
+\end{equation}
+where $X$ is a Brownian bridge from $(s,x)$ to $(t,y)$, with the law $\P^{x,y}_{s,t}$, independent of the noise, and $\cW_I(X)$ is the \emph{weight} of the path~$X$. On the torus $x$ and~$y$ are points of the plane, and the kernel is not summed over the periods. The function $K^I_{s,t}(x,\cdot)$ is the solution of~\eqref{e.intro.she} at the time~$t$, with the noise acting only during~$I$, started from~$\delta_x$ at the time~$s$. Each weight has mean one, so $\E[K^I_{s,t}(x,y)]=p_{t-s}(y-x)$. The kernels compose, $K^I_{s,t}(x,y)=\int K^I_{s,u}(x,z)\,K^I_{u,t}(z,y)\,dz$ for $s<u<t$, and kernels on disjoint intervals of time are independent. For fixed paths $X^1,\dots,X^n$~\cite[(4.4)]{ALstrong},
+\begin{equation}\label{e.mom}
+\E\Bigl[\prod_{i\leq n}\cW_I(X^i)\Bigr]=\exp\Bigl(\sum_{i<j}\int_Iw(X^i_u-X^j_u)\,du\Bigr)\,.
+\end{equation}
+The kernel with all its noise is $\cZ_{s,t}=K^{[s,t]}_{s,t}$. By composition, the kernel $K^{[s+b,t-b]}_{s,t}$, whose noise is switched off during the time~$b$ at both ends, is the kernel~$K^b_{s,t}$ of~\eqref{e.intro.Av}, and $G^b_{s,t}$ is its \emph{gain}. Since $p_b(x'-x)\,e^{|x|^2/(2b)}=(2\pi b)^{-1}e^{x\cdot x'/b-|x'|^2/(2b)}$, the kernel~$K^b_{s,t}(x,y)$, multiplied by $e^{(|x|^2+|y|^2)/(2b)}$, is a Laplace transform in $(x,y)$. By H\"older's inequality~\cite[(4.5)]{ALstrong},
+\begin{equation}\label{e.convex}
+(x,y)\longmapsto\log K^b_{s,t}(x,y)+\frac{|x|^2+|y|^2}{2b}\qquad\text{is finite and convex.}
+\end{equation}
+The kernels $K_{s,t}$ and the gains $G_{s,t}$ of~\cite{ALstrong} are those with $b=1$.
+
+For a probability measure~$\omega$ on pairs of ends, which may be random, the gain and the law of the path are~\cite[(2.5), (4.3)]{ALstrong}
+\begin{equation}\label{e.G.omega}
+\begin{aligned}
+G^I_{s,t}[\omega]&=\log\iint\frac{K^I_{s,t}(x,y)}{p_{t-s}(y-x)}\,\omega(dx,dy)\,,\\
+\mathbf P^I_{s,t}[\omega](dX)&=e^{-G^I_{s,t}[\omega]}\iint\cW_{I\cap[s,t]}(X)\,\P^{x,y}_{s,t}(dX)\,\omega(dx,dy)\,.
+\end{aligned}
+\end{equation}
+The second is a random probability measure on paths, the bridge reweighted by the noise. We write $\P_*$ for the joint law of the noise and of a path drawn from it, and call such a path, for $\omega=\delta_x\otimes\delta_y$, the path of the kernel $K^I_{s,t}(x,y)$.
+
+The law of the family of all gains $G^I_{s,t}(x,y)$ is invariant under translations in time and space and under the reversal of time $(I,s,t,x,y)\mapsto(-I,-t,-s,y,x)$, and for $e\in\R^2$ the family $G^I_{s,t}(x+se,y+te)$ has the same law~\cite[(4.6)]{ALstrong}. In particular the law of $G^b_{s,t}(x,y)$ depends only on $t-s$ and~$b$.
+
+\paragraph{Smoothed heights.} For a height~$H$ the function $F_b(H,\cdot)$ of~\eqref{e.intro.F} is the \emph{smoothed height} of~\cite[(1.15)]{ALstrong}. If $H_t=\log Z_t$ solves the equation from a continuous height~$H_0$ that is independent of the noise after the time~$0$, then~\cite[(2.6)]{ALstrong}, \cite[Lemma~A.2]{ALweak}
+\begin{equation}\label{e.HC}
+e^{F_b(H_t,y)}=\int_{\R^2}K^{[0,t]}_{0,t+b}(x,y)\,e^{H_0(x)}\,dx\,,\qquad e^{H_t(y)}=\int_{\R^2}\cZ_{0,t}(x,y)\,e^{H_0(x)}\,dx\,,
+\end{equation}
+the second identity for almost every~$y$. By the first identity, $e^{F_b(H_t,y)}$ is a multiple of $e^{G^{[0,t]}_{0,t+b}[\omega]}$ for the law of ends $\omega(dx,dy')\propto e^{H_0(x)}\,p_{t+b}(y-x)\,dx\,\delta_y(dy')$, when this has a finite mass. The \emph{path of $F_b(H_t,y)$} is the path with the law $\mathbf P^{[0,t]}_{0,t+b}[\omega]$; its starting point has the law $m^y_b(e^{H_0}dx;\cdot)$ if $t=0$.
+
+\paragraph{Units.} Two conditions of~\cite[Section~2]{ALstrong} say, with a constant $V'\geq1$, that the length~$R_*$ is of order one, respectively not small:
+\begin{align}
+&\eps\leq1\,,\qquad v\leq V'\,,\qquad\Bigl|\frac1v-\frac1{2\pi}\log\frac1\eps\Bigr|\leq V'\,,\label{e.window}\\
+&v\leq V'\,,\qquad\frac1v\geq\frac1{2\pi}\log\frac1\eps-V'\,.\label{e.window.one}
+\end{align}
+The difference in~\eqref{e.window} is $(2\pi)^{-1}\log R_*$. The second condition is preserved if the unit of length is made smaller, by the next lemma.
+
+\begin{lemma}[Change of the unit of length]\label{l.units}
+Let $R>0$, and let $K$ be the kernels of~\eqref{e.intro.she} with the parameters $(\eps,v)$ on the plane. The family
+\begin{equation*}
+R^2\,K^{R^2I}_{R^2s,R^2t}(Rx,Ry)
+\end{equation*}
+has the law of the kernels $K^I_{s,t}(x,y)$ for the parameters $(\eps/R,v)$, and the gains $G^{R^2I}_{R^2s,R^2t}(Rx,Ry)$ have the law of the gains for $(\eps/R,v)$. The length~\eqref{e.intro.Rstar} of the new parameters is $R_*/R$. On the torus the same holds with the side $L/R$.
+\end{lemma}
+
+\begin{proof}
+The field $\tilde W_t(x)=W_{R^2t}(Rx)$ is centred Gaussian with covariance $\min(t,s)\,R^2v\rho_\eps(R(x-y))=\min(t,s)\,v\rho_{\eps/R}(x-y)$. If $X$ is a bridge from $(R^2s,Rx)$ to $(R^2t,Ry)$, then $\tilde X_u=R^{-1}X_{R^2u}$ is a bridge from $(s,x)$ to $(t,y)$, and $\int_{R^2I}dW_u(X_u)=\int_Id\tilde W_u(\tilde X_u)$, while $w(0)\,R^2|I|=v\rho_{\eps/R}(0)\,|I|$. By~\eqref{e.FK} the gains agree, and $p_{R^2(t-s)}(R(y-x))=R^{-2}p_{t-s}(y-x)$ gives the factor~$R^2$.
+\end{proof}
+
+\paragraph{The equation in units of~$R_*$.} If $\eps=e^{-2\pi/v}$, then $R_*=1$. For $0<v\leq V$ this is the setting of~\cite{ALstrong}, in which~\eqref{e.window} holds with $V'=\max(V,1)$, and the kernels $K^b$, the gains $G^b$ and~$G_T$, the size~$A_v(T)$ and the free energy~$\gamma(v)$ are those of~\eqref{e.intro.Av}, as in~\cite[Definition~1.1, Lemma~5.2]{ALstrong}.
+
+By Lemma~\ref{l.units} with $R=\sqrt b$, the kernel $K^b_{s,t}$ corresponds to the kernel $K^1_{s/b,t/b}$ of the parameters $(e^{-2\pi/v}/\sqrt b,v)$, which satisfy~\eqref{e.window.one} with $V'=\max(V,1)+(4\pi)^{-1}\log_+b$, since $1/v-(2\pi)^{-1}\log(\sqrt b/\eps)=-(4\pi)^{-1}\log b$. We set $A_v(T)=1$ for $1\leq T<2$ and $\rr_v(T)=\sqrt{T\,A_v(T)}$, the distance travelled by the path of the gain over the time~$T$.
+
+\subsection{The stochastic heat flow}\label{s.set.shf}
+
+\paragraph{The flow of Tsai.} Let $\theta\in\R$. A stochastic heat flow with parameter~$\theta$, written SHF($\theta$), is a process $Z^\theta=(Z^\theta_{s,t})_{s\leq t}$ of locally finite measures on $\R^2\times\R^2$, continuous in $(s,t)$ for the vague topology, which satisfies the four axioms of~\cite[Definition~1.2]{Tsai24}. We use the following four statements of~\cite{Tsai24}.
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item\label{T.unique} The law of SHF($\theta$) is unique~\cite[Theorem~1.3]{Tsai24}.
+\item\label{T.conv} Let $\cZ_{s,t}$ be the kernels of the plane with strength and smoothing length related by~\eqref{e.intro.tsai}. As $\eps\to0$, the measures $\cZ_{s,t}(x,y)\,dx\,dy$ converge in law to SHF($\theta$), as continuous functions of $s\leq t$ with values in the measures on~$\R^4$, for the vague topology and uniformly on compact sets of times~\cite[Proposition~1.5]{Tsai24}. Indeed, for the mollifier~$\eta$ the function $y\mapsto\int\eta(y+y')\,\eta(y')\,dy'$ of~\cite{Tsai24} is~$\rho$, the relation~\eqref{e.intro.tsai} is~\cite[(1.6)]{Tsai24}, and $\cZ_{s,t}$ is the fundamental solution of~\cite[(1.7)]{Tsai24}.
+\item\label{T.inv} The law of~$Z^\theta$ is invariant under translations in time and in space, and for $R>0$~\cite[Corollary~1.6]{Tsai24}
+\begin{equation}\label{e.scaling}
+Z^\theta_{R^2s,R^2t}\bigl(f(\cdot/R)\bigr)\ \law\ R^2\,Z^{\theta+2\log R}_{s,t}(f)\qquad(f\in C_c(\R^4))\,,
+\end{equation}
+as processes in $(s,t)$ and jointly in~$f$.
+\item\label{T.mean} For $s<t$ the mean of $Z^\theta_{s,t}(dx,dy)$ is $p_{t-s}(y-x)\,dx\,dy$~\cite[Definition~1.2(4)]{Tsai24}, and $Z^\theta_{s,t}(f)$ has moments of all orders for $f\in L^2(\R^4)$~\cite[Corollary~1.8]{Tsai24}.
+\end{enumerate}
+By monotone limits, \eqref{e.scaling} and~\ref{T.mean} extend to nonnegative measurable~$f$. Of~\ref{T.mean} we use only the mean. Of the continuity of the flow in~$(s,t)$, and of~\ref{T.conv} and~\ref{T.inv} as statements about processes, the proofs use only the laws at finitely many pairs of times, or at countably many through limits in probability; the exceptions are Step~1 of the proof of Proposition~\ref{p.stationary}, where~\ref{T.conv} gives the convergence~\eqref{e.hypH} of the kernels as processes, and the change of unit in the identification of the flow of Clark and Mian below, which uses that the convergence in~\ref{T.conv} is uniform on compact sets of times.
+
+\paragraph{The length of the flow.} Since $\rho$ is supported in the disk of radius~$\nf14$, we have $I_\rho\leq-\log2$ in~\eqref{e.intro.tsai}, so $\theta_*=-c_\rho\geq4\log2-2\gE>1.6$. The relation~\eqref{e.intro.tsai} reads $2\pi/v=|\log\eps|-(\theta+c_\rho)/2+O(|\log\eps|^{-1})$, which gives the limit~\eqref{e.intro.Rtheta}. So the tuning~\eqref{e.intro.tsai} is the critical window~\eqref{e.window}, with $V'=1+|\theta-\theta_*|/(4\pi)$ for small~$\eps$, and the parameter~$\theta$ fixes the limit of the length~$R_*$. We write $R_*$ for $R_*(\theta)$ when~$\theta$ is fixed. For $\theta=\theta_*$ the relation~\eqref{e.intro.tsai} is $v=2\pi/|\log\eps|$, that is $\eps=e^{-2\pi/v}$: this is the equation in units of~$R_*$, and $R_*(\theta_*)=1$.
+
+\paragraph{Smoothed kernels of the flow.} The kernels $K^{\theta,b}_{s,t}$ and the gains $G^{\theta,b}_{s,t}$ of~\eqref{e.intro.K} are defined for $t-s>2b$; for $t-s=2b$ we set $K^{\theta,b}_{s,t}(x,y)=p_{2b}(y-x)$. By~\ref{T.mean}, $\E[K^{\theta,b}_{s,t}(x,y)]=p_{t-s}(y-x)$.
+
+\begin{lemma}[Scaling]\label{l.scaling}
+Let $R>0$. Jointly in $(s,t,x,y,b)$,
+\begin{equation*}
+K^{\theta+2\log R,b}_{s,t}(x,y)\ \law\ R^2\,K^{\theta,R^2b}_{R^2s,R^2t}(Rx,Ry)\,,\qquad G^{\theta+2\log R,b}_{s,t}(x,y)\ \law\ G^{\theta,R^2b}_{R^2s,R^2t}(Rx,Ry)\,.
+\end{equation*}
+In particular, with $R_*=R_*(\theta)$,
+\begin{equation}\label{e.reduce}
+G^{\theta,b}_{s,t}(x,y)\ \law\ G^{\theta_*,\,b/R_*^2}_{s/R_*^2,\,t/R_*^2}\bigl(x/R_*,y/R_*\bigr)\,,\qquad Z^\theta_{s,t}(f)\ \law\ R_*^2\,Z^{\theta_*}_{s/R_*^2,\,t/R_*^2}\bigl(f(R_*\,\cdot)\bigr)
+\end{equation}
+for nonnegative measurable~$f$ on~$\R^4$.
+\end{lemma}
+
+\begin{proof}
+We apply~\eqref{e.scaling} to $f(x',y')=p_b(x'-x)\,p_b(y-y')$. Since $p_b(x'/R-x)=R^2\,p_{R^2b}(x'-Rx)$,
+\begin{align*}
+R^2\,K^{\theta+2\log R,b}_{s,t}(x,y)\ &\law\ \iint R^4\,p_{R^2b}(x'-Rx)\,p_{R^2b}(Ry-y')\,Z^\theta_{R^2(s+b),R^2(t-b)}(dx',dy')\\
+&=R^4\,K^{\theta,R^2b}_{R^2s,R^2t}(Rx,Ry)\,.
+\end{align*}
+Dividing by $p_{t-s}(y-x)=R^2\,p_{R^2(t-s)}(R(y-x))$ gives the statement for the gains. For~\eqref{e.reduce} we take~$\theta_*$ in place of~$\theta$ and $R=1/R_*$, so that $\theta_*+2\log R=\theta$.
+\end{proof}
+
+So in the unit of length $R_*(\theta)$ and the unit of time $R_*(\theta)^2$ the flow SHF($\theta$) is SHF($\theta_*$). We write
+\begin{equation*}
+G^*_{s,t}=G^{\theta_*,1}_{s,t}\,,\qquad G^*_T=G_{\theta_*}(T)=G^*_{0,T}(0,0)\,,\qquad A_*=A_{\theta_*}\,,\qquad\rr_*=\rr_{\theta_*}
+\end{equation*}
+for the gains of the reference flow with the noise switched off for a unit of time at both ends, their size and the corresponding distance, as in~\eqref{e.Atheta}; here $R_*(\theta_*)=1$.
+
+\paragraph{The flow of Clark and Mian.} The article~\cite{ClarkMian} indexes time by $[0,\infty)$, writes~$\vartheta$ for the parameter and $g_\vs$ for the heat kernel~$p_\vs$, and works with a limit point in law of the mollified kernels~\cite[Lemma~2.1]{ClarkMian}. Its tuning~\cite[(1.6)]{ClarkMian} is~\eqref{e.intro.tsai} with $\vartheta=\theta$ up to $o(|\log\eps|^{-2})$, so that $R_*=\eps\,e^{2\pi/v}\to R_*(\theta)$. In its own unit of length~$R_*$ each of these equations has the smoothing length $e^{-2\pi/v}$ (Lemma~\ref{l.units}), which is exactly the tuning~\eqref{e.intro.tsai} at~$\theta_*$. So by~\ref{T.conv} at~$\theta_*$ and~\ref{T.inv} in the form~\eqref{e.reduce} the kernels converge in law to SHF($\theta$); the change of unit passes to the limit, since $R_*\to R_*(\theta)$ and the convergence in~\ref{T.conv} is uniform on compact sets of times. By~\ref{T.unique} the limit point of~\cite{ClarkMian} is SHF($\theta$) restricted to nonnegative times, and we quote the results of~\cite{ClarkMian} for it.
+
+\paragraph{The facts that we quote.} The facts about the flow that we take from the literature are~\ref{T.unique}--\ref{T.mean}; the statement~\cite[Lemma~2.1]{ClarkMian} that the flow of Clark and Mian is a limit point in law of the mollified kernels under their tuning, used only in the previous paragraph; the three results \ref{CM1}--\ref{CM3} of~\cite{ClarkMian} stated in Section~\ref{s.pol.CM}, used only for Theorem~\ref{t.pol}; and the change of parametrisation~\cite[Remark~1.5]{LiuXie} below, used only for Corollary~\ref{c.BCT} and the comparison~\eqref{e.known}. The results of~\cite[Propositions~2.4 and~2.5]{ClarkMian}, mentioned after Corollary~\ref{c.multi}, and those of~\cite{BergerCaravennaTurchi} and~\cite[Theorem~1.6]{LiuXie} in~\eqref{e.known} serve only for comparison with the literature, and no theorem of this paper depends on them.
+
+\paragraph{Other parametrisations.} Table~\ref{tab.param} lists the parameters of the same flow in the literature, and the three lengths of this paper. The flow of~\cite{CSZ23} has the mean $\nf12\,p_{(t-s)/2}(y-x)\,dx\,dy$, and twice this flow at the times $2s,2t$ and the parameter $\theta+\gE-\log2$ has the law of~$Z^\theta_{s,t}$~\cite[Remark~1.5]{LiuXie}. The article~\cite{BergerCaravennaTurchi} considers its marginal $\mathscr Z^\vartheta_t(dx)$ at one time, integrated over the starting point, with the normalisation $\E[\mathscr Z^\vartheta_t(dx)]=dx$. Since the law of the flow is invariant under the reversal of time, as for the gains in Section~\ref{s.set.moll} and by~\ref{T.conv}, this gives~\eqref{e.BCT}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Article&parameter&time\\
+\midrule
+Tsai~\cite{Tsai24}, Clark and Mian~\cite{ClarkMian}, this paper&$\theta$&$t$\\
+the critical KPZ process~\cite[Remark~1.1]{CriticalKPZ}&$\theta+\gE$&$t$\\
+Caravenna, Sun and Zygouras~\cite{CSZ23}, and~\cite{BergerCaravennaTurchi}&$\vartheta=\theta+\gE-\log2$&$2t$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lll}
+\toprule
+Length&formula&depends on~$\rho$\\
+\midrule
+unit of the companion papers&$R_*(\theta)=e^{(\theta_*-\theta)/2}$, $\theta_*=-c_\rho$&yes\\
+scattering length&$\bar R=2e^{-\gE}e^{-\theta/2}=R_*(\theta)\,e^{I_\rho}$&no\\
+exit radius&$R_e=\bar R\,e^{-2\pi/u_\star}$&through~$u_\star$\\
+\bottomrule
+\end{tabular}
+\caption{The parameter of the flow in the literature, and the three lengths.}\label{tab.param}
+\end{table}
+
+\subsection{The bounds that pass to the limit}\label{s.set.limit}
+
+We show that the smoothed kernels of the mollified equation in units of~$R_*$ converge to those of SHF($\theta_*$), as functions of their ends and with all moments of their logarithms. The inputs are the convergence~\ref{T.conv}, which concerns the measures tested against continuous functions of compact support, the bounds of~\cite{ALstrong} on the gain, which are uniform in~$v$, and the convexity~\eqref{e.convex}.
+
+\begin{lemma}[Convergence of the smoothed kernels]\label{l.limit}
+Let $K^b$ and~$G^b$ be the kernels and gains~\eqref{e.intro.Av} of the plane in units of~$R_*$, with strength $0<v\leq V$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $b>0$, $t-s\geq2b$ and $1\leq p<\infty$. For all $x,y\in\R^2$,
+\begin{equation*}
+-C\,\frac{t-s}b\leq\E\bigl[G^b_{s,t}(x,y)\bigr]\leq0\,,\qquad\bigl\|G^b_{s,t}(x,y)-\E[G^b_{s,t}(x,y)]\bigr\|_p\leq C(p)\,\Bigl(\frac{t-s}b\Bigr)^{\nf12}\,,
+\end{equation*}
+with constants depending only on $V$, $\rho$ and $\max(b,1)$.
+\item For finitely many $s_j<t_j$ and measurable $f_j\geq0$ with $\iint f_j(x,y)\,p_{t_j-s_j}(y-x)\,dx\,dy<\infty$, the vector of the integrals $\iint f_j(x,y)\,\cZ_{s_j,t_j}(x,y)\,dx\,dy$ converges in law to $(Z^{\theta_*}_{s_j,t_j}(f_j))_j$ as $v\to0$.
+\item For $t-s>2b$, almost surely $0<K^{\theta_*,b}_{s,t}(x,y)<\infty$ for all $x,y\in\R^2$, the function $(x,y)\mapsto\log K^{\theta_*,b}_{s,t}(x,y)+(|x|^2+|y|^2)/(2b)$ is convex, and the functions $G^b_{s,t}$ converge in law to $G^{\theta_*,b}_{s,t}$, locally uniformly on~$\R^4$, as $v\to0$, jointly for finitely many $(b,s,t)$ and jointly with the variables of~\textup{(b)}.
+\item For $t-s>2b$ and every continuous function~$\Psi$ of polynomial growth, $\E[\Psi(G^b_{s,t}(x,y))]\to\E[\Psi(G^{\theta_*,b}_{s,t}(x,y))]$ as $v\to0$. The bounds of~\textup{(a)} hold for $G^{\theta_*,b}_{s,t}(x,y)$, and $\E[e^{G^{\theta_*,b}_{s,t}(x,y)}]=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{l.units} with $R=\sqrt b$, the gain $G^b_{s,t}(x,y)$ has the law of the gain $G^1_{s/b,t/b}(x/\sqrt b,y/\sqrt b)$ for parameters that satisfy~\eqref{e.window.one} with $V'=\max(V,1)+(4\pi)^{-1}\log_+b$. The two bounds are~\cite[Lemma~4.5]{ALstrong} over the time $(t-s)/b\geq2$.
+
+(b) For continuous~$f_j$ of compact support this is~\ref{T.conv} with $\theta=\theta_*$, since $\eps=e^{-2\pi/v}$ is~\eqref{e.intro.tsai} for this parameter. In general we choose continuous $f^n_j\geq0$ of compact support with $\iint|f_j-f^n_j|\,p_{t_j-s_j}(y-x)\,dx\,dy\leq\nf1n$. The kernel $\cZ_{s_j,t_j}$ and the measure $Z^{\theta_*}_{s_j,t_j}$ have the mean $p_{t_j-s_j}(y-x)$, by~\eqref{e.FK} and~\ref{T.mean}. So replacing~$f_j$ by~$f^n_j$ changes each integral by at most~$\nf1n$ in~$L^1$, for every~$v$ and in the limit, and the claim follows from~\cite[Theorem~3.2]{Billingsley}.
+
+(c) and~(d). The kernels $K^b_{s,t}(x,y)$ and $K^{\theta_*,b}_{s,t}(x,y)$ are the integrals of $f(x',y')=p_b(x'-x)\,p_b(y-y')$ against $\cZ_{s+b,t-b}$ and against $Z^{\theta_*}_{s+b,t-b}$, and $\iint f(x',y')\,p_{t-s-2b}(y'-x')\,dx'\,dy'=p_{t-s}(y-x)$. So by~(b) the kernels converge in law, jointly for finitely many arguments. The limit is finite, since it has a finite mean, and it is positive: for $0<\lambda<1$, by~(a),
+\begin{equation*}
+\P\bigl[K^{\theta_*,b}_{s,t}(x,y)<\lambda\,p_{t-s}(y-x)\bigr]\leq\liminf_{v\to0}\P\bigl[G^b_{s,t}(x,y)<\log\lambda\bigr]\leq\frac{\sup_v\E[|G^b_{s,t}(x,y)|]}{|\log\lambda|}\,,
+\end{equation*}
+which tends to zero with~$\lambda$. Hence the gains converge in law at finitely many arguments. By~(a) they are bounded in every~$L^p$, uniformly in~$v$, so that $\Psi(G^b_{s,t}(x,y))$ is uniformly integrable; this gives~(d), the last identity being~\ref{T.mean}.
+
+For the convergence as functions, by~\eqref{e.intro.K} the function
+\begin{equation*}
+(2\pi b)^2\,e^{\frac{|x|^2+|y|^2}{2b}}\,K^{\theta_*,b}_{s,t}(x,y)=\iint e^{(x\cdot x'+y\cdot y')/b}\,e^{-\frac{|x'|^2+|y'|^2}{2b}}\,Z^{\theta_*}_{s+b,t-b}(dx',dy')
+\end{equation*}
+is the Laplace transform of a random measure. Almost surely it is finite at all rational points. The set where a Laplace transform is finite is convex, and its logarithm is convex there, by H\"older's inequality. So almost surely it is finite on~$\R^4$ with a convex logarithm, and it is positive, since the measure is not zero. A convex function~$U$ on~$\R^4$ is bounded on the cube $[-2n,2n]^4$ from above by its maximum~$\bar U$ over the vertices and from below by $2U(0)-\bar U$, and it is Lipschitz on $[-n,n]^4$ with the constant $2(\bar U-U(0))/n$. The values of the convex function~\eqref{e.convex} at finitely many points are bounded in~$L^1$ uniformly in~$v$, by~(a). So the laws of these functions are tight for the topology of locally uniform convergence, by the Arzel\`a--Ascoli theorem. Every limit point has the finite-dimensional laws of the function in~(c), which determine its law. The same argument applies to finitely many $(b,s,t)$ and jointly with finitely many variables of~(b).
+\end{proof}
+
+\begin{proposition}[Bounds for the reference flow]\label{p.transfer}
+There are $\delta\in(0,\nf14)$, $T_0\geq2$ and $C,c>0$, depending only on~$\rho$, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $T\geq2$, $\E[G_T]\to\E[G^*_T]$, $A_v(T)\to A_*(T)$ and $\rr_v(T)\to\rr_*(T)$ as $v\to0$.
+\item The limits
+\begin{equation}\label{e.gammastar}
+\gamma_*=\lim_{v\to0}\gamma(v)=\lim_{T\to\infty}\frac{\E[G^*_T]}T
+\end{equation}
+exist and coincide, $-C\leq\gamma_*\leq-c$, and $-C\leq\gamma_*T-\E[G^*_T]\leq C\min\{A_*(T),T^{\nf35}\}$ for $T\geq2$.
+\item $C^{-1}(T/S)^\delta\leq A_*(T)/A_*(S)\leq C(T/S)^{\nf12-\delta}$ for $T\geq S\geq1$.
+\item Let $b>0$, $t-s>2b$ and $G=G^{\theta_*,b}_{s,t}(x,y)$, and let $E$ be an exponential variable of mean one, independent of~$G$. Then $z\mapsto\log\P[G+E\geq z]$ is concave, and with absolute constants
+\begin{equation*}
+\E\bigl[e^{c|G-\E[G]|/(1+\Var[G]^{1/2})}\bigr]\leq C\,,\qquad\P[G\in J]\leq\frac{C\,(1+|J|)}{1+\Var[G]^{\nf12}}\quad\text{for every interval }J\,.
+\end{equation*}
+\item $\P[G^*_T\geq\gamma_*T+zA_*(T)]\geq e^{-C(1+z)^2}$ for $T\geq T_0$ and $z\geq0$.
+\item For $T\geq2$, $\alpha>0$ and $1\leq p<\infty$,
+\begin{equation*}
+\Bigl\|\sup_{x,y\in\R^2}\frac{|G^*_{0,T}(\rr_*(T)x,\rr_*(T)y)-\gamma_*T|}{(1+|x|+|y|)^\alpha}\Bigr\|_p\leq C(p,\alpha)\,A_*(T)\,.
+\end{equation*}
+\end{enumerate}
+The statements~\textup{(iii)--(vi)} hold for the equation on the plane in units of~$R_*$, with $A_v$, $\rr_v$ and~$\gamma(v)$, uniformly in $0<v\leq1$.
+\end{proposition}
+
+\begin{proof}
+For the equation in units of~$R_*$, (iii) is~\cite[Theorem~A]{ALstrong}, (iv) is~\cite[Lemma~4.1]{ALstrong}, whose constants are absolute, applied in the unit of length~$\sqrt b$ (Lemma~\ref{l.units}), (v) is~\cite[Corollary~5.21]{ALstrong}, and (vi) is~\cite[Corollary~7.3]{ALstrong}. We pass to the limit $v\to0$.
+
+(i) This is Lemma~\ref{l.limit}(d) with $\Psi(g)=g$ and $\Psi(g)=g^2$.
+
+(ii) By~\cite[Lemma~5.2]{ALstrong}, $-C\leq\gamma(v)T-\E[G_T]\leq CT^{\nf35}$, so $|\E[G_T]/T-\gamma(v)|\leq CT^{-\nf25}$ for all $v\leq1$ and $T\geq2$: the limit in~$T$ is uniform in~$v$. By~(i), $\E[G_T]/T\to\E[G^*_T]/T$ as $v\to0$ for each~$T$. Hence for $v,v'\leq1$ the difference $|\gamma(v)-\gamma(v')|$ is at most $2CT^{-\nf25}$ plus a quantity that tends to zero as $v,v'\to0$, so $\gamma(v)$ has a limit~$\gamma_*$, and $|\E[G^*_T]/T-\gamma_*|\leq CT^{-\nf25}$. This gives~\eqref{e.gammastar} and the bound by~$T^{\nf35}$. The bound by $CA_*(T)$ is the limit of $|\E[G_T]-\gamma(v)T|\leq CA_v(T)$~\cite[Corollary~5.21]{ALstrong}, and $-C\leq\gamma(v)\leq-c$ by~\cite[Corollary~5.22]{ALstrong}.
+
+(iii) By~(i) the inequalities for~$A_v$ pass to the limit for $T\geq S\geq2$, and $A_v(S)=A_*(S)=1$ for $1\leq S<2$.
+
+(iv) By Lemma~\ref{l.limit}, the gains $G^b_{s,t}(x,y)$ at strength~$v$ converge to~$G$ in law, with convergence of the mean and of the variance. The exponential moment passes to the limit by Fatou's lemma, and the bound on $\P[G\in J]$ holds for open intervals by the portmanteau theorem, hence for all intervals. The law of $G+E$ has a density, so $\P[G^b_{s,t}(x,y)+E\geq z]\to\P[G+E\geq z]>0$ for every~$z$, and a pointwise limit of log-concave functions is log-concave.
+
+(v) Let $\lambda>0$. By~(i) and~(ii), $\gamma(v)T+zA_v(T)\geq\gamma_*T+zA_*(T)-\lambda$ for small~$v$, so that $\P[G_T\geq\gamma_*T+zA_*(T)-\lambda]\geq e^{-C(1+z)^2}$. This event is closed, so the bound holds for~$G^*_T$, and we let $\lambda\to0$.
+
+(vi) For a finite set of pairs $(x,y)$ the maximum over the set, in place of the supremum, is a continuous function of the gain, of $\rr_v(T)$ and of~$\gamma(v)$. By Lemma~\ref{l.limit}(c), (i) and~(ii) it converges in law, and its norm in~$L^p$ is at most the lower limit of $C(p,\alpha)A_v(T)$, which is $C(p,\alpha)A_*(T)$. We let the finite set increase to a countable dense set and use that $G^*_{0,T}$ is continuous.
+\end{proof}
+
+By Lemma~\ref{l.limit}(d), $K^{\theta_*,b}_{s,t}(x,y)$ has negative moments of all orders. The numbers $\theta_*$, $\gamma_*$ and~$\delta$ depend on the function~$\rho$. The product
+\begin{equation}\label{e.gamma0}
+\gamma_0=\gamma_*\,e^{-\theta_*}=\gamma_*\,e^{c_\rho}
+\end{equation}
+does not: by Theorem~\ref{t.D}(a) it is the number~$\gamma_0$ of Section~\ref{s.intro.CD}.

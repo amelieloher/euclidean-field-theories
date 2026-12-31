@@ -1,0 +1,364 @@
+\section{The axioms and the construction}
+\label{s.correspondence}
+
+In this appendix we derive Axioms~\ref{a.average} and~\ref{a.step} from the statements which are proved in~\cite{ym-construction}. Where a statement is proved in~\cite{ym-account} in the form which we need, we cite it there. Table~\ref{tab.sources} says where each statement is found. The two axioms are all that the paper takes from the construction: Axiom~\ref{a.average} gives the block average~$Q$, which together with the noise defines the transition energy~$\tre$ of Section~\ref{s.hs}, and Axiom~\ref{a.step} gives the admissible energies and the rough flow~\eqref{e.rough} of their coefficients.
+
+In~\cite{ym-construction} the gauge group is a compact group of unitary matrices whose real Lie algebra is simple and not abelian, with the inner product $-N^{-1}\re\tr(XY)$. The group $\SU$, $N\ge2$, in its defining representation is of this kind: the complexification of a nontrivial ideal of its Lie algebra would be a nontrivial ideal of the simple Lie algebra $\mathfrak{sl}_N(\mathbb C)$. The one-loop coefficient of~\cite{ym-construction} is $\nf{11}{24\pi^2}$ times the negative of the average of $\tr(\mathrm{ad}(X)^2)$ over an orthonormal basis. On the Lie algebra of~$\SU$ the trace of $\mathrm{ad}(X)\,\mathrm{ad}(Y)$ is $2N\tr(XY)=-2N^2\ip XY$, so that this average is $-2N^2$ and the coefficient is $\kappa=\nf{11N^2}{12\pi^2}$. The positive constants $c$ and~$C$ depend only on~$N$ and may change from line to line.
+
+\subsection{The block average}
+\label{s.average}
+
+Let $b\ge3$ be an odd integer and let $r\ge4$ be an integer. Both are chosen in Section~\ref{s.sequence}, and they depend only on~$N$. Let $B\coloneqq\{-(r+3)b,\ldots,(r+3)b\}^4$.
+
+A field on a torus is regarded as a periodic field on~$\Z^4$. For two points $x$ and~$x'$ of~$\Z^4$ and one of the $24$ orders~$o$ of the coordinates, we write $U(x\to x';o)$ for the ordered product of $U$ along the path from $x$ to~$x'$ which changes the coordinates one after the other in the order~$o$.
+
+The average~$Q$ is defined in two steps, with two thresholds $c_u>0$ and $c_Q>0$ and a constant~$C$, as in~\cite[Section~11]{ym-account}.
+
+\emph{A gauge near each point.} For every point~$y$ of the coarse torus we define a function $u_y\colon B\to\SU$ with $u_y(0)=1$. For $x,x'\in B$ and two orders $o_0$ and~$o$ we consider the holonomy
+\begin{equation*}
+U(by\to by+x;o_0)\,U(by+x\to by+x';o)\,U(by\to by+x';o_0)^{-1}\,.
+\end{equation*}
+
+Suppose first that each of these holonomies~$V$ satisfies $|V|<c_u$. Then $u_y$ is the minimiser, among the functions $u\colon B\to\SU$ with $u(0)=1$, of the average
+\begin{equation}
+\label{e.frame}
+\frac1{24\,|B|^2}\sum_{x,x'\in B}\sum_{o}\rho\big(u(x)\,U(by+x\to by+x';o)\,u(x')^{-1}\big)\,.
+\end{equation}
+Suppose next that the condition fails. Then $u_y(x)=v(0)^{-1}v(x)$, where $v(x)=U(by+x_0\to by+x;o)$ for a random pair $(x_0,o)$. The pair is uniformly distributed on the set of those pairs for which the sum of $|v(x)\,U_{(by+x,i)}\,v(x+e_i)^{-1}|$ over the links of $by+B$ is at most $C|B|^{\nf14}$ times the sum of $|U(p)|$ over the plaquettes of $by+B$.
+
+\emph{An average over straight paths.} For a link $e=(y,i)$ of the coarse torus and $z\in B$ let
+\begin{equation*}
+Y_e(z)\coloneqq u_y(z)\,U_{(by+z,i)}\,U_{(by+z+e_i,i)}\cdots U_{(by+z+(b-1)e_i,i)}\,u_{y+e_i}(z)^{-1}\,.
+\end{equation*}
+With the weight~$w$ of Axiom~\ref{a.average}, consider the function
+\begin{equation}
+\label{e.nearest}
+v\mapsto\sum_zw(z)\,\rho\big(Y_e(z)\,v^{-1}\big)\,,\qquad v\in\SU\,.
+\end{equation}
+If its minimum is smaller than~$c_Q$, then $Q_e$ is its minimiser, which is the point of~$\SU$ nearest to the matrix $\sum_zw(z)Y_e(z)$. Otherwise $Q_e=Y_e(z)$, where $z$ is random with law~$w$.
+
+By~\cite[Section~11, Branches and normalization]{ym-account}, $c_u$, $c_Q$ and~$C$ can be chosen, depending only on~$N$ and not on $b$ and~$r$, such that the two minimisers are unique whenever they are used and the set of pairs $(x_0,o)$ is never empty.
+
+Given~$U$, the pairs at different points~$y$ are independent. Given $U$ and the functions~$u_y$, the points~$z$ at different links~$e$ are independent. Each of these random elements takes finitely many values. We fix an enumeration of the values and realise the element as the quantile function of its law, evaluated at $\omega_y$ or at~$\omega_e$. This defines $Q_e(U,\omega)$ as a measurable function.
+
+By the invariance of Haar measure, the field $V_e=\zeta_eQ_e(U,\omega)$ has, given $U$ and~$\omega$, the density proportional to $\prod_e\exp(-\gamma\rho(V_eQ_e^{-1}))$. In~\cite{ym-construction} a pair and a point~$z$ are drawn also when the minimisers are used, with a uniform law and without effect on the result, so that the law of~$V$ is the same.
+
+\begin{proof}[Proof of Axiom~\ref{a.average}]
+\emph{Part \textup{(i)}.} The conditions in the definition, the functions which are minimised and the laws of the random choices at the link $e=(y,i)$ involve only the links of~$U$ in the boxes $by+B$ and $b(y+e_i)+B$ and on the straight paths between them. Since the minimisers are unique, they are functions of these links. The random choices use only $\omega_y$, $\omega_{y+e_i}$ and~$\omega_e$. Therefore (i) holds with $R_0=r+4$.
+
+\emph{Part \textup{(ii)}.} The covariance of the values and of the laws of the random choices, including the inversion of the value when a symmetry reverses a link, is proved in~\cite[Section~11, Measurability and covariance of the block kernel]{ym-account}. A gauge transformation~$g$ replaces $Q_e(U,\omega)$ by $g(by)Q_e(U,\omega)g(b(y+e_i))^{-1}$ for every~$\omega$. A symmetry maps the joint law of all random choices to the joint law for the transformed field, but it need not preserve the enumerations of the values. Therefore (ii) holds for the law of $Q(U,\omega)$, and in general not for every~$\omega$.
+
+\emph{Part \textup{(iii)}.} The function $Q_e$ is obtained from the field $x\mapsto U(by+x)$ on~$\Z^4$ by formulas which are the same for all points~$y$ and all tori, and which make sense for every field on~$\Z^4$, periodic or not. We therefore suppose that $y=0$, and we let $U$ be an arbitrary field on~$\Z^4$. We return to the torus at the end of the proof.
+
+We use $|VV'|\le|V|+|V'|$ and $|gVg^{-1}|=|V|$. The constants may depend on $b$ and~$r$, which are fixed before~$\delta_{\rm an}$.
+
+Let $B'$ be the smallest box which contains $B$ and $be_i+B$, and suppose that $|U(p)|\le\delta_{\rm an}$ for every plaquette of~$B'$. The holonomy~$V$ of a closed path in~$B'$ with at most $100(r+4)b$ links is a product of at most $C$ conjugates of plaquette variables, so that $|V|\le C\delta_{\rm an}$. Here the path is closed in~$\Z^4$. A path which is closed only on the torus can have a holonomy far from~$1$ even if $U(p)=1$ for all plaquettes.
+
+For $x\in B'$ let $g(x)$ be the holonomy of~$U$ along the path from $0$ to~$x$ which changes the coordinates in a fixed order. The transformed field has the link variables $g(x)U_{(x,j)}g(x+e_j)^{-1}$. Each of them is the holonomy of a closed path as above, and therefore the transformed field is $\exp(A)$ with $|A|\le C\delta_{\rm an}$ in~$B'$.
+
+The function~$g$ need not be periodic, but the proof of~(ii) also applies to fields and gauge transformations on~$\Z^4$. As $g(0)=1$, it shows that the value of~$Q_e$ at~$U$ is the value at $\exp(A)$ multiplied from the right by $g(be_i)$. The variables of~$A$ and the matrix $g(be_i)$ are analytic functions of the variables of~$U$. It is therefore sufficient to consider $Q_e$ as a function of~$A$.
+
+Let $\delta_{\rm an}$ be small enough. Then $u_0$ is the minimiser of~\eqref{e.frame}. The value of~\eqref{e.frame} for the constant function~$1$ is at most~$C\delta_{\rm an}^2$, and the value at~$u_0$ is not larger. The average consists of $24|B|^2$ nonnegative terms, so that each of them is at most $24|B|^2C\delta_{\rm an}^2$ at $u=u_0$. The terms with $x'=0$ give $|u_0(x)|\le C\delta_{\rm an}$, where the factor $24|B|^2$ has been included in~$C$.
+
+We write $u_0=\exp(\Xi)$ with $\Xi(0)=0$. The average~\eqref{e.frame} is a real analytic function of $(A,\Xi)$ near zero. Its second derivative with respect to~$\Xi$ at the origin is the quadratic form
+\begin{equation*}
+\frac1{|B|^2}\sum_{x,x'\in B}|\Xi(x)-\Xi(x')|^2\ge\frac2{|B|^2}\sum_{x\in B}|\Xi(x)|^2\,.
+\end{equation*}
+By the analytic implicit function theorem, the derivative with respect to~$\Xi$ vanishes for exactly one small function~$\Xi$, and this function is analytic in~$A$. It is the logarithm of the minimiser.
+
+The same is true for the function $u_{e_i}$. Hence the logarithms of the~$Y_e(z)$ are analytic functions of~$A$ of size at most~$C\delta_{\rm an}$. The function~\eqref{e.nearest} is at most $C\delta_{\rm an}^2$ at $v=1$.
+
+For small~$\delta_{\rm an}$ its minimum is smaller than~$c_Q$, and the minimiser satisfies $|Q_e|\le C\delta_{\rm an}$. The second derivative of~\eqref{e.nearest} with respect to the logarithm of~$v$, at $A=0$ and $v=1$, is the square of the norm. By the implicit function theorem $Q_e$ is an analytic function of~$A$. It does not depend on~$\omega$.
+
+We fix such a~$\delta_{\rm an}$ and let $\delta_0\coloneqq\nf12\,\delta_{\rm an}$. The set of fields on~$B'$ with $|U(p)|\le\delta_0$ for every plaquette is compact, and $Q_e$ is analytic on the larger open set where $|U(p)|<\delta_{\rm an}$. The function $(A,U)\mapsto Q_e(\exp(A)U)$ is analytic near $A=0$ for $U$ in this open set, so that its derivatives with respect to~$A$ at $A=0$, which are the derivatives of~$Q_e$, are continuous functions of~$U$. They are therefore bounded on the compact set by constants which depend only on $N$, $b$, $r$ and the order, and hence only on $N$ and the order.
+
+Let now $U$ be a field on a torus and let $e=(y,i)$. Then $Q_e(U,\omega)$ is the value of the function which we have studied at the field $x\mapsto U(by+x)$. The plaquettes of $by+B'$ are within distance $(r+4)b$ of~$e$, so that the assumption in~(iii) implies the one used above. If the side of the torus is smaller than the side of~$B'$, then a variable of~$U$ occurs at several places, but at most at $|B'|$ of them. The derivatives with respect to the variables of~$U$ are sums of a bounded number of derivatives of the function on~$\Z^4$. This proves~(iii).
+
+\emph{Part \textup{(iv)}.} At the flat field both minimisers equal one, so $Q_e(1)=1$. The derivative computation in~\cite[Section~11, proof of Stationary interpolation]{ym-account} gives
+\begin{equation*}
+Q'(1)A=TA+\nabla\psi_A\,,\qquad
+\psi_A(y)=-\sum_z w(z)\Xi_y(z)\,,
+\end{equation*}
+where $\Xi_y$ is the derivative at the flat field of the frame minimiser~$u_y$. It is linear and depends only on the links in~$by+B$, by~(iii). Differentiating the gauge covariance in~(ii) along $g_t=\exp(-t\phi)$ gives $Q'(1)\nabla\phi=\nabla(\phi(b\,\cdot))$.
+
+It remains to show that $\psi$ is given by the same translated real linear kernel on each component. Let $g\in\SU$ be a constant gauge transformation. Since $\rho$ is invariant under conjugation, the average~\eqref{e.frame} for the field $gUg^{-1}$ at the function~$u$ is the average for~$U$ at $g^{-1}ug$. The minimiser is unique, so the frame minimiser for $gUg^{-1}$ is $gu_yg^{-1}$.
+
+The flat field is fixed by~$g$, and differentiating at it we find that $A\mapsto\Xi_y(z)$ commutes with the adjoint action of~$g$ on the values of~$A$ and of~$\Xi_y(z)$. So each block of this linear map, from the value of~$A$ at one link to $\Xi_y(z)$, commutes with the adjoint action, and by Schur's lemma, as in the proof of Lemma~\ref{l.torusmoment}, it is a real multiple of the identity. By the proof of~(iii), $u_y$ is given by the same formula for all points~$y$, applied to the field $x\mapsto U(by+x)$, so these real numbers depend only on~$z$ and on the position of the link relative to~$by$. Hence the same holds for~$\psi_A(y)=-\sum_zw(z)\Xi_y(z)$.
+\end{proof}
+
+\subsection{The form of the energy}
+\label{s.energy}
+
+Suppose that $U_{m+1}$ is defined for some $m<n$. In this subsection $\Lambda$ is the torus of~$U_{m+1}$, the letter $U$ stands for an arbitrary field on~$\Lambda$, and
+\begin{equation}
+\label{e.threshold}
+h\coloneqq h_{m+1}\,,\qquad\tau\coloneqq\frac12\,h^{-\nf12}\exp\big((\log\log h)^2\big)\,.
+\end{equation}
+The base point of a plaquette is the corner from which two of its links start in positive directions. A plaquette touches a set of points if one of its corners belongs to the set.
+
+A \emph{transported curvature} is a function of the field on~$\Z^4$ of the form $f(U)=VF(U(p))V^{-1}$. Here $p$ is a plaquette of~$\Z^4$, $V$ is the holonomy of~$U$ along a path from the origin to the base point of~$p$, and $F(U(p))$ is the orthogonal projection of the matrix $U(p)$ onto the Lie algebra. The length of~$f$ is the number of links of the path plus four. For every field we have $|f(U)|\le|U(p)|\le2$.
+
+The main part of the energy is a function $\mathcal A(U)$ with a coefficient~$\alpha$, described in~\cite[Section~12, Path action]{ym-account}. It is built from a function~$\upsilon$ on $[0,\infty)$, numbers $1_x(U)\in\{0,1\}$, linear combinations~$\Phi_q$ of transported curvatures, one for each of the six orientations~$q$ of a plaquette, and functions $\Psi_{j,x}(U)$, $j=2,3,4$, which are sums of multilinear functions of $j$ transported curvatures. They are described in (a)--(c) below. The function $\mathcal A(U)$ is the average, over the $384$ symmetries of~$\Z^4$ which fix the origin, of the values at the transformed fields of
+\begin{equation}
+\label{e.paths}
+\alpha\sum_p\upsilon(|U(p)|)+\sum_{x\in\Lambda}\Big(\frac\alpha2\,1_x(U)\sum_q|\Phi_q(\theta_xU)|^2+\alpha\Psi_{3,x}(U)+\alpha\Psi_{4,x}(U)+\Psi_{2,x}(U)\Big)\,.
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+\item We have $\upsilon(s)=\nf12\lambda s^2$ for $s\le2\tau$ and $\upsilon(s)=2\lambda'\tau s$ for $s>2\tau$, with numbers $0<16\lambda'<\lambda\le1$ which depend only on~$N$.
+
+\item We have $\Phi_q=\sum_i\nu_{q,i}f_{q,i}$ with real numbers~$\nu_{q,i}$ and transported curvatures~$f_{q,i}$ of length~$l_{q,i}$, and $\sum_i|\nu_{q,i}|\exp(c\,l_{q,i})\le C$. Let $S_{qq'}$ be the sum of $\nu_{q,i}$ over the~$i$ for which the plaquette of~$f_{q,i}$ has the orientation~$q'$. Then $\lambda\mathbf 1+S^{T}S=\mathbf 1$, where $\mathbf 1$ is the identity matrix.
+
+We have $1_x(U)=1$ if $|U(p)|\le2\tau\exp(c\,\mathrm{dist}(x,p))$ for every plaquette~$p$, where the distance is taken to the base point, and $1_x(U)=0$ otherwise.
+
+\item The function $\Psi_{j,x}(U)$ is the sum of $\Psi_{j,i}(\theta_xU)$ over those~$i$ for which no plaquette with $|U(p)|>2\tau$ touches the set of points which occur in $\Psi_{j,i}(\theta_xU)$. Here $\Psi_{j,i}$ is a multilinear function of $j$ transported curvatures of total length~$l_{j,i}$, and it is invariant under simultaneous conjugation.
+
+Let $\|\Psi_{j,i}\|$ be the sum of the absolute values of its coefficients in an orthonormal basis. Then the sum over~$i$ of $\exp(c\,l_{j,i})\|\Psi_{j,i}\|$ is at most $C$ for $j=3,4$, and at most $2\exp(\nf14(\log\log h)^2)$ for $j=2$. For $j=2$, for every pair of orientations and every pair of basis elements, the sum of the coefficients is zero, and so is their sum weighted with the displacement between the two base points.
+\end{enumerate}
+
+For a function $G$ of the field and $j\ge1$, the derivative $D^jG$ and its norm are defined as for the functions~$E_X$ in Definition~\ref{d.admissible}. The derivative of order zero is $G(U)$, with the norm $|G(U)|$. We let $\|G\|_{C^j}$ be the largest norm of a derivative of order at most~$j$ at any field. If $A$ and~$B$ are fields with values in the Lie algebra and $B$ is small, then $\exp(A+B)U=\exp(A')\exp(A)U$, where $A'_e=\log(\exp(A_e+B_e)\exp(-A_e))$ at every link~$e$. By Duhamel's formula, the derivatives of $\exp(A_e+B_e)$ with respect to~$B_e$ at $B_e=0$ are sums of integrals of products of the directions and of the unitary matrices $\exp(tA_e)$, $0\le t\le1$. As the logarithm is analytic near~$1$, it follows that the derivatives of~$A'$ with respect to~$B$ at $B=0$, in directions whose components have norm at most one, have components bounded by constants which depend only on~$N$ and the order, and not on~$A$. By the chain rule, the derivatives of order~$j$ of $A\mapsto G(\exp(A)U)$ at every field~$A$ are therefore at most $C_j\|G\|_{C^j}$. Hence a series of functions of the links in a finite set, each with $j$ continuous derivatives, whose norms $\|\cdot\|_{C^j}$ have a finite sum, has $j$ continuous derivatives, which are the sums of those of its terms.
+
+In~\cite{ym-construction} the bounds for the functions~$E_i$ below are stated for derivatives which are taken one after the other along the curves $t\mapsto\exp(tA)U$, in directions~$A$ for which $|A_e|$ is at most $2\tau$ times a fixed power of $1+\mathrm{dist}(e,o_i)$. The directions with $|A_e|\le2\tau$ for all~$e$ are among them. For $j=0$ this is the bound for~$|E_i(U)|$. If $j\ge1$ and all directions are equal to~$A$, the result is the value of $D^jE_i(U)$ at $(A,\ldots,A)$. By polarisation, the norm of the symmetric form $D^jE_i(U)$ is at most $\nf{j^j}{j!}$ times the largest absolute value of $D^jE_i(U)$ at $(A,\ldots,A)$ for the fields~$A$ with $|A_e|\le1$ for all~$e$. After a scaling by~$2\tau$ this gives the first bound in Proposition~\ref{p.representation}(i).
+
+For a set $X$ of points, we write $|X|_h$ for the smallest number of balls of radius $\lceil(\log h)^2\rceil$ whose union is connected and contains~$X$.
+
+\begin{proposition}[Representation of the density]
+\label{p.representation}
+The integers $b$ and~$r$ and the numbers $\beta_*$ and~$L_0$ can be chosen, depending only on~$N$, such that for all $n$, $L$ and~$\beta$ as in Axiom~\ref{a.step} the numbers $\beta_1,\beta_2,\ldots$ can be chosen one after the other with the following property.
+
+If $U_{m+1}$ is defined and $\alpha=\beta_{m+1}$, then $|\alpha-\beta_m+\kappa\log b|\le\nf14\,\kappa\log b$, and there is a function $\mathcal A$ as above such that the energy of~$U_{m+1}$ is, for every field~$U$ and up to an additive constant,
+\begin{equation}
+\label{e.representation}
+H(U)=\mathcal A(U)+\sum_{i\in\mathcal I(U)}E_i(U)-\log\sum_I\prod_{i\in I}\eta_i(U)\,.
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+\item Each $E_i$ is gauge invariant, vanishes at the flat field, and depends only on the links with both end points in a set $X_i\subset\Lambda$ with a marked point $o_i\in X_i$. The set $\mathcal I(U)$ consists of the~$i$ for which no plaquette with $|U(p)|>2\tau$ touches~$X_i$. If $i\in\mathcal I(U)$, then $E_i$ has six continuous derivatives near~$U$, and $\|D^jE_i(U)\|\le C\varepsilon_i(2\tau)^{-j}$ for $j\le6$, where for every point~$x$
+\begin{equation*}
+\sum_{i:\,o_i=x}\exp\big(c\,|X_i|_h\big)\,\varepsilon_i\le h^{-\nf{11}{10}}\,.
+\end{equation*}
+If $10\,\mathrm{dist}(x,o_i)$ is smaller than the side of~$\Lambda$ for every $x\in X_i$, then the second derivative of~$E_i$ at the flat field vanishes on pairs of fields whose components are affine functions on~$X_i$.
+
+\item Each $\eta_i$ is gauge invariant, and it has a set $X_i'\subset\Lambda$ and a nonempty set $I_i\subset X_i'$. The sum is over the finite sets~$I$ of indices for which the sets~$X_i'$, $i\in I$, are disjoint and the union of the~$I_i$, $i\in I$, is the set of all corners of the plaquettes with $|U(p)|>2\tau$. For every point~$x$
+\begin{equation*}
+\sum_{i:\,x\in X_i'}\|\eta_i\|_\infty\le\exp\Big(-\exp\Big(\frac15(\log\log h)^2\Big)\Big)\,.
+\end{equation*}
+\end{enumerate}
+The families $(E_i)$ and $(\eta_i)$ are invariant under the symmetries of~$\Lambda$. The number $\beta_*$ can be taken larger than any given number which depends only on~$N$.
+\end{proposition}
+
+This is proved in~\cite{ym-construction}, see~\cite[Sections~12 and~13]{ym-account}, for sequences of block averages in which $b$ and~$r$ may change from step to step; by Section~\ref{s.sequence} they may be kept fixed. The functions~$\eta_i$ may have both signs, but the sum over~$I$ in~\eqref{e.representation} is positive because the density of a block average is positive, and we do not need a lower bound for it. If $|U(p)|\le2\tau$ for every plaquette, then only $I=\emptyset$ is allowed and the sum is equal to~$1$.
+
+\begin{proposition}
+\label{p.admissible}
+If $\beta_*$ is large enough, depending only on~$N$, then the energy~$H$ of Proposition~\ref{p.representation} is admissible with coefficient~$\alpha$, with the number~$\tau$ in~\eqref{e.threshold}.
+\end{proposition}
+
+\begin{proof}
+We define the functions $W$ and~$E$ of Definition~\ref{d.admissible}, with $S=\alpha W+E$, and then verify the parts of the definition in their order. The number~$\beta_*$ is chosen at the end, such that the finitely many inequalities below which hold for large~$h$ are true for all $h\ge\beta_*$.
+
+\emph{Step 1.} Since $h_m/2\le\beta_m\le2h_m$ and $h_m=h+\kappa\log b$, the bound for~$\alpha$ in Proposition~\ref{p.representation} gives
+\begin{equation*}
+\frac h2-\frac34\,\kappa\log b\le\alpha\le2h+\frac54\,\kappa\log b\,,
+\end{equation*}
+and therefore $\nf h4\le\alpha\le3h$ if $\beta_*\ge3\kappa\log b$. It follows that $|\log\log\alpha-\log\log h|\le C/\log h$, so that $(\log\log h)^2-(\log\log\alpha)^2$ is bounded. Hence $\tau$ has the size required in Definition~\ref{d.admissible}.
+
+Let $\alpha W$ be the function obtained from~$\mathcal A$ when $\upsilon(s)$ is replaced by $\nf12\lambda s^2$, the number $1_x(U)$ by~$1$, and $\Psi_{j,x}(U)$ by the sum of $\Psi_{j,i}(\theta_xU)$ over all~$i$. Since $|U(p)|^2=2\rho(U(p))$, the function $W(U)$ is the average over the $384$ symmetries of
+\begin{equation*}
+\sum_{x\in\Lambda}\Big(\sum_q\big(\lambda\rho(U(p_q))+\frac12|\Phi_q|^2\big)+\sum_i\big(\Psi_{3,i}+\Psi_{4,i}+\alpha^{-1}\Psi_{2,i}\big)\Big)(\theta_xU)\,,
+\end{equation*}
+where $p_q$ is the plaquette with orientation~$q$ and base point~$0$. We expand $|\Phi_q|^2$ into inner products of two transported curvatures, and we write the average over the symmetries as a sum. Then $W(U)$ is a sum over~$x$ of functions of $\theta_xU$ each of which depends on finitely many links. Let $a_X$ be the sum of those of them for which $X$ is the set of these links.
+
+A gauge transformation~$g$ replaces a transported curvature~$f$ by $g(0)fg(0)^{-1}$, because the path in its definition starts at the origin. The inner products and the functions~$\Psi_{j,i}$ do not change if all their arguments are conjugated by the same matrix. The functions~$a_X$ are therefore gauge invariant, and they vanish at the flat field.
+
+Let $\chi\colon[0,\infty)\to[0,1]$ be a smooth function with $\chi=1$ on $[0,\nf14]$ and $\chi=0$ on $[\nf12,\infty)$. For a set $X$ of links of~$\Lambda$ let
+\begin{equation*}
+E_X(U)\coloneqq\sum_iE_i(U)\prod_p\chi\Big(\frac{|U(p)|^2}{4\tau^2}\Big)\,.
+\end{equation*}
+The product is over the plaquettes which touch~$X_i$. The sum is over the~$i$ such that $X$ is the set of links whose end points have distance at most one from~$X_i$, so that $X$ contains all links of these plaquettes. A term is zero by definition if the product vanishes. If $i$ does not belong to~$\mathcal I(U)$, then the product vanishes in a neighbourhood of~$U$. Hence every term has six continuous derivatives on the set of all fields. By the bounds in Step~3, the norms $\|\cdot\|_{C^6}$ of the terms have a finite sum, so that, as shown after the definition of these norms, $E_X$ has six continuous derivatives, which are the sums of those of the terms. Let $E\coloneqq\sum_XE_X$. The functions $W$ and~$E$ are invariant under gauge transformations and under the symmetries of~$\Lambda$.
+
+\emph{Step 2.} We prove (i) and~(ii). A product of transported curvatures of total length~$l$ depends on at most~$l$ links, all at distance at most~$l$ from the origin. Each link enters through a unitary factor, so that the $j$-th derivative is a sum of at most $l^j$ terms, each bounded by a constant~$C_j$.
+
+By~(b), the inner products of $f_{q,i}$ and~$f_{q,i'}$ carry the coefficients $\nu_{q,i}\nu_{q,i'}$, and the sum of their absolute values with the weight $\exp(c(l_{q,i}+l_{q,i'}))$ is at most~$C^2$. By~(c), and since $\exp(\nf14(\log\log h)^2)\le\alpha$ for large~$h$, the corresponding sum for $\Psi_{3,i}$, $\Psi_{4,i}$ and $\alpha^{-1}\Psi_{2,i}$ is at most~$C$. The factor~$l^j$ is absorbed by the exponential if $c$ is replaced by a smaller constant. Hence, for every~$j$, the norms $\|\cdot\|_{C^j}$ of the terms of each~$a_X$ have a finite sum, so that, as shown after the definition of these norms, $a_X$ is smooth and $\|a_X\|_{C^j}$ is at most this sum. A term of~$a_X$ of total length~$l$ has $d(X)\le2l$, because its links are at distance at most~$l$ from the origin, and with~$\nf c2$ in place of~$c$ this proves~(i).
+
+At the flat field, the derivative of a transported curvature with plaquette~$p$ in the direction~$A$ is $(\curl A)(p)$. Let $p_{q,i}$ be the plaquette of~$f_{q,i}$. The second derivative of $\lambda\rho(U(p_q))+\nf12|\Phi_q|^2$ is therefore
+\begin{equation*}
+\lambda|(\curl A)(p_q)|^2+\Big|\sum_i\nu_{q,i}(\curl A)(p_{q,i})\Big|^2\,.
+\end{equation*}
+The functions $\Psi_{3,i}$ and~$\Psi_{4,i}$ do not contribute. The second derivative of $\Psi_{2,i}(f_1,f_2)$ is $2\Psi_{2,i}((\curl A)(p_1),(\curl A)(p_2))$, where $p_1$ and~$p_2$ are the plaquettes of $f_1$ and~$f_2$.
+
+Let $\widehat{\curl}(k)$ be the Fourier symbol of the curl, and $\hat\Phi(k)$ the matrix of the Fourier sums of the coefficients~$\nu_{q,i}$, so that $\hat\Phi(0)=S$.
+
+Let $\hat\Psi(k)$ be twice the Hermitian part of the matrix, indexed by pairs of an orientation and a basis element, of the Fourier sums of the coefficients of the~$\Psi_{2,i}$ with respect to the displacement between the base points of their two plaquettes. By the factor~$2$ in the second derivative of $\Psi_{2,i}(f_1,f_2)$, the quadratic form of the~$\Psi_{2,i}$ is $\ip{\widehat{\curl}(k)\hat A}{\hat\Psi(k)\widehat{\curl}(k)\hat A}$. Hence $\hat K(k)$ is the average over the symmetries of $\widehat{\curl}(k)^*\big(\lambda\mathbf 1+\hat\Phi(k)^*\hat\Phi(k)+\alpha^{-1}\hat\Psi(k)\big)\widehat{\curl}(k)$.
+
+All these functions of~$k$ are $2\pi$-periodic in each coordinate, and we let $k\in[-\pi,\pi]^4$. By~(b), the matrix $\lambda\mathbf 1+\hat\Phi(k)^*\hat\Phi(k)$ differs from~$\mathbf 1$ by at most $C|k|$. Since the sums of the coefficients in~(c) are zero, the matrix of Fourier sums does not change if $\exp(ik\cdot z)$ is replaced by $\exp(ik\cdot z)-1$ for every displacement~$z$. This number is at most $C|k||z|$. For a term of~$\Psi_{2,i}$ the two base points are at distance at most~$l_{2,i}$ from the origin, so that $|z|\le C\,l_{2,i}$, and this factor is absorbed by the weight $\exp(c\,l_{2,i})$ in~(c). Therefore $|\hat\Psi(k)|\le C\exp(\nf14(\log\log h)^2)|k|$. Since $|\widehat{\curl}(k)|\le C|k|$ and $\hat K_0(k)=\widehat{\curl}(k)^*\widehat{\curl}(k)$, we obtain
+\begin{equation*}
+|\hat K(k)-\hat K_0(k)|\le C|k|^3+C\alpha^{-1}\exp\Big(\frac14(\log\log h)^2\Big)|k|^3\le C|k|^3\,.
+\end{equation*}
+The matrix $\lambda\mathbf 1+\hat\Phi(k)^*\hat\Phi(k)$ is at least~$\lambda$, and since $|k|\le2\pi$, the norm of $\alpha^{-1}\hat\Psi(k)$ is smaller than $\nf\lambda2$ for large~$h$. Hence $\hat K(k)$ lies between $\nf\lambda2$ times $\hat K_0(k)$ and $C$ times $\hat K_0(k)$, which is the first part of~(ii).
+
+\emph{Step 3.} We prove~(iii). The set~$X_i$ has diameter at most $C(\log h)^2|X_i|_h$, it has at most $C(\log h)^8|X_i|_h$ points, and the number of factors~$\chi$ in~$E_X$ has the same bound. Where $\chi$ is not constant, the first derivative of $|U(p)|^2$ is at most $C\tau$ and its higher derivatives are bounded, so that the $j$-th derivative of a factor is at most $C\tau^{-j}$.
+
+If $e$ is a link of~$X$, then $\mathrm{dist}(o_i,e)\le C(\log h)^2|X_i|_h$. We choose the constant~$c$ in~(iii) small compared with the one in Proposition~\ref{p.representation}. One part of the exponential there bounds $|X_i|_h^6$ and the weight in~(iii), and another part gives the decay in the distance between $o_i$ and~$e$. The left side of the bound in~(iii) is therefore at most
+\begin{equation*}
+C(\log h)^{48}\sum_{x\in\Lambda}\exp\Big(-\frac{c\,\mathrm{dist}(x,e)}{(\log h)^2}\Big)\sum_{i:\,o_i=x}\exp\big(c\,|X_i|_h\big)\,\varepsilon_i\le C(\log h)^{56}h^{-\nf{11}{10}}\,,
+\end{equation*}
+which is at most $\alpha^{-1-\nf1{20}}$ for large~$h$, since $\alpha\le3h$. The other properties in~(iii), except for the last sentence, follow from the definition of~$E_X$ and the properties of the~$E_i$.
+
+Suppose now that the diameter of~$X$ is at most one tenth of the side of~$\Lambda$, and let $i$ contribute to~$E_X$. Let $x$ be a point of~$X_i$ with the largest distance from~$o_i$. The links which start at~$x$ or at~$o_i$ belong to~$X$, so that $\mathrm{dist}(x,o_i)$ is at most one tenth of the side of~$\Lambda$. A step away from~$o_i$ in a coordinate in which this distance is attained therefore leads to a neighbour~$x'$ of~$x$ with $\mathrm{dist}(x',o_i)=\mathrm{dist}(x,o_i)+1$. The links which start at~$x'$ in a direction other than that of $x'-x$ have both end points at distance at most one from~$x$, so that they belong to~$X$, and their distance from a link which starts at~$o_i$ is $\mathrm{dist}(x,o_i)+1$. Therefore $10\,\mathrm{dist}(x,o_i)$ is smaller than the side of~$\Lambda$, as required in Proposition~\ref{p.representation}(i).
+
+There the affine functions are taken in the coordinates relative to~$o_i$, and on~$X_i$ these differ from the coordinates of~$\Z^4$ by a translation. The functions~$\chi$ are equal to~$1$ near the flat field. This proves the last sentence of~(iii).
+
+\emph{Step 4.} We prove the first statement of~(iv) and~\eqref{e.largeone}. If $|U(p)|\le\tau$ for all~$p$, then $\upsilon(|U(p)|)=\nf12\lambda|U(p)|^2$, all numbers $1_x(U)$ are equal to~$1$, no term of the sums $\Psi_{j,x}(U)$ is omitted, all functions~$\chi$ are equal to~$1$, and the sum over~$I$ in~\eqref{e.representation} is equal to~$1$. Hence $H-S$ is constant on the set of these fields. The set contains the flat field, where $S(1)=0$.
+
+Let $U$ be an arbitrary field and let $P$ be the set of plaquettes with $|U(p)|>\tau$. We compare~\eqref{e.paths} with the corresponding expression for~$\alpha W$ for each of the transformed fields. They all have the same number $\#P$, so that the bounds are preserved by the average. The difference between $H(U)-H(1)$ and $S(U)-S(1)$ is the sum of five contributions.
+
+\begin{itemize}
+\item The functions $\upsilon(s)$ and $\nf12\lambda s^2$ are equal for $s\le2\tau$. At $s=2\tau$ the function~$\upsilon$ jumps to a smaller value, since $16\lambda'<\lambda$. The jump is above~$\tau$, so that it concerns only plaquettes in~$P$. As $|U(p)|\le2$, the contribution is at least $-2\alpha\,\#P$.
+
+\item If $1_x(U)=0$, then there is a plaquette~$p$ with $|U(p)|>2\tau\exp(c\,\mathrm{dist}(x,p))$. It belongs to~$P$, and since $|U(p)|\le2$ we have $\mathrm{dist}(x,p)\le C\log(\nf1\tau)\le C\log\alpha$. There are at most $C(\log\alpha)^4\,\#P$ such points~$x$, and $|\Phi_q|\le C$. The contribution is at least $-C\alpha(\log\alpha)^4\,\#P$.
+
+\item The term $\Psi_{j,i}(\theta_xU)$ is omitted for at most $C\,l_{j,i}\,\#P$ points~$x$, and it is bounded by $2^j\|\Psi_{j,i}\|$. By~(c), the contribution is at least $-C\alpha\,\#P$.
+
+\item The function~$E_i$ is replaced by its product with the functions~$\chi$. This has an effect only if $i\in\mathcal I(U)$ and some $p\in P$ touches~$X_i$, and the effect is at most~$C\varepsilon_i$. As in Step~3, the sum of~$C\varepsilon_i$ over the~$i$ for which $X_i$ contains a given point is at most $C(\log h)^8h^{-\nf{11}{10}}\le1$. The contribution is at least $-4\,\#P$.
+
+\item We omit the condition that the sets~$X_i'$ are disjoint, and we replace $\eta_i$ by~$\|\eta_i\|_\infty$. This gives an upper bound for the positive sum over~$I$ in~\eqref{e.representation}. For $i\in I$ the set $X_i'$ contains a corner of a plaquette in~$P$. The sum is therefore at most the product of $1+\|\eta_i\|_\infty$ over the~$i$ with this property. By Proposition~\ref{p.representation}(ii), its logarithm is at most $4\,\#P$.
+\end{itemize}
+
+Altogether $H(U)-H(1)\ge S(U)-S(1)-C\alpha(\log\alpha)^4\,\#P$, which is stronger than~\eqref{e.largeone}.
+
+\emph{Step 5.} We prove~\eqref{e.largetwo}. Since $16\lambda'<\lambda$, we have $\upsilon(s)\ge\lambda'\min\{s^2,\tau s\}$ for all $s\ge0$. The terms with~$\Phi_q$ are nonnegative. In every term $\Psi_{j,i}(\theta_xU)$ which is not omitted, the plaquettes satisfy $|U(p)|\le2\tau$, so that the absolute value of the term is at most $(2\tau)^j\|\Psi_{j,i}\|$. By~(c), these terms contribute for each point~$x$ at least
+\begin{equation*}
+-C\alpha(\tau^3+\tau^4)-C\exp\Big(\frac14(\log\log h)^2\Big)\tau^2\ge-C\,h^{-\nf12}\exp\big(3(\log\log h)^2\big)\,.
+\end{equation*}
+The sum of the~$E_i$ over $i\in\mathcal I(U)$ is at least $-Ch^{-\nf{11}{10}}|\Lambda|$. As in the last item of Step~4, the logarithm in~\eqref{e.representation} is at most $|\Lambda|\exp(-\exp(\nf15(\log\log h)^2))$. For large~$h$ the sum of these errors is at least $-\alpha^{-\nf14}|\Lambda|$. This proves~\eqref{e.largetwo} with every constant $c\le\min\{\lambda',\nf14\}$.
+\end{proof}
+
+\begin{table}[!t]
+\let\url\nolinkurl
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.385\textwidth}p{0.215\textwidth}p{0.135\textwidth}@{}}
+\toprule
+Statement & Place in~\cite{ym-construction} & Place in~\cite{ym-account} & Relation\tabularnewline
+\midrule
+\raggedright The gauge group; $\kappa$ &
+\raggedright \url{Gauge/Lie}: \url{Simple}; \url{Gauge/Colors}: \url{casimir}, \url{slopeConstant} &
+\raggedright 2, Gauge normalization; 12, One-loop coefficient &
+\raggedright special case\tabularnewline
+\raggedright The block average &
+\raggedright \url{RG/Patch}: \url{frame}, \url{predict}, \url{Branches}; \url{RG/Block}: \url{density}; \url{Branch/Pick}: \url{Axial.viable} &
+\raggedright 11, Symmetric frame choice, Coarse predictors, Branches and normalization &
+\raggedright same law, with noise factor one\tabularnewline
+\raggedright Axiom~\ref{a.average} &
+\raggedright \url{RG/Patch}: \url{radius}; \url{Branch/Covariant}: \url{StepData.covary}, \url{StepData.mass_channel}, \url{StepData.prediction_channel}; \url{Branch/Predict}: \url{Patch.bond_inv}; \url{Lattice/Path}: \url{expandAt}; \url{PREC/Derivative}: \url{prices} &
+\raggedright 11, Measurability and covariance of the block kernel, Stationary interpolation &
+\raggedright derived\tabularnewline
+\midrule
+\raggedright Formula~\eqref{e.paths} and (a)--(c) &
+\raggedright \url{RG/PathActions}: \url{Slot.eval}, \url{Atom.Invariant}, \url{Clip}, \url{Bounds}, \url{principal} &
+\raggedright 12, Path action, Path bounds, Kinetic and quadratic cancellations &
+\raggedright same\tabularnewline
+\raggedright Formula~\eqref{e.representation}, Proposition~\ref{p.representation}(i), (ii) &
+\raggedright \url{RG/History}: \url{Rep.eval}; \url{RG/Activities}: \url{RegularFamily}, \url{EBound}, \url{KBound}, \url{gas_one}; \url{RG/Masks}: \url{supBounds}; \url{Lattice/Support}: \url{Nonwrapping} &
+\raggedright 5, Effective density, Local derivative seminorm; 13, Regular activities, Forced activities, Activity bounds and covariance &
+\raggedright weaker: fewer directions and derivatives\tabularnewline
+\raggedright Definition~\ref{d.admissible} &
+\raggedright the two rows above &
+\raggedright the two rows above &
+\raggedright derived\tabularnewline
+\midrule
+\raggedright Wilson's law, one step, and~\eqref{e.rough} &
+\raggedright \url{Shoot/Criteria}: \url{Recipe.Issues}, \url{Recipe.Relays}, \url{Lives}; \url{Price/Intent}: \url{Large}; \url{FullVolume/C/Songbook}: \url{Lyrics.licenses}, \url{Lyrics.supplier} &
+\raggedright 5, One step; 13, Wilson initialization, Specified recursion &
+\raggedright special case: one parameter instead of an interval\tabularnewline
+\raggedright The choices (1)--(6) and properties (a)--(d) &
+\raggedright \url{Price/Intent}: \url{Sheet}, \url{Rolls}, \url{Protection}, \url{Delays}, \url{Bar}, \url{Wait}, \url{Paid}; \url{RG/History}: \url{Fits}; \url{Lattice/Scale}: \url{Schedule}; \url{FullVolume/Phases/Fio}: \url{freakOp} &
+\raggedright 9, Choices in the order of dependence &
+\raggedright same\tabularnewline
+\raggedright The construction of the sequence; $b$, $r$, $\beta_*$, $L_0$ for $n$ steps &
+\raggedright \url{PhysicalNext/RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP/Pane/Divisors}: \url{Wait.engine}; \url{Price/Length}: \url{Bar.bill}, \url{Bar.allocated}; \url{Branch/Covariant}: \url{Calendar.blocks_go} &
+\raggedright none &
+\raggedright the construction: same; the rest: derived\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{The statements of Section~\ref{s.axioms} and Appendix~\ref{s.correspondence}. The second column gives files in the directory \protect\path{YM} of~\cite{ym-construction} and the principal declarations in them, the third the sections of~\cite{ym-account} and the titles of the statements there. \emph{Same} means that the statement is the one in the source up to notation, and \emph{derived} that it is proved in Appendix~\ref{s.correspondence}.}
+\label{tab.sources}
+\end{table}
+
+\subsection{The sequence of blocked fields}
+\label{s.sequence}
+
+In~\cite{ym-construction} the levels are numbered from the coarsest torus. Level~$0$ is the last one, and the step from level $i+1$ to level~$i$ has its own number~$r_i$ of smoothings and its own block factor~$b_i$. Let $D_i\coloneqq b_0\cdots b_{i-1}$. The side of the torus at level~$i$ is $D_i$ times the side of the coarsest torus, and the number $\bar h_i\coloneqq\beta_*+\kappa\log D_i$ plays the role of our~$h_m$.
+
+The theorem of~\cite{ym-construction} concerns parameters which are chosen in the following order; see~\cite[Section~9]{ym-account}. The lower bounds may be increased at the place where they are chosen, and the thresholds $c_u$ and $c_Q$ and the exponents in~(3) may be decreased.
+
+\begin{enumerate}[label=(\arabic*)]
+\item The factor of $\beta_m$ in the exponent of the density of~$\zeta$, which may be any positive number and for which we take one; the numbers $c_u$, $c_Q$ and~$C$ in the definition of~$Q$; the first number $r\ge4$ of smoothings; and, for every number $r'\ge r$ of smoothings, the constants $c$, $C$, $\lambda$ and~$\lambda'$ in (a)--(c) and Proposition~\ref{p.representation}.
+
+\item For every $r'\ge r$ an odd block factor~$b(r')$, not decreasing in~$r'$. One of the conditions concerns the change of the coefficient in a step with $r'$ smoothings, which differs from $-\kappa\log b(r')$ by at most a number which depends on~$r'$ and not on the block factor. This number has to be at most $\nf14\,\kappa\log b(r')$.
+
+\item For every $r'\ge r$, a positive exponent of at most $\nf1{r'}\le\nf14$, which replaces~$\nf14$ in the bound for~$\Psi_{2,i}$; a lower bound for~$\bar h_i$ and, if $r'>r$, a lower bound for $\log D_i$, at the levels~$i$ with $r_i=r'$; and constants $v_{r'}$ and $v'_{r'}$, which enter in the lower bound $\mathcal B_{r'}(i)$ for the side of the torus defined below.
+
+\item The number~$\beta_*$.
+
+\item For every $r'\ge r$ a number $s(r')$ and a function $d_{r'}$ with values in~$\mathbb N$ such that $d_{r'}(x)/x\to0$ as $x\to\infty$, and a lower bound for the side of the coarsest torus. Given the choices in (1)--(4) and arbitrary initial values, the theorem provides values of these numbers such that it holds for every choice of larger ones, as long as $d_{r'}(x)/x\to0$.
+
+\item The sequence~$(r_i)$, which determines $b_i=b(r_i)$, and an increasing list of sides of the coarsest torus.
+\end{enumerate}
+
+The sequence and the list are required to have the following properties.
+
+\begin{enumerate}[label=(\alph*)]
+\item The numbers $r_i$ do not decrease, $r_0=r$, $r_{i+1}\le r_i+1$, and $r_i\to\infty$; the numbers $\bar h_i$ and $\log D_i$ satisfy the lower bounds of~(3); and $\log b_i/\log D_i\to0$ as $i\to\infty$.
+
+\item Let $j_0\coloneqq r$ and $j_{i+1}\coloneqq r_i$, so that $j_i$ is the number of smoothings in the step which starts at level~$i$. For every $r'\ge r$ there is a level~$i_0$ such that $\log D_{i_0}\ge s(r')$, the number $d\coloneqq d_{r'}(\log D_{i_0})$ is at most~$i_0$, and $j_i=r'$ for $i_0-d\le i\le i_0+d$.
+
+\item The elements of the list are multiples of four, they are at least the lower bound of~(5), and every positive integer divides infinitely many of them.
+
+\item For every level~$i$ and every element of the list, the side of the torus at level~$i$ over a coarsest torus of this side is at least $\mathcal B_{r_i}(i)$. Here $r_i=j_{i+1}$ belongs to the step from level~$i+1$ to level~$i$.
+\end{enumerate}
+
+Only (c) and~(d) concern the list. With $\varrho_i\coloneqq\lceil(\log\bar h_i)^2\rceil$, the lower bound in~(d) is
+\begin{equation}
+\label{e.sidebound}
+\mathcal B_{r'}(i)\coloneqq v_{r'}\,(1+\varrho_i+\varrho_{i+1})^{v'_{r'}}+100\,(\varrho_i+1)+100\,\big((r'+3)\,b(r')+1\big)\,.
+\end{equation}
+The first two terms are the bounds which are needed for the representation at level~$i$, and the third one makes the torus larger than the boxes $by+B$ of the block average. The sets $X_i$ of the representation may still wrap around the torus.
+
+For every choice with these properties, the following is proved in~\cite{ym-construction}. One starts with Wilson's law at an arbitrary level, on the torus at this level over a coarsest torus whose side is in the list, with a parameter between one half and twice the number~$\bar h_i$ of this level. Suppose that the energy at level $i+1$ is Wilson's, or has been obtained in this way, so that it has the form~\eqref{e.representation} with $\bar h_{i+1}$ in place of~$h$, and that its coefficient lies between one half and twice $\bar h_{i+1}$. Then there is a coefficient at level~$i$ with which the energy of the block average has the form~\eqref{e.representation}, with $\bar h_i$ in place of~$h$. In~\cite{ym-construction} this step is stated for a curve of couplings on an interval; we use the constant curve. The new coefficient differs from the old one by $-\kappa\log b_i$ up to an error of at most $\nf14\,\kappa\log b_i$, and it is not required to lie in the interval of its own level. The identity~\eqref{e.representation} holds for every field, and its constants are those chosen in~(1).
+
+In~\cite{ym-construction} a sequence and a list with these properties are constructed. In this construction $\mathcal B_{r_i}(i)\le D_i$ at every level with $r_i>r$. At the levels with $r_i=r$ the construction uses a lower bound for the elements of the list which depends on the number of these levels, and this is the only dependence of the list on the sequence.
+
+\begin{proof}[Proof of Proposition~\ref{p.representation} and of Axiom~\ref{a.step}]
+We choose $r$ in~(1), and we let $b\coloneqq b(r)$. We then choose~$\beta_*$ in~(4) so large that Proposition~\ref{p.admissible} applies and $\beta_*\ge\max\{12,3\kappa\log b\}$, which gives $\alpha\ge\nf h4\ge3$ by Step~1 of its proof. The numbers in~(5) are fixed once. All these choices depend only on~$N$.
+
+\emph{The number~$L_0$.} At a level~$i$ with $r_i=r$ for all levels below~$i$, we have $D_i=b^i$ and $\bar h_i=\beta_*+\kappa i\log b$.
+
+By~\eqref{e.sidebound}, $\mathcal B_r(i)$ is then bounded by a polynomial in $\log(\beta_*+\kappa(i+1)\log b)$ whose degree and coefficients do not depend on~$i$. Hence $\mathcal B_r(i)b^{-i}$ is bounded by a number which depends neither on~$i$ nor on the sequence~$(r_i)$, and in particular not on the number of levels with $r_i=r$. Let $L_0$ be a multiple of four, depending only on~$N$, which is at least the lower bound for the side of the coarsest torus in~(5) and at least $\mathcal B_r(i)b^{-i}$ for every $i\ge0$.
+
+\emph{The sequence for given~$n$.} Let $n\ge1$. We replace $s(r)$ by the maximum of $s(r)$ and $n\log b$, and we keep the other numbers in~(5). This is allowed by~(5), and it is the only place where $n$ enters. Let $(r_i)$ be the sequence constructed in~\cite{ym-construction} for these numbers.
+
+By~(b) with $r'=r$ there is a level~$i_0$ with $\log D_{i_0}\ge n\log b$ and $j_{i_0}=r$. Since the numbers $j_i$ do not decrease, $r_i=j_{i+1}=r$ and $b_i=b$ for $i<i_0$. Hence $i_0\log b=\log D_{i_0}\ge n\log b$, and $i_0\ge n$. It follows that $\bar h_i=\beta_*+\kappa i\log b$ for $0\le i\le n$, and this is the number~$h_m$ with $m=n-i$.
+
+\emph{The list.} We keep the sequence~$(r_i)$ and replace its list by the list of all multiples of four which are at least~$L_0$. The properties (a) and~(b) do not involve the list and remain true. The new list satisfies~(c), since $L_0$ is at least the lower bound of~(5) and the multiples of~$4j$ are in the list for every positive integer~$j$.
+
+For~(d), consider a level~$i$ and an element of the list. If $r_i=r$, then all levels below~$i$ have $r$ smoothings, and the side at level~$i$ is at least $L_0b^i\ge\mathcal B_r(i)$. If $r_i>r$, the side is at least $D_i\ge\mathcal B_{r_i}(i)$ by the construction of the sequence. Hence the sequence and the new list have all the required properties, and the theorem applies to them because it holds for every sequence and every list with these properties. The numbers $b$, $r$, $\beta_*$ and~$L_0$ do not depend on~$n$.
+
+\emph{The coefficients.} If $L$ is a multiple of $L_0b^n$, then the side $Lb^{-n}$ of the coarsest torus, at level~$0$, belongs to the list, and the torus at level~$n$ has the side~$L$. We apply the statement above with Wilson's law at level~$n$ and a parameter~$\beta$ between $\nf{h_0}2$ and~$2h_0$.
+
+The numbers $\beta_1,\beta_2,\ldots$ are obtained one after the other. Suppose that $U_m$ and~$\beta_m$ have been obtained, and that $h_m/2\le\beta_m\le2h_m$. Then $U_{m+1}$ is defined as the block average with parameter~$\beta_m$, and its law depends on the earlier choice of~$\beta_m$. By Fubini's theorem the density of~$U_{m+1}$ is the integral of the density of~$U_m$ against the transition density, as in~\eqref{e.outputdensity}, and since the noise has the factor one chosen in~(1) and the law of~$Q(U,\omega)$ is the same, this integral is, up to a constant factor, the density which~\cite{ym-construction} assigns to the block average. The statement gives a coefficient and a representation of the energy of~$U_{m+1}$, and we take this coefficient as~$\beta_{m+1}$.
+
+Only now do we ask whether $\beta_{m+1}$ lies between $h_{m+1}/2$ and~$2h_{m+1}$. If it does not, the sequence ends with~$U_{m+1}$, but the energy of~$U_{m+1}$ has the form~\eqref{e.representation} all the same. This proves Proposition~\ref{p.representation}.
+
+The density of $U_{m+1}$ is positive and continuous, because the density of~$\zeta$ has these properties. Axiom~\ref{a.step} now follows from Proposition~\ref{p.admissible}.
+
+\emph{The constants of Definition~\ref{d.admissible}.} These constants are required to satisfy Axiom~\ref{a.step} and to make Wilson's energy admissible for every coefficient at least three. An energy which is admissible with some constants $c$, $C$ and~$C_j$ is also admissible with a smaller~$c$ and larger $C$ and~$C_j$. Indeed, each condition becomes weaker: in~(i) and~(iii) the exponential weights decrease, in~(iii) the bound $\alpha^{-1-c}$ increases since $\alpha\ge3$, and in~\eqref{e.largetwo} the subtracted term $\alpha^{-c}|\Lambda|$ increases.
+
+Wilson's energy $H=\alpha\sum_p\rho(U(p))$ with $\alpha\ge3$ is admissible with $W=\sum_p\rho(U(p))$, $E=0$, $S=H$ and $\tau=\alpha^{-\nf12}\exp((\log\log\alpha)^2)$, with $c=\nf12$, $C=1$ and constants~$C_j$ which depend only on~$N$ and~$j$.
+
+Indeed, $W$ is the sum over~$x$ of the values at~$\theta_xU$ of the six functions $\rho(U(p))$ for the plaquettes~$p$ with base point~$0$. Each of them depends on four links, all within distance one of the origin, and its derivatives of order~$j$ are bounded by a constant which depends only on $N$ and~$j$, since $U(p)$ is a product of four unitary factors. This gives~(i).
+
+The quadratic part of $\rho(U(p))$ is $\nf12|(\curl A)(p)|^2$, so the second derivative of~$W$ at the flat field is~$K_0$, and (ii) holds. Part~(iii) holds since $E=0$, and $H-S=0$. Finally~\eqref{e.largeone} is trivial, and $\rho(U(p))=\nf12|U(p)|^2\ge\nf12\min\{|U(p)|^2,\tau|U(p)|\}$ gives~\eqref{e.largetwo}.
+
+We take for~$c$ the smaller of the number~$c$ of Proposition~\ref{p.admissible} and~$\nf12$, for~$C$ the larger of its number~$C$ and one, and for~$C_j$ the larger of the two numbers~$C_j$. These constants depend only on~$N$, Axiom~\ref{a.step} holds with them, and Wilson's energy is admissible with them for every coefficient at least three.
+\end{proof}
