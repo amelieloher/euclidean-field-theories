@@ -191,7 +191,7 @@ structure ContractionHyp (K : Construction N ε) (u cdec Cdec : ℝ) (C2 C3 : �
   /-- (ii) `‖𝓡_m‖_D ≤ C(D,ε) β_m^{-u+ε}`, `0 ≤ m ≤ M`. -/
   norm : ∀ D : ℝ, 1 ≤ D → ∀ ε₁ : ℝ, 0 < ε₁ → ∀ m ≤ M,
     (R m).normD D ≤ ENNReal.ofReal (C2 D ε₁ * βs m ^ (-u + ε₁))
-/-- (iii), the domain of the function (e.onestep) (04:180-185, 10:33): at
+  /-- (iii), the domain of the function (e.onestep) (04:180-185, 10:33): at
   the fields of the norm, `|B| ≤ (log β_m)^D`, the expectations in its derivatives of orders one to three are
   the paper's (`GaussDerivDomain` with `Γ_m`, `J_m`; the Gaussian field `Z_m`), and the rows of `K_{m+1}`
   converge absolutely against `B` (`quadDeriv`). The derivatives of `𝓡_{m+1}` are the paper's by

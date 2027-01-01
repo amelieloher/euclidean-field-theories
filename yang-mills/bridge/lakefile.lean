@@ -32,4 +32,4 @@ lean_lib «YMFlowFormal» where
 /-- The comparators (`../comparator/Comparator/<Key>/`). They are built here, because the solutions import this library. -/
 lean_lib «YMFlowComparator» where
   srcDir := "../comparator"
-  globs := #[.andSubmodules `Comparator]
+  globs := #[.submodules `Comparator]

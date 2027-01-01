@@ -59,6 +59,10 @@ runs:
 
     # `timeout` stops Lake and the Lean processes it started; a module whose
     # compilation was cut short has no trace and is compiled again next time.
+    # For each module, Lake writes a file `setup.json` with the paths of all
+    # imports. It is read only while this module is compiled, but all of them
+    # together would fill the disk. A module is finished when its trace is newer,
+    # and then the file is deleted.
     - name: Build
       id: build
       shell: bash
@@ -67,11 +71,21 @@ runs:
         LAKE: ${{ inputs.lake }}
         TARGETS: ${{ inputs.targets }}
       run: |
-        set -uo pipefail
+        set +e -uo pipefail # the shell starts with -e; the status is handled below
         cd "$LAKE"
+        clean_setup() {
+          find ../*/.lake/build/ir ../*/.lake/packages/*/.lake/build/ir -name '*.setup.json' 2>/dev/null | while read -r setup; do
+            trace="${setup/\/build\/ir\//\/build\/lib\/lean\/}"
+            trace="${trace%.setup.json}.trace"
+            if [[ "$trace" -nt "$setup" ]]; then rm -f "$setup"; fi
+          done || true
+        }
+        (while sleep 60; do clean_setup; done) &
+        cleaner=$!
         timeout --signal=TERM --kill-after=120 "${MINUTES}m" lake build $TARGETS 2>&1 \
           | tee "$RUNNER_TEMP/build-stage.log"
         status=${PIPESTATUS[0]}
+        kill "$cleaner" 2>/dev/null || true
         echo "status=$status" >> "$GITHUB_OUTPUT"
         if (( status == 0 )); then
           echo "done=true" >> "$GITHUB_OUTPUT"
@@ -83,6 +97,7 @@ runs:
           pkill -TERM -x lean || true
           sleep 20
         fi
+        clean_setup
         df -h .
         du -sh .lake/build 2>/dev/null || true
 
