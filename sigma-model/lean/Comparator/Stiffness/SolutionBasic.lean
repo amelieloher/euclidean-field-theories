@@ -333,7 +333,8 @@ def symTraceless (n l : ℕ) : Submodule ℝ (Tensor n l) where
     simp [Finset.sum_add_distrib, h.2 a b hab I, h'.2 a b hab I]⟩
   zero_mem' := ⟨by simp, by simp⟩
   smul_mem' c T h := ⟨fun σ I => by simp [h.1 σ I], fun a b hab I => by
-    simp [← Finset.mul_sum, h.2 a b hab I]⟩
+    simp only [PiLp.smul_apply, smul_eq_mul]
+    rw [← Finset.mul_sum, h.2 a b hab I, mul_zero]⟩
 
 /-- The tensor power `q^{⊗l}`. -/
 noncomputable def tensorPow (l : ℕ) (v : Amb n) : Tensor n l := WithLp.toLp 2 fun I => ∏ a, v (I a)
@@ -770,9 +771,10 @@ def obsSide (L w : ℕ) : ℕ → ℕ
   | 0 => w
   | j + 1 => L * obsSide L w j
 
-instance obsSide_neZero (L w : ℕ) [hL : NeZero L] [hw : NeZero w] : ∀ j, NeZero (obsSide L w j)
-  | 0 => hw
-  | j + 1 => ⟨Nat.mul_ne_zero hL.out (obsSide_neZero L w j).out⟩
+instance obsSide_neZero (L w : ℕ) [hL : NeZero L] [hw : NeZero w] (j : ℕ) : NeZero (obsSide L w j) := by
+  induction j with
+  | zero => exact hw
+  | succ j ih => exact ⟨Nat.mul_ne_zero hL.out ih.out⟩
 
 /-- `j` observations with strengths `b 0, …, b (j-1)`, the first acting on the finest torus. -/
 noncomputable def obsIter (φ : ℝ → ℝ) (L w : ℕ) [NeZero L] [NeZero w] : (j : ℕ) → (ℕ → ℝ) →

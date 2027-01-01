@@ -238,7 +238,8 @@ def symTraceless (n l : ℕ) : Submodule ℝ (Tensor n l) where
     simp [Finset.sum_add_distrib, h.2 a b hab I, h'.2 a b hab I]⟩
   zero_mem' := ⟨by simp, by simp⟩
   smul_mem' c T h := ⟨fun σ I => by simp [h.1 σ I], fun a b hab I => by
-    simp [← Finset.mul_sum, h.2 a b hab I]⟩
+    simp only [PiLp.smul_apply, smul_eq_mul]
+    rw [← Finset.mul_sum, h.2 a b hab I, mul_zero]⟩
 
 /-- The tensor power `q^{⊗l}`. -/
 noncomputable def tensorPow (l : ℕ) (v : Amb n) : Tensor n l := WithLp.toLp 2 fun I => ∏ a, v (I a)
