@@ -86,10 +86,18 @@ theorem card_prs4 : (Prs 4).card = 3 := by
   rw [show 2 * 2 = 4 from rfl, show Nat.factorial 4 = 24 from rfl, show Nat.factorial 2 = 2 from rfl] at h
   omega
 
+/-- `card_prs` with the number of slots as a variable. -/
+theorem card_prs_of_eq {m l : ℕ} (hl : 0 < l) (hm : m = 2 * l) : (Prs m).card * (2 ^ l * l.factorial) = m.factorial := by
+  subst hm
+  exact card_prs l hl
+
 theorem card_prs6 : (Prs 6).card = 15 := by
-  have h := card_prs 3 (by norm_num)
-  rw [show 2 * 3 = 6 from rfl, show Nat.factorial 6 = 720 from rfl, show Nat.factorial 3 = 6 from rfl] at h
-  omega
+  -- The number of pairings is a variable `c` here, so that no kernel counts them one by one.
+  have key : ∀ c : ℕ, c * (2 ^ 3 * Nat.factorial 3) = Nat.factorial 6 → c = 15 := by
+    intro c h
+    rw [show Nat.factorial 6 = 720 from rfl, show Nat.factorial 3 = 6 from rfl] at h
+    omega
+  exact key _ (card_prs_of_eq (by norm_num) (by norm_num))
 
 /-! ## Invariance of the conditions -/
 

@@ -12,12 +12,20 @@ namespace YMFlow.M3.Proofs.Graphs
 
 open YMFlow Equiv
 
+/-- The slot of the representative to which a slot `s` goes. If all lines join the two vertices, each line keeps its
+place, and its end at the first vertex comes first. Otherwise the line at the first vertex comes first, then the line
+which joins the two vertices, with its end at the first vertex, and then the line at the second vertex. -/
+def T26 (σ : Fin 6 → Fin 2) : Bool → Fin 6 → Fin 6
+  | true, s => ⟨2 * (s.1 / 2) + (σ s).1, by omega⟩
+  | false, s => ⟨2 * ((σ s).1 + (σ (p6 s)).1) + if σ s = σ (p6 s) then s.1 % 2 else (σ s).1, by split <;> omega⟩
+
 theorem c26b : ∀ κ σ i, E26 κ σ = some i → ∃ p : Perm (Fin 2) × Perm (Fin 6), gMap p (κ, σ, p6) = R26 i := by
-  have h : ∀ κ σ i, E26 κ σ = some i → ∃ τ : Perm (Fin 6), (∀ s, κ s = .phi) ∧ (∀ s, (R26 i).2.1 (τ s) = σ s) ∧
-      ∀ s, p6 (τ s) = τ (p6 s) := by decide +kernel
+  have h : ∀ κ σ i, E26 κ σ = some i → (∀ s, κ s = .phi) ∧ Function.Injective (T26 σ i) ∧
+      (∀ s, (R26 i).2.1 (T26 σ i s) = σ s) ∧ ∀ s, p6 (T26 σ i s) = T26 σ i (p6 s) := by decide +kernel
   intro κ σ i hi
-  obtain ⟨τ, h1, h2, h3⟩ := h κ σ i hi
-  refine ⟨(1, τ), (isMap_iff _ _ _).1 ⟨fun v => ?_, h2, fun s => ?_⟩⟩
+  obtain ⟨h1, h0, h2, h3⟩ := h κ σ i hi
+  refine ⟨(1, Equiv.ofBijective _ (Finite.injective_iff_bijective.1 h0)),
+    (isMap_iff _ _ _).1 ⟨fun v => ?_, h2, fun s => ?_⟩⟩
   · refine Eq.trans ?_ (h1 v).symm
     cases i <;> fin_cases v <;> rfl
   · refine Eq.trans ?_ (h3 s)

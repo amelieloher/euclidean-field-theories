@@ -40,7 +40,8 @@ import json, sys
 source, target, prefix = sys.argv[1:]
 data = json.load(open(source, encoding="utf-8"))
 data.pop("enable_nanoda", None)
-data["external_kernels"] = {"nanoda": [f"{prefix}/bin/nanoda_bin"], "con-ron": [f"{prefix}/bin/con-ron"]}
+# With more than two workers con-ron needs over 16 GB for the largest of these proofs.
+data["external_kernels"] = {"nanoda": [f"{prefix}/bin/nanoda_bin"], "con-ron": [f"{prefix}/bin/con-ron", "--jobs=2"]}
 json.dump(data, open(target, "w", encoding="utf-8"), indent=2)
 PY
   if [ -z "$exporter" ]; then
